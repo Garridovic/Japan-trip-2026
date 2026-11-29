@@ -75,7 +75,11 @@ export function tripMoment(days, now) {
 
 const stopLabel = (stop) => `${stop.time.replace(' aprox.', '').split('–')[0].replace(' en adelante', '')} · ${stop.title}`;
 /** The place to navigate to: the part of the stop title before « · » is the place name. */
-export const stopPlace = (stop) => stop.title.split(' · ')[0];
+export const stopPlace = (stop) => {
+  if (!stop.afternoon) return stop.title.split(' · ')[0];
+  const { themes } = stop.afternoon; // «Tarde a elegir»: the first place of the recommended theme
+  return (themes.find((theme) => theme.recommended) ?? themes[0]).options[0].name.split(' · ')[0];
+};
 export const directionsTo = (place, context) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${place}, ${context}`)}&travelmode=transit`;
 
 export function initToday({ win = window, doc = document } = {}) {

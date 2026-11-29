@@ -49,7 +49,7 @@ test('the trip moment: before, today, after, and no day without a plan', async (
   const today = tripMoment(days, at('2026-12-11T15:30:00')); // arrival from Hakone at 14:15, castle before its 16:00 last entry
   assert.equal(today.kind, 'today');
   assert.equal(today.current.title, 'Castillo Nijō');
-  assert.equal(today.next.title, 'Mercado Nishiki');
+  assert.equal(today.next.title, 'Tarde a elegir'); // Nishiki is the first place of the recommended theme
   assert.equal(tripMoment(days, at('2026-12-11T23:30:00')).finished, false, 'the open-ended last stop is still on');
   assert.equal(tripMoment(days, at('2026-12-20T09:00:00')).kind, 'after');
   assert.equal(tripMoment([], at('2026-12-11T09:00:00')).kind, 'none');

@@ -1,7 +1,7 @@
 {
-  "version": "4793b5aee7",
+  "version": "ba08fe5a99",
   "sizes": {
-    "required": 1358838,
+    "required": 1411951,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -80,6 +80,8 @@
     "index.html",
     "js/main.js",
     "js/modules/account.js",
+    "js/modules/afternoon-ui.js",
+    "js/modules/afternoon.js",
     "js/modules/allergen-icons.js",
     "js/modules/anchors.js",
     "js/modules/auth.js",

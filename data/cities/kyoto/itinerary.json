@@ -26,7 +26,7 @@
         "dayOfWeek": "vie",
         "title": "Llegada, centro de Kioto y Pontocho",
         "summary": "Un primer día corto: el castillo antes de que cierre, el mercado y cena junto al río.",
-        "lead": "Llegáis de Hakone en el Hikari de mediodía, ya comidos en el tren. El castillo primero, porque su última entrada es a las 16:00, y el mercado Nishiki justo antes de que cierre. Hoy es el único día para Nijō: el martes 15 el palacio Ninomaru cierra.",
+        "lead": "Llegáis de Hakone en el Hikari de mediodía, ya comidos en el tren. El castillo primero, porque su última entrada es a las 16:00, y el mercado Nishiki justo antes de que cierre. Hoy es el único día para Nijō: el martes 15 el palacio Ninomaru cierra. Por eso hoy no hay mañana fija: el castillo es la parada fija y la tarde es corta.",
         "stops": [
           {
             "time": "12:15–14:15",
@@ -45,9 +45,65 @@
             "suggestion": "Si el tren se retrasa y no llegáis a las 15:45, id directos a Nishiki: el castillo no tiene otro día con el palacio abierto."
           },
           {
-            "time": "16:30–17:30",
-            "title": "Mercado Nishiki",
-            "text": "Picoteo antes de que cierre: encurtidos, tamagoyaki, dulces y especialidades locales. Muchos puestos cierran entre las 17:00 y las 18:00; el martes 15 por la mañana volvéis con calma."
+            "time": "16:30–18:00",
+            "title": "Tarde a elegir",
+            "text": "Tarde corta: el día empieza a las 14:15. Elegid una temática y haced sus sitios en el orden que queráis.",
+            "afternoon": {
+              "area": "el Castillo Nijō",
+              "themes": [
+                {
+                  "name": "Nishiki y galerías",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Mercado Nishiki",
+                      "text": "Picoteo antes de que cierre: encurtidos, tamagoyaki y dulces; el 15 por la mañana volvéis con calma",
+                      "hours": "muchos puestos cierran 17:00–18:00"
+                    },
+                    {
+                      "name": "Teramachi y Shinkyogoku",
+                      "text": "Galerías cubiertas junto a Nishiki: buenas con lluvia",
+                      "hours": "~10:00–20:00"
+                    },
+                    {
+                      "name": "Sótanos de Daimaru y Takashimaya",
+                      "text": "Dulces de Kioto para regalar",
+                      "hours": "hasta 20:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos",
+                  "options": [
+                    {
+                      "name": "Museo de Kioto",
+                      "text": "Historia de la ciudad, junto a Sanjō",
+                      "hours": "cierra 19:30"
+                    },
+                    {
+                      "name": "Samurai & Ninja Museum",
+                      "text": "Armaduras y espadas a 5 min de Nishiki; visita guiada en inglés",
+                      "hours": "comprobad horario"
+                    }
+                  ]
+                },
+                {
+                  "name": "Té",
+                  "options": [
+                    {
+                      "name": "Ippodo Tea, Teramachi",
+                      "text": "Té desde 1717, con salón",
+                      "hours": "hasta ~17:00"
+                    },
+                    {
+                      "name": "Kyukyodo Kioto",
+                      "text": "Papel e incienso",
+                      "hours": "hasta ~18:00"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "time": "18:00–noche",
@@ -63,7 +119,7 @@
       "key": "12",
       "date": "2026-12-12",
       "label": "12 diciembre",
-      "route": "Kiyomizu → Fushimi Inari → Tōfuku-ji → Gion",
+      "route": "Kiyomizu → Fushimi Inari → tarde a elegir → Kōdai-ji",
       "focus": "Santuarios, calles tradicionales e iluminación nocturna de Kōdai-ji",
       "quick": {
         "date": "Sáb · 12 dic",
@@ -71,9 +127,8 @@
         "title": "El Kioto más tradicional",
         "route": [
           "Kiyomizu-dera",
-          "Sannenzaka",
           "Fushimi Inari",
-          "Tōfuku-ji",
+          "Tarde a elegir",
           "Kōdai-ji"
         ],
         "note": "Kiyomizu a primera hora · iluminación de Kōdai-ji"
@@ -82,7 +137,7 @@
         "dayOfWeek": "sáb",
         "title": "Kiyomizu, Fushimi Inari, Tōfuku-ji y Kōdai-ji",
         "summary": "El gran día de santuarios, calles tradicionales y jardines iluminados.",
-        "lead": "Empezad por Kiyomizu-dera, que abre a las 6:00 y a primera hora está casi vacío, y subid a Fushimi Inari a media mañana: allí la gente se queda abajo. Es sábado y último fin de semana de la iluminación de Kōdai-ji. Llevad calzado cómodo: hay cuestas, escalones y adoquines.",
+        "lead": "Mañana fija: Kiyomizu-dera, que abre a las 6:00 y a primera hora está casi vacío, y Fushimi Inari a media mañana: allí la gente se queda abajo. Por la tarde, a elegir, hasta las 17:00, cuando se enciende Kōdai-ji. Es sábado y último fin de semana de su iluminación. Calzado cómodo: hay cuestas, escalones y adoquines.",
         "stops": [
           {
             "time": "08:00–08:20",
@@ -115,14 +170,131 @@
             "text": "Kitsune udon e inarizushi en las casas de la calle del santuario y junto a la estación."
           },
           {
-            "time": "13:15–14:30",
-            "title": "Tōfuku-ji",
-            "text": "Una parada de JR Nara o de Keihan desde Inari. Puente de madera Tsūten-kyō y jardines zen del Hōjō, de pago por separado; en invierno cierra hacia las 16:00 (comprobadlo)."
-          },
-          {
-            "time": "14:45–16:45",
-            "title": "Santuario Yasaka + parque Maruyama + Nene-no-michi",
-            "text": "Keihan de Tōfukuji a Gion-Shijō (≈5 min). Linternas de Yasaka, parque Maruyama y Nene-no-michi hacia Kōdai-ji; las tiendas de Ninenzaka ya están abiertas, a cinco minutos."
+            "time": "13:00–17:00",
+            "title": "Tarde a elegir",
+            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca. A las 17:00 os espera Kōdai-ji.",
+            "afternoon": {
+              "area": "Fushimi Inari",
+              "themes": [
+                {
+                  "name": "Tōfuku-ji y Gion",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Tōfuku-ji",
+                      "text": "Puente Tsūten-kyō y jardines del Hōjō; una parada de JR Nara o Keihan desde Inari",
+                      "hours": "cierra ~16:00 en invierno · comprobad"
+                    },
+                    {
+                      "name": "Santuario Yasaka y parque Maruyama",
+                      "text": "Keihan hasta Gion-Shijō; linternas al anochecer",
+                      "hours": "abierto"
+                    },
+                    {
+                      "name": "Nene-no-michi y compras en Ninenzaka",
+                      "text": "Las tiendas que esta mañana estaban cerradas, de camino a Kōdai-ji",
+                      "hours": "hasta ~17:00–18:00"
+                    },
+                    {
+                      "name": "Pagoda Yasaka",
+                      "text": "La foto clásica, ahora con luz de tarde",
+                      "hours": "exterior"
+                    }
+                  ]
+                },
+                {
+                  "name": "Templos zen",
+                  "options": [
+                    {
+                      "name": "Kennin-ji",
+                      "text": "Dragones en el techo y jardín de grava",
+                      "hours": "cierra 16:30"
+                    },
+                    {
+                      "name": "Chion-in",
+                      "text": "Puerta Sanmon gigante",
+                      "hours": "cierra 16:00"
+                    },
+                    {
+                      "name": "Shōren-in",
+                      "text": "Jardines tranquilos y pocos turistas",
+                      "hours": "cierra 17:00"
+                    },
+                    {
+                      "name": "Tōfuku-ji",
+                      "text": "Puente Tsūten-kyō y jardines del Hōjō; una parada de tren desde Inari",
+                      "hours": "cierra ~16:00 en invierno · comprobad"
+                    }
+                  ]
+                },
+                {
+                  "name": "Té y artesanía",
+                  "options": [
+                    {
+                      "name": "Ceremonia del té en Ninenzaka (Camellia)",
+                      "text": "≈45 min; reservar para 6",
+                      "hours": "varias sesiones al día"
+                    },
+                    {
+                      "name": "Taller de cerámica Kiyomizu-yaki",
+                      "text": "Chawanzaka; envían las piezas",
+                      "hours": "reservar"
+                    },
+                    {
+                      "name": "Matcha y dulces en Gion",
+                      "text": "Casas de té de la calle Shijō",
+                      "hours": "hasta ~18:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos",
+                  "options": [
+                    {
+                      "name": "Museo Nacional de Kioto",
+                      "text": "Sábado abierto; sala Heisei Chishinkan",
+                      "hours": "cierra 17:00"
+                    },
+                    {
+                      "name": "Casa-museo Kawai Kanjirō",
+                      "text": "Taller de un ceramista, muy tranquilo",
+                      "hours": "cierra 17:00 · lunes cerrado"
+                    },
+                    {
+                      "name": "Museo Gion Kōbu Kaburenjō",
+                      "text": "Si está abierto, teatro de geiko",
+                      "hours": "comprobad"
+                    }
+                  ]
+                },
+                {
+                  "name": "Historia militar",
+                  "warning": "Mimizuka guarda orejas y narices cortadas en las invasiones de Corea de 1592–1598: es un lugar de memoria, no de curiosidad.",
+                  "options": [
+                    {
+                      "name": "Museo Histórico Ryōzen",
+                      "text": "La guerra Boshin y el fin de los samuráis (1853–1869); en Higashiyama",
+                      "hours": "10:00–17:30 · lunes cerrado"
+                    },
+                    {
+                      "name": "Santuario Kyoto Ryōzen Gokoku",
+                      "text": "Tumbas de Sakamoto Ryōma y caídos de la Restauración; al lado del museo",
+                      "hours": "~9:00–17:00"
+                    },
+                    {
+                      "name": "Museo Nacional de Kioto",
+                      "text": "Armaduras y espadas cuando están expuestas",
+                      "hours": "cierra 17:00"
+                    },
+                    {
+                      "name": "Mimizuka",
+                      "text": "Túmulo de las invasiones de Corea, junto al Museo Nacional",
+                      "hours": "exterior"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "time": "17:00–19:00",
@@ -147,7 +319,7 @@
       "key": "13",
       "date": "2026-12-13",
       "label": "13 diciembre",
-      "route": "Arashiyama → Ryoan-ji → Kinkaku-ji → Tō-ji",
+      "route": "Arashiyama → tarde a elegir → Tō-ji",
       "focus": "Bosque de bambú a primera hora, templos zen y visita nocturna",
       "quick": {
         "date": "Dom · 13 dic",
@@ -156,8 +328,7 @@
         "route": [
           "Bosque de bambú",
           "Tenryū-ji",
-          "Ryoan-ji",
-          "Kinkaku-ji",
+          "Tarde a elegir",
           "Tō-ji"
         ],
         "note": "Arashiyama a primera hora · Última noche de Tō-ji"
@@ -166,7 +337,7 @@
         "dayOfWeek": "dom",
         "title": "Arashiyama, Ryoan-ji, Kinkaku-ji y Tō-ji",
         "summary": "Arashiyama antes de los grupos, los dos templos del noroeste por la tarde y la última iluminación de Tō-ji.",
-        "lead": "Arashiyama primero, porque el bosque de bambú es lo que más cambia entre primera hora y media mañana. Kinkaku-ji tiene grupos a cualquier hora, así que pasa a la tarde. Ōkōchi Sansō es la primera visita que quitaría si vais justos; Ninna-ji queda como alternativa.",
+        "lead": "Mañana fija en Arashiyama, porque el bosque de bambú es lo que más cambia entre primera hora y media mañana. Por la tarde, a elegir; la recomendada son los dos templos del noroeste, Ryoan-ji y Kinkaku-ji. Por la noche, la última iluminación de Tō-ji.",
         "stops": [
           {
             "time": "08:00–08:30",
@@ -199,19 +370,95 @@
             "text": "Yudōfu (tofu hervido, el plato de la zona) o soba."
           },
           {
-            "time": "13:00–13:30",
-            "title": "Traslado a Ryoan-ji",
-            "text": "Dos taxis (≈20–25 min) o tren Randen hasta Ryoanji-michi y ≈10 min a pie."
-          },
-          {
-            "time": "13:30–14:30",
-            "title": "Ryoan-ji",
-            "text": "Jardín zen de grava y piedras. En diciembre abre de 8:30 a 16:30, con última entrada a las 16:00."
-          },
-          {
-            "time": "14:45–15:45",
-            "title": "Kinkaku-ji · Pabellón Dorado",
-            "text": "≈20 min a pie o 5 min en taxi desde Ryoan-ji. El pabellón cubierto de pan de oro y su estanque. Horario habitual: 9:00–17:00."
+            "time": "13:00–16:00",
+            "title": "Tarde a elegir",
+            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca. Volved al hotel hacia las 16:30 para Tō-ji.",
+            "afternoon": {
+              "area": "Arashiyama",
+              "themes": [
+                {
+                  "name": "Pabellón Dorado y Ryoan-ji",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Ryoan-ji",
+                      "text": "Jardín zen de grava y piedras; dos taxis (≈20 min) o tren Randen hasta Ryoanji-michi",
+                      "hours": "8:30–16:30 · última entrada 16:00"
+                    },
+                    {
+                      "name": "Kinkaku-ji · Pabellón Dorado",
+                      "text": "A ≈20 min a pie de Ryoan-ji; tiene grupos a cualquier hora",
+                      "hours": "9:00–17:00"
+                    },
+                    {
+                      "name": "Ninna-ji",
+                      "text": "Pagoda de cinco pisos y palacio Goten, entre los dos por la Randen",
+                      "hours": "cierra ~16:30 en invierno · comprobad"
+                    }
+                  ]
+                },
+                {
+                  "name": "Templos de la ladera",
+                  "options": [
+                    {
+                      "name": "Jōjakkō-ji",
+                      "text": "Templo en ladera, muy fotogénico",
+                      "hours": "cierra 16:30"
+                    },
+                    {
+                      "name": "Giō-ji",
+                      "text": "Musgo y bambú, pequeño",
+                      "hours": "cierra 16:30"
+                    },
+                    {
+                      "name": "Saga-Toriimoto",
+                      "text": "Calle de casas antiguas, sin gente",
+                      "hours": "abierto"
+                    }
+                  ]
+                },
+                {
+                  "name": "Río y naturaleza",
+                  "options": [
+                    {
+                      "name": "Monkey Park Iwatayama",
+                      "text": "Monos y vistas; subida de 20 min",
+                      "hours": "cierra ~16:00 en invierno"
+                    },
+                    {
+                      "name": "Tren romántico Sagano",
+                      "text": "Temporada hasta el 29 dic; reservad",
+                      "hours": "≈25 min"
+                    },
+                    {
+                      "name": "Barca de remos en el río Ōi",
+                      "text": "Alquiler junto al puente",
+                      "hours": "hasta ~16:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Calles y dulces",
+                  "options": [
+                    {
+                      "name": "Calle principal de Arashiyama",
+                      "text": "Matcha, croquetas de tofu y dulces",
+                      "hours": "hasta ~17:00"
+                    },
+                    {
+                      "name": "Bosque de kimonos de la estación Randen",
+                      "text": "Se ilumina al anochecer",
+                      "hours": "abierto"
+                    },
+                    {
+                      "name": "Ōkōchi Sansō",
+                      "text": "Si no entrasteis por la mañana: villa con té incluido",
+                      "hours": "cierra 17:00"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "time": "16:00–17:30",
@@ -226,7 +473,7 @@
         ],
         "highlight": {
           "label": "Prioridades si el día se alarga:",
-          "text": "mantened el bosque de bambú, Tenryū-ji, Ryoan-ji, Kinkaku-ji y Tō-ji. Okochi Sanso es opcional y Ninna-ji queda fuera del recorrido principal."
+          "text": "mantened el bosque de bambú, Tenryū-ji y Tō-ji. Okochi Sanso es opcional."
         },
         "transport": "hotel → bosque de bambú en dos taxis (o Hankyu vía Katsura); Arashiyama → Ryoan-ji en taxi o Randen; Ryoan-ji → Kinkaku-ji a pie o en taxi; Kinkaku-ji → hotel en taxi o autobús. Para Tō-ji, taxi o transporte público vía Kyoto Station.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Toji+Temple%2C+Kyoto&waypoints=Arashiyama+Bamboo+Grove%2C+Kyoto%7CTenryu-ji%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto%7CRyoan-ji%2C+Kyoto%7CKinkaku-ji%2C+Kyoto&travelmode=transit"
@@ -245,8 +492,7 @@
         "route": [
           "Bishamondō",
           "desfile",
-          "Tōbu Hall",
-          "Byōdō-in",
+          "Uji",
           "Museo Nintendo"
         ],
         "note": "Desfile 10:00 · Museo Nintendo 16:00 (reservado)"
@@ -285,9 +531,66 @@
             "suggestion": "Nakamura Tōkichi y Tsūen son las casas de té más conocidas; con cola, cualquier local de la calle sirve."
           },
           {
-            "time": "14:00–15:15",
-            "title": "Byōdō-in y puente de Uji",
-            "text": "La sala del Fénix de la moneda de 10 ¥, su estanque y el museo Hōshōkan. Jardín hasta las 17:30 y museo hasta las 17:00 (comprobadlo en la web oficial). El interior de la sala va por turnos con plazas limitadas: con seis, no contéis con él."
+            "time": "14:00–15:20",
+            "title": "Tarde a elegir",
+            "text": "Tarde corta: a las 15:20 hay que ir hacia el museo. Elegid una temática y haced sus sitios en el orden que queráis.",
+            "afternoon": {
+              "area": "la calle de Byōdō-in (Uji)",
+              "themes": [
+                {
+                  "name": "Byōdō-in y el río",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Byōdō-in, sala del Fénix",
+                      "text": "La de la moneda de 10 ¥",
+                      "hours": "jardín hasta 17:30"
+                    },
+                    {
+                      "name": "Museo Hōshōkan",
+                      "text": "Dentro de Byōdō-in",
+                      "hours": "cierra 17:00"
+                    },
+                    {
+                      "name": "Puente de Uji e isla Tachibana",
+                      "text": "Paseo por el río",
+                      "hours": "abierto"
+                    },
+                    {
+                      "name": "Ujigami-jinja",
+                      "text": "Santuario más antiguo de Japón, UNESCO",
+                      "hours": "cierra 16:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Uji del té",
+                  "options": [
+                    {
+                      "name": "Calle del té de Byōdō-in",
+                      "text": "Tiendas de matcha desde hace siglos",
+                      "hours": "~10:00–17:00"
+                    },
+                    {
+                      "name": "Nakamura Tōkichi Honten",
+                      "text": "Parfait de matcha; suele haber cola",
+                      "hours": "hasta ~17:30"
+                    },
+                    {
+                      "name": "Tsūen",
+                      "text": "Casa de té junto al puente, de 1160",
+                      "hours": "hasta ~17:30"
+                    },
+                    {
+                      "name": "Taihō-an",
+                      "text": "Ceremonia del té de la ciudad",
+                      "hours": "comprobad apertura"
+                    }
+                  ]
+                }
+              ],
+              "closedNote": "Es lunes: cierran el Museo Nacional de Kioto y el Museo de la Historia de Genji de Uji."
+            }
           },
           {
             "time": "15:20–15:50",
@@ -374,5 +677,7 @@
       }
     }
   ],
-  "summaryNote": "Trayectos revisados el 29 nov 2026. Vie 11: llegada desde Hakone hacia las 14:15. Mar 15: mañana en Kioto y tren a Osaka hacia las 13:15."
+  "summaryNote": "Mañana fija hasta las 13:00 con la comida y tarde a elegir por temáticas (la recomendada lleva ★). Excepciones: el 11 (llegada desde Hakone a las 14:15) y el 14 (desfile y Museo Nintendo a las 16:00). Mar 15: mañana en Kioto y tren a Osaka hacia las 13:15.",
+  "base": "Karasuma, en el centro de Kioto",
+  "sunset": "16:45"
 }

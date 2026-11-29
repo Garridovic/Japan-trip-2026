@@ -19,8 +19,7 @@
           "Kofuku-ji",
           "Ciervos",
           "Tōdai-ji",
-          "Kasuga Taisha",
-          "Nigatsu-dō",
+          "Tarde a elegir",
           "Naramachi"
         ],
         "note": "Llegada 9:00 · todo a pie"
@@ -29,7 +28,7 @@
         "dayOfWeek": "jue",
         "title": "Kofuku-ji, Tōdai-ji, Kasuga Taisha y Naramachi",
         "summary": "Un día entero a pie por el parque, con los grandes templos antes de comer.",
-        "lead": "Llegáis a las 9:00 y tenéis Nara entera con luz: los templos grandes por la mañana y Kasuga Taisha y la terraza de Nigatsu-dō por la tarde. Tōdai-ji cierra a las 17:00 en invierno. La puesta de sol será hacia las 16:50 (dato de Osaka; no verificado para Nara).",
+        "lead": "Llegáis a las 9:00: los templos grandes por la mañana, antes de los grupos, con la comida al final, y la tarde a elegir. La recomendada sube a Kasuga Taisha y termina en la terraza de Nigatsu-dō al atardecer. Tōdai-ji cierra a las 17:00 en invierno.",
         "stops": [
           {
             "time": "09:00–09:15",
@@ -59,14 +58,85 @@
             "text": "Nakatanidou, citada por la guía oficial de turismo de Nara por su mochi de artemisa machacado a toda velocidad, queda en Sanjo-dori, a unos pasos del apartamento. Para comer, kakinoha-zushi en Hompo Tanaka (Higashimuki)."
           },
           {
-            "time": "13:30–15:30",
-            "title": "Kasuga Taisha",
-            "text": "Gran santuario entre cedros con miles de farolillos de piedra y bronce. Abre a las 7:00 en invierno (hasta las 17:00); la zona interior es de pago (700 ¥). ≈30 min a pie desde Sanjo-dori por el parque, o autobús (parada Kasuga Taisha Honden)."
-          },
-          {
-            "time": "15:45–16:45",
-            "title": "Nigatsu-dō al atardecer",
-            "text": "Sala de Tōdai-ji en la ladera, con una terraza de madera gratis y abierta siempre: la vista de Nara cuando se pone el sol. ≈15 min a pie desde Kasuga Taisha."
+            "time": "13:30–17:00",
+            "title": "Tarde a elegir",
+            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca.",
+            "afternoon": {
+              "area": "Sanjo-dori",
+              "themes": [
+                {
+                  "name": "Kasuga y atardecer",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Kasuga Taisha",
+                      "text": "Santuario entre cedros con miles de farolillos; ≈30 min a pie por el parque",
+                      "hours": "7:00–17:00 · interior 700 ¥"
+                    },
+                    {
+                      "name": "Bosque primigenio de Kasugayama",
+                      "text": "Sendero entre árboles centenarios detrás del santuario",
+                      "hours": "con luz, antes de las 16:00"
+                    },
+                    {
+                      "name": "Nigatsu-dō",
+                      "text": "Sala de Tōdai-ji en la ladera con terraza de madera gratis: la vista al ponerse el sol",
+                      "hours": "abierta siempre · sol ~16:50"
+                    }
+                  ]
+                },
+                {
+                  "name": "Naramachi y Gangō-ji",
+                  "options": [
+                    {
+                      "name": "Gangō-ji",
+                      "text": "Templo UNESCO con tejas del siglo VI",
+                      "hours": "9:00–17:00"
+                    },
+                    {
+                      "name": "Naramachi Kōshi-no-ie",
+                      "text": "Casa tradicional de comerciante, gratis",
+                      "hours": "9:00–17:00 · lunes cerrado"
+                    },
+                    {
+                      "name": "Calles de Naramachi",
+                      "text": "Tiendas, cafés y sake",
+                      "hours": "tiendas hasta ~18:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Jardines",
+                  "options": [
+                    {
+                      "name": "Isuien",
+                      "text": "Jardín con el monte Wakakusa de fondo",
+                      "hours": "9:30–16:30 · martes cerrado"
+                    },
+                    {
+                      "name": "Yoshikien",
+                      "text": "Al lado de Isuien; gratis para extranjeros con pasaporte",
+                      "hours": "9:00–17:00 · comprobad"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos",
+                  "options": [
+                    {
+                      "name": "Museo Nacional de Nara",
+                      "text": "Esculturas budistas; el jueves abre",
+                      "hours": "9:30–17:00 · lunes cerrado"
+                    },
+                    {
+                      "name": "Tesoro de Kofuku-ji (Kokuhōkan)",
+                      "text": "Si no entrasteis por la mañana",
+                      "hours": "9:00–17:00"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "time": "17:00–19:30",
@@ -123,5 +193,7 @@
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Kintetsu+Nara+Station&travelmode=walking"
       }
     }
-  ]
+  ],
+  "base": "Sanjo-dori, cerca de la estación Kintetsu Nara",
+  "sunset": "16:50"
 }

@@ -49,25 +49,25 @@ test("Victor's plan for the 15th is kept exactly (times and order)", () => {
   ]);
 });
 
-test("Victor's plan for the 16th is kept exactly (times and order)", () => {
+test("Victor's plan for the 16th: his morning kept exactly, his afternoon as the recommended theme", () => {
   assert.deepEqual(stops('16').map(({ time }) => time), [
-    '08:30–09:00', '09:00–10:45', '10:45–11:20', '11:20–11:50', '11:50–12:10', '12:10–13:30',
-    '13:30–14:15', '14:15–14:45', '14:45–16:30', '16:30–17:15', '17:15–18:30', '19:00 en adelante'
+    '08:30–09:00', '09:00–10:45', '10:45–11:20', '11:20–11:50', '11:50–12:10', '12:10–13:30', '13:30–19:00', '19:00 en adelante'
   ]);
-  assert.deepEqual(stops('16').map(({ title }) => title.replace(/^\d\. /, '')), [
-    'Desayuno y traslado al castillo', 'Castillo de Osaka', 'Traslado a Namba Yasaka', 'Santuario Namba Yasaka',
-    'Paseo hasta Kuromon', 'Mercado Kuromon y comida', 'Nipponbashi · Den Den Town', 'Traslado a Shinsekai',
-    'Shinsekai y torre Tsutenkaku', 'Traslado a Umeda', 'Umeda Sky Building', 'Cena y regreso al hotel'
+  assert.deepEqual(stops('16').slice(0, 6).map(({ title }) => title.replace(/^\d\. /, '')), [
+    'Desayuno y traslado al castillo', 'Castillo de Osaka', 'Traslado a Namba Yasaka', 'Santuario Namba Yasaka', 'Paseo hasta Kuromon', 'Mercado Kuromon y comida'
   ]);
+  const afternoon = stops('16')[6].afternoon;
+  const recommended = afternoon.themes.find((theme) => theme.recommended);
+  assert.match(recommended.name, /plan de Victor/);
+  assert.deepEqual(recommended.options.map(({ name }) => name.split(' · ')[0]), ['Nipponbashi', 'Shinsekai y torre Tsutenkaku', 'Umeda Sky Building', 'Nakanoshima']);
   assert.match(stops('16')[1].text, /1\.200 yenes/);
   assert.match(stops('16')[1].text, /17:30/);
-  assert.match(stops('16').find(({ time }) => time === '17:15–18:30').text, /22:30/);
+  assert.match(recommended.options[2].hours, /22:30/);
 });
 
 test('problems with the plan are shown as visible suggestions, never applied silently', () => {
   const suggestions = [...stops('15'), ...stops('16')].filter((stop) => stop.suggestion);
-  assert.ok(suggestions.length >= 6);
-  assert.ok(stops('16').some(({ suggestion }) => /Orden alternativo \(no aplicado\)/.test(suggestion ?? '')));
+  assert.ok(suggestions.length >= 5);
   assert.ok(stops('16').some(({ suggestion }) => /Visita extra opcional, Nakanoshima/.test(suggestion ?? '')));
 });
 

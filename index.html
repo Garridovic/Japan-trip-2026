@@ -23,6 +23,8 @@
   <link rel="modulepreload" href="assets/auth-config.js">
   <link rel="modulepreload" href="assets/vendor/ufuzzy/uFuzzy.esm.js">
   <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/modules/afternoon-ui.js">
+  <link rel="modulepreload" href="js/modules/afternoon.js">
   <link rel="modulepreload" href="js/modules/allergen-icons.js">
   <link rel="modulepreload" href="js/modules/anchors.js">
   <link rel="modulepreload" href="js/modules/checklist-ui.js">
@@ -183,6 +185,22 @@
       <div class="weather-hours" id="weather-hours"></div>
       <div class="weather-facts" id="weather-facts"></div>
       <p class="muted small" id="weather-sheet-note"></p>
+    </section>
+
+    <div class="weather-scrim" id="ai-scrim" hidden></div>
+    <section class="weather-sheet ai-sheet" id="ai-sheet" role="dialog" aria-labelledby="ai-sheet-title" hidden>
+      <div class="weather-grab" aria-hidden="true"></div>
+      <div class="weather-sheet-head">
+        <h2 id="ai-sheet-title">Pedir ideas a una IA</h2>
+        <button type="button" class="weather-close" id="ai-close" aria-label="Cerrar «Pedir ideas a una IA»">✕</button>
+      </div>
+      <p class="muted small" id="ai-sheet-sub"></p>
+      <label class="ai-label" for="ai-idea">Mi idea (opcional, sustituye la temática)</label>
+      <input class="ai-idea" id="ai-idea" type="text" autocomplete="off" placeholder="p. ej. una tienda de cuchillos cerca">
+      <label class="ai-label" for="ai-prompt">Para pegar en la IA (puedes cambiarlo)</label>
+      <textarea class="ai-prompt" id="ai-prompt" spellcheck="false" rows="10"></textarea>
+      <button type="button" class="ai-copy" id="ai-copy">Copiar texto</button>
+      <p class="muted small ai-hint" id="ai-hint" role="status"></p>
     </section>
 
     <nav aria-label="Navegación principal">

@@ -1092,3 +1092,32 @@ body[data-view="mapa"] .version-indicator { display: none; }
 
 /* «Reserva · 16:00 · …» line under the name of a booked place (map card and popup). */
 .popup-booked { margin-top: 2px; font-size: .8125rem; font-weight: 700; color: var(--accent-text, var(--accent)); }
+
+/* «Tarde a elegir» (V14.22): theme chips, the places of the chosen theme and «Pedir ideas a una IA». */
+.stop.is-afternoon > div { min-width: 0; }
+@media (max-width: 560px) { .stop.is-afternoon { grid-template-columns: minmax(0, 1fr); gap: 2px; } } /* the themes use the whole width of the day on a phone */
+.afternoon { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.afternoon-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; overscroll-behavior-x: contain; }
+.afternoon-chips::-webkit-scrollbar { display: none; }
+.afternoon-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--t-s); font-weight: 750; cursor: pointer; flex: none; white-space: nowrap; }
+.afternoon-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.afternoon-star { font-size: var(--t-xs); }
+.afternoon-panel { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); }
+.stop .afternoon-panel p { margin: 0; }
+.stop .afternoon-rec { color: var(--accent-text); font-size: var(--t-xs); font-weight: 850; text-transform: uppercase; letter-spacing: .06em; }
+.stop .afternoon-warning { color: var(--warn); font-size: var(--t-s); }
+.afternoon-options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.afternoon-options li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line); }
+.afternoon-options li:first-child { border-top: 0; padding-top: 0; }
+.afternoon-options strong { font-size: var(--t-s); }
+.afternoon-options span { color: var(--muted); font-size: var(--t-s); }
+.afternoon-options .afternoon-hours { color: var(--warn); font-size: var(--t-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ai-button { align-self: stretch; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--accent); border-radius: var(--r-pill); background: transparent; color: var(--accent-text); font: inherit; font-weight: 850; cursor: pointer; }
+.ai-sheet { display: flex; flex-direction: column; gap: 8px; }
+.ai-sheet[hidden] { display: none; }
+.ai-sheet p { margin: 0; }
+.ai-label { font-size: var(--t-xs); font-weight: 750; color: var(--muted); }
+.ai-idea { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; }
+.ai-prompt { min-height: 200px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font: .8125rem/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; resize: vertical; }
+.ai-copy { min-height: 48px; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 850; cursor: pointer; }
+.ai-hint { text-align: center; }
