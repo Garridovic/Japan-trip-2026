@@ -19,7 +19,7 @@ function scan() {
   const page = parse(getComputedStyle(document.body).backgroundColor);
   const canvas = page && page.a ? page : { r: 255, g: 255, b: 255, a: 1 };
   const name = (el) => (el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') + ((el.getAttribute('class') || '').split(/\s+/)[0] ? `.${el.getAttribute('class').split(/\s+/)[0]}` : ''));
-  const visible = (el) => { const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0') return false; } return true; };
+  const visible = (el) => { const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; const shut = el.closest('details:not([open])'); if (shut && !shut.querySelector(':scope > summary')?.contains(el)) return false; /* the body of a closed day is not on screen */ for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0') return false; } return true; };
   const background = (el) => {
     const layers = [];
     for (let e = el; e; e = e.parentElement) {
