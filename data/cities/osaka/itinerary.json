@@ -77,12 +77,10 @@
         "zone": "Castillo · Namba · Shinsekai · Umeda",
         "title": "Día completo por Osaka",
         "route": [
-          "Castillo de Osaka",
+          "Castillo",
           "Namba Yasaka",
           "Kuromon",
-          "Den Den Town",
-          "Shinsekai",
-          "Umeda Sky"
+          "Tarde a elegir"
         ],
         "note": "Visita extra opcional: Nakanoshima por la noche"
       },
@@ -90,7 +88,7 @@
         "dayOfWeek": "mié",
         "title": "Castillo, mercados, Shinsekai y Umeda",
         "summary": "Seis visitas entre las 9:00 y las 18:30, con cena y, si queréis, luces en Nakanoshima.",
-        "lead": "Plan de Victor, con sus horas orientativas. Lo he revisado con fuentes turísticas: el orden y los tiempos son viables, y abajo van mis sugerencias sin cambiar nada de vuestro plan.",
+        "lead": "Plan de Victor, con sus horas orientativas, en el formato de los demás días: la mañana fija hasta la comida en Kuromon y, por la tarde, a elegir. La recomendada es su ruta de la tarde (Den Den Town, Shinsekai y Umeda Sky). El sol se pone hacia las 16:50.",
         "stops": [
           {
             "time": "08:30–09:00",
@@ -128,32 +126,121 @@
             "suggestion": "Varias guías aconsejan ir antes (9:00–11:00) y avisan de que muchos puestos de pescado empiezan a cerrar desde las 14:00–16:30. Vuestra comida a las 12:10 funciona; no lo dejéis para más tarde."
           },
           {
-            "time": "13:30–14:15",
-            "title": "4. Nipponbashi · Den Den Town",
-            "text": "Tiendas de electrónica, anime, manga y videojuegos. Cada tienda abre a su hora, normalmente de 10:00–11:00 a 19:00–20:00. A las 13:30 todo estará abierto."
-          },
-          {
-            "time": "14:15–14:45",
-            "title": "Traslado a Shinsekai",
-            "text": "30 minutos según vuestro plan.",
-            "suggestion": "Están a unos 0,8 km en línea recta (calculado con las coordenadas): andando serían 15–20 minutos, así que 30 es muy prudente."
-          },
-          {
-            "time": "14:45–16:30",
-            "title": "5. Shinsekai y torre Tsutenkaku",
-            "text": "Barrio retro con carteles gigantes y calles de kushikatsu. Subir al mirador es opcional. Horario y precio del mirador sin verificar: las fuentes no coinciden (hasta las 20:00–21:30; 800 o 1.200 ¥).",
-            "suggestion": "El sol se pone hacia las 16:50: si queréis ver la ciudad con luz desde la torre, subid hacia las 16:00–16:15. 1 h 45 es mucho si no subís; podríais tomar kushikatsu en Daruma."
-          },
-          {
-            "time": "16:30–17:15",
-            "title": "Traslado a Umeda",
-            "text": "45 minutos según vuestro plan, en metro y a pie."
-          },
-          {
-            "time": "17:15–18:30",
-            "title": "6. Umeda Sky Building",
-            "text": "Abre de 9:30 a 22:30, último acceso a las 22:00. Entrada de adultos: 2.000 yenes según la mayoría de fuentes. Con el sol ya puesto, las vistas son de noche, como pretendíais.",
-            "suggestion": "Como el observatorio admite hasta las 22:00, no hay prisa: 1 h 15 es suficiente y deja margen para la visita extra."
+            "time": "13:30–19:00",
+            "title": "Tarde a elegir",
+            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca.",
+            "afternoon": {
+              "area": "el mercado Kuromon",
+              "themes": [
+                {
+                  "name": "Den Den, Shinsekai y Umeda (plan de Victor)",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Nipponbashi · Den Den Town",
+                      "text": "Electrónica, anime, manga y videojuegos, a 10 min a pie de Kuromon",
+                      "hours": "tiendas ~10:00–20:00"
+                    },
+                    {
+                      "name": "Shinsekai y torre Tsutenkaku",
+                      "text": "Barrio retro de kushikatsu; subid al mirador hacia las 16:00 para verlo con luz",
+                      "hours": "mirador hasta ~20:00 · comprobad"
+                    },
+                    {
+                      "name": "Umeda Sky Building",
+                      "text": "Vistas de noche desde el mirador; Takimi-koji en el sótano para cenar",
+                      "hours": "9:30–22:30 · 2.000 ¥"
+                    },
+                    {
+                      "name": "Nakanoshima · Hikari Renaissance",
+                      "text": "Luces de invierno, de camino al hotel desde Umeda",
+                      "hours": "11–25 dic según fuentes"
+                    }
+                  ]
+                },
+                {
+                  "name": "Miradores al atardecer",
+                  "options": [
+                    {
+                      "name": "Abeno Harukas 300",
+                      "text": "El mirador más alto de Osaka, a 10–15 min a pie de Shinsekai; atardecer a las 16:50",
+                      "hours": "hasta 22:00"
+                    },
+                    {
+                      "name": "Torre Tsutenkaku",
+                      "text": "Mirador clásico de Shinsekai",
+                      "hours": "hasta ~20:00 · comprobad"
+                    },
+                    {
+                      "name": "Umeda Sky Building",
+                      "text": "El Jardín Flotante, de noche",
+                      "hours": "hasta 22:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos",
+                  "options": [
+                    {
+                      "name": "Museo de Historia de Osaka",
+                      "text": "Junto al castillo; plantas con el palacio de Naniwa",
+                      "hours": "9:30–17:00 · martes cerrado"
+                    },
+                    {
+                      "name": "Museo de la Vivienda de Osaka",
+                      "text": "Una calle de la época Edo a tamaño real, en Tenjinbashi",
+                      "hours": "10:00–17:00 · martes cerrado"
+                    },
+                    {
+                      "name": "Museo de Cerámica Oriental",
+                      "text": "Porcelana china y coreana en Nakanoshima",
+                      "hours": "9:30–17:00 · lunes cerrado"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos militares",
+                  "warning": "Peace Osaka cuenta la guerra de forma crítica, también con las víctimas de Asia.",
+                  "options": [
+                    {
+                      "name": "Peace Osaka",
+                      "text": "Los bombardeos de Osaka y la guerra en Asia; en el parque del castillo",
+                      "hours": "9:30–17:00 · lunes cerrado"
+                    },
+                    {
+                      "name": "Cementerio del antiguo ejército de Osaka (Sanadayama)",
+                      "text": "Tumbas de soldados desde 1871, a 15 min a pie de Tsutenkaku",
+                      "hours": "exterior · comprobad acceso"
+                    },
+                    {
+                      "name": "Museo del Castillo de Osaka",
+                      "text": "Si esta mañana no entrasteis: armaduras y biombos de batallas",
+                      "hours": "9:00–18:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Compras",
+                  "options": [
+                    {
+                      "name": "Shinsaibashi-suji",
+                      "text": "Galería comercial cubierta hacia el hotel",
+                      "hours": "~11:00–21:00"
+                    },
+                    {
+                      "name": "Amerikamura",
+                      "text": "Ropa de segunda mano y tiendas jóvenes",
+                      "hours": "~12:00–20:00"
+                    },
+                    {
+                      "name": "Namba Parks",
+                      "text": "Centro comercial con jardín en terrazas",
+                      "hours": "hasta 21:00"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "time": "19:00 en adelante",
@@ -208,5 +295,7 @@
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Kintetsu+Nara+Station&travelmode=transit"
       }
     }
-  ]
+  ],
+  "base": "Shinsaibashi",
+  "sunset": "16:50"
 }

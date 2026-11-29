@@ -14,7 +14,7 @@ test.describe('Hoy card', () => {
     await expect(card(page)).toBeVisible();
     await expect(card(page)).toContainText('Hoy · Vie · 11 dic');
     await expect(card(page).locator('.today-line.is-now')).toContainText('15:00 · Castillo Nijō');
-    await expect(card(page).locator('.today-line').nth(1)).toContainText('16:30 · Mercado Nishiki');
+    await expect(card(page).locator('.today-line').nth(1)).toContainText('16:30 · Tarde a elegir');
     const directions = card(page).getByRole('link', { name: 'Cómo llegar' });
     expect(await directions.getAttribute('href')).toMatch(/maps\/dir\/\?api=1&destination=Mercado%20Nishiki%2C%20Kyoto/);
     expect((await directions.boundingBox()).height).toBeGreaterThanOrEqual(44); // the minimum comfortable target (Apple 44 pt, WCAG AAA 44 px)
@@ -39,7 +39,7 @@ test.describe('Hoy card', () => {
     await expect(card(page).locator('.today-line').first()).toContainText('Siguiente');
     await page.clock.setFixedTime(tokyoTime('2026-12-11T17:00:00'));
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // coming back to the app
-    await expect(card(page).locator('.today-line.is-now')).toContainText('Mercado Nishiki');
+    await expect(card(page).locator('.today-line.is-now')).toContainText('Tarde a elegir');
   });
 
 

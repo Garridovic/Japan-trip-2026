@@ -3,7 +3,7 @@
   "year": 2026,
   "dates": "8–10 y 18–22 diciembre",
   "hotel": "HOTEL AMANEK Asakusa Sakurabashi",
-  "summaryNote": "Itinerario por días a partir del plan compartido el 29 nov 2026 para seis personas, con base en Asakusa. Trayectos revisados el 29 nov 2026 (días 8, 9, 10, 18, 20, 21 y 22). Vuelos de Iberia: llegada el 8 dic a las 18:30 y salida el 22 dic a las 22:10 (horas locales, por confirmar). Los horarios que no tienen enlace oficial salen de guías de terceros: comprobadlos el día.",
+  "summaryNote": "Itinerario por días a partir del plan compartido el 29 nov 2026 para seis personas, con base en Asakusa. Los días en Tokio siguen una regla: desayuno terminado a las 8:00, ruta fija hasta las 13:00 con la comida y tarde a elegir por temáticas (la recomendada lleva ★). Las citas reservadas (9, 21) mandan sobre la regla. Vuelos de Iberia: llegada el 8 dic a las 18:30 y salida el 22 dic a las 22:10 (horas locales, por confirmar). Los horarios que no tienen enlace oficial salen de guías de terceros: comprobadlos el día.",
   "days": [
     {
       "key": "8",
@@ -54,98 +54,158 @@
       "key": "9",
       "date": "2026-12-09",
       "label": "9 diciembre",
-      "route": "PokéPark → Jindai-ji → Kichijoji",
-      "focus": "PokéPark Kanto y tarde en el oeste: soba, templo y Kichijoji",
+      "route": "PokéPark → Yanaka → Nezu → Ameyoko → Akihabara",
+      "focus": "Día de mucho caminar: PokéPark Kanto y tarde de templos y mercados",
       "quick": {
         "date": "Mié · 9 dic",
-        "zone": "PokéPark · Jindai-ji · Kichijoji",
-        "title": "PokéPark, Jindai-ji y Kichijoji",
+        "zone": "PokéPark · Yanaka · Akihabara",
+        "title": "PokéPark y Yanaka",
         "route": [
           "PokéPark Kanto",
-          "Jindai-ji",
-          "Parque Inokashira",
-          "Harmonica Yokocho"
+          "Tarde a elegir",
+          "Ameyoko",
+          "Akihabara"
         ],
-        "note": "Caminar medio · Pokémon Forest 12:00–13:00"
+        "note": "Mucho caminar · Pokémon Forest 12:00–13:00"
       },
       "detail": {
         "dayOfWeek": "mié",
-        "title": "PokéPark Kanto, Jindai-ji y Kichijoji",
-        "summary": "Parque Pokémon por la mañana y, sin cruzar Tokio, soba en Jindai-ji y anochecer en Kichijoji.",
-        "lead": "Pensado para los seis. El ancla es el Pokémon Forest de 12:00 a 13:00, con entradas ya compradas. La tarde se queda en el oeste, de camino a casa: menos tren después del Forest y la comida a una hora normal. Yanaka pasa al domingo 20. Los horarios de autobús no están comprobados: miradlos en Google Maps el día.",
+        "title": "PokéPark Kanto, Yanaka, Nezu y Akihabara",
+        "summary": "Día completo y exigente: parque Pokémon por la mañana, tarde a elegir (recomendada: templos de Yanaka y Nezu) y mercado y electrónica por la noche.",
+        "lead": "Pensado para los seis, según el itinerario compartido el 29 nov 2026. El ancla es el Pokémon Forest de 12:00 a 13:00, con entradas ya compradas: por eso hoy la comida va antes, a las 11:15 en el parque, y la tarde empieza al volver a Nippori. La temática recomendada es la ruta del itinerario: Yanaka, Nezu y Yanaka Ginza al anochecer. Horarios de fuentes de terceros: comprobadlos el día.",
         "stops": [
           {
             "time": "7:30",
             "title": "Desayuno en Asakusa",
-            "text": "Zen Asakusa (desayuno japonés casero, reservable para seis) o Sukiya, Matsuya y Yoshinoya desde las 7:00 (lo más rápido). Shinpachi Shokudo abre a las 8:00: solo si no os importa salir justos.",
+            "text": "Zen Asakusa (desayuno japonés casero, reservable para seis); Shinpachi Shokudo (pescado a la plancha, abre a las 8:00, justo para salir a las 8:45) o Sukiya, Matsuya y Yoshinoya desde las 7:00 (lo más rápido).",
             "suggestion": "Pendiente: reservar Zen Asakusa para seis a las 7:30 (TableCheck)."
           },
           {
-            "time": "8:30",
+            "time": "8:45",
             "title": "Salida hacia PokéPark Kanto (Yomiuriland)",
-            "text": "≈1 h 15–1 h 30: Ginza hasta Kanda, JR Chuo hasta Shinjuku, Keio hasta Keio-Yomiuriland y góndola Sky Shuttle (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase). Con viento fuerte la góndola para: autobús Odakyu. Luego ≈10 min a pie. Con salir a las 8:30 basta: Sedge Town abre a las 10:00.",
+            "text": "≈1 h 15–1 h 30: Ginza hasta Kanda, JR Chuo hasta Shinjuku, Keio hasta Keio-Yomiuriland y góndola Sky Shuttle (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase). Con viento fuerte la góndola para: autobús Odakyu. Luego ≈10 min a pie.",
             "suggestion": "Instalad la app PokéPark Kanto y montad el grupo antes del miér 9."
           },
           {
-            "time": "10:00–12:00",
+            "time": "10:00–11:15",
             "title": "Sedge Town",
-            "text": "Sedge Town desde las 10:00. Picad algo hacia las 10:30–11:00 en los puestos del parque: la comida de verdad es a las 14:00, en Jindai-ji."
+            "text": "Sedge Town desde las 10:00. La entrada de PokéPark incluye la de Yomiuriland; sus atracciones se pagan aparte."
+          },
+          {
+            "time": "11:15–12:00",
+            "title": "Comida temprana en el parque",
+            "text": "Puestos de comida temáticos de PokéPark, o onigiri y sándwiches comprados en un konbini de la estación de Shinjuku de camino."
           },
           {
             "time": "12:00–13:00",
             "title": "Pokémon Forest",
-            "text": "Franja fija con entradas ya compradas. La entrada de PokéPark incluye la de Yomiuriland; sus atracciones se pagan aparte.",
+            "text": "Franja fija con entradas ya compradas.",
             "booked": {
               "label": "Cita fija",
               "arrive": "Franja de 12:00 a 13:00"
             }
           },
           {
-            "time": "13:15–14:00",
-            "title": "Hacia Jindai-ji",
-            "text": "Góndola hasta Keio-Yomiuriland, línea Keio Sagamihara hasta Chōfu (dos paradas) y autobús Keio Chō 34 desde la salida norte, parada 14, hasta Jindai-ji (≈15 min)."
+            "time": "13:15–14:45",
+            "title": "Vuelta a Nippori",
+            "text": "Góndola, Keio hasta Shinjuku y JR Yamanote hasta Nippori (≈1 h 15). Llegada hacia las 14:45."
           },
           {
-            "time": "14:00–15:00",
-            "title": "Comida de soba en Jindai-ji",
-            "text": "La calle del templo es famosa por su soba desde la época Edo. Coméis a la hora de casa, ya sin prisa por el Forest.",
-            "suggestion": "Muchas casas cierran hacia las 16:00–17:00 y alguna descansa un día entre semana: comprobad la que elijáis."
+            "time": "15:00–17:30",
+            "title": "Tarde a elegir",
+            "text": "Desde la salida oeste de Nippori. Elegid una temática y haced sus sitios en el orden que queráis: los templos, antes de que cierren hacia las 17:00.",
+            "afternoon": {
+              "area": "la salida oeste de Nippori",
+              "themes": [
+                {
+                  "name": "Yanaka, Nezu y Yanaka Ginza",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Tennō-ji y cementerio de Yanaka",
+                      "text": "Buda de bronce de 1690 y la avenida Sakura-dori, donde está enterrado el último shogun",
+                      "hours": "recinto abierto"
+                    },
+                    {
+                      "name": "Muro de Kannon-ji, SCAI the Bathhouse y Daienji",
+                      "text": "El muro de tierra de la foto clásica de Yanaka; galería gratis en un baño de 200 años, con Kayaba Coffee enfrente",
+                      "hours": "SCAI: mar–sáb"
+                    },
+                    {
+                      "name": "Santuario Nezu y túnel de torii Otome Inari",
+                      "text": "Pabellón lacado de la época Edo; ≈2,5 km desde Nippori",
+                      "hours": "cierra ~17:00: llegad hacia las 16:15"
+                    },
+                    {
+                      "name": "Yanaka Ginza y escalera Yuyake Dandan",
+                      "text": "Subiendo por Sendagi (≈15 min); picoteo al atardecer: menchi-katsu, buñuelos «cola de gato», yakitori y senbei",
+                      "hours": "casi todo cierra 18:00–19:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos y papel de Edo",
+                  "options": [
+                    {
+                      "name": "Museo Asakura",
+                      "text": "Casa-taller de escultor con jardín de agua, en Yanaka",
+                      "hours": "miércoles abierto · última entrada 16:00"
+                    },
+                    {
+                      "name": "Isetatsu",
+                      "text": "Papel estampado de la época Edo (chiyogami), cerca de Sendagi",
+                      "hours": "~10:00–18:00"
+                    },
+                    {
+                      "name": "Museo Nacional de Arte Occidental",
+                      "text": "Rodin en el jardín y pintura europea, en Ueno (≈10 min de tren)",
+                      "hours": "cierra 17:30 · lunes cerrado"
+                    }
+                  ]
+                },
+                {
+                  "name": "Frikis y tiendas",
+                  "options": [
+                    {
+                      "name": "Akihabara: Super Potato y callejones retro",
+                      "text": "Consolas y juegos antiguos",
+                      "hours": "hasta ~20:00"
+                    },
+                    {
+                      "name": "Kanda Myojin",
+                      "text": "El santuario de Akihabara, a 5 min a pie; mejor antes de que anochezca",
+                      "hours": "recinto abierto"
+                    },
+                    {
+                      "name": "Radio Kaikan",
+                      "text": "Diez plantas de figuras, cartas y anime",
+                      "hours": "hasta ~20:00"
+                    },
+                    {
+                      "name": "Recreativas GiGO y Taito Station",
+                      "text": "Máquinas de premios y de ritmo",
+                      "hours": "hasta ~23:00"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
-            "time": "15:00–16:00",
-            "title": "Templo Jindai-ji y su calle",
-            "text": "Fundado en el año 733, es de los templos más antiguos de Tokio. Calle de tiendas con tejados de madera y la casa de té Kitarō Chaya, de GeGeGe no Kitarō (su autor vivió en Chōfu). Al lado, el Jardín Botánico Jindai (cierra a las 17:00, última entrada a las 16:00; lunes cerrado)."
+            "time": "18:00",
+            "title": "Ameyoko y Akihabara",
+            "text": "JR de Nippori a Okachimachi (5 min). Ameyoko: calle-mercado bajo las vías con tiendas de descuento, fruta y bares de pie. Luego ≈15 min andando hasta Akihabara (Chuo-dori y callejones de juegos retro, recreativas y cámaras usadas); casi todo abre hasta las 20:00–21:00.",
+            "suggestion": "Cena: izakaya, kebab y kaisen-don en Ameyoko; Kanazawa Maimon (sushi sobre cinta) en Okachimachi o Parco_ya 6F; Ichiran; o Go Go Curry y gyudon en Akihabara."
           },
           {
-            "time": "16:00–16:30",
-            "title": "Autobús a Kichijoji",
-            "text": "Autobús Kichi 14 hacia la estación de Kichijoji (≈25 min, sin verificar: comprobad en Google Maps)."
-          },
-          {
-            "time": "16:30–17:30",
-            "title": "Parque Inokashira al anochecer",
-            "text": "Estanque con barcas, el templo de Benzaiten en la orilla y bosque. El sol se pone hacia las 16:30. El Museo Ghibli queda al sur del parque, pero solo con entradas compradas de antemano."
-          },
-          {
-            "time": "17:30–19:30",
-            "title": "Kichijoji: Harmonica Yokocho y cena",
-            "text": "Callejones de bares y puestos junto a la estación. Los locales son diminutos: seis no caben en uno, así que id de tres en tres o cenad en un izakaya de la calle Sun Road.",
-            "suggestion": "Satou (menchi-katsu, cola por la tarde) y las cadenas de la estación si preferís sentaros los seis juntos."
-          },
-          {
-            "time": "19:30",
+            "time": "Noche",
             "title": "Vuelta al hotel",
-            "text": "JR Chūō rápido hasta Kanda (≈30 min) y línea Ginza hasta Asakusa: ≈50 min en total.",
+            "text": "Desde Akihabara o Ueno, línea Ginza o JR hasta Asakusa (≈15–20 min).",
             "suggestion": "Esta noche, dejad en recepción las maletas grandes para que las envíen al hotel de Kioto (takkyūbin; llegan el 11). A Hakone, solo con mochila. Preguntad la tarifa y si el hotel de Kioto las recibe antes de vuestra llegada."
-          },
-          {
-            "time": "Opcional",
-            "title": "Si os sobra energía",
-            "text": "Akihabara está a una parada de Kanda: juegos retro, recreativas y tiendas abiertas hasta las 20:00–21:00. Ameyoko, Yanaka y Yanaka Ginza van el domingo 20, después del Museo Nacional."
           }
         ],
-        "transport": "Metro, JR y Keio; góndola Sky Shuttle; autobuses Keio Chō 34 (Chōfu → Jindai-ji) y Kichi 14 (Jindai-ji → Kichijoji); vuelta en JR Chūō y línea Ginza.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Kichijoji+Station&waypoints=PokePark+Kanto+Yomiuriland%7CJindaiji+Temple+Chofu&travelmode=transit",
+        "transport": "Metro y JR; góndola Sky Shuttle hasta Yomiuriland; Keio y JR Yamanote de vuelta a Nippori; JR de Nippori a Okachimachi.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=PokePark+Kanto+Yomiuriland&travelmode=transit",
         "highlight": {
           "label": "Reservas:",
           "text": "Hecho: PokéPark Kanto, Pokémon Forest de 12:00 a 13:00. Pendiente: desayuno en Zen Asakusa para seis a las 7:30 y, esta noche, el envío de las maletas a Kioto."
@@ -256,61 +316,200 @@
       "key": "19",
       "date": "2026-12-19",
       "label": "19 diciembre",
-      "route": "Jimbocho → Zōjō-ji → Kiyosumi → Monzen-Nakacho",
+      "route": "Zōjō-ji → Jimbocho → tarde a elegir",
       "focus": "Libros, templo, jardín y ritual del fuego",
       "quick": {
         "date": "Sáb · 19 dic",
         "zone": "Jimbocho · Fukagawa",
         "title": "Libros, jardín y fuego",
         "route": [
-          "Jimbocho",
           "Zōjō-ji",
-          "Kiyosumi Teien",
-          "Fudōdō (goma)",
-          "Monzen-Nakacho"
+          "Jimbocho",
+          "Tarde a elegir"
         ],
-        "note": "Caminar medio · ritual goma a las 17:00"
+        "note": "Caminar medio · ritual goma 17:00 (opcional)"
       },
       "detail": {
         "dayOfWeek": "sáb",
         "title": "Jimbocho, Zōjō-ji, Kiyosumi y Monzen-Nakacho",
-        "summary": "Día de caminar medio: librerías, un templo con la Tokyo Tower detrás, un jardín y, al anochecer, el ritual del fuego.",
-        "lead": "El ritual goma (17:00) es opcional: si no apetece, el Museo Edo de Fukagawa lo sustituye muy bien. Kiyosumi-Shirakawa y Monzen-Nakacho están a una parada.",
+        "summary": "Templo con la Tokyo Tower detrás, barrio de libros y tarde a elegir.",
+        "lead": "Mañana fija: Zōjō-ji antes de que lleguen los grupos y Jimbocho cuando abren las librerías (hoy, porque casi todo cierra el domingo). Por la tarde, a elegir; la recomendada termina con el ritual del fuego de las 17:00.",
         "stops": [
           {
-            "time": "10:30–12:30",
-            "title": "Jimbocho, barrio de libros",
-            "text": "≈35 min desde Asakusa. Isseido (1913), Ohya Shobo (ukiyo-e y mapas), Nyankodo (gatos; cierra a las 17:00 el sábado) y los callejones. Hoy porque casi todo cierra el domingo."
+            "time": "8:00",
+            "title": "Salida a Daimon",
+            "text": "Línea Toei Asakusa desde Asakusa (≈25 min)."
           },
           {
-            "time": "12:30",
-            "title": "Curry en Jimbocho",
-            "text": "Estilo europeo con roux oscuro en Bondy (cola probable), curry indio o sumatrano, curry negro con katsu o, sin cola, CoCo Ichibanya."
-          },
-          {
-            "time": "13:30–14:45",
+            "time": "8:30–9:30",
             "title": "Zōjō-ji",
             "text": "Mita desde Jimbocho hasta Onarimon (≈10 min). Puerta Sangedatsumon de 1622, sala principal con la Tokyo Tower detrás y jardín de Jizō con gorros rojos y molinillos. Opcional: mausoleo Tokugawa (de pago)."
           },
           {
-            "time": "15:00–16:30",
-            "title": "Kiyosumi Teien",
-            "text": "Línea Oedo desde Daimon (≈15 min). 150 ¥, última entrada 16:30, ≈45 min: pasarela de piedras, casa de té sobre el estanque y colina «monte Fuji». Café para llevar: Blue Bottle, Allpress o Arise."
+            "time": "9:45",
+            "title": "Mita hasta Jimbocho",
+            "text": "Desde Onarimon, ≈10 min."
           },
           {
-            "time": "16:30",
-            "title": "Monzen-Nakacho y ritual goma 17:00",
-            "text": "Una parada de la Oedo o 15 min a pie. Recorred la calle del Fudōdō. Ritual goma de las 17:00 (gratis, 30–40 min, sin fotos; llegad a las 16:45 para seis sitios). Después, Tomioka Hachimangū, iluminado de noche, cuna del sumo profesional.",
-            "suggestion": "Sin goma: Museo Edo de Fukagawa (9:30–17:00, última entrada 16:30, 400 ¥), pasillo de oración del Fudōdō, Basho-an o el puente Eitai-bashi iluminado de azul."
+            "time": "10:15–12:15",
+            "title": "Jimbocho, barrio de libros",
+            "text": "Isseido (1913), Ohya Shobo (ukiyo-e y mapas), Nyankodo (gatos; cierra a las 17:00 el sábado) y los callejones. Hoy porque casi todo cierra el domingo."
           },
           {
-            "time": "Noche libre",
-            "title": "Cena en Monzen-Nakacho",
+            "time": "12:15–13:00",
+            "title": "Curry en Jimbocho",
+            "text": "Estilo europeo con roux oscuro en Bondy (cola probable), curry indio o sumatrano, curry negro con katsu o, sin cola, CoCo Ichibanya."
+          },
+          {
+            "time": "13:00–17:30",
+            "title": "Tarde a elegir",
+            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca.",
+            "afternoon": {
+              "area": "Jimbocho",
+              "themes": [
+                {
+                  "name": "Jardín y ritual del fuego",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Jardín Kiyosumi Teien",
+                      "text": "Pasarela de piedras y casa de té sobre el estanque",
+                      "hours": "última entrada 16:30"
+                    },
+                    {
+                      "name": "Museo Edo de Fukagawa",
+                      "text": "Barrio de Edo a tamaño real",
+                      "hours": "última entrada 16:30"
+                    },
+                    {
+                      "name": "Fukagawa Fudōdō, ritual goma",
+                      "text": "Fuego y tambores, gratis, sin fotos",
+                      "hours": "17:00 · llegad 16:45"
+                    },
+                    {
+                      "name": "Tomioka Hachimangū",
+                      "text": "Santuario iluminado, cuna del sumo",
+                      "hours": "recinto abierto"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos",
+                  "options": [
+                    {
+                      "name": "Museo Nacional de Arte Moderno (MOMAT)",
+                      "text": "Arte japonés del siglo XX, a 10 min a pie de Jimbocho",
+                      "hours": "sábado hasta 20:00"
+                    },
+                    {
+                      "name": "Jardines Este del Palacio Imperial",
+                      "text": "Muros del antiguo castillo de Edo",
+                      "hours": "cierra 16:00 en invierno"
+                    },
+                    {
+                      "name": "Mori Art Museum",
+                      "text": "Arte contemporáneo en la planta 53 de Roppongi Hills",
+                      "hours": "hasta 22:00"
+                    },
+                    {
+                      "name": "Museo Edo de Fukagawa",
+                      "text": "Si no hacéis la temática del jardín",
+                      "hours": "última entrada 16:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Vistas al anochecer",
+                  "options": [
+                    {
+                      "name": "Tokyo Tower",
+                      "text": "Cubierta principal, al lado de Zōjō-ji",
+                      "hours": "hasta ~22:30"
+                    },
+                    {
+                      "name": "Mirador del Gobierno Metropolitano",
+                      "text": "Gratis, en Shinjuku",
+                      "hours": "hasta ~22:00 · comprobad la torre abierta"
+                    },
+                    {
+                      "name": "Roppongi Hills Tokyo City View",
+                      "text": "Combinable con el Mori Art Museum",
+                      "hours": "hasta ~22:00"
+                    },
+                    {
+                      "name": "Shibuya Sky",
+                      "text": "El atardecer se agota: reservad hora",
+                      "hours": "hasta 22:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Tiendas y cultura pop",
+                  "options": [
+                    {
+                      "name": "Nakano Broadway",
+                      "text": "Manga, figuras y relojes de segunda mano",
+                      "hours": "tiendas ~12:00–20:00"
+                    },
+                    {
+                      "name": "Ikebukuro: Pokémon Center Mega Tokyo",
+                      "text": "En Sunshine City",
+                      "hours": "hasta 20:00"
+                    },
+                    {
+                      "name": "Junkudo Ikebukuro",
+                      "text": "Nueve plantas de libros",
+                      "hours": "hasta 22:00"
+                    },
+                    {
+                      "name": "Shimokitazawa",
+                      "text": "Ropa vintage y cafés",
+                      "hours": "tiendas ~12:00–20:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos militares",
+                  "warning": "Yūshūkan cuenta la guerra desde el punto de vista nacionalista de Yasukuni, que honra también a criminales de guerra condenados: es un tema delicado en Japón y en Asia. Para tener otro punto de vista, combinadlo con Shōwa-kan o con el centro de los bombardeos.",
+                  "options": [
+                    {
+                      "name": "Yūshūkan (santuario Yasukuni)",
+                      "text": "Caza Zero, torpedo humano Kaiten y la locomotora del ferrocarril de Birmania; a 10 min a pie de Jimbocho",
+                      "hours": "todos los días 9:00–16:30 · ≈1.000 ¥"
+                    },
+                    {
+                      "name": "Shōwa-kan",
+                      "text": "La vida de los civiles durante la guerra y la posguerra, en Kudanshita",
+                      "hours": "10:00–17:30 · lunes cerrado"
+                    },
+                    {
+                      "name": "Shōkei-kan",
+                      "text": "Soldados heridos y sus familias; gratis",
+                      "hours": "10:00–17:30 · lunes cerrado"
+                    },
+                    {
+                      "name": "Cementerio de Chidorigafuchi",
+                      "text": "Monumento a los muertos sin identificar, junto al foso del palacio",
+                      "hours": "recinto ~9:00–17:00"
+                    },
+                    {
+                      "name": "Centro de los Bombardeos de Tokio",
+                      "text": "El bombardeo del 10 de marzo de 1945; Kitasuna, cerca de Fukagawa",
+                      "hours": "10:30–16:00 · lunes cerrado"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "time": "Noche",
+            "title": "Cena",
             "text": "Pueblo de izakayas: nikomi, yakitori y pescado a la plancha, y los bares diminutos de Tatsumi Shindo (seis no caben en uno: de tres en tres). Cadenas: Torikizoku, Hidakaya, Matsuya o Sukiya.",
             "suggestion": "Otras ideas: mercado navideño de Shiba Park junto a Zōjō-ji (1.500 ¥ en fin de semana), mercado de Roppongi Hills o Junkudo Ikebukuro (9 plantas, abierto hasta las 22:00)."
           }
         ],
-        "transport": "Metro Asakusa, Mita y Oedo; a pie entre Kiyosumi y Monzen-Nakacho.",
+        "transport": "Metro Toei Asakusa hasta Daimon y Mita hasta Jimbocho; por la tarde, según la temática.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Jimbocho+Book+Town+Tokyo&travelmode=transit"
       }
     },
@@ -318,7 +517,7 @@
       "key": "20",
       "date": "2026-12-20",
       "label": "20 diciembre",
-      "route": "Mercado Oedo → Marunouchi → Ueno → Yanaka",
+      "route": "Mercado Oedo → Marunouchi → tarde a elegir",
       "focus": "Antigüedades, Tokyo Station y Museo Nacional",
       "quick": {
         "date": "Dom · 20 dic",
@@ -327,52 +526,182 @@
         "route": [
           "Mercado Oedo",
           "Marunouchi",
-          "Parque de Ueno",
-          "Museo Nacional",
-          "Yanaka (opcional)"
+          "Tarde a elegir"
         ],
-        "note": "Caminar medio · noche libre"
+        "note": "Caminar medio · Oedo se cancela con lluvia"
       },
       "detail": {
         "dayOfWeek": "dom",
         "title": "Mercado de antigüedades, Marunouchi y Ueno",
-        "summary": "Mañana de mercado de antigüedades, tarde de templos del parque de Ueno y museo, con la noche libre.",
-        "lead": "El mercado Oedo se cancela si llueve. El Museo Nacional tiene cerrados en diciembre de 2026 el Toyokan y las salas 2–4 y 17–20 del Honkan; lo demás sigue abierto. Los horarios proceden del itinerario compartido el 29 nov 2026.",
+        "summary": "Antigüedades, Marunouchi y tarde a elegir.",
+        "lead": "El 20 es tercer domingo, día de Mercado Oedo; si llueve se cancela y la mañana sería Ginza. Por la tarde, a elegir; la recomendada es el Museo Nacional (en diciembre de 2026 tiene cerrados el Toyokan y algunas salas del Honkan). Los horarios proceden del itinerario compartido el 29 nov 2026.",
         "stops": [
           {
-            "time": "9:00–11:30",
+            "time": "8:00",
+            "title": "Salida a Yurakucho",
+            "text": "Línea Ginza hasta Ginza y 5 min a pie, o JR desde Ueno (≈25 min)."
+          },
+          {
+            "time": "8:30–9:00",
+            "title": "Estación de Tokio sin gente",
+            "text": "Fachada de ladrillo rojo y avenida Gyoko-dori hacia el Palacio Imperial, antes que nadie."
+          },
+          {
+            "time": "9:00–11:15",
             "title": "Mercado de antigüedades Oedo",
             "text": "En el patio del Tokyo International Forum (Yurakucho, ≈25 min desde Asakusa), con unos 250 vendedores: cuencos de té, cerámica, kimonos y relojes. Id temprano y con efectivo; dentro, el vestíbulo de cristal es gratis."
           },
           {
-            "time": "11:30–13:15",
-            "title": "Marunouchi",
-            "text": "A 5 min andando: Naka-dori con luces navideñas, edificio de ladrillo rojo de Tokyo Station, azotea del KITTE (6F, gratis) e Ippodo Tea en el sótano del Shin-Marunouchi (desde las 11:00).",
-            "suggestion": "Comida: Tokyo Ramen Street (sótano, lado Yaesu; id a las 11:30), restaurantes de KITTE, ekiben en Gransta o yakitori bajo las vías de Yurakucho (Andy’s Shin Hinomoto cierra los domingos)."
+            "time": "11:15–12:00",
+            "title": "Azotea del KITTE e Ippodo Tea",
+            "text": "Azotea de la 6.ª planta del KITTE (gratis) con vistas a la estación e Ippodo Tea en el sótano del Shin-Marunouchi (desde las 11:00)."
           },
           {
-            "time": "13:30–14:30",
-            "title": "Parque de Ueno",
-            "text": "JR de Tokyo a Ueno (8 min). Toshogu cierra a las 16:30, así que antes del museo: Kiyomizu Kannon-do, estanque Shinobazu y Bentendo y santuario Toshogu (recinto interior ≈500 ¥)."
+            "time": "12:00–13:00",
+            "title": "Comida en Tokyo Ramen Street",
+            "text": "En el sótano de la estación, lado Yaesu (id a las 12:00), o ekiben en Gransta.",
+            "suggestion": "Andy’s Shin Hinomoto cierra los domingos."
           },
           {
-            "time": "14:30–16:30",
-            "title": "Museo Nacional de Tokio, Honkan",
-            "text": "Cierra a las 17:00; 1.000 ¥. Armaduras, espadas, cerámica, lacas y ukiyo-e: ≈1,5–2 h bastan con los cierres."
+            "time": "13:00–17:30",
+            "title": "Tarde a elegir",
+            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca.",
+            "afternoon": {
+              "area": "la estación de Tokio",
+              "themes": [
+                {
+                  "name": "Museos",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Museo Nacional de Tokio (Honkan)",
+                      "text": "Armaduras, espadas, cerámica y ukiyo-e; JR a Ueno, 8 min",
+                      "hours": "cierra 17:00 · 1.000 ¥"
+                    },
+                    {
+                      "name": "Museo Nacional de Arte Occidental",
+                      "text": "Rodin y pintura europea, en el mismo parque",
+                      "hours": "cierra 17:30"
+                    },
+                    {
+                      "name": "Museo Nacional de Ciencias",
+                      "text": "Dinosaurios y Japón natural",
+                      "hours": "cierra 17:00"
+                    },
+                    {
+                      "name": "Museo Metropolitano de Arte de Tokio",
+                      "text": "Exposiciones temporales",
+                      "hours": "cierra 17:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Templos y parque",
+                  "options": [
+                    {
+                      "name": "Santuario Toshogu de Ueno",
+                      "text": "Edificio dorado de 1651",
+                      "hours": "cierra 16:30"
+                    },
+                    {
+                      "name": "Kiyomizu Kannon-dō",
+                      "text": "Terraza sobre el parque",
+                      "hours": "cierra ~17:00"
+                    },
+                    {
+                      "name": "Estanque Shinobazu y Bentendō",
+                      "text": "Paseo al atardecer",
+                      "hours": "recinto abierto"
+                    },
+                    {
+                      "name": "Yushima Tenjin",
+                      "text": "Santuario de los estudiantes, a 10 min a pie",
+                      "hours": "recinto abierto"
+                    }
+                  ]
+                },
+                {
+                  "name": "Compras",
+                  "options": [
+                    {
+                      "name": "Ginza peatonal",
+                      "text": "Chuo-dori sin coches el domingo por la tarde",
+                      "hours": "12:00–17:00"
+                    },
+                    {
+                      "name": "Itoya",
+                      "text": "Papelería de doce plantas",
+                      "hours": "hasta 20:00"
+                    },
+                    {
+                      "name": "Sótano de Mitsukoshi Nihonbashi",
+                      "text": "Dulces y comida para regalar",
+                      "hours": "hasta 19:00"
+                    },
+                    {
+                      "name": "Ameyoko",
+                      "text": "Si os quedáis por Ueno",
+                      "hours": "tiendas hasta ~20:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Barrio de noche",
+                  "options": [
+                    {
+                      "name": "Harmonica Yokocho, Kichijoji",
+                      "text": "Callejones de bares y puestos",
+                      "hours": "desde ~17:00"
+                    },
+                    {
+                      "name": "Ebisu Yokocho",
+                      "text": "Puestos dentro de un mercado cubierto",
+                      "hours": "desde ~17:00"
+                    },
+                    {
+                      "name": "Yebisu Sky Lounge",
+                      "text": "Mirador gratis en la planta 38",
+                      "hours": "hasta 23:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos militares",
+                  "warning": "Es el mismo grupo de museos que el sábado 19: hacedlo solo uno de los dos días. Yūshūkan cuenta la guerra desde el punto de vista nacionalista de Yasukuni, que honra también a criminales de guerra condenados: es un tema delicado en Japón y en Asia. Para tener otro punto de vista, combinadlo con Shōwa-kan o con el centro de los bombardeos.",
+                  "options": [
+                    {
+                      "name": "Yūshūkan (santuario Yasukuni)",
+                      "text": "Desde la estación de Tokio, línea Tozai hasta Kudanshita (≈10 min)",
+                      "hours": "9:00–16:30 · ≈1.000 ¥"
+                    },
+                    {
+                      "name": "Shōwa-kan",
+                      "text": "El domingo abre",
+                      "hours": "10:00–17:30"
+                    },
+                    {
+                      "name": "Shōkei-kan",
+                      "text": "Gratis, al lado de Shōwa-kan",
+                      "hours": "10:00–17:30"
+                    },
+                    {
+                      "name": "Centro de los Bombardeos de Tokio",
+                      "text": "Kitasuna; mejor si no lo visteis el 19",
+                      "hours": "10:30–16:00"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
-            "time": "16:45–17:45",
-            "title": "Opcional · Yanaka al anochecer",
-            "text": "Desde el museo, ≈20 min a pie por Kan'ei-ji y el cementerio de Yanaka (tumba del último shogun) hasta Yanaka Ginza y la escalera Yuyake Dandan. Picoteo de menchi-katsu, buñuelos «cola de gato» y senbei; casi todo cierra entre las 18:00 y las 19:00."
-          },
-          {
-            "time": "Noche libre",
-            "title": "Cena en Ueno",
+            "time": "Noche",
+            "title": "Cena",
             "text": "Plan: Ichiran (tonkotsu en cabinas, sin reserva; seis comen en fila). Si no sale: Asakusa tras la Skytree el 18 o antes de salir el 22. Otras: tonkatsu (Ueno tiene tradición), Kanazawa Maimon, Yayoi-ken, Ootoya o izakayas de Ameyoko (≈10 min a pie del parque).",
             "suggestion": "Ideas de noche libre: Harmonica Yokocho en Kichijoji o el mirador gratuito Yebisu Sky Lounge (38F, hasta las 23:30). Opcional por la tarde: ceremonia del té de 20 min en Kyoto-kan (≈500 ¥; comprobad que sigue) y Kan’ei-ji, tras el museo."
           }
         ],
-        "transport": "Metro y JR (Tokyo → Ueno, 8 min).",
+        "transport": "Metro o JR hasta Yurakucho; por la tarde, JR de Tokio a Ueno (8 min) si elegís museos o parque.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Tokyo+International+Forum&travelmode=transit"
       }
     },
@@ -391,8 +720,7 @@
           "Harajuku",
           "Shibuya",
           "Kabuki 14:30",
-          "Ginza",
-          "Shimbashi"
+          "Tarde a elegir"
         ],
         "note": "Caminar medio · Kabuki 14:30 · en la puerta a las 14:00"
       },
@@ -400,7 +728,7 @@
         "dayOfWeek": "lun",
         "title": "Meiji Jingu, Shibuya, kabuki, Ginza y Shimbashi",
         "summary": "Día lleno con una cita fija: kabuki en el Kabukiza a las 14:30. Cierra con yakitori en Shimbashi.",
-        "lead": "La mayoría de los museos cierran los lunes. Entradas de kabuki ya compradas (14:30).",
+        "lead": "La mayoría de los museos cierran los lunes. Mañana fija y, a las 14:30, el kabuki con entradas ya compradas. La tarde a elegir empieza al salir del teatro.",
         "stops": [
           {
             "time": "8:00",
@@ -439,13 +767,85 @@
             }
           },
           {
-            "time": "Tras la función",
-            "title": "Ginza",
-            "text": "Tiendas hasta ≈20:00: Itoya, Kyukyodo (incienso y papel), reloj de Wako y Seiko House, jardín de la azotea de Ginza Six y cámaras de segunda mano."
+            "time": "17:30–20:00",
+            "title": "Tarde a elegir",
+            "text": "Desde la salida del teatro, hacia las 17:30 (miradlo en la entrada). Elegid una temática y haced sus sitios en el orden que queráis.",
+            "afternoon": {
+              "area": "Ginza (salida del Kabukiza)",
+              "themes": [
+                {
+                  "name": "Ginza de tiendas",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Itoya",
+                      "text": "Papelería de doce plantas",
+                      "hours": "hasta 20:00"
+                    },
+                    {
+                      "name": "Kyukyodo",
+                      "text": "Incienso y papel desde 1663",
+                      "hours": "hasta 19:00"
+                    },
+                    {
+                      "name": "Ginza Six y su azotea",
+                      "text": "Jardín en la azotea con vistas",
+                      "hours": "hasta 20:30"
+                    },
+                    {
+                      "name": "Muji y Uniqlo Ginza",
+                      "text": "Las tiendas más grandes de cada marca",
+                      "hours": "hasta 21:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Vistas de noche",
+                  "options": [
+                    {
+                      "name": "Tokyo Tower",
+                      "text": "Toei Asakusa hasta Daimon y 10 min a pie",
+                      "hours": "hasta ~22:30"
+                    },
+                    {
+                      "name": "Caretta Shiodome, planta 46",
+                      "text": "Vistas gratis sobre la bahía",
+                      "hours": "hasta ~23:00"
+                    },
+                    {
+                      "name": "Puente Kachidoki y río Sumida",
+                      "text": "Paseo junto al agua",
+                      "hours": "abierto"
+                    }
+                  ]
+                },
+                {
+                  "name": "Experiencias",
+                  "options": [
+                    {
+                      "name": "Tour guiado de izakayas en Shimbashi",
+                      "text": "Pendiente de reservar",
+                      "hours": "≈16.500–25.000 ¥ por persona"
+                    },
+                    {
+                      "name": "teamLab Planets",
+                      "text": "Toyosu, entradas con hora; choca con el tour",
+                      "hours": "hasta ~22:00"
+                    },
+                    {
+                      "name": "Andy’s Shin Hinomoto, Yurakucho",
+                      "text": "Izakaya bajo las vías",
+                      "hours": "lunes desde 17:00"
+                    }
+                  ]
+                }
+              ],
+              "closedNote": "Es lunes: la mayoría de los museos cierran."
+            }
           },
           {
             "time": "Noche",
-            "title": "Shimbashi",
+            "title": "Cena en Shimbashi",
             "text": "A 10 min al sur: locomotora de vapor en SL Square y yakitori e izakayas bajo las vías. Es la noche del tour guiado de izakayas; si no se reserva, Torikizoku (precio fijo por plato) o bares de los sótanos de Shimbashi.",
             "suggestion": "Opcionales: Tokyo Tower (1 parada, Toei Asakusa hasta Daimon + 10 min; cubierta ≈1.200–1.500 ¥ hasta ≈22:30), teamLab Planets (choca con el tour: uno de los dos) o Andy’s Shin Hinomoto en Yurakucho (abre de lun a sáb desde las 17:00)."
           }
@@ -462,19 +862,19 @@
       "key": "22",
       "date": "2026-12-22",
       "label": "22 diciembre",
-      "route": "Kappabashi → Kuramae → última tarde (por decidir) → Narita",
+      "route": "Sensō-ji → Kappabashi → tarde a elegir → Narita",
       "focus": "Compras de artesanía, última tarde por decidir y salida a Narita",
       "quick": {
         "date": "Mar · 22 dic",
         "zone": "Asakusa · Kuramae",
         "title": "Kappabashi, Kuramae y despedida",
         "route": [
+          "Sensō-ji",
           "Kappabashi",
-          "Kuramae",
-          "Última tarde (por decidir)",
-          "Narita 22:10"
+          "Tarde a elegir",
+          "Narita"
         ],
-        "note": "Poco caminar · vuelo a las 22:10"
+        "note": "Salida a Narita a las 17:30"
       },
       "detail": {
         "dayOfWeek": "mar",
@@ -483,25 +883,144 @@
         "lead": "Vuelo IB0282 a las 22:10 desde Narita. Salid del hotel con las maletas a las 17:30: dos taxis hasta Keisei Ueno y Skyliner a Narita (≈41 min); llegaréis hacia las 18:45–19:00, más de tres horas antes. Horarios de tren por confirmar.",
         "stops": [
           {
+            "time": "8:00–9:00",
+            "title": "Sensō-ji y Nakamise sin gente",
+            "text": "A pie desde el hotel. A esta hora el templo y la calle Nakamise están casi vacíos; las tiendas abren hacia las 9:00–10:00."
+          },
+          {
+            "time": "9:00–10:00",
+            "title": "Santuario Asakusa y río Sumida",
+            "text": "El santuario detrás de la sala principal y un paseo corto junto al río."
+          },
+          {
             "time": "10:00–12:00",
             "title": "Kappabashi Dogugai",
             "text": "A 10 min a pie (Tawaramachi); las tiendas abren hacia las 10:00. Cabeza de chef del edificio Niimi, cuchillos de Kama-asa (1908) y Kamata, muestras de comida de plástico en Ganso Shokuhin Sample-ya, cerámica y cuencos de té, y la estatua del kappa con el templo Sogen-ji."
           },
           {
-            "time": "12:00",
+            "time": "12:00–13:00",
             "title": "Comida en Asakusa",
             "text": "Ichikawa (tempura; llamad antes para seis; buen capricho final si no fuisteis el 18), tendon, unagi, soba, Shinpachi Shokudo o cadenas (Ichiran, gyudon)."
           },
           {
-            "time": "13:30–15:00",
-            "title": "Kuramae",
-            "text": "Una parada de la línea Toei Asakusa o 15 min junto al río: santuario Kuramae, SyuRo (latas, cerámica), Koncent (diseño cotidiano), Mokuba (cintas y envoltorios) y Dandelion Chocolate (café-fábrica de chocolate)."
-          },
-          {
-            "time": "15:15–17:15",
-            "title": "POR DECIDIR · última tarde",
-            "text": "Elegid una (las clases hay que reservarlas para seis): A) Ryōgoku, sin reserva: Museo Hokusai de Sumida (cierra lunes, ≈400 ¥, ≈1 h), jardín Kyu-Yasuda, exterior del Kokugikan y chanko-nabe a las 16:45; B) ceremonia del té en Asakusa (≈1 h, ≈2.700–3.500 ¥ por persona, ≈6.930 ¥ con kimono), cenando después en Asakusa; C) taller de cerámica o kintsugi (≈1,5–2 h, ≈6.500 ¥ por persona; las piezas se cuecen y se envían después: comprobad el envío al extranjero).",
-            "suggestion": "Si hay que reservar clase, hacedlo pronto."
+            "time": "13:00–17:15",
+            "title": "Tarde a elegir",
+            "text": "Hasta las 17:15, para recoger las maletas a las 17:30. Elegid una temática y haced sus sitios en el orden que queráis.",
+            "afternoon": {
+              "area": "Asakusa",
+              "themes": [
+                {
+                  "name": "Artesanía y diseño",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Kuramae: SyuRo",
+                      "text": "Latas, cerámica y papel",
+                      "hours": "~12:00–19:00"
+                    },
+                    {
+                      "name": "Koncent y Mokuba",
+                      "text": "Diseño cotidiano y cintas de envolver",
+                      "hours": "~11:00–18:00"
+                    },
+                    {
+                      "name": "Dandelion Chocolate",
+                      "text": "Café y fábrica de chocolate",
+                      "hours": "hasta ~20:00"
+                    },
+                    {
+                      "name": "Santuario Kuramae",
+                      "text": "Pequeño y tranquilo",
+                      "hours": "recinto abierto"
+                    }
+                  ]
+                },
+                {
+                  "name": "Sumo y Hokusai",
+                  "options": [
+                    {
+                      "name": "Museo Hokusai de Sumida",
+                      "text": "Martes abierto · ≈400 ¥ · ≈1 h",
+                      "hours": "cierra 17:30"
+                    },
+                    {
+                      "name": "Jardín Kyu-Yasuda",
+                      "text": "Estanque gratis junto al río",
+                      "hours": "cierra 16:30"
+                    },
+                    {
+                      "name": "Exterior del Kokugikan",
+                      "text": "Estadio del sumo"
+                    },
+                    {
+                      "name": "Chanko-nabe en Ryōgoku",
+                      "text": "El guiso de los luchadores; reservad para 6",
+                      "hours": "desde 16:30"
+                    }
+                  ]
+                },
+                {
+                  "name": "Clase o taller",
+                  "options": [
+                    {
+                      "name": "Ceremonia del té en Asakusa",
+                      "text": "≈1 h · reservar para 6",
+                      "hours": "≈2.700–3.500 ¥"
+                    },
+                    {
+                      "name": "Taller de cerámica o kintsugi",
+                      "text": "≈1,5–2 h; las piezas se envían después",
+                      "hours": "≈6.500 ¥"
+                    },
+                    {
+                      "name": "Taller de comida de plástico",
+                      "text": "En Kappabashi, con reserva"
+                    }
+                  ]
+                },
+                {
+                  "name": "Últimas compras",
+                  "options": [
+                    {
+                      "name": "Tokyo Solamachi (Skytree)",
+                      "text": "Pokémon Center, Kirby Café y tienda Ghibli",
+                      "hours": "hasta 21:00"
+                    },
+                    {
+                      "name": "Don Quijote Asakusa",
+                      "text": "Dulces y regalos con tax free",
+                      "hours": "abierto 24 h"
+                    },
+                    {
+                      "name": "Nakamise-dori",
+                      "text": "Recuerdos clásicos",
+                      "hours": "~9:00–19:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos militares",
+                  "warning": "Solo si no los hicisteis el 19 o el 20. Kudanshita está a ≈25 min de Asakusa y tenéis hasta las 17:15. Yūshūkan cuenta la guerra desde el punto de vista nacionalista de Yasukuni, que honra también a criminales de guerra condenados: es un tema delicado en Japón y en Asia. Para tener otro punto de vista, combinadlo con Shōwa-kan o con el centro de los bombardeos.",
+                  "options": [
+                    {
+                      "name": "Yūshūkan (santuario Yasukuni)",
+                      "text": "Caza Zero y Kaiten",
+                      "hours": "9:00–16:30"
+                    },
+                    {
+                      "name": "Shōwa-kan",
+                      "text": "El martes abre",
+                      "hours": "10:00–17:30"
+                    },
+                    {
+                      "name": "Shōkei-kan",
+                      "text": "Gratis",
+                      "hours": "10:00–17:30"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "time": "17:30",
@@ -513,10 +1032,12 @@
         "transport": "A pie y metro; dos taxis a Keisei Ueno y Skyliner hasta Narita (comprobad horarios).",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Tokyo+Station&travelmode=transit",
         "highlight": {
-          "label": "POR DECIDIR:",
-          "text": "Última tarde: A) Ryōgoku, B) ceremonia del té o C) taller de cerámica o kintsugi. Las clases se reservan para seis; la A no necesita reserva."
+          "label": "Si elegís «Clase o taller»:",
+          "text": "reservad para seis con antelación (ceremonia del té, cerámica o comida de plástico). Las demás temáticas no necesitan reserva."
         }
       }
     }
-  ]
+  ],
+  "base": "Asakusa",
+  "sunset": "16:30"
 }

@@ -10,6 +10,9 @@ const [tokyo, hakone, kyoto, osaka, nara, tips] = await Promise.all(
   ['cities/tokyo/itinerary', 'cities/hakone/itinerary', 'cities/kyoto/itinerary', 'cities/osaka/itinerary', 'cities/nara/itinerary', 'global/tips'].map(read));
 const stops = (itinerary, key) => itinerary.days.find((entry) => entry.key === key).detail.stops;
 const find = (list, words) => list.find(({ title }) => title.includes(words));
+/** Every place offered in the afternoon themes of a day. */
+const themed = (itinerary, key) => stops(itinerary, key).filter((stop) => stop.afternoon).flatMap((stop) => stop.afternoon.themes.flatMap((theme) => theme.options));
+const offered = (itinerary, key, words) => themed(itinerary, key).find(({ name }) => name.includes(words));
 
 test('11 dic: Hakone and Kioto agree on the Hikari of 12:15, and Nijō starts before its 16:00 last entry', () => {
   const train = find(stops(hakone, '11'), 'Hikari');
@@ -31,7 +34,8 @@ test('17 dic: straight from Osaka to Nara at 9:00, with Kasuga Taisha and Nigats
   assert.equal(parseEndMinutes(stops(osaka, '17').at(-1).time), 9 * 60);
   assert.equal(parseStartMinutes(stops(nara, '17')[0].time), 9 * 60);
   assert.ok(!stops(osaka, '17').some(({ title, text }) => /Sumiyoshi/.test(title + text)));
-  for (const words of ['Tōdai-ji', 'Kasuga Taisha', 'Nigatsu-dō']) assert.ok(parseEndMinutes(find(stops(nara, '17'), words).time) <= 17 * 60, words);
+  assert.ok(parseEndMinutes(find(stops(nara, '17'), 'Tōdai-ji').time) <= 17 * 60);
+  for (const words of ['Kasuga Taisha', 'Nigatsu-dō']) assert.ok(offered(nara, '17', words), `${words} is in the afternoon themes`);
   assert.equal(find(stops(nara, '18'), 'Salida hacia Tokio').time, '09:00');
 });
 
@@ -39,19 +43,23 @@ test('12 and 13 dic: the busiest places go first (Kiyomizu, then the bamboo grov
   assert.match(stops(kyoto, '12')[1].title, /^Kiyomizu-dera/);
   assert.ok(parseStartMinutes(find(stops(kyoto, '12'), 'Fushimi Inari').time) > parseStartMinutes(stops(kyoto, '12')[1].time));
   assert.equal(stops(kyoto, '13')[1].title, 'Bosque de bambú');
-  assert.ok(parseStartMinutes(find(stops(kyoto, '13'), 'Ryoan-ji').time) < 16 * 60, 'Ryoan-ji last entry is at 16:00');
+  assert.match(offered(kyoto, '13', 'Ryoan-ji').hours, /última entrada 16:00/);
 });
 
-test('9 and 14 dic: lunch after the booked slot and the museum door at 15:50', () => {
-  const day9 = stops(tokyo, '9');
-  assert.ok(day9.indexOf(find(day9, 'Comida de soba')) > day9.indexOf(find(day9, 'Pokémon Forest')));
-  assert.equal(find(day9, 'Salida hacia PokéPark').time, '8:30');
+test('9 and 14 dic: lunch before the Pokémon Forest and the museum door at 15:50', () => {
+  const day9 = stops(tokyo, '9'); // the shared Tokyo itinerary: early lunch in the park, then Yanaka → Nezu, Ameyoko and Akihabara
+  assert.ok(day9.indexOf(find(day9, 'Comida temprana')) < day9.indexOf(find(day9, 'Pokémon Forest')));
+  assert.equal(find(day9, 'Salida hacia PokéPark').time, '8:45');
+  assert.equal(themed(tokyo, '9')[0].name, 'Tennō-ji y cementerio de Yanaka');
+  assert.ok(offered(tokyo, '9', 'Santuario Nezu') && offered(tokyo, '9', 'Yanaka Ginza'));
+  assert.ok(day9.indexOf(find(day9, 'Ameyoko y Akihabara')) > day9.indexOf(day9.find((stop) => stop.afternoon)));
   const day14 = stops(kyoto, '14');
-  assert.deepEqual(day14.slice(3, 7).map(({ title }) => title), ['Nagitsuji → Uji', 'Comida en Uji', 'Byōdō-in y puente de Uji', 'JR Uji → JR Ogura']);
+  assert.deepEqual(day14.slice(3, 7).map(({ title }) => title), ['Nagitsuji → Uji', 'Comida en Uji', 'Tarde a elegir', 'JR Uji → JR Ogura']);
+  assert.ok(offered(kyoto, '14', 'Byōdō-in'));
 });
 
 test('the suitcases travel ahead twice: Tokio → Kioto on the 9th and Osaka → Tokio on the 16th', () => {
-  assert.match(stops(tokyo, '9').at(-2).suggestion, /maletas grandes .* hotel de Kioto/);
+  assert.match(find(stops(tokyo, '9'), 'Vuelta al hotel').suggestion, /maletas grandes .* hotel de Kioto/);
   assert.match(stops(osaka, '16').at(-1).suggestion, /maletas grandes .* hotel de Tokio/);
   assert.match(tips.items.find(({ title }) => title.includes('equipaje')).text, /takkyūbin/);
 });

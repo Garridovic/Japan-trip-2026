@@ -5,6 +5,7 @@ import { connectionsFrom } from './journey.js';
 import { renderFood, renderExtras } from './filters.js';
 import { tripStatus, nightsLabel, dateRange } from './trip-status.js';
 import { nearestPlaces, stayLodging } from './hotel-card.js';
+import { renderAfternoon } from './afternoon-ui.js';
 
 const setSectionVisible = (id, visible) => {
   byId(id).hidden = !visible;
@@ -75,14 +76,18 @@ function renderRoute(stops) {
   return route;
 }
 
-/** One stop of «Día a día». A booked stop (PokéPark, Museo Nintendo, kabuki) is a notice card: «Cita fija» and when to be there. */
-function renderStop(stop) {
+/**
+ * One stop of «Día a día». A booked stop (PokéPark, Museo Nintendo, kabuki) is a notice card: «Cita fija» and when to be there.
+ * The «Tarde a elegir» stop holds the afternoon themes and the «Pedir ideas a una IA» button.
+ */
+function renderStop(stop, context) {
   const booked = stop.booked && h('p', { class: 'stop-booked' },
     h('span', { class: 'stop-booked-label' }, stop.booked.label),
     stop.booked.arrive && h('span', { class: 'stop-booked-arrive' }, stop.booked.arrive));
-  return h('div', { class: `stop${stop.booked ? ' is-booked' : ''}` },
+  return h('div', { class: `stop${stop.booked ? ' is-booked' : ''}${stop.afternoon ? ' is-afternoon' : ''}` },
     h('span', { class: 'time' }, stop.time),
     h('div', {}, booked, h('strong', {}, stop.title), h('p', {}, stop.text),
+      stop.afternoon && renderAfternoon(stop, context),
       stop.suggestion && h('p', { class: 'stop-suggestion' }, h('strong', {}, 'Sugerencia: '), stop.suggestion)));
 }
 
@@ -100,7 +105,7 @@ function renderItinerary(itinerary) {
   note.hidden = !itinerary.summaryNote;
   note.textContent = itinerary.summaryNote ?? '';
 
-  byId('day-list').replaceChildren(...days.map(({ key, detail }) =>
+  byId('day-list').replaceChildren(...days.map((day) => { const { key, detail } = day; return (
     h('details', { class: 'day-detail', id: `dia${key}` },
       h('summary', {},
         h('span', { class: 'day-number' }, key, h('small', {}, detail.dayOfWeek)),
@@ -109,7 +114,7 @@ function renderItinerary(itinerary) {
       ),
       h('div', { class: 'detail-body' },
         h('p', { class: 'detail-lead' }, detail.lead),
-        h('div', { class: 'stops' }, detail.stops.map(renderStop)),
+        h('div', { class: 'stops' }, detail.stops.map((stop) => renderStop(stop, { itinerary, day }))),
         detail.highlight && h('div', { class: 'highlight' }, h('strong', {}, detail.highlight.label), ` ${detail.highlight.text}`),
         h('div', { class: 'detail-bottom' },
           h('span', { class: 'transport' }, h('strong', {}, 'Desplazamientos:'), ` ${detail.transport}`),
@@ -117,7 +122,7 @@ function renderItinerary(itinerary) {
         )
       )
     )
-  ));
+  ); }));
 }
 
 function renderConnections(journey, cityId) {

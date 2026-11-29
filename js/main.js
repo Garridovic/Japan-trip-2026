@@ -32,6 +32,7 @@ import { initToday } from './modules/today.js';
 import { initHero } from './modules/hero-ui.js';
 import { initProgress } from './modules/progress-ui.js';
 import { initWeather } from './modules/weather-ui.js';
+import { initAiSheet } from './modules/afternoon-ui.js';
 import { createProximity } from './modules/proximity-ui.js';
 import { localISO } from './modules/trip-status.js';
 import { initStamps } from './modules/stamps-ui.js';
@@ -135,6 +136,7 @@ async function start() {
   const hero = initHero();
   const progress = initProgress({ cities, global });
   const weather = initWeather();
+  initAiSheet();
   const today = initToday();
   // Section tabs of the guide: one section at a time. The map is created while its tab may be hidden, so it is
   // fitted again the first time the Mapa tab is shown after a city change.
