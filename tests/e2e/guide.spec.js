@@ -31,8 +31,8 @@ test('only enabled cities are in the city selector, in journey order: Tokio, Hak
 
 test('the Kyoto content migrated to data is fully rendered', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.quick-card')).toHaveCount(4);
-  await expect(page.locator('.day-detail')).toHaveCount(4);
+  await expect(page.locator('.quick-card')).toHaveCount(5); // 11–14 and the morning of the 15th before the train to Osaka
+  await expect(page.locator('.day-detail')).toHaveCount(5);
   await expect(page.locator('.day-detail .stop')).toHaveCount(kyoto.itinerary.days.reduce((sum, day) => sum + (day.detail?.stops.length ?? 0), 0));
   await expect(page.locator('.food-card')).toHaveCount(restaurantCount);
   await expect(page.locator('.food-highlight')).toHaveCount(8);

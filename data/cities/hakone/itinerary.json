@@ -21,39 +21,45 @@
           "Campo de pampas",
           "Onsen y cena"
         ],
-        "note": "Todo cerca del ryokan"
+        "note": "Llegada hacia las 13:45 · todo cerca del ryokan"
       },
       "detail": {
         "dayOfWeek": "jue",
         "title": "Llegada a Hakone y tarde en Sengokuhara",
         "summary": "Llegada desde Tokio, un museo, un paseo por la pampa y la noche de onsen.",
-        "lead": "Borrador mío. No sé a qué hora salís de Tokio, así que he supuesto llegar a Sengokuhara hacia las 13:30. Si llegáis más tarde, quitad el campo de pampas y dejad el museo.",
+        "lead": "Salís de Tokio con mochila (las maletas van directas a Kioto) en el Romancecar de las 10:30 desde Shinjuku y llegáis a Sengokuhara hacia las 13:45. Si llegáis más tarde, quitad el campo de pampas y dejad el museo.",
         "stops": [
           {
-            "time": "13:30–14:15",
-            "title": "Llegada a Sengokuhara y dejar equipaje",
-            "text": "Desde Tokio, el Shinkansen llega a Odawara en unos 30–35 minutos (Kodama y algunos Hikari, ≈ 3.500 ¥ según Japan Guide); desde Odawara hay autobuses a la zona. También hay autobús directo de Odakyu desde Shinjuku a Togendai (≈ 140 min, ≈ 2.200 ¥).",
-            "suggestion": "No he verificado la hora de check-in del ryokan. Si es posterior, preguntad si podéis dejar las maletas."
+            "time": "12:00–12:45",
+            "title": "Hakone-Yumoto y comida",
+            "text": "El Romancecar llega hacia las 11:55. Soba o udon junto a la estación antes de subir.",
+            "suggestion": "Si venís en Shinkansen hasta Odawara (≈35 min desde Tokio, Kodama y algunos Hikari), comed allí y tomad el autobús desde Odawara."
           },
           {
-            "time": "14:30–15:45",
+            "time": "13:00–13:45",
+            "title": "Autobús a Sengokuhara y mochilas al ryokan",
+            "text": "Autobús Hakone Tozan desde Hakone-Yumoto (≈30–40 min, sin verificar). Dejad las mochilas en el ryokan.",
+            "suggestion": "No he verificado la hora de check-in del ryokan. Si es posterior, preguntad si podéis dejar el equipaje."
+          },
+          {
+            "time": "14:00–15:15",
             "title": "Museo POLA",
             "text": "Abre de 9:00 a 17:00 (última entrada 16:30); entrada 2.200 ¥. La visita lleva 45–60 minutos, así que sobra tiempo.",
             "suggestion": "Mirad el calendario oficial: hay cierres sueltos por cambio de exposición."
           },
           {
-            "time": "16:00–16:45",
+            "time": "15:30–16:15",
             "title": "Campo de pampas de Sengokuhara",
-            "text": "Camino único hasta un mirador, a pocos pasos de la parada Sengoku Kogen. En invierno la hierba está seca y marrón.",
-            "suggestion": "Tras el museo hay unos 2 km en línea recta hasta el campo (calculado con las coordenadas, no verificado a pie): autobús o taxi si ya es de noche. La puesta de sol será hacia las 16:30–16:50; no lo he verificado para Hakone."
+            "text": "Camino único hasta un mirador, a pocos pasos de la parada Sengoku Kogen. En invierno la hierba está seca y marrón. El sol se pone hacia las 16:30.",
+            "suggestion": "Tras el museo hay unos 2 km en línea recta hasta el campo (calculado con las coordenadas, no verificado a pie): autobús o taxi."
           },
           {
-            "time": "17:00–19:00",
+            "time": "16:30–19:00",
             "title": "Onsen del ryokan y cena",
             "text": "Bañera termal del propio ryokan. No sé si la cena está incluida en vuestra reserva ni la hora de servicio: confirmadlo con el ryokan."
           }
         ],
-        "transport": "Autobús (Hakone Tozan Bus, línea T por Sengokuhara) y andando. El Hakone Free Pass cubre buses, tren, teleférico y barco turístico, pero compensa solo si encadenáis varios medios.",
+        "transport": "Odakyu Romancecar hasta Hakone-Yumoto y autobús Hakone Tozan (línea T por Sengokuhara); andando por la zona. El Hakone Free Pass cubre buses, tren, teleférico y barco turístico, pero compensa solo si encadenáis varios medios.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hakone+Onsen+Yuyado+Yamanoshou&destination=Pola+Museum+of+Art+Hakone&travelmode=transit"
       }
     },
@@ -62,7 +68,7 @@
       "date": "2026-12-11",
       "label": "11 diciembre",
       "route": "Sengokuhara → Togendai → lago Ashi → Moto-Hakone → Kioto",
-      "focus": "Lago Ashi, santuario y salida hacia Kioto",
+      "focus": "Lago Ashi y santuario por la mañana; Hikari a Kioto a mediodía",
       "quick": {
         "date": "Vie · 11 dic",
         "zone": "Lago Ashi",
@@ -70,58 +76,57 @@
         "route": [
           "Togendai",
           "Crucero",
-          "Moto-Hakone",
           "Hakone Jinja",
-          "Parque Onshi"
+          "Odawara",
+          "Kioto"
         ],
-        "note": "Salida a Kioto por la tarde"
+        "note": "Hikari a Kioto hacia las 12:15"
       },
       "detail": {
         "highlight": {
-          "label": "Alternativa · trail del antiguo Tokaido:",
-          "text": "en lugar del parque Onshi, de Moto-Hakone a Hatajuku (75–100 min según Japan Guide, ≈ 2 h con paradas) con el Amasake Chaya a mitad de camino. Salida hacia las 12:00 desde Moto-Hakone; llegada hacia las 14:30 y bus de vuelta, lo que retrasa la salida a Kioto. Los tres puntos están en el mapa como «Trail antiguo Tokaido»."
+          "label": "Si queréis más Hakone:",
+          "text": "el parque Onshi y el antiguo trail del Tokaido no caben con el tren de mediodía. Con un tren hacia las 15:00 cabrían, pero llegaríais a Kioto de noche y sin el Castillo Nijō, que el martes 15 tiene el palacio cerrado. Los dos están en el mapa como visitas extra."
         },
         "dayOfWeek": "vie",
-        "title": "Lago Ashi, santuario Hakone y salida a Kioto",
-        "summary": "Barco por el lago, el torii en el agua y un parque con vistas, antes de seguir a Kioto.",
-        "lead": "Borrador mío con horas orientativas. Atención: el teleférico Sounzan–Owakudani está cerrado del 7 al 24 de diciembre, así que este plan no pasa por Owakudani.",
+        "title": "Lago Ashi, santuario Hakone y tren a Kioto",
+        "summary": "Barco por el lago y el torii en el agua a primera hora, y Kioto a media tarde.",
+        "lead": "El lago por la mañana y el tren a mediodía, para llegar a Kioto a las 14:15 con tiempo para el Castillo Nijō. Atención: el teleférico Sounzan–Owakudani está cerrado del 7 al 24 de diciembre, así que este plan no pasa por Owakudani.",
         "stops": [
           {
-            "time": "09:30–10:15",
-            "title": "Check-out y bus a Togendai",
-            "text": "Unos 5 minutos de autobús desde la parada Sengoku Kogen (390 ¥ según Japan Guide); no sé a cuánto queda la parada de vuestro ryokan.",
-            "suggestion": "Preguntad al ryokan por la salida con maletas (algunos envían el equipaje; no está verificado)."
+            "time": "08:00–08:45",
+            "title": "Desayuno y check-out",
+            "text": "Desayuno terminado a las 8:00. Con las maletas ya en Kioto, salís solo con mochila.",
+            "suggestion": "Preguntad al ryokan a qué hora sirve el desayuno y pedid el primer turno."
           },
           {
-            "time": "10:30–11:15",
+            "time": "08:45–09:15",
+            "title": "Autobús a Togendai",
+            "text": "Unos 5 minutos de autobús desde la parada Sengoku Kogen (390 ¥ según Japan Guide); no sé a cuánto queda la parada de vuestro ryokan."
+          },
+          {
+            "time": "09:30–10:00",
             "title": "Crucero por el lago Ashi: Togendai → Moto-Hakone",
             "text": "25–40 minutos, ≈ 1.700 ¥ solo ida. El Hakone Free Pass cubre los barcos Hakone Sightseeing Boats, no los Hakone Pleasure Cruises.",
-            "suggestion": "No he verificado el horario invernal. Si no hay salida a esa hora, id en autobús (línea H, ≈ 35 minutos desde Hakone-Yumoto)."
+            "suggestion": "No he verificado el horario de invierno: mirad a qué hora sale el primer barco. Si sale más tarde, recortad el santuario, no el tren."
           },
           {
-            "time": "11:30–12:30",
+            "time": "10:00–10:45",
             "title": "Santuario Hakone y torii del lago",
-            "text": "Siempre abierto, entrada gratuita, unos 30 minutos. Camino con farolillos entre cedros."
+            "text": "Siempre abierto, entrada gratuita, unos 30 minutos. Camino con farolillos entre cedros. Con el día despejado, el Fuji se ve desde la orilla de Moto-Hakone."
           },
           {
-            "time": "12:30–13:30",
-            "title": "Comida en Moto-Hakone",
-            "text": "No tengo un local verificado en Moto-Hakone: elegid sobre la marcha. Cerca está el museo Narukawa (extra), con cafetería con vistas."
+            "time": "11:00–11:50",
+            "title": "Autobús a Odawara",
+            "text": "De Moto-Hakone a Odawara en autobús: ≈ 50 minutos, ≈ 1.510 ¥ según Japan Guide."
           },
           {
-            "time": "13:45–14:30",
-            "title": "Parque Onshi Hakone",
-            "text": "10–15 minutos andando desde Moto-Hakone. Vistas del lago y, con suerte, del Fuji.",
-            "suggestion": "Con las nubes el Fuji no se ve: si el día amanece despejado, haced el parque antes de comer."
-          },
-          {
-            "time": "14:45–",
-            "title": "Hacia Odawara y Kioto",
-            "text": "De Moto-Hakone a Odawara en autobús: ≈ 50 minutos, ≈ 1.510 ¥ según Japan Guide. Desde Odawara hay Shinkansen (no todos paran allí).",
-            "suggestion": "No he verificado trenes a Kioto ni la hora de check-in. Reservad con margen y mirad el siguiente tramo en la guía de Kioto."
+            "time": "12:15",
+            "title": "Hikari a Kioto con ekiben",
+            "text": "Solo algunos Hikari paran en Odawara (los Nozomi no): el más rápido tarda ≈1 h 45–1 h 55 hasta Kioto. Comprad el ekiben en la estación y comed en el tren. Seguid en la guía de Kioto.",
+            "suggestion": "Reservad seis asientos en un Hikari que pare en Odawara hacia las 12:00–12:30."
           }
         ],
-        "transport": "Autobús Hakone Tozan, barco por el lago y Shinkansen desde Odawara. El Hakone Free Pass puede compensar si hacéis bus + barco; sumad los precios antes.",
+        "transport": "Autobús Hakone Tozan, barco por el lago, autobús a Odawara y Shinkansen Hikari a Kioto. El Hakone Free Pass puede compensar si hacéis bus + barco; sumad los precios antes.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hakone+Onsen+Yuyado+Yamanoshou&destination=Odawara+Station&waypoints=Togendai+Port%7CMoto-Hakone+Port%7CHakone+Shrine&travelmode=transit"
       }
     }

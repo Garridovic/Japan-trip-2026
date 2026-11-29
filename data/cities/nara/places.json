@@ -63,7 +63,7 @@
     "name": "Kasuga Taisha",
     "lat": 34.68223,
     "lng": 135.8459,
-    "day": "18",
+    "day": "17,18",
     "type": "itinerary",
     "desc": "Gran santuario entre cedros con miles de farolillos de piedra y bronce.",
     "query": "Kasuga Taisha Nara"
@@ -78,5 +78,17 @@
     "desc": "Templo del año 759 con el salón principal restaurado, en el oeste de Nara.",
     "query": "Toshodaiji Temple Nara",
     "altCategory": "extra"
+  },
+  {
+    "id": "nigatsudo",
+    "name": "Nigatsu-dō · terraza al atardecer",
+    "lat": 34.6894,
+    "lng": 135.8443,
+    "day": "17",
+    "type": "itinerary",
+    "desc": "Sala de Tōdai-ji en la ladera con una terraza de madera gratis y siempre abierta: vista de Nara al atardecer.",
+    "query": "Nigatsudo Hall Nara",
+    "pinApproximate": true,
+    "keywords": "templo atardecer mirador todaiji nigatsudo"
   }
 ]

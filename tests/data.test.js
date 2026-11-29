@@ -266,3 +266,20 @@ test('the three appointments already booked are on the map at their time', async
   assert.equal(kyoto.find(({ id }) => id === 'nintendo').day, '14');
   assert.equal(tokyo.find(({ id }) => id === 'kabukiza').day, '21');
 });
+
+test('booked stops of «Día a día» are notices: «Cita fija» and when to be there', async () => {
+  const itinerary = async (city) => JSON.parse(await readFile(new URL(`../data/cities/${city}/itinerary.json`, import.meta.url), 'utf8'));
+  const booked = (data, key) => data.days.find((entry) => entry.key === key).detail.stops.filter((stop) => stop.booked);
+  const tokyo = await itinerary('tokyo');
+  const kyoto = await itinerary('kyoto');
+  const [forest] = booked(tokyo, '9');
+  const [nintendo] = booked(kyoto, '14');
+  const [kabuki] = booked(tokyo, '21');
+  assert.deepEqual([forest.time, forest.booked.label, forest.booked.arrive], ['12:00–13:00', 'Cita fija', 'Franja de 12:00 a 13:00']);
+  assert.deepEqual([nintendo.time, nintendo.booked.arrive], ['16:00', 'En la puerta a las 15:50']);
+  assert.deepEqual([kabuki.time, kabuki.title, kabuki.booked.arrive], ['14:30', 'Kabuki en el Kabukiza', 'En la puerta a las 14:00']);
+  for (const city of ['tokyo', 'hakone', 'kyoto', 'osaka', 'nara']) {
+    (await itinerary(city)).days.flatMap((entry) => entry.detail?.stops ?? []).filter((stop) => stop.booked)
+      .forEach((stop) => assert.ok(stop.booked.label && typeof stop.booked.label === 'string', `${city} ${stop.title}: booked needs a label`));
+  }
+});

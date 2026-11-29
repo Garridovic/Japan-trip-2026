@@ -5,11 +5,11 @@
       "stamps": 1
     },
     "kyoto": {
-      "visitable": 32,
+      "visitable": 34,
       "stamps": 12
     },
     "nara": {
-      "visitable": 6,
+      "visitable": 7,
       "stamps": 1
     },
     "osaka": {
@@ -17,7 +17,7 @@
       "stamps": 2
     },
     "tokyo": {
-      "visitable": 36,
+      "visitable": 39,
       "stamps": 2
     }
   }

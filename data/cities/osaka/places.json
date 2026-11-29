@@ -134,14 +134,15 @@
     "name": "Sumiyoshi Taisha (visita extra)",
     "lat": 34.613,
     "lng": 135.4931,
-    "day": "17",
-    "type": "itinerary",
-    "desc": "Gran santuario con el puente arqueado Sorihashi. Visita extra opcional la mañana del 17.",
+    "day": "extra",
+    "type": "alternative",
+    "desc": "Gran santuario con el puente arqueado Sorihashi. Visita extra: no cabe el 16 y el 17 salís directos a Nara.",
     "query": "Sumiyoshi Taisha Osaka",
     "proximity": {
       "kind": "temple",
       "radius": 250
-    }
+    },
+    "altCategory": "extra"
   },
   {
     "id": "kaiyukan",

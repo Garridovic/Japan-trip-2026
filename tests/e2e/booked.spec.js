@@ -44,5 +44,33 @@ for (const width of [390, 320]) {
       await rows(page).first().click();
       await expect(page.locator('#map-card-body .popup-booked')).toHaveText('Reserva · Kabuki 14:30 · entradas compradas');
     });
+
+    test('Tokio 21 dic: «Día a día» shows the theatre notice between the morning and the afternoon', async ({ page }) => {
+      await page.goto('/?city=tokyo#dia21');
+      const day = page.locator('#dia21');
+      await expect.poll(() => day.evaluate((element) => element.open)).toBe(true);
+      const notice = day.locator('.stop.is-booked');
+      await expect(notice).toHaveCount(1);
+      await expect(notice.locator('.stop-booked-label')).toHaveText('Cita fija');
+      await expect(notice.locator('.stop-booked-arrive')).toHaveText('En la puerta a las 14:00');
+      await expect(notice.locator('.time')).toHaveText('14:30');
+      await expect(notice).toContainText('Kabuki en el Kabukiza');
+      const times = await day.locator('.stop .time').allTextContents();
+      expect(times.indexOf('14:30')).toBeGreaterThan(times.indexOf('13:00')); // after lunch and the walk to Ginza
+      expect(times.indexOf('14:30')).toBeLessThan(times.length - 1); // the afternoon stops come after it
+      await notice.scrollIntoViewIfNeeded();
+      const box = await notice.boundingBox();
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await expect(page.locator('#dia9 .stop.is-booked .stop-booked-arrive')).toHaveText('Franja de 12:00 a 13:00');
+    });
+
+    test('Kioto 14 dic: the Nintendo Museum stop says when to be at the door', async ({ page }) => {
+      await page.goto('/?city=kyoto#dia14');
+      const notice = page.locator('#dia14 .stop.is-booked');
+      await expect(notice).toHaveCount(1);
+      await expect(notice).toContainText('Museo Nintendo');
+      await expect(notice.locator('.stop-booked-arrive')).toHaveText('En la puerta a las 15:50');
+    });
   });
 }

@@ -35,7 +35,7 @@ test('after the first visit the whole guide opens with no network at all', async
   await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
   await expect(page.locator('#offline-banner')).toBeVisible();
   await expect(page.locator('#offline-banner')).toContainText('Sin conexión');
-  await expect(page.locator('.quick-card')).toHaveCount(4);
+  await expect(page.locator('.quick-card')).toHaveCount(5); // Kioto: 11–15 dic
   await expect(page.locator('#version-indicator')).toContainText('GUÍA · V');
 
   // Frases: search and show mode.

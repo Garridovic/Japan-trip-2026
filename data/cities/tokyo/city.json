@@ -36,14 +36,14 @@
         "label": "9 dic",
         "short": "9 dic",
         "color": "#3f70a5",
-        "legend": "9 dic · PokéPark, Yanaka y Akihabara"
+        "legend": "9 dic · PokéPark, Jindai-ji y Kichijoji"
       },
       {
         "value": "10",
         "label": "10 dic",
         "short": "10 dic",
         "color": "#268577",
-        "legend": "10 dic · mañana libre y salida a Hakone"
+        "legend": "10 dic · Shinjuku Gyoen y salida a Hakone"
       },
       {
         "value": "18",
@@ -64,7 +64,7 @@
         "label": "20 dic",
         "short": "20 dic",
         "color": "#b05a8a",
-        "legend": "20 dic · Oedo, Marunouchi y Ueno"
+        "legend": "20 dic · Oedo, Marunouchi, Ueno y Yanaka"
       },
       {
         "value": "21",

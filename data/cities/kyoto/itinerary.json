@@ -9,39 +9,45 @@
       "date": "2026-12-11",
       "label": "11 diciembre",
       "route": "Hakone → Kioto",
-      "focus": "Llegada a media mañana; centro, Nishiki, Castillo Nijō y Pontocho",
+      "focus": "Llegada a media tarde; Castillo Nijō, Nishiki y Pontocho",
       "quick": {
         "date": "Vie · 11 dic",
         "zone": "Centro",
         "title": "Llegada + primera noche",
         "route": [
-          "Hotel",
-          "Nishiki",
+          "Llegada desde Hakone",
           "Castillo Nijō",
+          "Nishiki",
           "Pontocho"
         ],
-        "note": "Mercado, castillo y cena junto al río"
+        "note": "Llegada hacia las 14:15 · Nijō hasta las 16:00"
       },
       "detail": {
         "dayOfWeek": "vie",
         "title": "Llegada, centro de Kioto y Pontocho",
-        "summary": "Un primer día moderado para instalarse y conocer el centro.",
-        "lead": "Dejad primero las maletas en el hotel. El plan se puede desplazar según la hora real de llegada desde Hakone.",
+        "summary": "Un primer día corto: el castillo antes de que cierre, el mercado y cena junto al río.",
+        "lead": "Llegáis de Hakone en el Hikari de mediodía, ya comidos en el tren. El castillo primero, porque su última entrada es a las 16:00, y el mercado Nishiki justo antes de que cierre. Hoy es el único día para Nijō: el martes 15 el palacio Ninomaru cierra.",
         "stops": [
           {
-            "time": "10:30–11:30",
-            "title": "Agora Kyoto Karasuma · dejar equipaje",
-            "text": "Check-in o consigna, según disponibilidad. Desayuno tardío o café si hace falta."
+            "time": "12:15–14:15",
+            "title": "Odawara → Kioto en Shinkansen",
+            "text": "Hikari desde Odawara con ekiben a bordo; ver la guía de Hakone. Metro Karasuma de la estación de Kioto a Shijō (≈5 min)."
           },
           {
-            "time": "11:45–13:15",
-            "title": "Mercado Nishiki",
-            "text": "Comida informal y picoteo: encurtidos, tamagoyaki, dulces y especialidades locales. Mejor no dejarlo para última hora."
+            "time": "14:15–14:45",
+            "title": "Agora Kyoto Karasuma · dejar mochilas",
+            "text": "Check-in o consigna, según disponibilidad. Las maletas enviadas desde Tokio deberían estar ya en el hotel."
           },
           {
-            "time": "13:45–16:00",
+            "time": "15:00–16:15",
             "title": "Castillo Nijō",
-            "text": "Palacio Ninomaru, murallas y jardines. La entrada al recinto termina a las 16:00 y el castillo cierra a las 17:00."
+            "text": "Metro Karasuma hasta Karasuma Oike y Tozai hasta Nijōjō-mae (≈15 min) o dos taxis. Palacio Ninomaru, murallas y jardines. La entrada al recinto termina a las 16:00 y el castillo cierra a las 17:00: no lleguéis más tarde de las 15:45.",
+            "suggestion": "Si el tren se retrasa y no llegáis a las 15:45, id directos a Nishiki: el castillo no tiene otro día con el palacio abierto."
+          },
+          {
+            "time": "16:30–17:30",
+            "title": "Mercado Nishiki",
+            "text": "Picoteo antes de que cierre: encurtidos, tamagoyaki, dulces y especialidades locales. Muchos puestos cierran entre las 17:00 y las 18:00; el martes 15 por la mañana volvéis con calma."
           },
           {
             "time": "18:00–noche",
@@ -49,54 +55,74 @@
             "text": "Callejones de restaurantes, bares y ambiente joven. Buena zona para cenar y tomar algo."
           }
         ],
-        "transport": "hotel → Nishiki, a pie (aprox. 10–15 min). Nishiki → Nijō, metro o taxi. Nijō → Pontocho, metro o taxi; regreso al hotel a pie o en taxi.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Pontocho,+Kyoto&waypoints=Nishiki+Market,+Kyoto%7CNijo+Castle,+Kyoto&travelmode=transit"
+        "transport": "Odawara → Kioto en Hikari; estación de Kioto → hotel en metro Karasuma; hotel → Nijō en metro (Karasuma y Tozai) o taxi; Nijō → Nishiki en metro o taxi; Nishiki → Pontocho a pie (≈10 min); regreso al hotel a pie o en taxi.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Pontocho%2C+Kyoto&waypoints=Nijo+Castle%2C+Kyoto%7CNishiki+Market%2C+Kyoto&travelmode=transit"
       }
     },
     {
       "key": "12",
       "date": "2026-12-12",
       "label": "12 diciembre",
-      "route": "Fushimi Inari → Higashiyama → Gion",
+      "route": "Kiyomizu → Fushimi Inari → Tōfuku-ji → Gion",
       "focus": "Santuarios, calles tradicionales e iluminación nocturna de Kōdai-ji",
       "quick": {
         "date": "Sáb · 12 dic",
-        "zone": "Sur + Higashiyama",
+        "zone": "Higashiyama + sur",
         "title": "El Kioto más tradicional",
         "route": [
-          "Fushimi Inari",
           "Kiyomizu-dera",
           "Sannenzaka",
-          "Yasaka",
+          "Fushimi Inari",
+          "Tōfuku-ji",
           "Kōdai-ji"
         ],
-        "note": "Torii, calles históricas e iluminación"
+        "note": "Kiyomizu a primera hora · iluminación de Kōdai-ji"
       },
       "detail": {
         "dayOfWeek": "sáb",
-        "title": "Fushimi Inari, Higashiyama y Kōdai-ji",
+        "title": "Kiyomizu, Fushimi Inari, Tōfuku-ji y Kōdai-ji",
         "summary": "El gran día de santuarios, calles tradicionales y jardines iluminados.",
-        "lead": "Empezad temprano en Fushimi Inari y moved el resto del día a pie por Higashiyama. Llevad calzado cómodo: hay cuestas, escalones y adoquines.",
+        "lead": "Empezad por Kiyomizu-dera, que abre a las 6:00 y a primera hora está casi vacío, y subid a Fushimi Inari a media mañana: allí la gente se queda abajo. Es sábado y último fin de semana de la iluminación de Kōdai-ji. Llevad calzado cómodo: hay cuestas, escalones y adoquines.",
         "stops": [
           {
-            "time": "07:00–09:15",
-            "title": "Fushimi Inari Taisha",
-            "text": "Los torii rojos y el recorrido hasta el mirador Yotsutsuji. No es necesario subir hasta la cima."
+            "time": "08:00–08:20",
+            "title": "Dos taxis a Kiyomizu-dera",
+            "text": "Seis personas no caben en un taxi. ≈20 min desde el hotel; os dejan arriba, en Gojōzaka."
           },
           {
-            "time": "10:15–11:45",
+            "time": "08:20–09:20",
             "title": "Kiyomizu-dera",
-            "text": "Templo y terraza de madera con vistas sobre Kioto. La iluminación nocturna de otoño termina antes de vuestras fechas."
+            "text": "Templo y terraza de madera con vistas sobre Kioto. Abre a las 6:00: a esta hora está casi sin gente, y a las 11:00 de un sábado es lo más lleno del viaje. La iluminación nocturna de otoño termina antes de vuestras fechas."
           },
           {
-            "time": "11:45–14:30",
+            "time": "09:20–10:00",
             "title": "Sannenzaka + Ninenzaka + Yasaka Pagoda",
-            "text": "Calles históricas, tiendas, casas de té y pausa para comer por la zona."
+            "text": "Calles de piedra y casas de madera casi vacías para las fotos. Las tiendas abren hacia las 9:00–10:00: las compras, por la tarde."
           },
           {
-            "time": "14:30–16:30",
+            "time": "10:00–10:30",
+            "title": "Taxis a Fushimi Inari",
+            "text": "≈15–20 min. También Keihan desde Kiyomizu-Gojō hasta Fushimi-Inari, tras ≈20 min de bajada a pie."
+          },
+          {
+            "time": "10:30–12:15",
+            "title": "Fushimi Inari Taisha",
+            "text": "Los torii rojos hasta el mirador Yotsutsuji (≈45 min de subida). Abajo hay mucha gente a esta hora; según subís, mucha menos. No es necesario subir hasta la cima."
+          },
+          {
+            "time": "12:15–13:00",
+            "title": "Comida en Inari",
+            "text": "Kitsune udon e inarizushi en las casas de la calle del santuario y junto a la estación."
+          },
+          {
+            "time": "13:15–14:30",
+            "title": "Tōfuku-ji",
+            "text": "Una parada de JR Nara o de Keihan desde Inari. Puente de madera Tsūten-kyō y jardines zen del Hōjō, de pago por separado; en invierno cierra hacia las 16:00 (comprobadlo)."
+          },
+          {
+            "time": "14:45–16:45",
             "title": "Santuario Yasaka + parque Maruyama + Nene-no-michi",
-            "text": "Paseo tranquilo hacia el barrio de Gion y la zona de Kōdai-ji."
+            "text": "Keihan de Tōfukuji a Gion-Shijō (≈5 min). Linternas de Yasaka, parque Maruyama y Nene-no-michi hacia Kōdai-ji; las tiendas de Ninenzaka ya están abiertas, a cinco minutos."
           },
           {
             "time": "17:00–19:00",
@@ -113,78 +139,84 @@
           "label": "Evento de temporada:",
           "text": "Kōdai-ji celebra su visita nocturna especial del 23 de octubre al 13 de diciembre de 2026. El sábado 12 es una buena fecha para verla."
         },
-        "transport": "hotel → Fushimi Inari, metro hasta Kyoto Station + JR Nara Line hasta Inari. Fushimi → Kiyomizu: Keihan/JR con caminata final o taxi. Desde Kiyomizu, el resto se hace a pie.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Kodaiji+Temple,+Kyoto&waypoints=Fushimi+Inari+Taisha,+Kyoto%7CKiyomizu-dera,+Kyoto%7CSannenzaka,+Kyoto%7CYasaka+Shrine,+Kyoto&travelmode=transit"
+        "transport": "hotel → Kiyomizu en dos taxis; Kiyomizu → Fushimi Inari en taxi o Keihan; Inari → Tōfuku-ji en JR Nara o Keihan; Tōfukuji → Gion-Shijō en Keihan; el resto, a pie.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Kodaiji+Temple%2C+Kyoto&waypoints=Kiyomizu-dera%2C+Kyoto%7CFushimi+Inari+Taisha%2C+Kyoto%7CTofukuji+Temple%2C+Kyoto%7CYasaka+Shrine%2C+Kyoto&travelmode=transit"
       }
     },
     {
       "key": "13",
       "date": "2026-12-13",
       "label": "13 diciembre",
-      "route": "Kinkaku-ji → Ryoan-ji → Arashiyama → Tō-ji",
-      "focus": "Templos zen, bosque de bambú y visita nocturna",
+      "route": "Arashiyama → Ryoan-ji → Kinkaku-ji → Tō-ji",
+      "focus": "Bosque de bambú a primera hora, templos zen y visita nocturna",
       "quick": {
         "date": "Dom · 13 dic",
-        "zone": "Noroeste + sur",
-        "title": "Templos e iluminación final",
+        "zone": "Oeste + noroeste + sur",
+        "title": "Bambú, templos e iluminación final",
         "route": [
-          "Kinkaku-ji",
+          "Bosque de bambú",
+          "Tenryū-ji",
           "Ryoan-ji",
-          "Arashiyama",
+          "Kinkaku-ji",
           "Tō-ji"
         ],
-        "note": "Noroeste + oeste · Última noche de Tō-ji"
+        "note": "Arashiyama a primera hora · Última noche de Tō-ji"
       },
       "detail": {
         "dayOfWeek": "dom",
-        "title": "Kinkaku-ji, Ryoan-ji, Arashiyama y Tō-ji",
-        "summary": "Jornada intensa para encadenar el noroeste y el oeste; Ninna-ji queda como alternativa.",
-        "lead": "Es el día más completo del itinerario. Para que funcione, limitad el tiempo en cada templo y utilizad taxi o tren Randen entre Ryoan-ji y Arashiyama. Okochi Sanso es la primera visita que eliminaría si vais justos.",
+        "title": "Arashiyama, Ryoan-ji, Kinkaku-ji y Tō-ji",
+        "summary": "Arashiyama antes de los grupos, los dos templos del noroeste por la tarde y la última iluminación de Tō-ji.",
+        "lead": "Arashiyama primero, porque el bosque de bambú es lo que más cambia entre primera hora y media mañana. Kinkaku-ji tiene grupos a cualquier hora, así que pasa a la tarde. Ōkōchi Sansō es la primera visita que quitaría si vais justos; Ninna-ji queda como alternativa.",
         "stops": [
           {
-            "time": "08:15–09:00",
-            "title": "Desplazamiento a Kinkaku-ji",
-            "text": "Salid temprano desde el hotel. Taxi o autobús; el taxi es más previsible para cumplir el horario."
+            "time": "08:00–08:30",
+            "title": "Dos taxis al bosque de bambú",
+            "text": "≈30 min hasta la entrada del bosque. Alternativa: Hankyu desde Karasuma hasta Arashiyama (cambio en Katsura) y ≈20 min a pie."
           },
           {
-            "time": "09:00–10:00",
-            "title": "Kinkaku-ji · Pabellón Dorado",
-            "text": "El pabellón cubierto de pan de oro y su estanque. Horario habitual: 9:00–17:00."
+            "time": "08:30–09:15",
+            "title": "Bosque de bambú",
+            "text": "Paseo por el famoso sendero, gratuito. A esta hora está casi vacío; a las 11:00 de un domingo ya cuesta caminar."
           },
           {
-            "time": "10:30–11:30",
-            "title": "Ryoan-ji",
-            "text": "Jardín zen de grava y piedras. Una visita breve pero imprescindible para conocer el paisajismo japonés."
-          },
-          {
-            "time": "11:30–12:15",
-            "title": "Traslado y comida temprana en Arashiyama",
-            "text": "Taxi directo o línea Randen con transbordo. Evitad añadir Ninna-ji este día para no ir demasiado ajustados."
-          },
-          {
-            "time": "12:15–13:15",
+            "time": "09:15–10:15",
             "title": "Tenryū-ji",
             "text": "Templo zen y jardín Sōgenchi. Abre a las 8:30; la última admisión del jardín suele ser a las 16:50."
           },
           {
-            "time": "13:15–14:00",
-            "title": "Bosque de bambú",
-            "text": "Paseo por el famoso sendero; es gratuito y suele llenarse conforme avanza la mañana."
-          },
-          {
-            "time": "14:00–15:00",
+            "time": "10:15–11:00",
             "title": "Okochi Sanso · opcional",
-            "text": "Villa y jardines tradicionales con vistas sobre la zona. Saltadla si preferís dedicar más tiempo al río."
+            "text": "Villa y jardines tradicionales con vistas sobre la zona, con té incluido; abre a las 9:00. Saltadla si preferís dedicar más tiempo al río."
           },
           {
-            "time": "15:00–16:15",
+            "time": "11:00–12:00",
             "title": "Puente Togetsukyō + río Katsura",
             "text": "Paseo por la orilla y tiempo para disfrutar del paisaje. El Monkey Park sería una alternativa, no una parada adicional."
           },
           {
-            "time": "16:15–17:30",
+            "time": "12:00–13:00",
+            "title": "Comida en Arashiyama",
+            "text": "Yudōfu (tofu hervido, el plato de la zona) o soba."
+          },
+          {
+            "time": "13:00–13:30",
+            "title": "Traslado a Ryoan-ji",
+            "text": "Dos taxis (≈20–25 min) o tren Randen hasta Ryoanji-michi y ≈10 min a pie."
+          },
+          {
+            "time": "13:30–14:30",
+            "title": "Ryoan-ji",
+            "text": "Jardín zen de grava y piedras. En diciembre abre de 8:30 a 16:30, con última entrada a las 16:00."
+          },
+          {
+            "time": "14:45–15:45",
+            "title": "Kinkaku-ji · Pabellón Dorado",
+            "text": "≈20 min a pie o 5 min en taxi desde Ryoan-ji. El pabellón cubierto de pan de oro y su estanque. Horario habitual: 9:00–17:00."
+          },
+          {
+            "time": "16:00–17:30",
             "title": "Regreso al hotel y descanso",
-            "text": "Volved al centro para descansar antes de la última iluminación especial de Tō-ji."
+            "text": "Taxi o autobús al centro para descansar antes de la última iluminación especial de Tō-ji."
           },
           {
             "time": "18:00–20:00",
@@ -194,10 +226,10 @@
         ],
         "highlight": {
           "label": "Prioridades si el día se alarga:",
-          "text": "mantened Kinkaku-ji, Ryoan-ji, Tenryū-ji, bosque de bambú y Tō-ji. Okochi Sanso es opcional y Ninna-ji queda fuera del recorrido principal."
+          "text": "mantened el bosque de bambú, Tenryū-ji, Ryoan-ji, Kinkaku-ji y Tō-ji. Okochi Sanso es opcional y Ninna-ji queda fuera del recorrido principal."
         },
-        "transport": "hotel → Kinkaku-ji en taxi o bus; Kinkaku-ji → Ryoan-ji en taxi/bus; Ryoan-ji → Arashiyama en taxi o Randen (vía Katabiranotsuji); regreso desde Saga-Arashiyama en JR Sagano Line. Para Tō-ji, taxi o transporte público vía Kyoto Station.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Toji+Temple,+Kyoto&waypoints=Kinkaku-ji,+Kyoto%7CRyoan-ji,+Kyoto%7CTenryu-ji,+Kyoto%7CArashiyama+Bamboo+Grove,+Kyoto%7CTogetsukyo+Bridge,+Kyoto&travelmode=transit"
+        "transport": "hotel → bosque de bambú en dos taxis (o Hankyu vía Katsura); Arashiyama → Ryoan-ji en taxi o Randen; Ryoan-ji → Kinkaku-ji a pie o en taxi; Kinkaku-ji → hotel en taxi o autobús. Para Tō-ji, taxi o transporte público vía Kyoto Station.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Toji+Temple%2C+Kyoto&waypoints=Arashiyama+Bamboo+Grove%2C+Kyoto%7CTenryu-ji%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto%7CRyoan-ji%2C+Kyoto%7CKinkaku-ji%2C+Kyoto&travelmode=transit"
       }
     },
     {
@@ -214,6 +246,7 @@
           "Bishamondō",
           "desfile",
           "Tōbu Hall",
+          "Byōdō-in",
           "Museo Nintendo"
         ],
         "note": "Desfile 10:00 · Museo Nintendo 16:00 (reservado)"
@@ -221,8 +254,8 @@
       "detail": {
         "dayOfWeek": "lun",
         "title": "Yamashina Gishi Matsuri + Museo Nintendo",
-        "summary": "Mañana de festival en Yamashina y, por la tarde, la cita fija del día: Museo Nintendo en Uji a las 16:00.",
-        "lead": "El ancla es el Museo Nintendo a las 16:00, con entradas ya compradas. Por la mañana, la salida del desfile de los 47 rōnin y las actuaciones; el tramo final hasta Ōishi Jinja (14:30–15:00) no cabe. El acto «Kanji del Año» también se celebra el 14 en Kiyomizu-dera, pero el público no puede acceder a la ceremonia.",
+        "summary": "Mañana de festival en Yamashina, comida y Byōdō-in en Uji y, a las 16:00, la cita fija del día: el Museo Nintendo.",
+        "lead": "El ancla es el Museo Nintendo a las 16:00, con entradas ya compradas. Por la mañana, la salida del desfile de los 47 rōnin y las actuaciones; la comida, ya en Uji, para tener tiempo de Byōdō-in. El tramo final hasta Ōishi Jinja (14:30–15:00) no cabe. El acto «Kanji del Año» también se celebra el 14 en Kiyomizu-dera, pero el público no puede acceder a la ceremonia.",
         "stops": [
           {
             "time": "08:45–09:40",
@@ -240,24 +273,40 @@
             "text": "Representaciones de escenas de la historia de los 47 rōnin, incluida «Matsu no Rōka». Hora orientativa publicada por la organización turística regional; confirmad el programa cercano a la fecha."
           },
           {
-            "time": "12:30–14:00",
-            "title": "Comida cerca de Nagitsuji",
-            "text": "Comed sin prisa por la zona de Nagitsuji o de la estación de Yamashina. Si queréis ver algo más del desfile, que sea cerca de Tōbu Culture Hall: a Ōishi Jinja no da tiempo."
+            "time": "12:30–13:15",
+            "title": "Nagitsuji → Uji",
+            "text": "Metro Tozai de Nagitsuji a Rokujizō (≈6 min) y JR Nara de Rokujizō a Uji (trenes locales). Calculad ≈35–40 min con el transbordo a pie (estimación mía: confirmad en Google Maps). A Ōishi Jinja no da tiempo.",
+            "suggestion": "Alternativa sin Uji: Daigo-ji, a dos paradas de Nagitsuji en la Tozai (pagoda del año 951; en invierno cierra a las 16:30), y después Tozai a Rokujizō y JR Nara a Ogura."
           },
           {
-            "time": "14:15–15:15",
-            "title": "Yamashina → Uji (JR Ogura)",
-            "text": "Metro Tozai de Nagitsuji a Rokujizō (≈6 min), JR Nara de Rokujizō a JR Ogura (≈10 min, trenes locales) y unos 8 minutos a pie desde la salida norte. Calculad ≈45–60 min con transbordos (estimación mía: confirmad en Google Maps). Así llegáis con margen.",
+            "time": "13:15–14:00",
+            "title": "Comida en Uji",
+            "text": "Cha-soba (soba de té verde) y matcha en la calle de Byōdō-in, a ≈10 min a pie de JR Uji. Un lunes hay menos cola que en fin de semana.",
+            "suggestion": "Nakamura Tōkichi y Tsūen son las casas de té más conocidas; con cola, cualquier local de la calle sirve."
+          },
+          {
+            "time": "14:00–15:15",
+            "title": "Byōdō-in y puente de Uji",
+            "text": "La sala del Fénix de la moneda de 10 ¥, su estanque y el museo Hōshōkan. Jardín hasta las 17:30 y museo hasta las 17:00 (comprobadlo en la web oficial). El interior de la sala va por turnos con plazas limitadas: con seis, no contéis con él."
+          },
+          {
+            "time": "15:20–15:50",
+            "title": "JR Uji → JR Ogura",
+            "text": "Una parada de la JR Nara y unos 8 minutos a pie desde la salida norte. Estad en la puerta a las 15:50.",
             "suggestion": "El museo pide no llegar en coche, moto, bici ni taxi."
           },
           {
             "time": "16:00",
             "title": "Museo Nintendo",
             "text": "Entrada a las 16:00 (reservada). Historia de Nintendo desde las cartas hanafuda y juegos para probar en la planta baja. Llevad las entradas a mano en el móvil.",
-            "suggestion": "Cierra los martes; el lunes 14 abre. La hora de cierre varía según la fuente: comprobadla en la web oficial."
+            "suggestion": "Cierra los martes; el lunes 14 abre. La mayoría de fuentes dan cierre a las 18:00 y la web oficial ha llegado a indicar las 20:00: comprobadlo.",
+            "booked": {
+              "label": "Cita fija",
+              "arrive": "En la puerta a las 15:50"
+            }
           },
           {
-            "time": "18:30 en adelante",
+            "time": "18:00 en adelante",
             "title": "Regreso al centro y cena",
             "text": "Kintetsu desde Ogura hacia Kioto; muchos trenes siguen por la línea Karasuma del metro hasta Shijō (≈35–45 min). Última noche en Kioto: Pontocho, Kiyamachi o cerca del hotel."
           }
@@ -266,8 +315,8 @@
           "label": "También el 14: «Kanji del Año» en Kiyomizu-dera.",
           "text": "La asociación oficial confirma la fecha y el lugar, pero advierte que el área de la caligrafía queda restringida a personas relacionadas con el acto. No planifiquéis desplazaros allí para presenciar la ceremonia: podéis seguir el anuncio en la web oficial. La visita turística a Kiyomizu-dera la mantenemos el sábado 12."
         },
-        "transport": "hotel → Yamashina en metro Tozai; Yamashina → Bishamondō a pie (≈20 min); Nagitsuji → Rokujizō en metro Tozai y JR Nara hasta JR Ogura; vuelta en Kintetsu desde Ogura con enlace a la línea Karasuma. Tiempos orientativos: confirmad en Google Maps.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Nintendo+Museum,+Uji&waypoints=Bishamondo,+Kyoto%7CKyoto+City+Tobu+Culture+Hall,+Kyoto&travelmode=transit"
+        "transport": "hotel → Yamashina en metro Tozai; Yamashina → Bishamondō a pie (≈20 min); Nagitsuji → Rokujizō en metro Tozai y JR Nara hasta Uji; Uji → Ogura, una parada de JR; vuelta en Kintetsu desde Ogura con enlace a la línea Karasuma. Tiempos orientativos: confirmad en Google Maps.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Nintendo+Museum%2C+Uji&waypoints=Bishamondo%2C+Kyoto%7CKyoto+City+Tobu+Culture+Hall%2C+Kyoto%7CByodoin%2C+Uji&travelmode=transit"
       }
     },
     {
@@ -275,8 +324,55 @@
       "date": "2026-12-15",
       "label": "15 diciembre",
       "route": "Kioto → Osaka",
-      "focus": "Salida temprano"
+      "focus": "Mañana en Kioto y tren corto a Osaka",
+      "quick": {
+        "date": "Mar · 15 dic",
+        "zone": "Centro + Higashiyama sur",
+        "title": "Última mañana y Osaka",
+        "route": [
+          "Sanjūsangen-dō",
+          "Mercado Nishiki",
+          "Comida",
+          "Tren a Osaka"
+        ],
+        "note": "Tren hacia las 13:15 · Osaka hacia las 14:45"
+      },
+      "detail": {
+        "dayOfWeek": "mar",
+        "title": "Sanjūsangen-dō, Nishiki y salida a Osaka",
+        "summary": "Una mañana más en Kioto antes de un tren corto a Osaka.",
+        "lead": "Osaka os espera a las 15:00, así que la mañana es libre. El palacio del Castillo Nijō cierra los martes de diciembre: por eso el castillo va el viernes 11.",
+        "stops": [
+          {
+            "time": "08:00–08:30",
+            "title": "Check-out y taxis a Sanjūsangen-dō",
+            "text": "Dejad las maletas en recepción. Dos taxis, ≈15 min."
+          },
+          {
+            "time": "09:00–10:00",
+            "title": "Sanjūsangen-dō",
+            "text": "1.001 estatuas de Kannon en una sala de madera de 120 m. Horario de invierno: de 9:00 a 16:00, con última entrada a las 15:30."
+          },
+          {
+            "time": "10:15–11:45",
+            "title": "Mercado Nishiki",
+            "text": "Taxi o autobús de vuelta al centro. Compras de última hora y picoteo con calma, sin las prisas del día 11. Los puestos abren hacia las 9:00–10:00."
+          },
+          {
+            "time": "12:00–13:00",
+            "title": "Comida cerca del hotel",
+            "text": "Por Karasuma y Nishiki: soba, udon o el sótano de Daimaru."
+          },
+          {
+            "time": "13:15–14:45",
+            "title": "Agora Kyoto Karasuma · recoger maletas y tren a Osaka",
+            "text": "Hankyu desde Karasuma, al lado del hotel, hasta Osaka-Umeda (≈40–45 min) y metro Midosuji hasta Shinsaibashi; o JR Special Rapid desde la estación de Kioto. Seguid en la guía de Osaka."
+          }
+        ],
+        "transport": "Dos taxis a Sanjūsangen-dō y vuelta al centro en taxi o autobús; Hankyu de Karasuma a Osaka-Umeda y metro Midosuji.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Nishiki+Market%2C+Kyoto&waypoints=Sanjusangendo%2C+Kyoto&travelmode=transit"
+      }
     }
   ],
-  "summaryNote": "Mar 15 dic: salida temprana hacia Osaka. No se programa ninguna visita."
+  "summaryNote": "Trayectos revisados el 29 nov 2026. Vie 11: llegada desde Hakone hacia las 14:15. Mar 15: mañana en Kioto y tren a Osaka hacia las 13:15."
 }

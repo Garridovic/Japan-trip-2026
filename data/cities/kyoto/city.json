@@ -29,28 +29,35 @@
         "label": "11 dic",
         "short": "11 dic",
         "color": "#c45a4a",
-        "legend": "11 dic · centro y Pontocho"
+        "legend": "11 dic · Nijō, Nishiki y Pontocho"
       },
       {
         "value": "12",
         "label": "12 dic",
         "short": "12 dic",
         "color": "#3f70a5",
-        "legend": "12 dic · Fushimi e Higashiyama"
+        "legend": "12 dic · Kiyomizu, Fushimi y Kōdai-ji"
       },
       {
         "value": "13",
         "label": "13 dic",
         "short": "13 dic",
         "color": "#268577",
-        "legend": "13 dic · templos y Arashiyama"
+        "legend": "13 dic · Arashiyama y templos zen"
       },
       {
         "value": "14",
         "label": "14 dic · eventos",
         "short": "14 dic",
         "color": "#8554a4",
-        "legend": "14 dic · desfile de Yamashina y Museo Nintendo"
+        "legend": "14 dic · desfile de Yamashina, Uji y Museo Nintendo"
+      },
+      {
+        "value": "15",
+        "label": "15 dic",
+        "short": "15 dic",
+        "color": "#b05a8a",
+        "legend": "15 dic · Sanjūsangen-dō y Nishiki"
       }
     ],
     "alternativeCategories": [

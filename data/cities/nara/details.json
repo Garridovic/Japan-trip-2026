@@ -75,5 +75,16 @@
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.67574,135.78535&travelmode=walking"
     },
     "verificationNote": "Horario y precio de Japan Guide. Con equipaje y la salida hacia Tokio, el día 18 no sobra tiempo: solo si salís tarde."
+  },
+  {
+    "id": "nigatsudo",
+    "description": "Sala del conjunto de Tōdai-ji en la ladera de Wakakusa, sobre el Gran Buda. Su terraza de madera es gratis y está abierta siempre; al atardecer se ve todo Nara con el tejado del Daibutsuden delante. ≈15 min a pie desde Kasuga Taisha o desde Tōdai-ji.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=34.6894,135.8443",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=34.6894,135.8443&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=34.6894,135.8443&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; acceso libre según fuentes turísticas."
   }
 ]

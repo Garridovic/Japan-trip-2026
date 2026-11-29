@@ -9,19 +9,19 @@ test.describe('Hoy card', () => {
   const at = async (page, iso) => { await page.clock.setFixedTime(tokyoTime(iso)); };
 
   test('on a trip day it shows what is on now, what is next, and how to get there', async ({ page }) => {
-    await at(page, '2026-12-11T13:00:00');
+    await at(page, '2026-12-11T15:30:00');
     await page.goto('/');
     await expect(card(page)).toBeVisible();
     await expect(card(page)).toContainText('Hoy · Vie · 11 dic');
-    await expect(card(page).locator('.today-line.is-now')).toContainText('11:45 · Mercado Nishiki');
-    await expect(card(page).locator('.today-line').nth(1)).toContainText('13:45 · Castillo Nijō');
+    await expect(card(page).locator('.today-line.is-now')).toContainText('15:00 · Castillo Nijō');
+    await expect(card(page).locator('.today-line').nth(1)).toContainText('16:30 · Mercado Nishiki');
     const directions = card(page).getByRole('link', { name: 'Cómo llegar' });
-    expect(await directions.getAttribute('href')).toMatch(/maps\/dir\/\?api=1&destination=Castillo%20Nij%C5%8D%2C%20Kyoto/);
+    expect(await directions.getAttribute('href')).toMatch(/maps\/dir\/\?api=1&destination=Mercado%20Nishiki%2C%20Kyoto/);
     expect((await directions.boundingBox()).height).toBeGreaterThanOrEqual(44); // the minimum comfortable target (Apple 44 pt, WCAG AAA 44 px)
   });
 
   test("today's day opens with a timeline: done, now and next", async ({ page }) => {
-    await at(page, '2026-12-11T14:00:00');
+    await at(page, '2026-12-11T15:30:00');
     await page.goto('/');
     await expect(card(page)).toBeVisible();
     await card(page).getByRole('link', { name: 'Ver el día' }).click();
@@ -37,7 +37,7 @@ test.describe('Hoy card', () => {
     await at(page, '2026-12-11T09:00:00');
     await page.goto('/');
     await expect(card(page).locator('.today-line').first()).toContainText('Siguiente');
-    await page.clock.setFixedTime(tokyoTime('2026-12-11T12:00:00'));
+    await page.clock.setFixedTime(tokyoTime('2026-12-11T17:00:00'));
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); // coming back to the app
     await expect(card(page).locator('.today-line.is-now')).toContainText('Mercado Nishiki');
   });

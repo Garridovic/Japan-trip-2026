@@ -75,6 +75,17 @@ function renderRoute(stops) {
   return route;
 }
 
+/** One stop of «Día a día». A booked stop (PokéPark, Museo Nintendo, kabuki) is a notice card: «Cita fija» and when to be there. */
+function renderStop(stop) {
+  const booked = stop.booked && h('p', { class: 'stop-booked' },
+    h('span', { class: 'stop-booked-label' }, stop.booked.label),
+    stop.booked.arrive && h('span', { class: 'stop-booked-arrive' }, stop.booked.arrive));
+  return h('div', { class: `stop${stop.booked ? ' is-booked' : ''}` },
+    h('span', { class: 'time' }, stop.time),
+    h('div', {}, booked, h('strong', {}, stop.title), h('p', {}, stop.text),
+      stop.suggestion && h('p', { class: 'stop-suggestion' }, h('strong', {}, 'Sugerencia: '), stop.suggestion)));
+}
+
 function renderItinerary(itinerary) {
   const days = itinerary.days.filter((day) => day.quick && day.detail);
   byId('quick-grid').replaceChildren(...days.map(({ key, quick }) =>
@@ -98,9 +109,7 @@ function renderItinerary(itinerary) {
       ),
       h('div', { class: 'detail-body' },
         h('p', { class: 'detail-lead' }, detail.lead),
-        h('div', { class: 'stops' }, detail.stops.map((stop) =>
-          h('div', { class: 'stop' }, h('span', { class: 'time' }, stop.time), h('div', {}, h('strong', {}, stop.title), h('p', {}, stop.text), stop.suggestion && h('p', { class: 'stop-suggestion' }, h('strong', {}, 'Sugerencia: '), stop.suggestion)))
-        )),
+        h('div', { class: 'stops' }, detail.stops.map(renderStop)),
         detail.highlight && h('div', { class: 'highlight' }, h('strong', {}, detail.highlight.label), ` ${detail.highlight.text}`),
         h('div', { class: 'detail-bottom' },
           h('span', { class: 'transport' }, h('strong', {}, 'Desplazamientos:'), ` ${detail.transport}`),
