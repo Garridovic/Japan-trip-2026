@@ -89,7 +89,12 @@
     "type": "itinerary",
     "desc": "Parque Pokémon dentro de Yomiuriland. Franja del Pokémon Forest de 12:00 a 13:00; entradas ya compradas.",
     "query": "PokePark Kanto Yomiuriland",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "booked": {
+      "time": "12:00",
+      "label": "Pokémon Forest 12:00–13:00 · entradas compradas"
+    },
+    "keywords": "pokemon pokepark yomiuriland parque"
   },
   {
     "id": "yanaka",
@@ -291,14 +296,19 @@
   },
   {
     "id": "kabukiza",
-    "name": "Teatro Kabukiza · kabuki 14:00",
+    "name": "Teatro Kabukiza · kabuki 14:30",
     "lat": 35.6695,
     "lng": 139.7677,
     "day": "21",
     "type": "itinerary",
-    "desc": "Entradas compradas para las 14:00. Audioguía en inglés 1.000 ¥ (solo efectivo); se come el bento en el intermedio.",
+    "desc": "Entradas compradas para las 14:30. Audioguía en inglés 1.000 ¥ (solo efectivo); se come el bento en el intermedio.",
     "query": "Kabukiza Theatre Ginza",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "booked": {
+      "time": "14:30",
+      "label": "Kabuki 14:30 · entradas compradas"
+    },
+    "keywords": "teatro kabuki ginza"
   },
   {
     "id": "shimbashi",

@@ -343,7 +343,7 @@
       "date": "2026-12-21",
       "label": "21 diciembre",
       "route": "Meiji Jingu → Harajuku → Shibuya → kabuki → Ginza → Shimbashi",
-      "focus": "Santuario, compras, kabuki a las 14:00 y noche de izakayas",
+      "focus": "Santuario, compras, kabuki a las 14:30 y noche de izakayas",
       "quick": {
         "date": "Lun · 21 dic",
         "zone": "Meiji · Shibuya · Ginza",
@@ -352,17 +352,17 @@
           "Meiji Jingu",
           "Harajuku",
           "Shibuya",
-          "Kabuki 14:00",
+          "Kabuki 14:30",
           "Ginza",
           "Shimbashi"
         ],
-        "note": "Caminar medio · kabuki a las 14:00 (comprado)"
+        "note": "Caminar medio · kabuki a las 14:30 (comprado)"
       },
       "detail": {
         "dayOfWeek": "lun",
         "title": "Meiji Jingu, Shibuya, kabuki, Ginza y Shimbashi",
-        "summary": "Día lleno con una cita fija: kabuki en el Kabukiza a las 14:00. Cierra con yakitori en Shimbashi.",
-        "lead": "La mayoría de los museos cierran los lunes. Entradas de kabuki ya compradas (14:00).",
+        "summary": "Día lleno con una cita fija: kabuki en el Kabukiza a las 14:30. Cierra con yakitori en Shimbashi.",
+        "lead": "La mayoría de los museos cierran los lunes. Entradas de kabuki ya compradas (14:30).",
         "stops": [
           {
             "time": "8:00",
@@ -380,18 +380,18 @@
             "text": "Tiendas desde las 10:00: Takeshita-dori (crepes), santuario Togo y Ura-Harajuku; después Cat Street hacia Shibuya (15 min)."
           },
           {
-            "time": "11:15–12:45",
+            "time": "11:15–13:00",
             "title": "Shibuya",
             "text": "Miyashita Park (azotea) con Shibuya Yokocho debajo, cruce de Shibuya, Hachiko y Parco 6F: Nintendo Tokyo, Pokémon Center, Capcom y Jump Shop (10:00–21:00).",
-            "suggestion": "Comida sentados hacia las 12:00: Kanazawa Maimon (Parco 7F), Uobei, Ichiran o Shibuya Yokocho. El resto, bento para el kabuki."
+            "suggestion": "Comida sentados hacia las 12:00: Kanazawa Maimon (Parco 7F), Uobei, Ichiran o Shibuya Yokocho. Si preferís bento para el kabuki, cómpralo en Ginza."
           },
           {
-            "time": "12:45",
+            "time": "13:00",
             "title": "A Ginza y bento",
-            "text": "Línea Ginza hasta Ginza (≈16 min). Bento en el sótano de Mitsukoshi (B2) o en Kobikicho Hiroba, la tienda del sótano del Kabukiza. Estad en el teatro a las 13:30."
+            "text": "Línea Ginza hasta Ginza (≈16 min). Bento en el sótano de Mitsukoshi (B2) o en Kobikicho Hiroba, la tienda del sótano del Kabukiza. Estad en el teatro a las 14:00."
           },
           {
-            "time": "14:00",
+            "time": "14:30",
             "title": "Kabuki en el Kabukiza",
             "text": "Alquilad la audioguía en inglés (1.000 ¥, solo efectivo) y comed el bento en la butaca durante el intermedio.",
             "suggestion": "Comprobad que las entradas son del Kabukiza y de la función de diciembre; si no, Ticket Phone Shochiku (+81 3 6745 0888, inglés, 10:00–18:00)."
@@ -412,7 +412,7 @@
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Meiji+Jingu&travelmode=transit",
         "highlight": {
           "label": "Reservas:",
-          "text": "Hecho: kabuki a las 14:00. Pendiente: tour guiado de izakayas (≈16.500–25.000 ¥ por persona)."
+          "text": "Hecho: kabuki a las 14:30. Pendiente: tour guiado de izakayas (≈16.500–25.000 ¥ por persona)."
         }
       }
     },
