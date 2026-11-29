@@ -2,7 +2,7 @@
   "id": "tokyo",
   "timezone": "Asia/Tokyo",
   "pageTitle": "Tokio · 8–10 y 18–22 diciembre 2026",
-  "description": "Guía de Tokio (8–10 y 18–22 de diciembre de 2026): Asakusa, Ueno, Akihabara, Meiji Jingu, Shibuya, Ginza, Tsukiji y Skytree, con itinerario por días y comida. Primera versión.",
+  "description": "Guía de Tokio (8–10 y 18–22 de diciembre de 2026): Asakusa, PokéPark, Yanaka, Jimbocho, Ueno, Meiji Jingu, kabuki, Ginza y Kappabashi, con itinerario por días y comida. Primera versión.",
   "hero": {
     "subtitle": "Dos estancias con base en Asakusa: una tranquila para recuperaros del viaje y otra para compras, miradores y despedida. Primera versión: revisad los horarios antes de ir.",
     "meta": [
@@ -36,7 +36,7 @@
         "label": "9 dic",
         "short": "9 dic",
         "color": "#3f70a5",
-        "legend": "9 dic · Ueno y Akihabara"
+        "legend": "9 dic · PokéPark, Yanaka y Akihabara"
       },
       {
         "value": "10",
@@ -50,35 +50,35 @@
         "label": "18 dic",
         "short": "18 dic",
         "color": "#c9892b",
-        "legend": "18 dic · regreso a Tokio y Asakusa"
+        "legend": "18 dic · Sensō-ji y río Sumida"
       },
       {
         "value": "19",
         "label": "19 dic",
         "short": "19 dic",
         "color": "#7a6bb0",
-        "legend": "19 dic · Meiji Jingu y Shibuya"
+        "legend": "19 dic · Jimbocho, Zōjō-ji y Fukagawa"
       },
       {
         "value": "20",
         "label": "20 dic",
         "short": "20 dic",
         "color": "#b05a8a",
-        "legend": "20 dic · Hamarikyu y Ginza"
+        "legend": "20 dic · Oedo, Marunouchi y Ueno"
       },
       {
         "value": "21",
         "label": "21 dic",
         "short": "21 dic",
         "color": "#4f7f3f",
-        "legend": "21 dic · Tsukiji y Skytree"
+        "legend": "21 dic · Meiji, kabuki y Ginza"
       },
       {
         "value": "22",
         "label": "22 dic",
         "short": "22 dic",
         "color": "#6b7280",
-        "legend": "22 dic · despedida"
+        "legend": "22 dic · Kappabashi, Kuramae y despedida"
       }
     ],
     "alternativeCategories": [

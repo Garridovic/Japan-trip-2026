@@ -5,6 +5,66 @@
       "tag": "Visita extra · Oshiage",
       "name": "Acuario de Sumida",
       "desc": "Acuario en Tokyo Skytree Town con pingüinos, anguilas de jardín y medusas; combina bien con la Skytree. Confirmar antes de ir: horario (entre semana 10:00–20:00, fines de semana 9:00–21:00, última entrada una hora antes) y precio (unos 2.500 ¥). Se recomienda comprar la entrada online, aunque no es obligatorio."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · vie 18",
+      "name": "Tokyo Skytree",
+      "desc": "Tras la cena y el paseo por el río, a ≈15 min a pie de Tokyo Mizumachi. Cubiertas hasta las 22:00 (última entrada hacia las 21:00); ≈2.100–3.500 ¥ según cubierta, más barato online."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · lun 21",
+      "name": "Tokyo Tower",
+      "desc": "Tras Shimbashi: cubierta principal ≈1.200–1.500 ¥ hasta ≈22:30–23:00, o solo verla iluminada al pie."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · lun 21",
+      "name": "teamLab Planets",
+      "desc": "Desde ≈3.600 ¥ según fecha y hora; Yurikamome desde Shimbashi. Choca con el tour de izakayas."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · sáb 19",
+      "name": "Museo Edo de Fukagawa",
+      "desc": "Calle de ribera de Edo a tamaño real, 400 ¥; cierra a las 17:00. Sustituye bien al ritual goma."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · sáb 19",
+      "name": "Mercado navideño de Shiba Park",
+      "desc": "Junto a Zōjō-ji; 1.500 ¥ en fin de semana."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · sáb 19",
+      "name": "Roppongi Hills Christmas Market",
+      "desc": "Alternativa para la noche libre del sábado, igual que Junkudo Ikebukuro (9 plantas, abierto hasta las 22:00)."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · Shibuya",
+      "name": "Shibuya Sky",
+      "desc": "2.700 ¥ antes de las 15:00 y 3.400 ¥ después, con entrada online."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · mié 9",
+      "name": "Museo Asakura de escultura",
+      "desc": "En Yanaka, 500 ¥; cierra lunes y jueves, última entrada 16:00. Solo si PokéPark termina pronto."
+    },
+    {
+      "category": "extra",
+      "tag": "Opcional · mar 22",
+      "name": "Mercado exterior de Tsukiji",
+      "desc": "Desayuno temprano si os da tiempo (abre los martes; después de las 9:00). El plan lo descarta por las multitudes de diciembre."
+    },
+    {
+      "category": "extra",
+      "tag": "Por decidir · mar 22",
+      "name": "Ryōgoku, ceremonia del té o taller de cerámica",
+      "desc": "A) Ryōgoku (sin reserva): museo Hokusai, Kokugikan y chanko-nabe. B) Ceremonia del té en Asakusa, ≈2.700–3.500 ¥ por persona (≈6.930 ¥ con kimono). C) Cerámica o kintsugi, ≈6.500 ¥ por persona. Las clases hay que reservarlas para seis."
     }
   ]
 }

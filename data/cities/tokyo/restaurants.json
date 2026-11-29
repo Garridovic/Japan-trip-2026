@@ -1,25 +1,19 @@
 [
   {
     "id": "food-01",
-    "name": "Nakamise · bocados de la calle",
-    "lat": 35.7126,
-    "lng": 139.7966,
-    "day": "8",
+    "name": "Zen Asakusa · desayuno japonés",
+    "lat": 35.7116,
+    "lng": 139.796,
+    "day": "9",
     "type": "restaurant",
-    "foodCategory": "callejero",
-    "desc": "Tiendas con dulces y aperitivos tradicionales en la calle que lleva al Sensō-ji, para picar andando.",
-    "query": "Nakamise Dori Asakusa",
+    "foodCategory": "japonesa",
+    "desc": "Desayuno casero japonés, reservable para seis, a las 7:30 antes de salir a PokéPark.",
+    "query": "Zen Asakusa Tokyo",
     "pinApproximate": true,
-    "foodTypeLabel": "Callejero · Nakamise",
-    "dayLabel": "8 dic · tarde",
-    "note": "Cada tienda decide horario y precios; la página de GO TOKYO no da horario común. Marcador aproximado.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Nakamise+Dori+Asakusa%2C+Tokyo",
-    "links": [
-      {
-        "label": "GO TOKYO · Nakamise ↗",
-        "url": "https://www.gotokyo.org/en/spot/73/"
-      }
-    ]
+    "foodTypeLabel": "Japonesa · desayuno",
+    "dayLabel": "9 dic · 7:30 (reservar)",
+    "note": "Pendiente de reservar en TableCheck. Si no, Shinpachi Shokudo (abre a las 8:00) o Sukiya, Matsuya y Yoshinoya desde las 7:00. Ubicación aproximada.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Zen+Asakusa+Tokyo"
   },
   {
     "id": "food-02",
@@ -29,13 +23,13 @@
     "day": "9",
     "type": "restaurant",
     "foodCategory": "mercado",
-    "desc": "Calle-mercado de Ueno con puestos de pescado, brochetas y comida para llevar; bueno para una comida rápida de pie.",
+    "desc": "Calle-mercado bajo las vías de Ueno: izakayas, kebab y kaisen-don; también Kanazawa Maimon (sushi sobre cinta) al sur.",
     "query": "Ameyoko Ueno",
     "pinApproximate": true,
     "foodTypeLabel": "Mercado · Ueno",
-    "dayLabel": "9 dic · comida",
-    "note": "Las fuentes consultadas no dan horario ni precios; cada puesto decide. Marcador aproximado.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ameyoko+Ueno%2C+Tokyo",
+    "dayLabel": "9 dic · cena",
+    "note": "Cada puesto decide horario y precio. Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ameyoko+Ueno",
     "links": [
       {
         "label": "Japan Guide · Ueno ↗",
@@ -45,46 +39,186 @@
   },
   {
     "id": "food-03",
-    "name": "Restaurantes de Ginza Six",
-    "lat": 35.6702,
-    "lng": 139.7637,
-    "day": "20",
+    "name": "Nakamise · bocados de la calle",
+    "lat": 35.7126,
+    "lng": 139.7966,
+    "day": "18",
     "type": "restaurant",
-    "foodCategory": "varios",
-    "desc": "Planta de restaurantes del centro comercial Ginza Six, con muchas opciones bajo el mismo techo y abierta hasta tarde.",
-    "query": "Ginza Six Tokyo restaurants",
+    "foodCategory": "callejero",
+    "desc": "Ningyo-yaki, age-manju, kibi-dango y melon pan en la calle que lleva al Sensō-ji.",
+    "query": "Nakamise Dori Asakusa",
     "pinApproximate": true,
-    "foodTypeLabel": "Variado · Ginza",
-    "dayLabel": "20 dic · comida o cena",
-    "note": "Según Japan Guide, los restaurantes de Ginza Six abren de 11:00 a 23:00 (las tiendas, de 10:30 a 20:30). Cada local decide su carta y su horario; marcador aproximado.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ginza+Six+Tokyo+restaurants%2C+Tokyo",
+    "foodTypeLabel": "Callejero · Nakamise",
+    "dayLabel": "18 dic · tarde",
+    "note": "Cada tienda decide horario y precio. Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Nakamise+Dori+Asakusa",
     "links": [
       {
-        "label": "Japan Guide · Ginza ↗",
-        "url": "https://www.japan-guide.com/e/e3005.html"
+        "label": "GO TOKYO · Nakamise ↗",
+        "url": "https://www.gotokyo.org/en/spot/73/"
       }
     ]
   },
   {
     "id": "food-04",
-    "name": "Mercado exterior de Tsukiji · desayuno de marisco",
-    "lat": 35.6655,
-    "lng": 139.7707,
-    "day": "21",
+    "name": "Hoppy-dori · cena en Asakusa",
+    "lat": 35.7135,
+    "lng": 139.7937,
+    "day": "18",
     "type": "restaurant",
-    "foodCategory": "mercado",
-    "desc": "Puestos de marisco, tamagoyaki y brochetas. Lo mejor es ir entre las 9:00 y las 13:00; los puestos se comen allí mismo.",
-    "query": "Tsukiji Outer Market",
+    "foodCategory": "izakaya",
+    "desc": "Mesas al aire libre con estufas: nikomi (estofado de menudillo), yakitori y Hoppy con shochu; encaja con seis.",
+    "query": "Hoppy Street Asakusa",
     "pinApproximate": true,
-    "foodTypeLabel": "Mercado · marisco",
-    "dayLabel": "21 dic · desayuno temprano",
-    "note": "Cierra miércoles, domingos y festivos; por eso va el lunes 21 (GO TOKYO). Cada tienda fija su horario. Marcador aproximado.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Tsukiji+Outer+Market%2C+Tokyo",
+    "foodTypeLabel": "Izakaya · Asakusa",
+    "dayLabel": "18 dic · cena",
+    "note": "Alternativas: tempura Ichikawa (llamar antes), Shinpachi Shokudo (abierto hasta las 22:00) o cadenas. Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hoppy+Street+Asakusa"
+  },
+  {
+    "id": "food-05",
+    "name": "Curry en Jimbocho · Bondy",
+    "lat": 35.6957,
+    "lng": 139.7589,
+    "day": "19",
+    "type": "restaurant",
+    "foodCategory": "japonesa",
+    "desc": "Curry europeo con roux oscuro, la especialidad del barrio, en un edificio de librerías. Cola probable.",
+    "query": "Bondy Jimbocho Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Curry · Jimbocho",
+    "dayLabel": "19 dic · comida",
+    "note": "Sin cola: CoCo Ichibanya, o curry indio o negro con katsu por Yasukuni-dori y Hakusan-dori. Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Bondy+Jimbocho+Tokyo"
+  },
+  {
+    "id": "food-06",
+    "name": "Izakayas de Monzen-Nakacho y Tatsumi Shindo",
+    "lat": 35.671,
+    "lng": 139.7957,
+    "day": "19",
+    "type": "restaurant",
+    "foodCategory": "izakaya",
+    "desc": "Pueblo de izakayas: nikomi, yakitori y pescado a la plancha; callejón Tatsumi Shindo con bares diminutos (de tres en tres).",
+    "query": "Tatsumi Shindo Monzen-Nakacho",
+    "pinApproximate": true,
+    "foodTypeLabel": "Izakaya · Fukagawa",
+    "dayLabel": "19 dic · cena",
+    "note": "Cadenas: Torikizoku, Hidakaya, Matsuya o Sukiya. Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Tatsumi+Shindo+Monzen-Nakacho",
     "links": [
       {
-        "label": "GO TOKYO · Tsukiji ↗",
-        "url": "https://www.gotokyo.org/en/story/guide/tsukijioutermarket/"
+        "label": "Time Out · Tatsumi Shindo ↗",
+        "url": "https://www.timeout.com/tokyo/nightlife/tatsumi-shindo"
       }
     ]
+  },
+  {
+    "id": "food-07",
+    "name": "Tokyo Ramen Street",
+    "lat": 35.6809,
+    "lng": 139.7683,
+    "day": "20",
+    "type": "restaurant",
+    "foodCategory": "ramen",
+    "desc": "Unas ocho tiendas famosas de ramen y tsukemen en el sótano de Tokyo Station (lado Yaesu). Ir a las 11:30 por la cola.",
+    "query": "Tokyo Ramen Street Tokyo Station",
+    "pinApproximate": true,
+    "foodTypeLabel": "Ramen · Tokyo Station",
+    "dayLabel": "20 dic · comida",
+    "note": "Otras opciones: restaurantes de KITTE, ekiben en Gransta o yakitori bajo las vías de Yurakucho. Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Tokyo+Ramen+Street+Tokyo+Station",
+    "links": [
+      {
+        "label": "Time Out · Tokyo Ramen Street ↗",
+        "url": "https://timeout.com/tokyo/restaurants/tokyo-ramen-street"
+      }
+    ]
+  },
+  {
+    "id": "food-08",
+    "name": "Ichiran · Ueno",
+    "lat": 35.7113,
+    "lng": 139.7742,
+    "day": "20",
+    "type": "restaurant",
+    "foodCategory": "ramen",
+    "desc": "Tonkotsu en cabinas con el pedido en papel (en inglés); seis comen en fila y no hace falta reserva. Plan de la cena del 20.",
+    "query": "Ichiran Ueno Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Ramen · Ueno",
+    "dayLabel": "20 dic · cena",
+    "note": "Si no sale, repetid en Asakusa el 18 por la noche o el 22. Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ichiran+Ueno+Tokyo"
+  },
+  {
+    "id": "food-09",
+    "name": "Kanazawa Maimon · sushi sobre cinta",
+    "lat": 35.6618,
+    "lng": 139.6985,
+    "day": "21",
+    "type": "restaurant",
+    "foodCategory": "japonesa",
+    "desc": "Sushi de cinta en Shibuya Parco 7F, justo encima del Pokémon Center; sentados hacia las 12:00 antes de ir al kabuki.",
+    "query": "Kanazawa Maimon Shibuya Parco",
+    "pinApproximate": true,
+    "foodTypeLabel": "Sushi · Shibuya",
+    "dayLabel": "21 dic · comida",
+    "note": "Alternativas: Uobei, Ichiran o Shibuya Yokocho. Hay más sedes en Ueno (Parco_ya 6F y Okachimachi). Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kanazawa+Maimon+Shibuya+Parco",
+    "links": [
+      {
+        "label": "Kanazawa Maimon · Shibuya Parco ↗",
+        "url": "https://en.shibuya.parco.jp/shop/detail/?cd=025691"
+      }
+    ]
+  },
+  {
+    "id": "food-10",
+    "name": "Yakitori e izakayas de Shimbashi",
+    "lat": 35.6663,
+    "lng": 139.7587,
+    "day": "21",
+    "type": "restaurant",
+    "foodCategory": "izakaya",
+    "desc": "Humo y yakitori bajo las vías, con la locomotora de SL Square; noche del tour guiado de izakayas.",
+    "query": "Shimbashi izakaya yakitori Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Izakaya · Shimbashi",
+    "dayLabel": "21 dic · cena",
+    "note": "Sin tour: Torikizoku (precio fijo por plato), bares de los sótanos de Shimbashi o Andy’s Shin Hinomoto en Yurakucho (10 min). Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Shimbashi+izakaya+yakitori+Tokyo"
+  },
+  {
+    "id": "food-11",
+    "name": "Ichikawa · tempura",
+    "lat": 35.7108,
+    "lng": 139.7957,
+    "day": "22",
+    "type": "restaurant",
+    "foodCategory": "japonesa",
+    "desc": "Tempura en Asakusa, buen capricho final; mesa para seis con llamada previa (también vale el vie 18).",
+    "query": "Ichikawa tempura Asakusa",
+    "pinApproximate": true,
+    "foodTypeLabel": "Tempura · Asakusa",
+    "dayLabel": "22 dic · comida",
+    "note": "Pendiente: llamar para reservar mesa de seis. Alternativas: tendon, unagi, soba o Shinpachi Shokudo. Ubicación aproximada.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ichikawa+tempura+Asakusa"
+  },
+  {
+    "id": "food-12",
+    "name": "Chanko-nabe en Ryōgoku (opción A)",
+    "lat": 35.696,
+    "lng": 139.7935,
+    "day": "22",
+    "type": "restaurant",
+    "foodCategory": "japonesa",
+    "desc": "El guiso de los luchadores de sumo, a las 16:45, solo si se elige la opción A (Ryōgoku) para la última tarde.",
+    "query": "Chanko nabe Ryogoku Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Chanko-nabe · Ryōgoku",
+    "dayLabel": "22 dic · cena temprana (por decidir)",
+    "note": "Solo con la opción A. Con la B o la C, cenad en Asakusa (Hoppy-dori, Ichiran, Shinpachi Shokudo o gyudon). Marcador aproximado.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chanko+nabe+Ryogoku+Tokyo"
   }
 ]
