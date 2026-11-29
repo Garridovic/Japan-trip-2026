@@ -251,7 +251,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
     };
     return section('Cómo funciona',
       h('p', { class: 'muted small' }, 'Vuelve a ver cómo se usa cada función.'),
-      h('div', { class: 'account-how' }, FLOWS.slice().sort((a, b) => ['welcome', 'tabs', 'map-filters', 'offline-map', 'checklists', 'taxi'].indexOf(a.id) - ['welcome', 'tabs', 'map-filters', 'offline-map', 'checklists', 'taxi'].indexOf(b.id))
+      h('div', { class: 'account-how' }, FLOWS.slice().sort((a, b) => ['welcome', 'tabs', 'map-filters', 'offline-map', 'checklists', 'taxi', 'ai-ideas'].indexOf(a.id) - ['welcome', 'tabs', 'map-filters', 'offline-map', 'checklists', 'taxi', 'ai-ideas'].indexOf(b.id))
         .map((flow) => h('button', { type: 'button', class: 'filter', dataset: { how: flow.id }, onclick: () => replay(flow) }, flow.label))));
   }
 

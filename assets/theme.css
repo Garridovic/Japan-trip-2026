@@ -1121,3 +1121,7 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .ai-prompt { min-height: 200px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font: .8125rem/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; resize: vertical; }
 .ai-copy { min-height: 48px; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 850; cursor: pointer; }
 .ai-hint { text-align: center; }
+.ai-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ai-steps[hidden] { display: none; }
+.ai-steps li { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: var(--r-s); background: var(--accent-soft); color: var(--ink); font-size: var(--t-xs); line-height: 1.35; }
+.ai-steps b { color: var(--accent-text); font-size: var(--t-s); }

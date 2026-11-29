@@ -5,8 +5,8 @@ import { FLOWS, pickFlow, touchSession, isEve, readState, writeState, SESSION_GA
 const fresh = (patch = {}) => ({ v: 1, sessions: 1, lastActive: 0, lastShown: 0, seen: {}, snoozed: {}, ...patch });
 const ctx = { now: 10_000_000, today: '2026-11-27', tripStart: '2026-12-08' };
 
-test('there are six flows, each with a view, a target and Spanish text', () => {
-  assert.deepEqual(FLOWS.map((f) => f.id).sort(), ['checklists', 'map-filters', 'offline-map', 'tabs', 'taxi', 'welcome']);
+test('there are seven flows, each with a view, a target and Spanish text', () => {
+  assert.deepEqual(FLOWS.map((f) => f.id).sort(), ['ai-ideas', 'checklists', 'map-filters', 'offline-map', 'tabs', 'taxi', 'welcome']);
   for (const flow of FLOWS) assert.ok(flow.view && flow.target && flow.title && flow.text && flow.label);
 });
 
@@ -62,4 +62,19 @@ test('state survives bad storage', () => {
   assert.equal(readState(store).sessions, 0);
   writeState(store, fresh({ sessions: 4 }));
   assert.equal(readState(store).sessions, 4);
+});
+
+test('«Pedir ideas a una IA» shows when a day with «Tarde a elegir» opens, from the second session, never on arriving at the guide', () => {
+  const second = fresh({ sessions: 2 });
+  assert.equal(pickFlow(second, 'guia', { ...ctx, on: 'day' }).id, 'ai-ideas');
+  assert.equal(pickFlow(fresh(), 'guia', { ...ctx, on: 'day' }), null, 'not in the first session: the welcome comes first');
+  assert.notEqual(pickFlow(second, 'guia', ctx)?.id, 'ai-ideas', 'opening the guide does not pick it (its button is inside a day)');
+  assert.equal(pickFlow(fresh({ sessions: 3, seen: { 'ai-ideas': 1 } }), 'guia', { ...ctx, on: 'day' }), null);
+  assert.equal(pickFlow(fresh({ sessions: 2, snoozed: { 'ai-ideas': 2 } }), 'guia', { ...ctx, on: 'day' }), null, '«Más tarde» waits for the next session');
+  assert.equal(pickFlow(fresh({ sessions: 3, snoozed: { 'ai-ideas': 2 } }), 'guia', { ...ctx, on: 'day' }).id, 'ai-ideas');
+  const flow = FLOWS.find(({ id }) => id === 'ai-ideas');
+  assert.equal(flow.target, '.day-detail[open] .ai-button');
+  assert.match(flow.text, /Gemini o ChatGPT/);
+  assert.match(flow.text, /webs oficiales/);
+  assert.equal(flow.action.label, 'Probarlo');
 });

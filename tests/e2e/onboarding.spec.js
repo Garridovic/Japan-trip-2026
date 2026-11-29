@@ -94,7 +94,7 @@ test.describe('feature onboarding', () => {
   });
 
   for (const [width, height] of [[390, 844], [320, 568]]) {
-    for (const flow of [{ id: 'taxi', view: 'guia' }, { id: 'checklists', view: 'viaje' }, { id: 'map-filters', view: 'mapa' }, { id: 'tabs', view: 'guia' }]) {
+    for (const flow of [{ id: 'taxi', view: 'guia' }, { id: 'checklists', view: 'viaje' }, { id: 'map-filters', view: 'mapa' }, { id: 'tabs', view: 'guia' }, { id: 'ai-ideas', view: 'guia' }]) {
       test(`«${flow.id}» tip: the target is scrolled into view and the whole tip, buttons included, stays between header and bottom bar at ${width}×${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await setup(page, { sessions: 2, seen: {} });
@@ -148,11 +148,11 @@ test.describe('feature onboarding', () => {
   test('«Cómo funciona» goes to the right screen without reloading and shows the tip within a second', async ({ page }) => {
     await page.route('**/assets/auth-config.js', (route) => route.fulfill({ contentType: 'text/javascript', body: "export const AUTH_CONFIG = { enabled: true, domain: 'test.eu.auth0.com', clientId: 'x' };" }));
     await page.route('**/assets/vendor/auth0-spa-js.production.esm.js', (route) => route.fulfill({ contentType: 'text/javascript', body: 'export class Auth0Client { constructor(){} async isAuthenticated(){return false} async getUser(){return null} }' }));
-    await setup(page, { sessions: 3, seen: { welcome: 1, 'map-filters': 1, 'offline-map': 1, checklists: 1, tabs: 1, taxi: 1 } });
+    await setup(page, { sessions: 3, seen: { welcome: 1, 'map-filters': 1, 'offline-map': 1, checklists: 1, tabs: 1, taxi: 1, 'ai-ideas': 1 } });
     await page.goto('/?view=mapa');
     await expect(page.locator('#hero-title')).not.toHaveText('…');
     await page.evaluate(() => { window.__sameDocument = true; });
-    for (const [id, view] of [['taxi', 'guia'], ['checklists', 'viaje'], ['map-filters', 'mapa']]) {
+    for (const [id, view] of [['taxi', 'guia'], ['checklists', 'viaje'], ['map-filters', 'mapa'], ['ai-ideas', 'guia']]) {
       await page.locator('#account-button').click();
       const started = Date.now();
       await page.locator(`[data-how="${id}"]`).click();
@@ -162,6 +162,50 @@ test.describe('feature onboarding', () => {
       expect(page.url()).toContain(view === 'guia' ? '127.0.0.1' : `view=${view}`);
       await tip(page, id).getByRole('button', { name: 'Entendido' }).click();
     }
+  });
+
+  for (const width of [390, 320]) {
+    test(`«Pedir ideas a una IA» at ${width} px: from the second session, opening a day with «Tarde a elegir» points at its button; «Probarlo» opens the sheet with the steps until the first copy`, async ({ page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.setViewportSize({ width, height: width === 320 ? 640 : 844 });
+      await setup(page, { sessions: 2, fresh: true, seen: { welcome: 1 } });
+      await page.goto('/?city=tokyo&tab=detalle');
+      await expect(page.locator('#hero-title')).not.toHaveText('…');
+      await page.waitForTimeout(1800); // past the automatic pause of the guide: nothing shows until a day is opened
+      await expect(tip(page, 'ai-ideas')).toHaveCount(0);
+      await page.locator('#dia19 summary').click();
+      const node = tip(page, 'ai-ideas');
+      await expect(node).toBeVisible({ timeout: 5_000 });
+      await expect(node).toContainText('Gemini o ChatGPT');
+      await expect(page.locator('#dia19 .ai-button')).toHaveClass(/onb-highlight/);
+      const box = await node.boundingBox();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      await node.getByRole('button', { name: 'Probarlo' }).click();
+      await expect(page.locator('#ai-sheet')).toBeVisible();
+      await expect(page.locator('#ai-steps')).toBeVisible();
+      await expect(page.locator('#ai-steps li')).toHaveCount(3);
+      await page.locator('#ai-copy').click();
+      await expect(page.locator('#ai-hint')).toContainText('Copiado');
+      await expect(page.locator('#ai-steps')).toBeVisible(); // still there this time
+      await page.keyboard.press('Escape');
+      await page.locator('#dia19 .ai-button').click();
+      await expect(page.locator('#ai-sheet')).toBeVisible();
+      await expect(page.locator('#ai-steps')).toBeHidden(); // gone after the first copy
+      await page.keyboard.press('Escape');
+      await page.locator('#dia20 summary').click(); // seen: another day does not show it again
+      await page.waitForTimeout(1200);
+      await expect(page.locator('.onb-tip')).toHaveCount(0);
+    });
+  }
+
+  test('«Pedir ideas a una IA» is not shown in the first session, when the welcome comes first', async ({ page }) => {
+    await setup(page, { sessions: 1, fresh: true, seen: { welcome: 1 } });
+    await page.goto('/?city=tokyo&tab=detalle');
+    await expect(page.locator('#hero-title')).not.toHaveText('…');
+    await page.locator('#dia19 summary').click();
+    await page.waitForTimeout(1500);
+    await expect(page.locator('.onb-tip')).toHaveCount(0);
   });
 
   test('automated browsers stay free of tips unless switched on', async ({ page }) => {

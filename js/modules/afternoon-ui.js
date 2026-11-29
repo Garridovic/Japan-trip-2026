@@ -5,6 +5,9 @@ import { buildPrompt } from './afternoon.js';
 import { openOverlay, releaseOverlay, whenOverlaySettled } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
 
+export const COPIED_KEY = 'ai-ideas-copied'; // once something was copied, the 1·2·3 steps are no longer shown
+const readFlag = () => { try { return localStorage.getItem(COPIED_KEY) === '1'; } catch { return false; } };
+const writeFlag = () => { try { localStorage.setItem(COPIED_KEY, '1'); } catch { /* blocked */ } };
 const HINT = 'Pégalo en Gemini o ChatGPT con la búsqueda web activada. Comprobad los horarios en los enlaces oficiales.';
 let sheet = null; // { open(context) } once initAiSheet ran
 
@@ -74,6 +77,7 @@ export function initAiSheet() {
       byId('ai-sheet-sub').textContent = `${next.day.quick.date} · ${next.theme ? next.theme.name : 'Tarde'}`;
       idea.value = '';
       hint.textContent = HINT;
+      byId('ai-steps').hidden = readFlag();
       fill();
       const wasHidden = box.hidden;
       box.hidden = false; scrim.hidden = false;
@@ -84,7 +88,9 @@ export function initAiSheet() {
   };
   idea.addEventListener('input', fill); // «Mi idea» takes the place of the theme; it rewrites the text
   byId('ai-copy').addEventListener('click', async () => {
-    hint.textContent = (await copy(area.value, area)) ? 'Copiado. Ahora pégalo en Gemini o ChatGPT.' : 'No se ha podido copiar: el texto está seleccionado, cópialo a mano.';
+    const copied = await copy(area.value, area);
+    hint.textContent = copied ? 'Copiado. Ahora pégalo en Gemini o ChatGPT.' : 'No se ha podido copiar: el texto está seleccionado, cópialo a mano.';
+    if (copied) writeFlag(); // the steps stay this time and are gone the next one
   });
   byId('ai-close').addEventListener('click', () => close());
   scrim.addEventListener('click', () => close());

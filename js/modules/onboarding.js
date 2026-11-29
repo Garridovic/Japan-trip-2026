@@ -20,6 +20,9 @@ export const FLOWS = Object.freeze([
     when: (c) => c.eve },
   { id: 'taxi', view: 'guia', label: 'Modo taxi', title: '🚕 Modo taxi', text: 'Al llegar, enseña tu hotel en pantalla grande, con el nombre en japonés, al conductor.', target: '#hero-hotel .taxi-button', action: { label: 'Probarlo ahora', click: true },
     when: (c) => c.eve },
+  // Shown when a day with «Tarde a elegir» is opened (`on: 'day'`), not when the guide opens: its button is inside the day.
+  { id: 'ai-ideas', view: 'guia', on: 'day', label: 'Pedir ideas a una IA', title: 'Ideas para tu tarde', text: 'Elige una temática y toca aquí: copia el plan del día para pegarlo en Gemini o ChatGPT. Comprueba los horarios en las webs oficiales.', target: '.day-detail[open] .ai-button', action: { label: 'Probarlo', click: true },
+    when: (c) => c.sessions >= 2 },
   { id: 'offline-map', view: 'mapa', label: 'Mapa sin conexión', title: 'Úsala sin conexión', text: 'La guía funciona sin internet. Guarda también el mapa antes de salir (mejor con wifi).', target: '#map-offline-button', action: { label: 'Guardar mapa', click: true },
     when: (c) => c.sessions >= 2 && c.mapOfflineState !== 'complete' },
   { id: 'checklists', view: 'viaje', label: 'Checklists', title: 'Prepara el viaje', text: 'Marca lo que ya tienes: el progreso se guarda en tu móvil.', target: '#checklist-count',
@@ -46,10 +49,19 @@ export function touchSession(state, now) {
 export const isEve = (tripStart, today) => Boolean(tripStart) && today >= addDays(tripStart, -1);
 
 /** Which flow to show on `view`, or null. `context`: { now, today, tripStart, mapOfflineState }. */
-export function pickFlow(state, view, { now = Date.now(), today = localISO(new Date()), tripStart = '', mapOfflineState = '' } = {}) {
+export function pickFlow(state, view, { now = Date.now(), today = localISO(new Date()), tripStart = '', mapOfflineState = '', on = 'view' } = {}) {
   if (state.lastShown && now - state.lastShown < MIN_SPACING_MS) return null;
   const context = { sessions: state.sessions, eve: isEve(tripStart, today), mapOfflineState };
-  return FLOWS.find((flow) => flow.view === view && !state.seen[flow.id] && !(state.snoozed[flow.id] >= state.sessions) && flow.when(context)) ?? null;
+  return FLOWS.find((flow) => flow.view === view && (flow.on ?? 'view') === on && !state.seen[flow.id] && !(state.snoozed[flow.id] >= state.sessions) && flow.when(context)) ?? null;
+}
+
+/** Opens the «Día a día» tab and the first day that has a «Tarde a elegir», so its tip has something to point at («Cómo funciona»). */
+export function openFirstAfternoonDay(doc) {
+  const day = [...doc.querySelectorAll('.day-detail')].find((details) => details.querySelector('.ai-button'));
+  if (!day) return false;
+  doc.querySelector('#city-view .nav-inner a[href="#detalle"], .nav-inner a[href="#detalle"]')?.click();
+  day.open = true;
+  return true;
 }
 
 const visible = (element) => Boolean(element) && !element.hidden && element.getClientRects().length > 0;
@@ -156,14 +168,20 @@ export function initOnboarding({ win = window, storage = null, tripStart = '', t
   }
 
   let ticket = 0;
+  let forcing = false; // a tip the user asked for is on its way: opening its day must not start another one
   /** Shows `flow` once its element is steady on screen. `forced` (the user asked) skips the pause and the rules. */
   async function launch(flow, view, { forced, pause }) {
     const mine = ++ticket;
+    forcing = forced;
     if (pause) await new Promise((resolve) => { timer = win.setTimeout(resolve, pause); });
     if (mine !== ticket || currentView !== view) return;
+    if (forced && flow.on === 'day') { // «Cómo funciona»: open a day with «Tarde a elegir» first (the city may still be loading)
+      for (let tries = 0; tries < 30 && !openFirstAfternoonDay(doc); tries += 1) await new Promise((resolve) => { win.setTimeout(resolve, 150); });
+    }
     const target = await whenReady(doc, flow.target, { win });
     if (mine !== ticket || currentView !== view) return;
     if (!target) { if (forced) toast('Esta ayuda no está disponible en esta pantalla ahora mismo.'); return; }
+    if (mine === ticket) forcing = false;
     if (!forced && dialogOpen()) return;
     show(flow, { forced });
   }
@@ -183,6 +201,14 @@ export function initOnboarding({ win = window, storage = null, tripStart = '', t
       if (flow) launch(flow, view, { forced: false, pause: 0 });
     }, delayMs);
   }
+
+  // A day with «Tarde a elegir» was opened: its tip («Pedir ideas a una IA») may show, with the usual rules.
+  doc.addEventListener('toggle', (event) => {
+    const day = event.target;
+    if (!day.matches?.('.day-detail') || !day.open || !day.querySelector('.ai-button') || currentView !== 'guia' || tip || forcing || dialogOpen()) return;
+    const flow = pickFlow(state, 'guia', { tripStart, mapOfflineState: mapOfflineState(), on: 'day' });
+    if (flow) launch(flow, 'guia', { forced: false, pause: 600 }); // let the day finish opening
+  }, true);
 
   // «Cómo funciona»: the account panel asks for a tip by id; we go to its screen (no reload) and show it as soon as it is steady.
   doc.addEventListener(REPLAY_EVENT, async (event) => {
