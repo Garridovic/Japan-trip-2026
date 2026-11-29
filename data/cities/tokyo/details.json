@@ -78,7 +78,7 @@
   },
   {
     "id": "yanaka",
-    "description": "Salida oeste de Nippori. Tennō-ji (Buda sentado de bronce de 1690), cementerio de Yanaka por la avenida Sakura-dori (donde está enterrado el último shogun, Tokugawa Yoshinobu), el muro de tierra de Kannon-ji (tsuiji-bei), la galería SCAI the Bathhouse en un antiguo baño público (gratis, mar–sáb), Kayaba Coffee y el Daienji de las dos entradas. Opcional el domingo 20 al anochecer, a ≈20 min a pie del Museo Nacional; el recinto de los templos sigue abierto, aunque las salas cierran hacia las 16:30–17:00.",
+    "description": "Salida oeste de Nippori. Tennō-ji (Buda sentado de bronce de 1690), cementerio de Yanaka por la avenida Sakura-dori (donde está enterrado el último shogun, Tokugawa Yoshinobu), el muro de tierra de Kannon-ji (tsuiji-bei), la galería SCAI the Bathhouse en un antiguo baño público (gratis, mar–sáb), Kayaba Coffee y el Daienji de las dos entradas. Hacedlo entre las 15:00 y las 16:15 y llegad al santuario Nezu antes de las 17:00.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.7262,139.77",
@@ -405,28 +405,6 @@
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6798,139.7965&travelmode=walking"
     },
     "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
-  },
-  {
-    "id": "jindaiji",
-    "description": "Templo budista fundado en el año 733 en Chōfu, al oeste de Tokio. Se llega en el autobús Keio Chō 34 desde la salida norte de Chōfu (≈15 min). Alrededor del templo hay casas de soba con tradición desde la época Edo y la casa de té Kitarō Chaya. Al lado está el Jardín Botánico Jindai (cierra a las 17:00, última entrada a las 16:00, lunes cerrado).",
-    "photos": [],
-    "directions": {
-      "search": "https://www.google.com/maps/search/?api=1&query=35.6699,139.5487",
-      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6699,139.5487&travelmode=transit",
-      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6699,139.5487&travelmode=walking"
-    },
-    "verificationNote": "Coordenada orientativa. Autobús según la web de Keio; horarios de las casas de soba sin verificar."
-  },
-  {
-    "id": "kichijoji",
-    "description": "Barrio del oeste de Tokio en la línea JR Chūō (≈30 min hasta Kanda). El parque Inokashira tiene un estanque con barcas y un templo de Benzaiten; Harmonica Yokocho, junto a la salida norte de la estación, es un laberinto de bares y puestos diminutos. El Museo Ghibli queda al sur del parque, solo con entrada comprada.",
-    "photos": [],
-    "directions": {
-      "search": "https://www.google.com/maps/search/?api=1&query=35.7033,139.5797",
-      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7033,139.5797&travelmode=transit",
-      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7033,139.5797&travelmode=walking"
-    },
-    "verificationNote": "Coordenada orientativa; horarios de bares sin verificar."
   },
   {
     "id": "shinjukugyoen",

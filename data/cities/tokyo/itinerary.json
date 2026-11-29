@@ -54,92 +54,112 @@
       "key": "9",
       "date": "2026-12-09",
       "label": "9 diciembre",
-      "route": "PokéPark → Jindai-ji → Kichijoji",
-      "focus": "PokéPark Kanto y tarde en el oeste: soba, templo y Kichijoji",
+      "route": "PokéPark → Yanaka → Nezu → Ameyoko → Akihabara",
+      "focus": "Día de mucho caminar: PokéPark Kanto y tarde de templos y mercados",
       "quick": {
         "date": "Mié · 9 dic",
-        "zone": "PokéPark · Jindai-ji · Kichijoji",
-        "title": "PokéPark, Jindai-ji y Kichijoji",
+        "zone": "PokéPark · Yanaka · Akihabara",
+        "title": "PokéPark y Yanaka",
         "route": [
           "PokéPark Kanto",
-          "Jindai-ji",
-          "Tarde a elegir"
+          "Tarde a elegir",
+          "Ameyoko",
+          "Akihabara"
         ],
-        "note": "Pokémon Forest 12:00–13:00 · tarde a elegir"
+        "note": "Mucho caminar · Pokémon Forest 12:00–13:00"
       },
       "detail": {
         "dayOfWeek": "mié",
-        "title": "PokéPark Kanto, Jindai-ji y Kichijoji",
-        "summary": "Parque Pokémon por la mañana, soba en Jindai-ji y tarde a elegir en el oeste de Tokio.",
-        "lead": "Pensado para los seis. El ancla es el Pokémon Forest de 12:00 a 13:00, con entradas ya compradas: por eso hoy la comida va después, a las 14:00 en Jindai-ji, y la tarde empieza a las 15:00. Elegid la temática allí mismo; la recomendada sigue hacia Kichijoji, de camino a casa. Los horarios de autobús no están comprobados: miradlos en Google Maps el día.",
+        "title": "PokéPark Kanto, Yanaka, Nezu y Akihabara",
+        "summary": "Día completo y exigente: parque Pokémon por la mañana, tarde a elegir (recomendada: templos de Yanaka y Nezu) y mercado y electrónica por la noche.",
+        "lead": "Pensado para los seis, según el itinerario compartido el 29 nov 2026. El ancla es el Pokémon Forest de 12:00 a 13:00, con entradas ya compradas: por eso hoy la comida va antes, a las 11:15 en el parque, y la tarde empieza al volver a Nippori. La temática recomendada es la ruta del itinerario: Yanaka, Nezu y Yanaka Ginza al anochecer. Horarios de fuentes de terceros: comprobadlos el día.",
         "stops": [
           {
             "time": "7:30",
             "title": "Desayuno en Asakusa",
-            "text": "Zen Asakusa (desayuno japonés casero, reservable para seis) o Sukiya, Matsuya y Yoshinoya desde las 7:00 (lo más rápido). Shinpachi Shokudo abre a las 8:00: solo si no os importa salir justos.",
+            "text": "Zen Asakusa (desayuno japonés casero, reservable para seis); Shinpachi Shokudo (pescado a la plancha, abre a las 8:00, justo para salir a las 8:45) o Sukiya, Matsuya y Yoshinoya desde las 7:00 (lo más rápido).",
             "suggestion": "Pendiente: reservar Zen Asakusa para seis a las 7:30 (TableCheck)."
           },
           {
-            "time": "8:30",
+            "time": "8:45",
             "title": "Salida hacia PokéPark Kanto (Yomiuriland)",
-            "text": "≈1 h 15–1 h 30: Ginza hasta Kanda, JR Chuo hasta Shinjuku, Keio hasta Keio-Yomiuriland y góndola Sky Shuttle (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase). Con viento fuerte la góndola para: autobús Odakyu. Luego ≈10 min a pie. Con salir a las 8:30 basta: Sedge Town abre a las 10:00.",
+            "text": "≈1 h 15–1 h 30: Ginza hasta Kanda, JR Chuo hasta Shinjuku, Keio hasta Keio-Yomiuriland y góndola Sky Shuttle (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase). Con viento fuerte la góndola para: autobús Odakyu. Luego ≈10 min a pie.",
             "suggestion": "Instalad la app PokéPark Kanto y montad el grupo antes del miér 9."
           },
           {
-            "time": "10:00–12:00",
+            "time": "10:00–11:15",
             "title": "Sedge Town",
-            "text": "Sedge Town desde las 10:00. Picad algo hacia las 10:30–11:00 en los puestos del parque: la comida de verdad es a las 14:00, en Jindai-ji."
+            "text": "Sedge Town desde las 10:00. La entrada de PokéPark incluye la de Yomiuriland; sus atracciones se pagan aparte."
+          },
+          {
+            "time": "11:15–12:00",
+            "title": "Comida temprana en el parque",
+            "text": "Puestos de comida temáticos de PokéPark, o onigiri y sándwiches comprados en un konbini de la estación de Shinjuku de camino."
           },
           {
             "time": "12:00–13:00",
             "title": "Pokémon Forest",
-            "text": "Franja fija con entradas ya compradas. La entrada de PokéPark incluye la de Yomiuriland; sus atracciones se pagan aparte.",
+            "text": "Franja fija con entradas ya compradas.",
             "booked": {
               "label": "Cita fija",
               "arrive": "Franja de 12:00 a 13:00"
             }
           },
           {
-            "time": "13:15–14:00",
-            "title": "Hacia Jindai-ji",
-            "text": "Góndola hasta Keio-Yomiuriland, línea Keio Sagamihara hasta Chōfu (dos paradas) y autobús Keio Chō 34 desde la salida norte, parada 14, hasta Jindai-ji (≈15 min)."
+            "time": "13:15–14:45",
+            "title": "Vuelta a Nippori",
+            "text": "Góndola, Keio hasta Shinjuku y JR Yamanote hasta Nippori (≈1 h 15). Llegada hacia las 14:45."
           },
           {
-            "time": "14:00–15:00",
-            "title": "Comida de soba en Jindai-ji",
-            "text": "La calle del templo es famosa por su soba desde la época Edo. Coméis a la hora de casa, ya sin prisa por el Forest.",
-            "suggestion": "Muchas casas cierran hacia las 16:00–17:00 y alguna descansa un día entre semana: comprobad la que elijáis."
-          },
-          {
-            "time": "15:00–18:00",
+            "time": "15:00–17:30",
             "title": "Tarde a elegir",
-            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca.",
+            "text": "Desde la salida oeste de Nippori. Elegid una temática y haced sus sitios en el orden que queráis: los templos, antes de que cierren hacia las 17:00.",
             "afternoon": {
-              "area": "Jindai-ji (Chōfu)",
+              "area": "la salida oeste de Nippori",
               "themes": [
                 {
-                  "name": "Jindai-ji y Kichijoji",
+                  "name": "Yanaka, Nezu y Yanaka Ginza",
                   "recommended": true,
                   "options": [
                     {
-                      "name": "Templo Jindai-ji y Kitarō Chaya",
-                      "text": "Templo del año 733, su calle de tiendas y la casa de té de GeGeGe no Kitarō",
-                      "hours": "templo hasta ~17:00"
+                      "name": "Tennō-ji y cementerio de Yanaka",
+                      "text": "Buda de bronce de 1690 y la avenida Sakura-dori, donde está enterrado el último shogun",
+                      "hours": "recinto abierto"
                     },
                     {
-                      "name": "Jardín Botánico Jindai",
-                      "text": "Invernadero y bosque junto al templo",
-                      "hours": "última entrada 16:00 · lunes cerrado"
+                      "name": "Muro de Kannon-ji, SCAI the Bathhouse y Daienji",
+                      "text": "El muro de tierra de la foto clásica de Yanaka; galería gratis en un baño de 200 años, con Kayaba Coffee enfrente",
+                      "hours": "SCAI: mar–sáb"
                     },
                     {
-                      "name": "Parque Inokashira",
-                      "text": "Estanque y templo de Benzaiten al anochecer; autobús Kichi 14 (≈25 min, comprobad)",
-                      "hours": "abierto"
+                      "name": "Santuario Nezu y túnel de torii Otome Inari",
+                      "text": "Pabellón lacado de la época Edo; ≈2,5 km desde Nippori",
+                      "hours": "cierra ~17:00: llegad hacia las 16:15"
                     },
                     {
-                      "name": "Harmonica Yokocho",
-                      "text": "Callejones de bares y puestos junto a la estación de Kichijoji",
-                      "hours": "desde ~17:00"
+                      "name": "Yanaka Ginza y escalera Yuyake Dandan",
+                      "text": "Subiendo por Sendagi (≈15 min); picoteo al atardecer: menchi-katsu, buñuelos «cola de gato», yakitori y senbei",
+                      "hours": "casi todo cierra 18:00–19:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos y papel de Edo",
+                  "options": [
+                    {
+                      "name": "Museo Asakura",
+                      "text": "Casa-taller de escultor con jardín de agua, en Yanaka",
+                      "hours": "miércoles abierto · última entrada 16:00"
+                    },
+                    {
+                      "name": "Isetatsu",
+                      "text": "Papel estampado de la época Edo (chiyogami), cerca de Sendagi",
+                      "hours": "~10:00–18:00"
+                    },
+                    {
+                      "name": "Museo Nacional de Arte Occidental",
+                      "text": "Rodin en el jardín y pintura europea, en Ueno (≈10 min de tren)",
+                      "hours": "cierra 17:30 · lunes cerrado"
                     }
                   ]
                 },
@@ -147,59 +167,24 @@
                   "name": "Frikis y tiendas",
                   "options": [
                     {
-                      "name": "Nakano Broadway",
-                      "text": "Manga, figuras y relojes de segunda mano; JR Chūō desde Kichijoji (≈10 min)",
-                      "hours": "tiendas ~12:00–20:00"
+                      "name": "Akihabara: Super Potato y callejones retro",
+                      "text": "Consolas y juegos antiguos",
+                      "hours": "hasta ~20:00"
                     },
                     {
-                      "name": "Akihabara: Super Potato y callejones retro",
-                      "text": "Consolas y juegos antiguos, de camino al hotel (JR Chūō hasta Kanda)",
+                      "name": "Kanda Myojin",
+                      "text": "El santuario de Akihabara, a 5 min a pie; mejor antes de que anochezca",
+                      "hours": "recinto abierto"
+                    },
+                    {
+                      "name": "Radio Kaikan",
+                      "text": "Diez plantas de figuras, cartas y anime",
                       "hours": "hasta ~20:00"
                     },
                     {
                       "name": "Recreativas GiGO y Taito Station",
-                      "text": "Máquinas de premios y de ritmo en Akihabara",
+                      "text": "Máquinas de premios y de ritmo",
                       "hours": "hasta ~23:00"
-                    }
-                  ]
-                },
-                {
-                  "name": "Museos y parques",
-                  "options": [
-                    {
-                      "name": "Museo de Arquitectura al Aire Libre Edo-Tokio",
-                      "text": "Casas antiguas en el parque Koganei; autobús desde Musashi-Koganei",
-                      "hours": "9:30–16:30 · lunes cerrado"
-                    },
-                    {
-                      "name": "Parque Koganei",
-                      "text": "Uno de los parques grandes del oeste, junto al museo",
-                      "hours": "abierto"
-                    },
-                    {
-                      "name": "Museo Ghibli",
-                      "text": "Al sur del parque Inokashira; solo con entrada comprada de antemano",
-                      "hours": "con hora"
-                    }
-                  ]
-                },
-                {
-                  "name": "Shinjuku al anochecer",
-                  "options": [
-                    {
-                      "name": "Mirador del Gobierno Metropolitano",
-                      "text": "Gratis, planta 45; JR Chūō hasta Shinjuku (≈15 min)",
-                      "hours": "hasta ~22:00"
-                    },
-                    {
-                      "name": "Omoide Yokocho",
-                      "text": "Callejón de yakitori junto a la estación",
-                      "hours": "desde ~17:00"
-                    },
-                    {
-                      "name": "Kabukichō y la cabeza de Godzilla",
-                      "text": "Neones y el hotel Gracery",
-                      "hours": "abierto"
                     }
                   ]
                 }
@@ -207,19 +192,20 @@
             }
           },
           {
-            "time": "Noche",
-            "title": "Cena",
-            "text": "Según la temática: Kichijoji (Harmonica Yokocho, Satou) o Shinjuku (Omoide Yokocho). En los bares pequeños, de tres en tres."
+            "time": "18:00",
+            "title": "Ameyoko y Akihabara",
+            "text": "JR de Nippori a Okachimachi (5 min). Ameyoko: calle-mercado bajo las vías con tiendas de descuento, fruta y bares de pie. Luego ≈15 min andando hasta Akihabara (Chuo-dori y callejones de juegos retro, recreativas y cámaras usadas); casi todo abre hasta las 20:00–21:00.",
+            "suggestion": "Cena: izakaya, kebab y kaisen-don en Ameyoko; Kanazawa Maimon (sushi sobre cinta) en Okachimachi o Parco_ya 6F; Ichiran; o Go Go Curry y gyudon en Akihabara."
           },
           {
-            "time": "19:30",
+            "time": "Noche",
             "title": "Vuelta al hotel",
-            "text": "JR Chūō rápido hasta Kanda (≈30 min) y línea Ginza hasta Asakusa: ≈50 min en total.",
+            "text": "Desde Akihabara o Ueno, línea Ginza o JR hasta Asakusa (≈15–20 min).",
             "suggestion": "Esta noche, dejad en recepción las maletas grandes para que las envíen al hotel de Kioto (takkyūbin; llegan el 11). A Hakone, solo con mochila. Preguntad la tarifa y si el hotel de Kioto las recibe antes de vuestra llegada."
           }
         ],
-        "transport": "Metro, JR y Keio; góndola Sky Shuttle; autobuses Keio Chō 34 (Chōfu → Jindai-ji) y Kichi 14 (Jindai-ji → Kichijoji); vuelta en JR Chūō y línea Ginza.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Kichijoji+Station&waypoints=PokePark+Kanto+Yomiuriland%7CJindaiji+Temple+Chofu&travelmode=transit",
+        "transport": "Metro y JR; góndola Sky Shuttle hasta Yomiuriland; Keio y JR Yamanote de vuelta a Nippori; JR de Nippori a Okachimachi.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=PokePark+Kanto+Yomiuriland&travelmode=transit",
         "highlight": {
           "label": "Reservas:",
           "text": "Hecho: PokéPark Kanto, Pokémon Forest de 12:00 a 13:00. Pendiente: desayuno en Zen Asakusa para seis a las 7:30 y, esta noche, el envío de las maletas a Kioto."
@@ -631,11 +617,6 @@
                       "name": "Yushima Tenjin",
                       "text": "Santuario de los estudiantes, a 10 min a pie",
                       "hours": "recinto abierto"
-                    },
-                    {
-                      "name": "Yanaka y Yanaka Ginza al anochecer",
-                      "text": "Desde el parque, ≈20 min a pie por Kan'ei-ji y el cementerio de Yanaka; picoteo en Yanaka Ginza",
-                      "hours": "casi todo cierra 18:00–19:00"
                     }
                   ]
                 },
