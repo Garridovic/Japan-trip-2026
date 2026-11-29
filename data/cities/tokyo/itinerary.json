@@ -3,7 +3,7 @@
   "year": 2026,
   "dates": "8–10 y 18–22 diciembre",
   "hotel": "HOTEL AMANEK Asakusa Sakurabashi",
-  "summaryNote": "Primera versión: itinerario sugerido por mí a partir de Japan Guide, GO TOKYO y las webs oficiales de cada lugar. Vuelos de Iberia: llegada el 8 dic a las 18:30 y salida el 22 dic a las 22:10 (horas locales según la captura de Victor, por confirmar). Los horarios son de fuentes y pueden variar: confirmad antes de ir.",
+  "summaryNote": "Itinerario por días a partir del plan compartido el 29 nov 2026 para seis personas, con base en Asakusa. Trayectos revisados el 29 nov 2026 (días 8, 9, 10, 18, 20, 21 y 22). Vuelos de Iberia: llegada el 8 dic a las 18:30 y salida el 22 dic a las 22:10 (horas locales, por confirmar). Los horarios que no tienen enlace oficial salen de guías de terceros: comprobadlos el día.",
   "days": [
     {
       "key": "8",
@@ -36,8 +36,8 @@
           {
             "time": "20:30–22:00",
             "title": "Narita → hotel (Asakusa)",
-            "text": "Trayecto en tren/metro sin verificar en esta guía; el hotel está en 6-35-8 Asakusa. Preparad la ruta y la tarjeta IC antes de salir.",
-            "suggestion": "Si llegáis tarde y agotados, un taxi (modo taxi de la app) puede merecer la pena; no he verificado su precio."
+            "text": "Skyliner de Narita a Keisei Ueno (≈41 min, asientos reservados y sitio para maletas) y dos taxis hasta el hotel (≈15 min). El Access Express va directo a Asakusa, pero no tiene sitio para maletas y os deja a ≈10–15 min a pie del hotel.",
+            "suggestion": "Reservad los seis asientos del Skyliner antes del viaje y rellenad Visit Japan Web antes de volar (QR de inmigración y aduana). Si llegáis agotados, un taxi directo desde Narita (modo taxi de la app) es lo más cómodo; no he verificado su precio."
           },
           {
             "time": "22:00",
@@ -46,7 +46,7 @@
             "suggestion": "Si os queda energía, Kaminarimon y Sensō-ji (terrenos siempre abiertos) están a unos 600–700 m del hotel (calculado con las coordenadas); si no, mañana o el 18."
           }
         ],
-        "transport": "Desde Narita al hotel; sin verificar.",
+        "transport": "Skyliner de Narita a Keisei Ueno y dos taxis hasta el hotel; tiempos orientativos.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Kaminarimon+Asakusa&travelmode=transit"
       }
     },
@@ -54,51 +54,102 @@
       "key": "9",
       "date": "2026-12-09",
       "label": "9 diciembre",
-      "route": "Ueno → Akihabara",
-      "focus": "Parque de Ueno, Ameyoko y Akihabara",
+      "route": "PokéPark → Jindai-ji → Kichijoji",
+      "focus": "PokéPark Kanto y tarde en el oeste: soba, templo y Kichijoji",
       "quick": {
         "date": "Mié · 9 dic",
-        "zone": "Ueno · Akihabara",
-        "title": "Ueno y Akihabara",
+        "zone": "PokéPark · Jindai-ji · Kichijoji",
+        "title": "PokéPark, Jindai-ji y Kichijoji",
         "route": [
-          "Ueno Toshogu",
-          "Museo Nacional",
-          "Ameyoko",
-          "Akihabara"
+          "PokéPark Kanto",
+          "Jindai-ji",
+          "Parque Inokashira",
+          "Harmonica Yokocho"
         ],
-        "note": "Tsukiji cierra los miércoles: no va hoy"
+        "note": "Caminar medio · Pokémon Forest 12:00–13:00"
       },
       "detail": {
         "dayOfWeek": "mié",
-        "title": "Ueno, Ameyoko y Akihabara",
-        "summary": "Un día de transporte corto: dos barrios de Tokio muy distintos, a pocas paradas entre sí.",
-        "lead": "Borrador mío con horas orientativas. Pensado para un segundo día con jet lag: poca prisa y un solo cambio de zona. El miércoles el mercado de Tsukiji está cerrado, por eso no se incluye.",
+        "title": "PokéPark Kanto, Jindai-ji y Kichijoji",
+        "summary": "Parque Pokémon por la mañana y, sin cruzar Tokio, soba en Jindai-ji y anochecer en Kichijoji.",
+        "lead": "Pensado para los seis. El ancla es el Pokémon Forest de 12:00 a 13:00, con entradas ya compradas. La tarde se queda en el oeste, de camino a casa: menos tren después del Forest y la comida a una hora normal. Yanaka pasa al domingo 20. Los horarios de autobús no están comprobados: miradlos en Google Maps el día.",
         "stops": [
           {
-            "time": "09:30–11:30",
-            "title": "1. Parque de Ueno y Toshogu",
-            "text": "El santuario Toshogu abre de 9:00 a 17:30 (16:30 de octubre a febrero, Japan Guide); entrada gratuita al recinto y 700 ¥ al santuario interior.",
-            "suggestion": "Si os apetece un museo, el Museo Nacional abre de 9:30 a 17:00 y cierra los lunes (1.000 ¥ según Japan Guide); hoy es miércoles."
+            "time": "7:30",
+            "title": "Desayuno en Asakusa",
+            "text": "Zen Asakusa (desayuno japonés casero, reservable para seis) o Sukiya, Matsuya y Yoshinoya desde las 7:00 (lo más rápido). Shinpachi Shokudo abre a las 8:00: solo si no os importa salir justos.",
+            "suggestion": "Pendiente: reservar Zen Asakusa para seis a las 7:30 (TableCheck)."
           },
           {
-            "time": "12:00–13:30",
-            "title": "2. Ameyoko y comida",
-            "text": "Calle-mercado junto a las vías para comer de pie. Ver «Comer en Tokio»."
+            "time": "8:30",
+            "title": "Salida hacia PokéPark Kanto (Yomiuriland)",
+            "text": "≈1 h 15–1 h 30: Ginza hasta Kanda, JR Chuo hasta Shinjuku, Keio hasta Keio-Yomiuriland y góndola Sky Shuttle (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase). Con viento fuerte la góndola para: autobús Odakyu. Luego ≈10 min a pie. Con salir a las 8:30 basta: Sedge Town abre a las 10:00.",
+            "suggestion": "Instalad la app PokéPark Kanto y montad el grupo antes del miér 9."
           },
           {
-            "time": "14:00–17:00",
-            "title": "3. Akihabara",
-            "text": "Tiendas de electrónica, anime y videojuegos. Horarios de ejemplo de Japan Guide: Yodobashi 9:30–22:00, Super Potato 11:00–20:00.",
-            "suggestion": "Si estáis cansados, quedaos más en Ueno y dejad Akihabara para la noche del 18."
+            "time": "10:00–12:00",
+            "title": "Sedge Town",
+            "text": "Sedge Town desde las 10:00. Picad algo hacia las 10:30–11:00 en los puestos del parque: la comida de verdad es a las 14:00, en Jindai-ji."
           },
           {
-            "time": "Noche",
-            "title": "Vuelta al hotel y cena",
-            "text": "Asakusa queda a unas paradas de metro de Ueno (tiempo sin verificar)."
+            "time": "12:00–13:00",
+            "title": "Pokémon Forest",
+            "text": "Franja fija con entradas ya compradas. La entrada de PokéPark incluye la de Yomiuriland; sus atracciones se pagan aparte.",
+            "booked": {
+              "label": "Cita fija",
+              "arrive": "Franja de 12:00 a 13:00"
+            }
+          },
+          {
+            "time": "13:15–14:00",
+            "title": "Hacia Jindai-ji",
+            "text": "Góndola hasta Keio-Yomiuriland, línea Keio Sagamihara hasta Chōfu (dos paradas) y autobús Keio Chō 34 desde la salida norte, parada 14, hasta Jindai-ji (≈15 min)."
+          },
+          {
+            "time": "14:00–15:00",
+            "title": "Comida de soba en Jindai-ji",
+            "text": "La calle del templo es famosa por su soba desde la época Edo. Coméis a la hora de casa, ya sin prisa por el Forest.",
+            "suggestion": "Muchas casas cierran hacia las 16:00–17:00 y alguna descansa un día entre semana: comprobad la que elijáis."
+          },
+          {
+            "time": "15:00–16:00",
+            "title": "Templo Jindai-ji y su calle",
+            "text": "Fundado en el año 733, es de los templos más antiguos de Tokio. Calle de tiendas con tejados de madera y la casa de té Kitarō Chaya, de GeGeGe no Kitarō (su autor vivió en Chōfu). Al lado, el Jardín Botánico Jindai (cierra a las 17:00, última entrada a las 16:00; lunes cerrado)."
+          },
+          {
+            "time": "16:00–16:30",
+            "title": "Autobús a Kichijoji",
+            "text": "Autobús Kichi 14 hacia la estación de Kichijoji (≈25 min, sin verificar: comprobad en Google Maps)."
+          },
+          {
+            "time": "16:30–17:30",
+            "title": "Parque Inokashira al anochecer",
+            "text": "Estanque con barcas, el templo de Benzaiten en la orilla y bosque. El sol se pone hacia las 16:30. El Museo Ghibli queda al sur del parque, pero solo con entradas compradas de antemano."
+          },
+          {
+            "time": "17:30–19:30",
+            "title": "Kichijoji: Harmonica Yokocho y cena",
+            "text": "Callejones de bares y puestos junto a la estación. Los locales son diminutos: seis no caben en uno, así que id de tres en tres o cenad en un izakaya de la calle Sun Road.",
+            "suggestion": "Satou (menchi-katsu, cola por la tarde) y las cadenas de la estación si preferís sentaros los seis juntos."
+          },
+          {
+            "time": "19:30",
+            "title": "Vuelta al hotel",
+            "text": "JR Chūō rápido hasta Kanda (≈30 min) y línea Ginza hasta Asakusa: ≈50 min en total.",
+            "suggestion": "Esta noche, dejad en recepción las maletas grandes para que las envíen al hotel de Kioto (takkyūbin; llegan el 11). A Hakone, solo con mochila. Preguntad la tarifa y si el hotel de Kioto las recibe antes de vuestra llegada."
+          },
+          {
+            "time": "Opcional",
+            "title": "Si os sobra energía",
+            "text": "Akihabara está a una parada de Kanda: juegos retro, recreativas y tiendas abiertas hasta las 20:00–21:00. Ameyoko, Yanaka y Yanaka Ginza van el domingo 20, después del Museo Nacional."
           }
         ],
-        "transport": "Metro de Tokio entre Asakusa, Ueno y Akihabara; tarjeta IC.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Ueno+Toshogu+Shrine&travelmode=transit"
+        "transport": "Metro, JR y Keio; góndola Sky Shuttle; autobuses Keio Chō 34 (Chōfu → Jindai-ji) y Kichi 14 (Jindai-ji → Kichijoji); vuelta en JR Chūō y línea Ginza.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Kichijoji+Station&waypoints=PokePark+Kanto+Yomiuriland%7CJindaiji+Temple+Chofu&travelmode=transit",
+        "highlight": {
+          "label": "Reservas:",
+          "text": "Hecho: PokéPark Kanto, Pokémon Forest de 12:00 a 13:00. Pendiente: desayuno en Zen Asakusa para seis a las 7:30 y, esta noche, el envío de las maletas a Kioto."
+        }
       }
     },
     {
@@ -106,260 +157,365 @@
       "date": "2026-12-10",
       "label": "10 diciembre",
       "route": "Tokio → Hakone",
-      "focus": "Mañana libre y salida hacia Hakone",
+      "focus": "Jardín Shinjuku Gyoen y Romancecar a Hakone",
       "quick": {
         "date": "Jue · 10 dic",
-        "zone": "Asakusa",
-        "title": "Mañana tranquila y salida",
+        "zone": "Shinjuku",
+        "title": "Shinjuku Gyoen y salida",
         "route": [
           "Hotel",
-          "Asakusa (opcional)",
-          "Salida a Hakone"
+          "Shinjuku Gyoen",
+          "Romancecar a Hakone"
         ],
-        "note": "La hora de salida la marca la guía de Hakone"
+        "note": "Salida 8:15 · Romancecar hacia las 10:30"
       },
       "detail": {
         "dayOfWeek": "jue",
-        "title": "Mañana libre y salida a Hakone",
-        "summary": "Poco que hacer: recoger y salir; Asakusa a primera hora si hay tiempo.",
-        "lead": "Borrador mío. Hoy salís hacia Hakone (ver su guía para el trayecto). Los terrenos del Sensō-ji están siempre abiertos y suelen estar más tranquilos temprano.",
+        "title": "Shinjuku Gyoen y salida a Hakone",
+        "summary": "Un jardín grande junto a la estación y tren directo a Hakone, con mochila.",
+        "lead": "Hoy salís hacia Hakone solo con mochila: las maletas viajan a Kioto desde anoche. Antes, el jardín Shinjuku Gyoen, al lado de la estación del Romancecar. Sensō-ji ya lo veis el 18 y el 22.",
         "stops": [
           {
-            "time": "Mañana",
-            "title": "Paseo temprano por Asakusa (opcional)",
-            "text": "Sensō-ji: sala principal desde las 6:30 en esta época (Japan Guide); terrenos siempre abiertos.",
-            "suggestion": "Solo si salís tarde hacia Hakone; si no, ignoradlo."
+            "time": "8:15",
+            "title": "Check-out y salida a Shinjuku",
+            "text": "Línea Ginza hasta Kanda y JR Chūō hasta Shinjuku (≈35 min).",
+            "suggestion": "Las noches del 18 al 22 volvéis a este hotel: si os sobra algo, preguntad en recepción si os lo guardan."
           },
           {
-            "time": "Antes de salir",
-            "title": "Check-out y equipaje",
-            "text": "Las noches del 8 al 10 y del 18 al 22 son en este mismo hotel: preguntad en recepción si podéis dejar una maleta para el regreso (no verificado)."
+            "time": "9:00–10:15",
+            "title": "Jardín Shinjuku Gyoen",
+            "text": "Abre a las 9:00 y el jueves no cierra (descansa los lunes). Jardín japonés, jardín paisajista e invernadero; 500 ¥. Puerta de Shinjuku, a ≈10 min a pie de la estación."
+          },
+          {
+            "time": "10:30",
+            "title": "Romancecar a Hakone-Yumoto",
+            "text": "Odakyu Romancecar desde Shinjuku, ≈85 min con asiento reservado. Seguid en la guía de Hakone.",
+            "suggestion": "Reservad los seis asientos en la web de Odakyu. Sin reserva: Shinkansen de Tokio a Odawara (≈35 min) y autobús hasta Sengokuhara."
           }
         ],
-        "transport": "Según la guía de Hakone.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Hakone+Tozan+Line%2C+Hakone-Yumoto&travelmode=transit"
+        "transport": "Metro y JR hasta Shinjuku; Odakyu Romancecar hasta Hakone-Yumoto.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Shinjuku+Gyoen+National+Garden&travelmode=transit"
       }
     },
     {
       "key": "18",
       "date": "2026-12-18",
       "label": "18 diciembre",
-      "route": "Nara → Tokio",
-      "focus": "Regreso a Tokio y noche tranquila en Asakusa",
+      "route": "Nara → Tokio · feria de Sensō-ji",
+      "focus": "Viaje de regreso y feria de fin de año en Sensō-ji",
       "quick": {
         "date": "Vie · 18 dic",
         "zone": "Asakusa",
-        "title": "Regreso desde Nara",
+        "title": "Regreso y feria Hagoita-ichi",
         "route": [
-          "Llegada a Tokio",
-          "Hotel",
-          "Asakusa de noche"
+          "Viaje Nara → Tokio",
+          "Sensō-ji",
+          "Hoppy-dori",
+          "Río Sumida"
         ],
-        "note": "Poco plan: depende de la hora de llegada"
+        "note": "Poco caminar · llegada hacia las 13:00 · feria hasta las 20:00"
       },
       "detail": {
         "dayOfWeek": "vie",
-        "title": "Regreso a Tokio y noche en Asakusa",
-        "summary": "Un día de viaje: instalarse y, si hay ganas, repetir Asakusa de noche.",
-        "lead": "Borrador mío: la hora de llegada depende del tren desde Nara y no está confirmada. Si ya cubristeis Asakusa el 8, hoy basta con cenar bien y descansar. Si el 8 llegasteis tarde, aprovechad hoy para Kaminarimon, Nakamise y el sello de Sensō-ji.",
+        "title": "Llegada y feria de fin de año en Sensō-ji",
+        "summary": "Viaje por la mañana, templo y feria al caer la tarde y paseo nocturno por el río.",
+        "lead": "Salida de Nara a las 9:00 y llegada a Asakusa hacia las 12:30–13:00, con la tarde entera y luz para la feria. Las maletas os esperan en el hotel (enviadas desde Osaka). La Hagoita-ichi (17–19 dic, 9:00–20:00) vende raquetas ornamentales, muchas pintadas con actores de kabuki.",
         "stops": [
           {
-            "time": "Mañana–tarde",
-            "title": "Tren de Nara a Tokio",
-            "text": "El trayecto y los horarios no están verificados en esta guía. Mirad la guía de Nara para la salida."
+            "time": "9:00–13:00",
+            "title": "Nara → Kioto → Tokio",
+            "text": "Kintetsu Limited Express hasta Kioto (≈35 min, con reserva) y Nozomi hasta Tokio (≈2 h 15). Metro hasta Asakusa y check-in.",
+            "suggestion": "Reservad los seis asientos del Shinkansen juntos (dos filas de tres)."
           },
           {
-            "time": "Tarde",
-            "title": "Hotel y descanso",
-            "text": "Mismo hotel que en la primera estancia."
+            "time": "14:00–16:30",
+            "title": "Sensō-ji y feria Hagoita-ichi (≈1,5–2 h)",
+            "text": "Kaminarimon, Nakamise-dori (una vez, para picar), puerta Hōzōmon, sala principal y pagoda de cinco pisos, puestos de la feria, santuario Asakusa, Denboin-dori y la galería Nishi-Sando. La sala principal cierra a las 17:00; el recinto sigue abierto e iluminado."
           },
           {
-            "time": "Noche",
-            "title": "Asakusa de noche o cena en la zona",
-            "text": "Kaminarimon y Sensō-ji, a unos 600–700 m del hotel (calculado con las coordenadas). La sala principal ya habrá cerrado (17:00)."
+            "time": "18:00",
+            "title": "Cena en Hoppy-dori y paseo por el Sumida (≈45 min)",
+            "text": "Estofado nikomi, yakitori y Hoppy en mesas al aire libre con estufas. Después, puente Azuma-bashi (Skytree y llama de Asahi), parque de Sumida y pasarela Sumida River Walk hasta Tokyo Mizumachi.",
+            "suggestion": "Alternativas de cena: tempura Ichikawa (llamad antes para seis), Shinpachi Shokudo (abierto hasta las 22:00) o cadenas junto a la estación."
+          },
+          {
+            "time": "Opcional",
+            "title": "Skytree tras cenar",
+            "text": "≈15 min a pie desde Tokyo Mizumachi. Cubiertas abiertas hasta las 22:00, última entrada hacia las 21:00 (confirmad el 18 en la web oficial); ≈1 h; Tembo Deck a 350 m y Galería a 450 m (extra). Entradas online ese mismo día. Tokyo Tower el mismo día no se recomienda: mejor verla iluminada el lun 21."
           }
         ],
-        "transport": "Tren y metro (sin verificar).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Kaminarimon+Asakusa&travelmode=transit"
+        "transport": "Tren y metro; a pie por Asakusa.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Kaminarimon+Asakusa&travelmode=transit",
+        "highlight": {
+          "label": "Pendiente:",
+          "text": "Tempura Ichikawa (si queréis ir el 18 o el 22): llamar con antelación para seis."
+        }
       }
     },
     {
       "key": "19",
       "date": "2026-12-19",
       "label": "19 diciembre",
-      "route": "Meiji Jingu → Shibuya",
-      "focus": "Santuario en el bosque y mirador al atardecer",
+      "route": "Jimbocho → Zōjō-ji → Kiyosumi → Monzen-Nakacho",
+      "focus": "Libros, templo, jardín y ritual del fuego",
       "quick": {
         "date": "Sáb · 19 dic",
-        "zone": "Meiji · Shibuya",
-        "title": "Meiji Jingu y Shibuya Sky",
+        "zone": "Jimbocho · Fukagawa",
+        "title": "Libros, jardín y fuego",
         "route": [
-          "Meiji Jingu",
-          "Cruce de Shibuya",
-          "Shibuya Sky"
+          "Jimbocho",
+          "Zōjō-ji",
+          "Kiyosumi Teien",
+          "Fudōdō (goma)",
+          "Monzen-Nakacho"
         ],
-        "note": "Comprad Shibuya Sky con hora"
+        "note": "Caminar medio · ritual goma a las 17:00"
       },
       "detail": {
         "dayOfWeek": "sáb",
-        "title": "Meiji Jingu, Shibuya y Shibuya Sky",
-        "summary": "Un día de santuario por la mañana y mirador de atardecer.",
-        "lead": "Borrador mío con horas orientativas. En diciembre anochece hacia las 16:30 (dato orientativo, sin fuente específica), así que el Meiji Jingu va por la mañana y Shibuya Sky para la puesta de sol y la noche.",
+        "title": "Jimbocho, Zōjō-ji, Kiyosumi y Monzen-Nakacho",
+        "summary": "Día de caminar medio: librerías, un templo con la Tokyo Tower detrás, un jardín y, al anochecer, el ritual del fuego.",
+        "lead": "El ritual goma (17:00) es opcional: si no apetece, el Museo Edo de Fukagawa lo sustituye muy bien. Kiyosumi-Shirakawa y Monzen-Nakacho están a una parada.",
         "stops": [
           {
-            "time": "09:00–11:30",
-            "title": "1. Meiji Jingu",
-            "text": "Abierto todos los días; los terrenos cierran al atardecer y la entrada es gratuita (web oficial). En noviembre abren de 6:10 a 16:10; el horario de diciembre hay que mirarlo en la web."
+            "time": "10:30–12:30",
+            "title": "Jimbocho, barrio de libros",
+            "text": "≈35 min desde Asakusa. Isseido (1913), Ohya Shobo (ukiyo-e y mapas), Nyankodo (gatos; cierra a las 17:00 el sábado) y los callejones. Hoy porque casi todo cierra el domingo."
           },
           {
-            "time": "12:00–14:00",
-            "title": "Comida en Shibuya o Harajuku",
-            "text": "Zona con muchas opciones; ved Google Maps. No he citado un local concreto."
+            "time": "12:30",
+            "title": "Curry en Jimbocho",
+            "text": "Estilo europeo con roux oscuro en Bondy (cola probable), curry indio o sumatrano, curry negro con katsu o, sin cola, CoCo Ichibanya."
           },
           {
-            "time": "14:30–15:30",
-            "title": "2. Cruce de Shibuya",
-            "text": "El cruce peatonal más famoso, gratis y sin horario."
+            "time": "13:30–14:45",
+            "title": "Zōjō-ji",
+            "text": "Mita desde Jimbocho hasta Onarimon (≈10 min). Puerta Sangedatsumon de 1622, sala principal con la Tokyo Tower detrás y jardín de Jizō con gorros rojos y molinillos. Opcional: mausoleo Tokugawa (de pago)."
           },
           {
-            "time": "Hasta 15:00 o desde 15:30",
-            "title": "3. Shibuya Sky",
-            "text": "Abre de 10:00 a 22:30, última admisión 21:20. Entrada online adulto: 2.700 ¥ antes de las 15:00 y 3.400 ¥ desde las 15:00 (GO TOKYO).",
-            "suggestion": "Para ver el atardecer (hacia las 16:30) tendríais la entrada de las 15:00 en adelante, a 3.400 ¥; comprad con hora y mirad el estado de la azotea ese día."
+            "time": "15:00–16:30",
+            "title": "Kiyosumi Teien",
+            "text": "Línea Oedo desde Daimon (≈15 min). 150 ¥, última entrada 16:30, ≈45 min: pasarela de piedras, casa de té sobre el estanque y colina «monte Fuji». Café para llevar: Blue Bottle, Allpress o Arise."
+          },
+          {
+            "time": "16:30",
+            "title": "Monzen-Nakacho y ritual goma 17:00",
+            "text": "Una parada de la Oedo o 15 min a pie. Recorred la calle del Fudōdō. Ritual goma de las 17:00 (gratis, 30–40 min, sin fotos; llegad a las 16:45 para seis sitios). Después, Tomioka Hachimangū, iluminado de noche, cuna del sumo profesional.",
+            "suggestion": "Sin goma: Museo Edo de Fukagawa (9:30–17:00, última entrada 16:30, 400 ¥), pasillo de oración del Fudōdō, Basho-an o el puente Eitai-bashi iluminado de azul."
+          },
+          {
+            "time": "Noche libre",
+            "title": "Cena en Monzen-Nakacho",
+            "text": "Pueblo de izakayas: nikomi, yakitori y pescado a la plancha, y los bares diminutos de Tatsumi Shindo (seis no caben en uno: de tres en tres). Cadenas: Torikizoku, Hidakaya, Matsuya o Sukiya.",
+            "suggestion": "Otras ideas: mercado navideño de Shiba Park junto a Zōjō-ji (1.500 ¥ en fin de semana), mercado de Roppongi Hills o Junkudo Ikebukuro (9 plantas, abierto hasta las 22:00)."
           }
         ],
-        "transport": "Metro/JR hasta Harajuku y Shibuya (tiempos sin verificar).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Meiji+Jingu&travelmode=transit"
+        "transport": "Metro Asakusa, Mita y Oedo; a pie entre Kiyosumi y Monzen-Nakacho.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Jimbocho+Book+Town+Tokyo&travelmode=transit"
       }
     },
     {
       "key": "20",
       "date": "2026-12-20",
       "label": "20 diciembre",
-      "route": "Hamarikyu → Ginza",
-      "focus": "Jardín por la mañana y compras en Ginza",
+      "route": "Mercado Oedo → Marunouchi → Ueno → Yanaka",
+      "focus": "Antigüedades, Tokyo Station y Museo Nacional",
       "quick": {
         "date": "Dom · 20 dic",
-        "zone": "Hamarikyu · Ginza",
-        "title": "Hamarikyu y Ginza",
+        "zone": "Yurakucho · Marunouchi · Ueno",
+        "title": "Antigüedades, Marunouchi y museo",
         "route": [
-          "Hamarikyu",
-          "Ginza"
+          "Mercado Oedo",
+          "Marunouchi",
+          "Parque de Ueno",
+          "Museo Nacional",
+          "Yanaka (opcional)"
         ],
-        "note": "Domingo: Tsukiji cierra; Chuo Dori peatonal"
+        "note": "Caminar medio · noche libre"
       },
       "detail": {
         "dayOfWeek": "dom",
-        "title": "Jardines Hamarikyu y compras en Ginza",
-        "summary": "Un día tranquilo de jardín y tiendas, con la avenida principal peatonal por la tarde.",
-        "lead": "Borrador mío con horas orientativas. Los domingos Tsukiji está cerrado (por eso va mañana lunes), y la avenida Chuo Dori de Ginza se corta al tráfico de 12:00 a 17:00 en esta época (Japan Guide).",
+        "title": "Mercado de antigüedades, Marunouchi y Ueno",
+        "summary": "Mañana de mercado de antigüedades, tarde de templos del parque de Ueno y museo, con la noche libre.",
+        "lead": "El mercado Oedo se cancela si llueve. El Museo Nacional tiene cerrados en diciembre de 2026 el Toyokan y las salas 2–4 y 17–20 del Honkan; lo demás sigue abierto. Los horarios proceden del itinerario compartido el 29 nov 2026.",
         "stops": [
           {
-            "time": "09:00–11:00",
-            "title": "1. Jardines Hamarikyu",
-            "text": "Abren de 9:00 a 17:00, entrada hasta las 16:30, 300 ¥ (web oficial). Cierran del 29 de diciembre al 1 de enero, no hoy."
+            "time": "9:00–11:30",
+            "title": "Mercado de antigüedades Oedo",
+            "text": "En el patio del Tokyo International Forum (Yurakucho, ≈25 min desde Asakusa), con unos 250 vendedores: cuencos de té, cerámica, kimonos y relojes. Id temprano y con efectivo; dentro, el vestíbulo de cristal es gratis."
           },
           {
-            "time": "11:30–13:00",
-            "title": "Comida en Ginza",
-            "text": "Los restaurantes de Ginza Six abren de 11:00 a 23:00 (Japan Guide)."
+            "time": "11:30–13:15",
+            "title": "Marunouchi",
+            "text": "A 5 min andando: Naka-dori con luces navideñas, edificio de ladrillo rojo de Tokyo Station, azotea del KITTE (6F, gratis) e Ippodo Tea en el sótano del Shin-Marunouchi (desde las 11:00).",
+            "suggestion": "Comida: Tokyo Ramen Street (sótano, lado Yaesu; id a las 11:30), restaurantes de KITTE, ekiben en Gransta o yakitori bajo las vías de Yurakucho (Andy’s Shin Hinomoto cierra los domingos)."
           },
           {
-            "time": "13:00–17:30",
-            "title": "2. Ginza · compras",
-            "text": "Ginza Six 10:30–20:30, Mitsukoshi y Matsuya 10:00–20:00 (Matsuya cierra a las 19:30 los domingos), Itoya 10:00–20:00 (19:00 los domingos). Horarios de Japan Guide, sin cotejar."
+            "time": "13:30–14:30",
+            "title": "Parque de Ueno",
+            "text": "JR de Tokyo a Ueno (8 min). Toshogu cierra a las 16:30, así que antes del museo: Kiyomizu Kannon-do, estanque Shinobazu y Bentendo y santuario Toshogu (recinto interior ≈500 ¥)."
+          },
+          {
+            "time": "14:30–16:30",
+            "title": "Museo Nacional de Tokio, Honkan",
+            "text": "Cierra a las 17:00; 1.000 ¥. Armaduras, espadas, cerámica, lacas y ukiyo-e: ≈1,5–2 h bastan con los cierres."
+          },
+          {
+            "time": "16:45–17:45",
+            "title": "Opcional · Yanaka al anochecer",
+            "text": "Desde el museo, ≈20 min a pie por Kan'ei-ji y el cementerio de Yanaka (tumba del último shogun) hasta Yanaka Ginza y la escalera Yuyake Dandan. Picoteo de menchi-katsu, buñuelos «cola de gato» y senbei; casi todo cierra entre las 18:00 y las 19:00."
+          },
+          {
+            "time": "Noche libre",
+            "title": "Cena en Ueno",
+            "text": "Plan: Ichiran (tonkotsu en cabinas, sin reserva; seis comen en fila). Si no sale: Asakusa tras la Skytree el 18 o antes de salir el 22. Otras: tonkatsu (Ueno tiene tradición), Kanazawa Maimon, Yayoi-ken, Ootoya o izakayas de Ameyoko (≈10 min a pie del parque).",
+            "suggestion": "Ideas de noche libre: Harmonica Yokocho en Kichijoji o el mirador gratuito Yebisu Sky Lounge (38F, hasta las 23:30). Opcional por la tarde: ceremonia del té de 20 min en Kyoto-kan (≈500 ¥; comprobad que sigue) y Kan’ei-ji, tras el museo."
           }
         ],
-        "transport": "Metro (tiempos sin verificar).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Hamarikyu+Gardens&travelmode=transit"
+        "transport": "Metro y JR (Tokyo → Ueno, 8 min).",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Tokyo+International+Forum&travelmode=transit"
       }
     },
     {
       "key": "21",
       "date": "2026-12-21",
       "label": "21 diciembre",
-      "route": "Tsukiji → Skytree",
-      "focus": "Mercado por la mañana y Skytree/Sumida por la tarde",
+      "route": "Meiji Jingu → Harajuku → Shibuya → kabuki → Ginza → Shimbashi",
+      "focus": "Santuario, compras, kabuki a las 14:30 y noche de izakayas",
       "quick": {
         "date": "Lun · 21 dic",
-        "zone": "Tsukiji · Oshiage",
-        "title": "Tsukiji y Skytree",
+        "zone": "Meiji · Shibuya · Ginza",
+        "title": "Meiji, kabuki y Shimbashi",
         "route": [
-          "Tsukiji",
-          "Skytree",
-          "Acuario de Sumida (opcional)"
+          "Meiji Jingu",
+          "Harajuku",
+          "Shibuya",
+          "Kabuki 14:30",
+          "Ginza",
+          "Shimbashi"
         ],
-        "note": "Lunes: Tsukiji abre"
+        "note": "Caminar medio · Kabuki 14:30 · en la puerta a las 14:00"
       },
       "detail": {
         "dayOfWeek": "lun",
-        "title": "Tsukiji y Tokyo Skytree",
-        "summary": "Desayuno de marisco en el mercado y la torre al caer la tarde, con el acuario como extra.",
-        "lead": "Borrador mío con horas orientativas. Hoy sí abre Tsukiji (cierra miércoles, domingos y festivos) y conviene ir entre las 9:00 y las 13:00. Por la tarde, Skytree y, si queréis, el Acuario de Sumida que ya está en Visitas extra.",
+        "title": "Meiji Jingu, Shibuya, kabuki, Ginza y Shimbashi",
+        "summary": "Día lleno con una cita fija: kabuki en el Kabukiza a las 14:30. Cierra con yakitori en Shimbashi.",
+        "lead": "La mayoría de los museos cierran los lunes. Entradas de kabuki ya compradas (14:30).",
         "stops": [
           {
-            "time": "09:00–11:30",
-            "title": "1. Mercado exterior de Tsukiji",
-            "text": "Lo mejor es entre las 9:00 y las 13:00; cada tienda decide su horario (GO TOKYO)."
+            "time": "8:00",
+            "title": "Salida a Meiji",
+            "text": "Línea Ginza hasta Omotesando y Chiyoda hasta Meiji-jingumae (≈35 min)."
           },
           {
-            "time": "13:30–15:00",
-            "title": "Traslado y comida cerca de Skytree",
-            "text": "Tiempo de viaje sin verificar."
+            "time": "8:45–10:00",
+            "title": "Meiji Jingu",
+            "text": "Antes de los grupos: torii de madera de la entrada de Harajuku, muro de barriles de sake, pabellón principal y los alcanfores Meoto-kusu. Opcional: Jardín Interior y pozo de Kiyomasa (de pago)."
           },
           {
-            "time": "15:30–18:00",
-            "title": "2. Tokyo Skytree",
-            "text": "Tembo Deck desde 1.800 ¥ y combinada con la Galería desde 3.000 ¥ (online, web oficial); horario de diciembre sin confirmar. Atardecer hacia las 16:30 (orientativo).",
-            "suggestion": "Si queréis el acuario, el horario está en su ficha de Visitas extra."
+            "time": "10:00–11:00",
+            "title": "Harajuku",
+            "text": "Tiendas desde las 10:00: Takeshita-dori (crepes), santuario Togo y Ura-Harajuku; después Cat Street hacia Shibuya (15 min)."
+          },
+          {
+            "time": "11:15–13:00",
+            "title": "Shibuya",
+            "text": "Miyashita Park (azotea) con Shibuya Yokocho debajo, cruce de Shibuya, Hachiko y Parco 6F: Nintendo Tokyo, Pokémon Center, Capcom y Jump Shop (10:00–21:00).",
+            "suggestion": "Comida sentados hacia las 12:00: Kanazawa Maimon (Parco 7F), Uobei, Ichiran o Shibuya Yokocho. Si preferís bento para el kabuki, cómpralo en Ginza."
+          },
+          {
+            "time": "13:00",
+            "title": "A Ginza y bento",
+            "text": "Línea Ginza hasta Ginza (≈16 min). Bento en el sótano de Mitsukoshi (B2) o en Kobikicho Hiroba, la tienda del sótano del Kabukiza. Estad en el teatro a las 14:00."
+          },
+          {
+            "time": "14:30",
+            "title": "Kabuki en el Kabukiza",
+            "text": "Entradas compradas. Salid de Shibuya a las 13:00: línea Ginza hasta Ginza (≈16 min) y 5–7 min a pie. Comprad el bento antes de entrar (sótano del teatro o Mitsukoshi) y la audioguía en inglés dentro (1.000 ¥, solo efectivo); el bento se come en la butaca durante el intermedio. La función acaba hacia las 17:30: miradlo en la entrada. Las visitas de la tarde empiezan entonces.",
+            "suggestion": "Comprobad que las entradas son del Kabukiza y de la función de diciembre; si no, Ticket Phone Shochiku (+81 3 6745 0888, inglés, 10:00–18:00).",
+            "booked": {
+              "label": "Cita fija",
+              "arrive": "En la puerta a las 14:00"
+            }
+          },
+          {
+            "time": "Tras la función",
+            "title": "Ginza",
+            "text": "Tiendas hasta ≈20:00: Itoya, Kyukyodo (incienso y papel), reloj de Wako y Seiko House, jardín de la azotea de Ginza Six y cámaras de segunda mano."
+          },
+          {
+            "time": "Noche",
+            "title": "Shimbashi",
+            "text": "A 10 min al sur: locomotora de vapor en SL Square y yakitori e izakayas bajo las vías. Es la noche del tour guiado de izakayas; si no se reserva, Torikizoku (precio fijo por plato) o bares de los sótanos de Shimbashi.",
+            "suggestion": "Opcionales: Tokyo Tower (1 parada, Toei Asakusa hasta Daimon + 10 min; cubierta ≈1.200–1.500 ¥ hasta ≈22:30), teamLab Planets (choca con el tour: uno de los dos) o Andy’s Shin Hinomoto en Yurakucho (abre de lun a sáb desde las 17:00)."
           }
         ],
-        "transport": "Metro (tiempos sin verificar).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Tsukiji+Outer+Market&travelmode=transit"
+        "transport": "Metro (Ginza, Chiyoda, Ginza otra vez) y a pie.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Meiji+Jingu&travelmode=transit",
+        "highlight": {
+          "label": "Reservas:",
+          "text": "Hecho: kabuki a las 14:30. Pendiente: tour guiado de izakayas (≈16.500–25.000 ¥ por persona)."
+        }
       }
     },
     {
       "key": "22",
       "date": "2026-12-22",
       "label": "22 diciembre",
-      "route": "Última jornada · salida a Narita",
-      "focus": "Día libre para compras y salida hacia el aeropuerto por la tarde",
+      "route": "Kappabashi → Kuramae → última tarde (por decidir) → Narita",
+      "focus": "Compras de artesanía, última tarde por decidir y salida a Narita",
       "quick": {
         "date": "Mar · 22 dic",
-        "zone": "Asakusa · compras",
-        "title": "Último día libre",
+        "zone": "Asakusa · Kuramae",
+        "title": "Kappabashi, Kuramae y despedida",
         "route": [
-          "Check-out",
-          "Compras o Asakusa",
-          "Salida a Narita"
+          "Kappabashi",
+          "Kuramae",
+          "Última tarde (por decidir)",
+          "Narita 22:10"
         ],
-        "note": "Vuelo a las 22:10: salir hacia Narita por la tarde"
+        "note": "Poco caminar · vuelo a las 22:10"
       },
       "detail": {
         "dayOfWeek": "mar",
-        "title": "Último día: compras y salida a Narita",
-        "summary": "Casi todo el día libre: el vuelo sale a las 22:10.",
-        "lead": "Vuelo IB0282 NRT→MAD: sale el mar 22 dic a las 22:10 y llega a Madrid a las 05:45 del día 23 (según la captura de Victor; hora local de cada aeropuerto, por confirmar). Estimación mía: salir hacia Narita entre las 17:30 y las 19:00, según el tren y lo que tardéis en facturar; sin verificar.",
+        "title": "Kappabashi, Kuramae y salida a Narita",
+        "summary": "Compras de cocina y artesanía por la mañana; la última tarde, por decidir; y salida hacia Narita sobre las 18:00.",
+        "lead": "Vuelo IB0282 a las 22:10 desde Narita. Salid del hotel con las maletas a las 17:30: dos taxis hasta Keisei Ueno y Skyliner a Narita (≈41 min); llegaréis hacia las 18:45–19:00, más de tres horas antes. Horarios de tren por confirmar.",
         "stops": [
           {
-            "time": "Mañana",
-            "title": "Check-out y equipaje",
-            "text": "Las noches del 18 al 22 son en este hotel: preguntad en recepción si pueden guardar las maletas hasta la tarde (no verificado)."
+            "time": "10:00–12:00",
+            "title": "Kappabashi Dogugai",
+            "text": "A 10 min a pie (Tawaramachi); las tiendas abren hacia las 10:00. Cabeza de chef del edificio Niimi, cuchillos de Kama-asa (1908) y Kamata, muestras de comida de plástico en Ganso Shokuhin Sample-ya, cerámica y cuencos de té, y la estatua del kappa con el templo Sogen-ji."
           },
           {
-            "time": "Mañana–tarde",
-            "title": "Últimas compras o paseo",
-            "text": "Nakamise y Asakusa (a pie), Ameyoko o Akihabara o Ginza (horarios en sus fichas). Tsukiji abre los martes, pero ya está planificado el 21.",
-            "suggestion": "Dejad el último tramo para comprar lo que falte y volved al hotel con margen."
+            "time": "12:00",
+            "title": "Comida en Asakusa",
+            "text": "Ichikawa (tempura; llamad antes para seis; buen capricho final si no fuisteis el 18), tendon, unagi, soba, Shinpachi Shokudo o cadenas (Ichiran, gyudon)."
           },
           {
-            "time": "17:30–19:00",
-            "title": "Salida hacia Narita",
-            "text": "Hora orientativa de salida; confirmad el trayecto y la hora de facturación de Iberia (normalmente se recomienda llegar con antelación a un vuelo internacional)."
+            "time": "13:30–15:00",
+            "title": "Kuramae",
+            "text": "Una parada de la línea Toei Asakusa o 15 min junto al río: santuario Kuramae, SyuRo (latas, cerámica), Koncent (diseño cotidiano), Mokuba (cintas y envoltorios) y Dandelion Chocolate (café-fábrica de chocolate)."
+          },
+          {
+            "time": "15:15–17:15",
+            "title": "POR DECIDIR · última tarde",
+            "text": "Elegid una (las clases hay que reservarlas para seis): A) Ryōgoku, sin reserva: Museo Hokusai de Sumida (cierra lunes, ≈400 ¥, ≈1 h), jardín Kyu-Yasuda, exterior del Kokugikan y chanko-nabe a las 16:45; B) ceremonia del té en Asakusa (≈1 h, ≈2.700–3.500 ¥ por persona, ≈6.930 ¥ con kimono), cenando después en Asakusa; C) taller de cerámica o kintsugi (≈1,5–2 h, ≈6.500 ¥ por persona; las piezas se cuecen y se envían después: comprobad el envío al extranjero).",
+            "suggestion": "Si hay que reservar clase, hacedlo pronto."
+          },
+          {
+            "time": "17:30",
+            "title": "Recoger maletas y salir",
+            "text": "Pedid al hotel que las guarde hasta las 17:30. Dos taxis hasta Keisei Ueno (≈15 min) y Skyliner a Narita (≈41 min, asientos reservados y sitio para maletas). Alternativa sin reserva: Keisei Access Express directo desde Asakusa hacia las 18:00 (≈60–70 min), pero sin sitio para maletas. Narita tiene ramen y sushi tras el control.",
+            "suggestion": "Reservad los seis asientos del Skyliner. Llevad papel de envolver para la cerámica y el pasaporte para las compras libres de impuestos. Opcional a primera hora: desayuno en Tsukiji (abre los martes; después de las 9:00) o en Ningyocho."
           }
         ],
-        "transport": "Tren/metro hasta Narita; sin verificar.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Tokyo+Station&travelmode=transit"
+        "transport": "A pie y metro; dos taxis a Keisei Ueno y Skyliner hasta Narita (comprobad horarios).",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Tokyo+Station&travelmode=transit",
+        "highlight": {
+          "label": "POR DECIDIR:",
+          "text": "Última tarde: A) Ryōgoku, B) ceremonia del té o C) taller de cerámica o kintsugi. Las clases se reservan para seis; la A no necesita reserva."
+        }
       }
     }
   ]

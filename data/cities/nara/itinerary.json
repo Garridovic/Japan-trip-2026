@@ -3,60 +3,70 @@
   "year": 2026,
   "dates": "17–18 diciembre",
   "hotel": "Yuzan apartment Sanjo",
-  "summaryNote": "Primera versión: horas orientativas propuestas por mí a partir de Japan Guide y la guía de turismo de Nara. Supongo llegar hacia las 11:00 (según el borrador de Osaka) y salir hacia Tokio el 18 por la mañana o a mediodía; sin verificar.",
+  "summaryNote": "Horas orientativas propuestas por mí a partir de Japan Guide y la guía de turismo de Nara. Trayectos revisados el 29 nov 2026: llegada desde Namba hacia las 9:00 del 17 y salida hacia Tokio a las 9:00 del 18; sin verificar.",
   "days": [
     {
       "key": "17",
       "date": "2026-12-17",
       "label": "17 diciembre",
-      "route": "Osaka → Nara · Kofuku-ji, ciervos, Tōdai-ji",
-      "focus": "Llegada, grandes templos del parque y cena en Naramachi",
+      "route": "Osaka → Nara · Kofuku-ji, Tōdai-ji, Kasuga Taisha",
+      "focus": "Nara entera con luz: templos por la mañana, Kasuga y atardecer en Nigatsu-dō",
       "quick": {
         "date": "Jue · 17 dic",
         "zone": "Parque de Nara · Naramachi",
-        "title": "Templos, ciervos y mochi",
+        "title": "Templos, ciervos y atardecer",
         "route": [
-          "Apartamento",
-          "Nakatanidou",
           "Kofuku-ji",
           "Ciervos",
           "Tōdai-ji",
+          "Kasuga Taisha",
+          "Nigatsu-dō",
           "Naramachi"
         ],
-        "note": "Todo a pie desde Sanjo-dori"
+        "note": "Llegada 9:00 · todo a pie"
       },
       "detail": {
         "dayOfWeek": "jue",
-        "title": "Kofuku-ji, ciervos, Tōdai-ji y Naramachi",
-        "summary": "Un día de paseo corto y compacto: casi todo se hace a pie.",
-        "lead": "Borrador mío con horas orientativas. Las horas de llegada dependen de cómo salgáis de Osaka. La puesta de sol será hacia las 16:50 (dato de Osaka; no verificado para Nara), y Tōdai-ji cierra a las 17:00 en invierno: dejadlo para la tarde pero sin pasaros.",
+        "title": "Kofuku-ji, Tōdai-ji, Kasuga Taisha y Naramachi",
+        "summary": "Un día entero a pie por el parque, con los grandes templos antes de comer.",
+        "lead": "Llegáis a las 9:00 y tenéis Nara entera con luz: los templos grandes por la mañana y Kasuga Taisha y la terraza de Nigatsu-dō por la tarde. Tōdai-ji cierra a las 17:00 en invierno. La puesta de sol será hacia las 16:50 (dato de Osaka; no verificado para Nara).",
         "stops": [
           {
-            "time": "11:00–11:45",
-            "title": "Llegada a Nara y apartamento",
-            "text": "El alojamiento está en Sanjocho; calculado con las coordenadas, queda a ≈ 0,7 km de la estación Kintetsu Nara (unos 10 minutos a pie, sin verificar).",
-            "suggestion": "No sé la hora de check-in: dejad las maletas o preguntad al anfitrión."
+            "time": "09:00–09:15",
+            "title": "Llegada a Nara y mochilas al apartamento",
+            "text": "El alojamiento está en Sanjocho, a ≈0,7 km de la estación Kintetsu Nara (unos 10 minutos a pie, calculado con las coordenadas).",
+            "suggestion": "No sé la hora de check-in: si aún no podéis entrar, dejad las mochilas al anfitrión o en las consignas de la estación."
           },
           {
-            "time": "11:45–12:30",
-            "title": "Yomogi mochi en Nakatanidou y comida en Sanjo-dori",
-            "text": "Nakatanidou, citada por la guía oficial de turismo de Nara por su mochi de artemisa machacado a toda velocidad, queda en Sanjo-dori, a unos pasos del apartamento. Para comer, kakinoha-zushi en Hompo Tanaka (Higashimuki)."
-          },
-          {
-            "time": "12:45–14:00",
+            "time": "09:15–10:15",
             "title": "Kofuku-ji",
             "text": "Terrenos abiertos todo el día; edificios y museo de 9:00 a 17:00. Pagoda de cinco pisos y Salón Dorado Central (500 ¥)."
           },
           {
-            "time": "14:00–15:00",
+            "time": "10:15–11:00",
             "title": "Parque de Nara y ciervos",
             "text": "Galletas shika senbei a ≈ 200 ¥. Mansos pero insistentes: guardad la comida en la mochila hasta que decidáis."
           },
           {
-            "time": "15:00–16:45",
+            "time": "11:00–12:15",
             "title": "Tōdai-ji",
             "text": "Daibutsuden de 8:00 a 17:00 en invierno, 800 ¥. Gran puerta Nandaimon, guardianes Nio y pilar con agujero.",
-            "suggestion": "Desde Kofuku-ji hay unos 20 minutos andando (estimación mía, sin verificar). Llegando a las 15:00 hay tiempo hasta el cierre."
+            "suggestion": "Desde Kofuku-ji hay unos 20 minutos andando (estimación mía, sin verificar). A media mañana aún hay sitio en el Daibutsuden."
+          },
+          {
+            "time": "12:15–13:15",
+            "title": "Yomogi mochi en Nakatanidou y comida en Sanjo-dori",
+            "text": "Nakatanidou, citada por la guía oficial de turismo de Nara por su mochi de artemisa machacado a toda velocidad, queda en Sanjo-dori, a unos pasos del apartamento. Para comer, kakinoha-zushi en Hompo Tanaka (Higashimuki)."
+          },
+          {
+            "time": "13:30–15:30",
+            "title": "Kasuga Taisha",
+            "text": "Gran santuario entre cedros con miles de farolillos de piedra y bronce. Abre a las 7:00 en invierno (hasta las 17:00); la zona interior es de pago (700 ¥). ≈30 min a pie desde Sanjo-dori por el parque, o autobús (parada Kasuga Taisha Honden)."
+          },
+          {
+            "time": "15:45–16:45",
+            "title": "Nigatsu-dō al atardecer",
+            "text": "Sala de Tōdai-ji en la ladera, con una terraza de madera gratis y abierta siempre: la vista de Nara cuando se pone el sol. ≈15 min a pie desde Kasuga Taisha."
           },
           {
             "time": "17:00–19:30",
@@ -65,57 +75,52 @@
           }
         ],
         "transport": "Casi todo a pie. Autobuses Nara Kotsu por el parque; los pases de 1 día cuestan 600 ¥ (según Japan Guide).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Todaiji+Temple&waypoints=Nakatanidou+Nara%7CKofukuji+Temple&travelmode=walking"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Nigatsudo+Hall%2C+Nara&waypoints=Kofukuji+Temple%7CTodaiji+Temple%7CKasuga+Taisha&travelmode=walking"
       }
     },
     {
       "key": "18",
       "date": "2026-12-18",
       "label": "18 diciembre",
-      "route": "Kasuga Taisha → salida hacia Tokio",
-      "focus": "Santuario al amanecer y salida",
+      "route": "Nara → Tokio",
+      "focus": "Salida temprana hacia Tokio",
       "quick": {
         "date": "Vie · 18 dic",
-        "zone": "Kasuga Taisha",
-        "title": "Kasuga Taisha y salida",
+        "zone": "Estación Kintetsu Nara",
+        "title": "Salida a Tokio",
         "route": [
           "Apartamento",
-          "Kasuga Taisha",
-          "Estación"
+          "Kintetsu Nara",
+          "Kioto",
+          "Tokio"
         ],
-        "note": "Después, viaje a Tokio"
+        "note": "Tren a las 9:00 · Tokio hacia las 12:30"
       },
       "detail": {
         "dayOfWeek": "vie",
-        "title": "Kasuga Taisha y salida hacia Tokio",
-        "summary": "Una mañana tranquila en el santuario antes del trayecto largo.",
-        "lead": "Borrador mío. No he verificado los trenes de Nara a Tokio ni las horas: comprobad el trayecto y los billetes antes.",
+        "title": "Salida hacia Tokio",
+        "summary": "Salida temprana para tener la tarde en Asakusa.",
+        "lead": "Kasuga Taisha ya va el 17, así que salís a las 9:00 y llegáis a Asakusa hacia las 12:30–13:00. Si os apetece madrugar, los senderos de farolillos de Kasuga abren a las 7:00.",
         "stops": [
           {
-            "time": "08:00–08:30",
-            "title": "Desayuno y camino a Kasuga Taisha",
-            "text": "Son unos 30 minutos andando desde Kintetsu Nara según Japan Guide, o autobús (≈ 250 ¥, parada Kasuga Taisha Honden)."
+            "time": "07:00–07:45",
+            "title": "Opcional · Kasuga Taisha sin gente",
+            "text": "Senderos de farolillos entre cedros, abiertos desde las 7:00; la zona interior no abre hasta las 9:00. Solo si el 17 no os dio tiempo."
           },
           {
-            "time": "08:30–10:15",
-            "title": "Kasuga Taisha",
-            "text": "Abre a las 7:00 en invierno (hasta las 17:00); la zona interior abre a las 9:00 (700 ¥), así que llegando a las 8:30 podéis pasear antes por los senderos de farolillos.",
-            "suggestion": "Entrad al interior nada más abrir: a veces está cerrado."
+            "time": "08:00–08:45",
+            "title": "Check-out y a la estación",
+            "text": "Desayuno terminado, recogida de mochilas y ≈10 min a pie hasta Kintetsu Nara."
           },
           {
-            "time": "10:15–11:00",
-            "title": "Vuelta y check-out",
-            "text": "Regreso a pie o en autobús al apartamento y recogida de maletas."
-          },
-          {
-            "time": "11:00–",
+            "time": "09:00",
             "title": "Salida hacia Tokio",
-            "text": "No he verificado el trayecto. Opciones habituales: tren a Kioto y Shinkansen desde allí. Comprobad horarios y reservas.",
-            "suggestion": "Si salís tarde, Tōshōdai-ji (extra) cabe por la mañana."
+            "text": "Kintetsu Limited Express hasta Kioto (≈35 min, con reserva) y Shinkansen Nozomi hasta Tokio (≈2 h 15). Seguid en la guía de Tokio.",
+            "suggestion": "Reservad los seis asientos juntos (dos filas de tres) y el Limited Express de Kintetsu con antelación."
           }
         ],
-        "transport": "A pie o autobús; luego tren hacia Kioto/Tokio (sin verificar).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Kasuga+Taisha&travelmode=walking"
+        "transport": "A pie hasta Kintetsu Nara; Kintetsu Limited Express a Kioto y Shinkansen Nozomi a Tokio (tiempos sin verificar).",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Kintetsu+Nara+Station&travelmode=walking"
       }
     }
   ]

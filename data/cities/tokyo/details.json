@@ -11,17 +11,6 @@
     "verificationNote": "La dirección y el mapa son los de vuestro alojamiento."
   },
   {
-    "id": "sumida",
-    "description": "Visita extra opcional. Acuario en las plantas 5 y 6 de Tokyo Solamachi, el centro comercial al pie de la Tokyo Skytree. Destaca el gran estanque abierto de pingüinos y la zona de anguilas de jardín, además de medusas y un tanque con peces de las islas Ogasawara. Está junto a la estación Tokyo Skytree (línea Tobu Skytree) y a unos 5 minutos andando de Oshiage (Skytree-mae). La web oficial recomienda comprar la entrada online con antelación, aunque para visitas individuales no es obligatorio.",
-    "photos": [],
-    "directions": {
-      "search": "https://www.google.com/maps/search/?api=1&query=35.71,139.8105",
-      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.71,139.8105&travelmode=transit",
-      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.71,139.8105&travelmode=walking"
-    },
-    "verificationNote": "Confirmar antes de ir: horario (entre semana 10:00–20:00; fines de semana y festivos 9:00–21:00, última entrada una hora antes; hay cierres anticipados puntuales, por ejemplo el 6 de dic a las 18:00) y precio (GO TOKYO indica 2.500 ¥ de entrada general, sin desglosar). Coordenada orientativa."
-  },
-  {
     "id": "sensoji",
     "description": "Templo más antiguo de Tokio, a pie desde el hotel. Sello (goshuin) comprobado en su web oficial: se pide en el Yōkōdō, al oeste del recinto. Visita opcional; coordenada orientativa.",
     "photos": [],
@@ -55,17 +44,6 @@
     "verificationNote": "Los horarios de las tiendas de Nakamise varían (la página de GO TOKYO no da una hora común). Coordenada orientativa."
   },
   {
-    "id": "ueno-toshogu",
-    "description": "Ueno es un gran parque con santuarios, templos y museos. Según Japan Guide, el santuario Toshogu abre de 9:00 a 17:30 (hasta las 16:30 de octubre a febrero), con entrada gratuita al recinto y 700 ¥ para el santuario interior; el templo Kaneiji abre de 9:00 a 17:00 y es gratuito. Si os apetece un museo, el Museo Nacional de Tokio abre de 9:30 a 17:00 (última entrada 30 min antes, según su web oficial) y, según Japan Guide, cierra los lunes y cuesta 1.000 ¥.",
-    "photos": [],
-    "directions": {
-      "search": "https://www.google.com/maps/search/?api=1&query=35.716,139.7737",
-      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.716,139.7737&travelmode=transit",
-      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.716,139.7737&travelmode=walking"
-    },
-    "verificationNote": "El parque en sí no tiene horario propio en las fuentes. Horarios de Japan Guide y del Museo Nacional (web oficial); confirmad antes de ir. Hay avisos de cierres parciales de salas en el Museo Nacional. Coordenada orientativa."
-  },
-  {
     "id": "ameyoko",
     "description": "Ameyoko es el mercado callejero que corre junto a las vías entre Ueno y Okachimachi, con puestos de pescado, comida callejera, ropa y tiendas. Es un buen cierre de la mañana en Ueno para comer algo de pie.",
     "photos": [],
@@ -88,8 +66,162 @@
     "verificationNote": "Horarios de tiendas de Japan Guide, que pueden cambiar. Coordenada orientativa (estación de Akihabara)."
   },
   {
+    "id": "pokepark",
+    "description": "Ancla del miér 9. Salida a las 8:45: Ginza hasta Kanda, JR Chuo hasta Shinjuku y Keio hasta Keio-Yomiuriland (≈1 h 15–1 h 30). Góndola Sky Shuttle hasta el parque (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase; con viento fuerte para: autobús Odakyu) y ≈10 min a pie. Sedge Town desde las 10:00; comida temprana (11:15) y Pokémon Forest 12:00–13:00. Instalad la app PokéPark Kanto y montad el grupo antes.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.624,139.5172",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.624,139.5172&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.624,139.5172&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "yanaka",
+    "description": "Salida oeste de Nippori. Tennō-ji (Buda sentado de bronce de 1690), cementerio de Yanaka por la avenida Sakura-dori (donde está enterrado el último shogun, Tokugawa Yoshinobu), el muro de tierra de Kannon-ji (tsuiji-bei), la galería SCAI the Bathhouse en un antiguo baño público (gratis, mar–sáb), Kayaba Coffee y el Daienji de las dos entradas. Opcional el domingo 20 al anochecer, a ≈20 min a pie del Museo Nacional; el recinto de los templos sigue abierto, aunque las salas cierran hacia las 16:30–17:00.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7262,139.77",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7262,139.77&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7262,139.77&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "nezu",
+    "description": "Pabellón lacado de la época Edo y túnel de torii Otome Inari detrás. Cierra hacia las 17:00; llegad hacia las 16:15. Se puede empezar la libreta de goshuin (300–500 ¥, en efectivo).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7272,139.7608",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7272,139.7608&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7272,139.7608&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "yanakaginza",
+    "description": "De 16:30 a 17:30, desde Sendagi: menchi-katsu, buñuelos «cola de gato», yakitori y senbei. Escalera Yuyake Dandan en el extremo este. Isetatsu (papel chiyogami) queda cerca de Sendagi como extra.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7279,139.7662",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7279,139.7662&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7279,139.7662&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "azumabashi",
+    "description": "Después de cenar (≈45 min): Azuma-bashi para ver la Skytree y la «llama dorada» de Asahi, Sumida Park y la pasarela Sumida River Walk junto al tren hasta Tokyo Mizumachi, que sigue hacia la Skytree.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7103,139.8003",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7103,139.8003&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7103,139.8003&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "jimbocho",
+    "description": "10:30–12:30, unos 35 min desde Asakusa. Isseido (edificio de 1913), Ohya Shobo (grabados ukiyo-e y mapas antiguos), Nyankodo (libros de gatos; cierra a las 17:00 los sábados) y los callejones con carritos baratos y kissaten. Comida de curry en la zona.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6957,139.7577",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6957,139.7577&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6957,139.7577&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "zojoji",
+    "description": "13:30–14:45. Mita desde Jimbocho hasta Onarimon (≈10 min, directo). Sangedatsumon (1622), sala principal con la Tokyo Tower detrás y el jardín de Jizō con gorros rojos y molinillos. Opcional: mausoleo Tokugawa (de pago).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6575,139.7486",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6575,139.7486&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6575,139.7486&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "kiyosumi",
+    "description": "15:00–16:30 (≈45 min), 150 ¥, última entrada 16:30: pasarela de piedras sobre el estanque, casa de té sobre el agua, colina «monte Fuji» y rocas de todo Japón. Café para llevar: Blue Bottle (su primera tienda en Japón), Allpress o Arise.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6806,139.7986",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6806,139.7986&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6806,139.7986&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "fudodo",
+    "description": "Última sesión del día a las 17:00 (30–40 min), gratis y opcional. Sentados en el salón principal mientras los monjes cantan y tocan el taiko frente al fuego. No se pueden hacer fotos; llegad a las 16:45 para sentaros seis. Alternativa: el pasillo de oración con unas 10.000 figuras de cristal (la sala superior puede cerrar hacia las 16:00; las fuentes no coinciden).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6716,139.7963",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6716,139.7963&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6716,139.7963&travelmode=walking"
+    },
+    "verificationNote": "Ritual de las 17:00 según Lonely Planet y GLTJP; comprobad el horario al llegar. Coordenada orientativa."
+  },
+  {
+    "id": "tomioka",
+    "description": "Tras el ritual: recinto iluminado de noche, piedra de los yokozuna, mikoshi dorado y estatua de Ino Tadataka. Cena en Monzen-Nakacho (pueblo de izakayas) y callejón Tatsumi Shindo, a 5 min.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.672,139.7977",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.672,139.7977&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.672,139.7977&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "ueno-toshogu",
+    "description": "Camino por el parque: Kiyomizu Kannon-do con su «pino luna», el estanque Shinobazu con el Bentendo y el Toshogu, santuario de pan de oro dedicado a Tokugawa Ieyasu, con su avenida de linternas de piedra. El Toshogu cierra a las 16:30; el recinto interior cuesta unos 500 ¥ (itinerario compartido; tarifa y horario sin cotejar).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.716,139.7737",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.716,139.7737&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.716,139.7737&travelmode=walking"
+    },
+    "verificationNote": "El parque en sí no tiene horario propio en las fuentes. Horarios de Japan Guide y del Museo Nacional (web oficial); confirmad antes de ir. Hay avisos de cierres parciales de salas en el Museo Nacional. Coordenada orientativa."
+  },
+  {
+    "id": "oedo",
+    "description": "9:00–11:30. Unos 25 min desde Asakusa. Cuencos de té, cerámica, kimonos y relojes antiguos. Id temprano y con efectivo; se cancela con lluvia. Dentro, el vestíbulo de cristal del Foro es gratis.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6767,139.7634",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6767,139.7634&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6767,139.7634&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "marunouchi",
+    "description": "11:30–13:15. Naka-dori, edificio de ladrillo rojo de la estación, azotea de KITTE (6F, gratis) e Ippodo Tea en el sótano de Shin-Marunouchi (desde las 11:00). Comida: Tokyo Ramen Street a las 11:30 (colas a mediodía), restaurantes de KITTE o ekiben en Gransta.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6805,139.7655",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6805,139.7655&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6805,139.7655&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "tnm",
+    "description": "14:30–16:30; cierra a las 17:00, 1.000 ¥ (exposiciones especiales aparte). Cerrados en diciembre de 2026: el Toyokan y las salas 2–4 y 17–20 del Honkan; siguen abiertas armaduras, espadas, cerámica, lacas y ukiyo-e (≈1,5–2 h). Cierra los lunes.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7189,139.7765",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7189,139.7765&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7189,139.7765&travelmode=walking"
+    },
+    "verificationNote": "Cierres de diciembre según la web del museo (itinerario del 29 nov). Coordenada orientativa."
+  },
+  {
     "id": "meiji",
-    "description": "Un gran santuario rodeado de bosque junto a Harajuku. Según su web oficial, está abierto todos los días del año; los terrenos abren al amanecer y cierran al atardecer, con una tabla mensual (en noviembre 6:10–16:10; la de diciembre hay que mirarla en la web). Algunas instalaciones interiores abren sobre todo de 9:00 a 16:00. La entrada es gratuita. Con el sol poniéndose hacia las 16:30, conviene llegar por la mañana.",
+    "description": "Primera visita del día (8:45–10:00), antes de los grupos: el gran torii de madera, el muro de barriles de sake, el pabellón principal y los dos alcanfores unidos por una cuerda (Meoto-kusu). Opcional: el Jardín Interior y el pozo de Kiyomasa (de pago).",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.6764,139.6993",
@@ -100,7 +232,7 @@
   },
   {
     "id": "shibuya",
-    "description": "El cruce peatonal más famoso de Tokio, justo frente a la estación de Shibuya. Es gratis y se ve mejor de noche o desde arriba (Shibuya Sky). Sin horario: es una calle.",
+    "description": "Entre las 11:15 y las 12:45: el cruce, Hachiko, Miyashita Park (parque en la azotea con el callejón gastronómico Shibuya Yokocho debajo) y el Parco 6F con Nintendo Tokyo, Pokémon Center, Capcom y Jump Shop (10:00–21:00).",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.6595,139.7005",
@@ -110,8 +242,96 @@
     "verificationNote": "Descripción general; sin horarios porque es un cruce público. Coordenada orientativa."
   },
   {
+    "id": "ginza",
+    "description": "Tras el kabuki: Itoya (papelería, 12 plantas), Kyukyodo (incienso y papel japonés), la torre del reloj de Wako y Seiko House en el cruce de 4-chome, y el jardín gratuito de la azotea de Ginza Six. Las tiendas cierran hacia las 20:00. Los restaurantes de Ginza son caros: mejor los depachika (sótanos de los grandes almacenes).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6717,139.765",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6717,139.765&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6717,139.765&travelmode=walking"
+    },
+    "verificationNote": "Horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día. Coordenada orientativa."
+  },
+  {
+    "id": "harajuku",
+    "description": "10:00–11:00. Takeshita-dori (crepes), santuario Togo, calles de ropa de Ura-Harajuku y Cat Street hacia Shibuya (15 min).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6702,139.7027",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6702,139.7027&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6702,139.7027&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "shibuyaparco",
+    "description": "Planta 6: Nintendo Tokyo, Pokémon Center, Capcom y Jump Shop (10:00–21:00). Sushi sobre cinta en Kanazawa Maimon (7F, una planta más arriba) o Uobei en Dogenzaka.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6618,139.6985",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6618,139.6985&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6618,139.6985&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "kabukiza",
+    "description": "Estad en el teatro a las 14:00. Bento en el sótano de Mitsukoshi (B2) o en Kobikicho Hiroba, la tienda del sótano del Kabukiza. Audioguía en inglés: 1.000 ¥, solo efectivo. Antes de ir, comprobad que las entradas son del Kabukiza y de la función de diciembre (Shochiku, +81 3 6745 0888, inglés, 10:00–18:00).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6695,139.7677",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6695,139.7677&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6695,139.7677&travelmode=walking"
+    },
+    "verificationNote": "Gran Kabuki de diciembre, 2–25 dic (web del teatro). Coordenada orientativa."
+  },
+  {
+    "id": "shimbashi",
+    "description": "Paseo de 10 min al sur desde Ginza. Locomotora de vapor en SL Square y, bajo las vías, yakitori e izakayas. Es la noche del tour guiado de izakayas (pendiente de reservar).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6663,139.7587",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6663,139.7587&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6663,139.7587&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "kappabashi",
+    "description": "10:00–12:00, a 10 min a pie de Asakusa (Tawaramachi). Cabeza de chef gigante del edificio Niimi, cuchillos de Kama-asa (desde 1908) y Kamata, comida de plástico en Ganso Shokuhin Sample-ya, cerámica y cuencos de té, y la estatua del kappa y el templo Sogen-ji.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7144,139.7885",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7144,139.7885&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7144,139.7885&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "kuramae",
+    "description": "13:30–15:00. Una parada de metro Toei Asakusa o 15 min junto al río. Santuario Kuramae, SyuRo (latas, cerámica, hogar), Koncent (diseño cotidiano japonés), Mokuba (cintas y envoltorios) y Dandelion Chocolate (chocolate de grano a tableta).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.704,139.7914",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.704,139.7914&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.704,139.7914&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "sumida",
+    "description": "Visita extra opcional. Acuario en las plantas 5 y 6 de Tokyo Solamachi, el centro comercial al pie de la Tokyo Skytree. Destaca el gran estanque abierto de pingüinos y la zona de anguilas de jardín, además de medusas y un tanque con peces de las islas Ogasawara. Está junto a la estación Tokyo Skytree (línea Tobu Skytree) y a unos 5 minutos andando de Oshiage (Skytree-mae). La web oficial recomienda comprar la entrada online con antelación, aunque para visitas individuales no es obligatorio.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.71,139.8105",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.71,139.8105&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.71,139.8105&travelmode=walking"
+    },
+    "verificationNote": "Confirmar antes de ir: horario (entre semana 10:00–20:00; fines de semana y festivos 9:00–21:00, última entrada una hora antes; hay cierres anticipados puntuales, por ejemplo el 6 de dic a las 18:00) y precio (GO TOKYO indica 2.500 ¥ de entrada general, sin desglosar). Coordenada orientativa."
+  },
+  {
     "id": "shibuyasky",
-    "description": "El mirador de la azotea del Shibuya Scramble Square. Según GO TOKYO (página actualizada en abril de 2026) abre de 10:00 a 22:30, con última admisión a las 21:20. Entradas online de adulto: 2.700 ¥ antes de las 15:00 y 3.400 ¥ desde las 15:00; en taquilla, 3.000 y 3.700 ¥. El cierre es irregular y puede cerrar por mal tiempo o reducir horario, y cierra el 1 de enero. El atardecer será hacia las 16:30 (dato orientativo; no hay una fuente para diciembre), así que comprad con hora un poco antes.",
+    "description": "Opcional (2.700 ¥ antes de las 15:00, 3.400 ¥ después; online). Abre de 10:00 a 22:30, última admisión 21:20.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.6585,139.7022",
@@ -121,30 +341,8 @@
     "verificationNote": "Precios y horario de GO TOKYO; confirmad en la web oficial al comprar y mirad el estado de la azotea el mismo día. Coordenada orientativa."
   },
   {
-    "id": "hamarikyu",
-    "description": "Un jardín de paseo junto a la bahía, rodeado de rascacielos. Según la web oficial de los parques de Tokio: abre de 9:00 a 17:00 con entrada hasta las 16:30, cuesta 300 ¥ (150 ¥ para mayores de 65) y cierra del 29 de diciembre al 1 de enero. Con la puesta de sol hacia las 16:30, id por la mañana.",
-    "photos": [],
-    "directions": {
-      "search": "https://www.google.com/maps/search/?api=1&query=35.6597,139.7634",
-      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6597,139.7634&travelmode=transit",
-      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6597,139.7634&travelmode=walking"
-    },
-    "verificationNote": "Horario y precio de la web oficial. Coordenada orientativa."
-  },
-  {
-    "id": "ginza",
-    "description": "El gran barrio de compras de Tokio. Según Japan Guide, los fines de semana la avenida Chuo Dori se cierra al tráfico (de 12:00 a 17:00 de octubre a marzo). Horarios citados por Japan Guide: Ginza Six 10:30–20:30 (restaurantes 11:00–23:00), Mitsukoshi y Matsuya 10:00–20:00 (Matsuya cierra a las 19:30 los domingos), Itoya 10:00–20:00 (19:00 domingos y festivos), Marronnier Gate 11:00–21:00. El Seiko Museum Ginza abre de 10:30 a 18:00, cierra los lunes, es gratuito y exige reserva previa.",
-    "photos": [],
-    "directions": {
-      "search": "https://www.google.com/maps/search/?api=1&query=35.6717,139.765",
-      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6717,139.765&travelmode=transit",
-      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6717,139.765&travelmode=walking"
-    },
-    "verificationNote": "Horarios de Japan Guide sin cotejar con cada tienda; pueden variar en diciembre. Coordenada orientativa."
-  },
-  {
     "id": "tsukiji",
-    "description": "El mercado exterior de Tsukiji: calles de puestos de marisco, tamagoyaki, brochetas y restaurantes. Según GO TOKYO, lo mejor es ir entre las 9:00 y las 13:00 y la mayoría de las tiendas cierra antes del anochecer; cierra los miércoles, los domingos y los festivos nacionales (cada tienda decide el suyo). Por eso va el lunes 21 y no el miércoles 9 ni el domingo 20.",
+    "description": "Opcional el mar 22: desayuno temprano (abre los martes; mejor después de las 9:00). El itinerario compartido lo descarta por las multitudes de diciembre.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.6655,139.7707",
@@ -155,7 +353,7 @@
   },
   {
     "id": "skytree",
-    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). La web muestra «10:00–22:00, última entrada 21:00» como horario del día, pero no el de diciembre: confirmadlo.",
+    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). La web muestra «10:00–22:00, última entrada 21:00» como horario del día, pero no el de diciembre: confirmadlo. Plan opcional: ir el vie 18 desde el paseo por el río (la Skytree queda a unos 15 min andando de Tokyo Mizumachi); última entrada hacia las 21:00.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.7101,139.8107",
@@ -163,5 +361,82 @@
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7101,139.8107&travelmode=walking"
     },
     "verificationNote": "Precios de la web oficial («desde»); el horario de la web depende del día y el de diciembre no está confirmado. Coordenada orientativa."
+  },
+  {
+    "id": "ryogoku",
+    "description": "Opción A de la tarde del mar 22, sin reserva: una parada de la línea Oedo desde Kuramae. Museo Hokusai de Sumida (≈1 h, ≈400 ¥), jardín Kyu-Yasuda (gratis), el exterior del Kokugikan y luchadores en yukata por la estación. Cena temprana de chanko-nabe a las 16:45.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6962,139.8014",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6962,139.8014&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6962,139.8014&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "tokyotower",
+    "description": "Opcional el lun 21 por la noche: desde Shimbashi, línea Toei Asakusa hasta Daimon y 10 min a pie. Cubierta principal ≈1.200–1.500 ¥, abierta hasta ≈22:30–23:00; o solo verla iluminada al pie. No se recomienda el vie 18: otra torre con vista parecida tras un día de viaje.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6586,139.7454",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6586,139.7454&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6586,139.7454&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "teamlab",
+    "description": "Opcional, desde ≈3.600 ¥ (varía por fecha y hora; reservar). Yurikamome desde Shimbashi. Incompatible con el tour guiado de izakayas del mismo lunes: elegid uno.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.649,139.7897",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.649,139.7897&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.649,139.7897&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "fukagawaedo",
+    "description": "Opcional el sáb 19, a 5 min del Kiyosumi Teien (9:30–17:00, última entrada 16:30, 400 ¥, ≈45 min): casas de Edo en las que se puede entrar y luz que pasa del amanecer al anochecer. La mejor alternativa al ritual goma.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6798,139.7965",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6798,139.7965&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6798,139.7965&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+  },
+  {
+    "id": "jindaiji",
+    "description": "Templo budista fundado en el año 733 en Chōfu, al oeste de Tokio. Se llega en el autobús Keio Chō 34 desde la salida norte de Chōfu (≈15 min). Alrededor del templo hay casas de soba con tradición desde la época Edo y la casa de té Kitarō Chaya. Al lado está el Jardín Botánico Jindai (cierra a las 17:00, última entrada a las 16:00, lunes cerrado).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6699,139.5487",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6699,139.5487&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6699,139.5487&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa. Autobús según la web de Keio; horarios de las casas de soba sin verificar."
+  },
+  {
+    "id": "kichijoji",
+    "description": "Barrio del oeste de Tokio en la línea JR Chūō (≈30 min hasta Kanda). El parque Inokashira tiene un estanque con barcas y un templo de Benzaiten; Harmonica Yokocho, junto a la salida norte de la estación, es un laberinto de bares y puestos diminutos. El Museo Ghibli queda al sur del parque, solo con entrada comprada.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7033,139.5797",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7033,139.5797&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7033,139.5797&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios de bares sin verificar."
+  },
+  {
+    "id": "shinjukugyoen",
+    "description": "Jardín nacional de 58 hectáreas con un jardín japonés, uno paisajista inglés, uno formal francés y un invernadero. Entrada 500 ¥. En invierno abre de 9:00 a 16:00 (última entrada 15:30) y cierra los lunes.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6852,139.7101",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6852,139.7101&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6852,139.7101&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horario de invierno de fuentes turísticas: comprobadlo."
   }
 ]

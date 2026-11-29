@@ -159,7 +159,7 @@
             "time": "19:00 en adelante",
             "title": "Cena y regreso al hotel",
             "text": "En el sótano del propio Umeda Sky está Takimi-koji, un callejón de restaurantes de estilo retro. También podéis cenar en Dotonbori.",
-            "suggestion": "Visita extra opcional, Nakanoshima: está de paso. Yodoyabashi queda a una parada de Umeda en la línea Midosuji, y de ahí al hotel. 60–75 minutos para ver la Sala Central de Osaka iluminada (Hikari-Renaissance, 11–25 dic según fuentes) retrasan la cena a las 20:15–20:30. Cabe sin recortar nada."
+            "suggestion": "Visita extra opcional, Nakanoshima: está de paso. Yodoyabashi queda a una parada de Umeda en la línea Midosuji, y de ahí al hotel. 60–75 minutos para ver la Sala Central de Osaka iluminada (Hikari-Renaissance, 11–25 dic según fuentes) retrasan la cena a las 20:15–20:30. Cabe sin recortar nada. Esta noche, dejad en recepción las maletas grandes para que las envíen al hotel de Tokio (llegan el 18): a Nara, con mochila."
           }
         ],
         "transport": "Mucho metro (Midosuji, Chuo, Sakaisuji) y algo de paseo. Una tarjeta IC (ICOCA, Suica…) evita comprar billetes sueltos.",
@@ -174,55 +174,38 @@
       "key": "17",
       "date": "2026-12-17",
       "label": "17 diciembre",
-      "route": "Osaka → Nara · visita extra opcional",
-      "focus": "Mañana opcional antes de salir hacia Nara",
+      "route": "Osaka → Nara",
+      "focus": "Salida directa a Nara a primera hora",
       "quick": {
         "date": "Jue · 17 dic",
-        "zone": "Sumiyoshi · salida a Nara",
-        "title": "Visita extra opcional",
+        "zone": "Shinsaibashi · Namba",
+        "title": "Salida a Nara",
         "route": [
           "Hotel",
           "Namba",
-          "Sumiyoshi Taisha",
-          "Namba"
+          "Kintetsu a Nara"
         ],
-        "note": "Solo si salís pronto hacia Nara"
+        "note": "Salida 8:00 · Nara hacia las 9:00"
       },
       "detail": {
         "dayOfWeek": "jue",
-        "title": "Sumiyoshi Taisha antes de Nara (opcional)",
-        "summary": "Una visita corta y tranquila que cabe si salís del hotel hacia las 8:00.",
-        "lead": "Borrador para que lo edite Victor: horas propuestas por mí a partir de los tiempos de las fuentes. Si preferís ir directos a Nara, ignorad este día.",
+        "title": "Salida directa a Nara",
+        "summary": "Tren corto de Namba a Nara a primera hora, para tener Nara entera con luz.",
+        "lead": "Borrador mío: Sumiyoshi Taisha sale del plan para llegar a Nara a las 9:00 (sigue en el mapa como visita extra). Las maletas grandes viajan a Tokio desde anoche.",
         "stops": [
           {
-            "time": "08:00–08:30",
-            "title": "Hotel → Namba",
-            "text": "Propuesta. Dejad el hotel con las maletas (o dejadlas en una consigna: no he verificado cuál)."
+            "time": "08:00–08:15",
+            "title": "Check-out y metro a Namba",
+            "text": "Desayuno terminado y salida con mochila. Midosuji de Shinsaibashi a Namba, una parada."
           },
           {
-            "time": "08:30–08:50",
-            "title": "Nankai desde Namba a Sumiyoshi Taisha",
-            "text": "Unos 10 minutos en la línea principal Nankai; solo paran los trenes locales. El santuario queda a unos 3 minutos andando de la estación."
-          },
-          {
-            "time": "08:50–09:50",
-            "title": "Sumiyoshi Taisha",
-            "text": "Abre a las 6:30 de octubre a marzo; cierra a las 17:00; entrada gratuita. Puente Sorihashi y cuatro santuarios principales.",
-            "suggestion": "Cabe: aproximadamente 1 hora de visita. Con maletas es incómodo."
-          },
-          {
-            "time": "09:50–10:20",
-            "title": "Regreso a Namba",
-            "text": "Mismo trayecto en Nankai."
-          },
-          {
-            "time": "10:20",
-            "title": "Salida hacia Nara",
-            "text": "Desde Namba hay trenes a Nara (unos 40 minutos según lo habitual; no verificado en esta revisión). Llegaríais a Nara hacia las 11:00–11:30."
+            "time": "08:15–09:00",
+            "title": "Kintetsu de Osaka-Namba a Kintetsu-Nara",
+            "text": "Expreso rápido, unos 40 minutos (no verificado en esta revisión); la tarjeta IC vale. Seguid en la guía de Nara."
           }
         ],
-        "transport": "Metro y Nankai. Tarjeta IC válida en ambos.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Sumiyoshi+Taisha&travelmode=transit"
+        "transport": "Metro Midosuji y Kintetsu Nara. Tarjeta IC válida en ambos.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Kintetsu+Nara+Station&travelmode=transit"
       }
     }
   ]

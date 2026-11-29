@@ -32,7 +32,10 @@ export function initMap({ openDetail }) {
       }
     })
     : L.featureGroup()).addTo(map);
-  const isOnMap = (point) => markerLayer.hasLayer(markerByKey.get(cityKey(cityId, point.id)));
+  // Booked appointments (tickets already bought) never hide inside a group: they live in a plain layer of their own.
+  const bookedLayer = L.featureGroup().addTo(map);
+  const layerFor = (point) => (point.booked ? bookedLayer : markerLayer);
+  const isOnMap = (point) => layerFor(point).hasLayer(markerByKey.get(cityKey(cityId, point.id)));
   if (clustered) {
     mapElement.dataset.clustered = 'true';
     markerLayer.on('animationend spiderfied unspiderfied', () => labelClusters());
@@ -124,6 +127,10 @@ export function initMap({ openDetail }) {
     return element;
   }
 
+  /** «Reserva · 16:00 · Entradas compradas» under the name of a booked place (the time once, even if the label has it). */
+  const bookedLine = (point) => point.booked && h('div', { class: 'popup-booked' },
+    ['Reserva', point.booked.label?.includes(point.booked.time) ? null : point.booked.time, point.booked.label].filter(Boolean).join(' · '));
+
   /** Bottom card of the full-screen map: the name (opens the place sheet), one line, and three actions with icons. */
   function buildCard(point) {
     const isRestaurant = point.type === 'restaurant';
@@ -143,6 +150,7 @@ export function initMap({ openDetail }) {
     }
     return h('div', { class: 'map-card-content' },
       title,
+      bookedLine(point),
       isRestaurant
         ? h('div', { class: 'popup-meta is-one-line' }, point.foodTypeLabel ?? point.desc)
         : point.desc && h('div', { class: 'popup-meta' }, point.desc),
@@ -158,6 +166,7 @@ export function initMap({ openDetail }) {
     const isRestaurant = point.type === 'restaurant';
     return h('div', {},
       h('div', { class: 'popup-title' }, point.name),
+      bookedLine(point),
       h('div', { class: 'popup-meta' }, point.desc),
       isRestaurant && h('div', { class: 'popup-meta' }, 'Marcador orientativo. Abre Google Maps para confirmar la entrada exacta y navegar.'),
       isVisitable(point) && buildVisitButton(point),
@@ -176,6 +185,7 @@ export function initMap({ openDetail }) {
     const state = searchState(point);
     const classes = ['poi-marker', `is-${point.type === 'restaurant' ? 'restaurant' : point.type === 'hotel' ? 'hotel' : point.type === 'event' ? 'event' : 'visit'}`,
       point.type === 'restaurant' ? 'restaurant-map-marker' : 'visit-map-marker'];
+    if (point.booked) classes.push('is-booked');
     if (done) classes.push('is-visited');
     if (state === 'hit') classes.push('is-search-hit');
     if (state === 'dim') classes.push('is-search-dim');
@@ -186,7 +196,7 @@ export function initMap({ openDetail }) {
       iconAnchor: [HIT_SIZE / 2, HIT_SIZE / 2]
     });
   }
-  const baseZ = (point) => (point.type === 'hotel' ? 300 : point.type === 'restaurant' ? 250 : 200);
+  const baseZ = (point) => (point.booked ? 400 : point.type === 'hotel' ? 300 : point.type === 'restaurant' ? 250 : 200);
 
   function buildMarker(point) {
     const marker = L.marker([point.lat, point.lng], { icon: pointIcon(point), zIndexOffset: baseZ(point), title: point.name, alt: point.name });
@@ -194,16 +204,19 @@ export function initMap({ openDetail }) {
     marker.bindPopup(buildPopup(point), { maxWidth: 200, autoPanPaddingTopLeft: [72, 24], autoPanPaddingBottomRight: [24, 24] });
     // In the full-screen map the place goes to the bottom card instead of a popup.
     marker.on('popupopen', () => { if (inMapView()) { marker.closePopup(); selectPoint(point); revealAboveCard(point, { onlyIfCovered: true }); } });
-    marker.bindTooltip(point.name, { direction: 'top', offset: [0, -12] });
+    marker.bindTooltip(markerLabel(point), { direction: 'top', offset: [0, -12] });
     return marker;
   }
+
+  /** Name shown on hover / long press: a booked place says its time («Reserva 16:00»). */
+  const markerLabel = (point) => (point.booked?.time && !point.name.includes(point.booked.time) ? `${point.name} · Reserva ${point.booked.time}` : point.name);
 
   /** Visited places fade out and get a check in their label; pending ones stay as bright as before. */
   function paintMarker(point) {
     const marker = markerByKey.get(cityKey(cityId, point.id));
     if (!marker) return;
     const done = visited.has(cityId, point.id);
-    marker.setTooltipContent(done ? `✓ ${point.name}` : point.name);
+    marker.setTooltipContent(done ? `✓ ${markerLabel(point)}` : markerLabel(point));
     paintSearchMarker(point);
   }
 
@@ -281,7 +294,8 @@ export function initMap({ openDetail }) {
   function refreshMapPoints() {
     const visiblePoints = filteredPoints();
     markerLayer.clearLayers();
-    visiblePoints.forEach((point) => markerLayer.addLayer(markerByKey.get(cityKey(cityId, point.id))));
+    bookedLayer.clearLayers();
+    visiblePoints.forEach((point) => layerFor(point).addLayer(markerByKey.get(cityKey(cityId, point.id))));
     mapFilterStatus.textContent = describeFilters(filters, visiblePoints.length, points.length, dayLabel);
     if (searchHits) {
       const hit = visiblePoints.filter((point) => searchHits.has(point.id));
@@ -494,6 +508,7 @@ export function initMap({ openDetail }) {
       points = index.points;
       mapElement.dataset.city = cityId;
       markerLayer.clearLayers();
+      bookedLayer.clearLayers();
       visitButtons.clear();
       markerByKey = new Map(points.map((point) => [cityKey(cityId, point.id), buildMarker(point)]));
       filters = emptyFilters();

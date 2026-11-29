@@ -84,10 +84,11 @@
     "name": "Parque Onshi Hakone (Palacio Rikyu)",
     "lat": 35.19632,
     "lng": 139.02596,
-    "day": "11",
-    "type": "itinerary",
-    "desc": "Parque en un cabo del lago con vistas al lago y al Fuji; antiguo palacio de verano imperial.",
-    "query": "Onshi Hakone Park"
+    "day": "extra",
+    "type": "alternative",
+    "desc": "Parque en un cabo del lago con vistas al lago y al Fuji; antiguo palacio de verano imperial. Visita extra: no cabe con el tren de mediodía del 11.",
+    "query": "Onshi Hakone Park",
+    "altCategory": "extra"
   },
   {
     "id": "narukawa",
