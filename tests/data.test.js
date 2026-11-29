@@ -107,6 +107,15 @@ for (const { id: cityId } of cities) {
     data.details.forEach(({ id, photos }) => assert.ok(Array.isArray(photos), `Photos must be an array for ${id}`));
   });
 
+  test(`[${cityId}] booked appointments have a time and are dated visits of the plan`, () => {
+    data.places.filter(({ booked }) => booked).forEach(({ id, booked, day, keywords }) => {
+      assert.match(booked.time, /^([01]\d|2[0-3]):[0-5]\d$/, `${id}: booked.time must be HH:MM`);
+      assert.ok(!booked.label || typeof booked.label === 'string', `${id}: booked.label must be text`);
+      assert.ok(day !== 'extra' && day !== 'base', `${id}: a booking belongs to a day of the plan`);
+      assert.ok(typeof keywords === 'string' && keywords.trim(), `${id}: a booking needs search keywords`);
+    });
+  });
+
   test(`[${cityId}] map day filters and alternative categories cover the points`, () => {
     const dayValues = new Set(data.city.map.dayFilters.map(({ value }) => value));
     const categoryIds = new Set(data.city.map.alternativeCategories.map(({ id }) => id));

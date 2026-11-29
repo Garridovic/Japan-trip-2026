@@ -38,11 +38,12 @@ const aliasesFor = (point) => {
 const fuzzy = new uFuzzy({ intraMode: 1, intraIns: 1, intraSub: 1, intraTrn: 1, intraDel: 1, intraSlice: [1, Infinity] });
 const exact = new uFuzzy({ intraMode: 0 });
 
-/** points: [{id, name, query?, desc?, type?}] */
+/** points: [{id, name, query?, keywords?, desc?, type?}] */
 export function buildMapIndex(points = []) {
   return {
     points,
-    names: points.map((point) => foldRomaji(`${point.name} ${point.query ?? ''} ${aliasesFor(point)}`)),
+    // keywords: extra words a place is known by in Spanish («museo», «teatro», «pokemon»), written in its data.
+    names: points.map((point) => foldRomaji(`${point.name} ${point.query ?? ''} ${point.keywords ?? ''} ${aliasesFor(point)}`)),
     descs: points.map((point) => foldRomaji(point.desc ?? ''))
   };
 }

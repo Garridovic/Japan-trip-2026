@@ -262,7 +262,7 @@
     "lng": 135.7957,
     "day": "14",
     "type": "event",
-    "desc": "Punto final del recorrido del Yamashina Gishi Matsuri.",
+    "desc": "Punto final del recorrido del Yamashina Gishi Matsuri (14:30–15:00 aprox.). El 14 no da tiempo a llegar aquí y al Museo Nintendo a las 16:00.",
     "query": "Oishi Shrine Yamashina Kyoto"
   },
   {
@@ -272,7 +272,7 @@
     "lng": 135.8025,
     "day": "14",
     "type": "event",
-    "desc": "Templo histórico en el recorrido del Yamashina Gishi Matsuri, entre Tōbu Culture Hall y Ōishi Jinja.",
+    "desc": "Templo histórico en el recorrido del Yamashina Gishi Matsuri, entre Tōbu Culture Hall y Ōishi Jinja. El 14 lo dejamos fuera para llegar al Museo Nintendo a las 16:00.",
     "query": "Iwaya-dera Kyoto"
   },
   {
@@ -461,6 +461,21 @@
     "proximity": {
       "kind": "park",
       "radius": 150
+    }
+  },
+  {
+    "id": "nintendo",
+    "name": "Museo Nintendo · Uji",
+    "lat": 34.8929,
+    "lng": 135.7842,
+    "day": "14",
+    "type": "itinerary",
+    "desc": "Museo de Nintendo en su antigua fábrica de Ogura (Uji). Entrada reservada a las 16:00.",
+    "query": "Nintendo Museum Uji",
+    "keywords": "museo museum nintendo mario uji ogura",
+    "booked": {
+      "time": "16:00",
+      "label": "Entradas compradas"
     }
   }
 ]

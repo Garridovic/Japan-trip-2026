@@ -657,5 +657,16 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=Iwaya-dera+Kyoto&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=Iwaya-dera+Kyoto&travelmode=walking"
     }
+  },
+  {
+    "id": "nintendo",
+    "description": "Museo en la antigua fábrica de Nintendo en Ogura (Uji), donde se hacían las cartas hanafuda. Recorre la historia de la empresa, de las cartas a las consolas, con juegos para probar. Tenéis entrada a las 16:00. Desde el desfile de Yamashina: metro Tozai hasta Rokujizō y JR Nara hasta JR Ogura; el museo está a unos 8 minutos a pie de la salida norte de JR Ogura y a 5 de la salida este de Kintetsu Ogura. El museo pide no ir en coche, moto, bici ni taxi.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=34.8929,135.7842",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=34.8929,135.7842&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=34.8929,135.7842&travelmode=walking"
+    },
+    "verificationNote": "Acceso y días de cierre de la web oficial (museum.nintendo.com): cierra los martes y del 30 dic al 3 ene. El horario de cierre varía según la fuente (el aviso oficial da 10:00–20:00): confirmadlo antes de ir. Coordenada orientativa."
   }
 ]

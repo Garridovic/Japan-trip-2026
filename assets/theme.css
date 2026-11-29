@@ -569,7 +569,7 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 #map-route-button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 @media print { .map-card { display: none; } }
 .map-card-body > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.map-card-body .popup-title, .map-card-body .popup-meta { flex-basis: 100%; }
+.map-card-body .popup-title, .map-card-body .popup-meta, .map-card-body .popup-booked { flex-basis: 100%; }
 .map-card .popup-links { display: contents; }
 .map-card .popup-links a, .map-card .popup-links button, .map-card .popup-visit-button { min-height: 44px; margin: 0; padding: 0 12px; font-size: .86rem; }
 .map-card .popup-visit-button { display: inline-flex; align-items: center; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font-weight: 750; }
@@ -1019,6 +1019,8 @@ body:has(.theme-popover:not([hidden]), .offline-popover:not([hidden]), .poi-moda
 .poi-marker.is-event span { width: 20px; height: 20px; }
 .poi-marker.is-hotel span { width: 24px; height: 24px; border-width: 3px; }
 .poi-marker.is-restaurant span { width: 16px; height: 16px; border-radius: 3px; transform: rotate(45deg); }
+/* Booked appointment (tickets bought): bigger, with a ring in its day colour so it stands out among the other points. */
+.poi-marker.is-booked span { width: 22px; height: 22px; border-width: 3px; box-shadow: 0 0 0 3px var(--marker-color), 0 2px 6px rgba(0,0,0,.4); }
 .poi-marker.is-visited span { opacity: .35; }
 .poi-marker.is-search-dim span { opacity: .2; transform: scale(.6); }
 .poi-marker.is-restaurant.is-search-dim span { transform: rotate(45deg) scale(.6); }
@@ -1080,3 +1082,6 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .map-card a.popup-title { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: none; }
 .map-card a.popup-title::after { content: "↗"; color: var(--accent-text); font-size: 1rem; }
 .map-card a.popup-title:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+
+/* «Reserva · 16:00 · …» line under the name of a booked place (map card and popup). */
+.popup-booked { margin-top: 2px; font-size: .8125rem; font-weight: 700; color: var(--accent-text, var(--accent)); }

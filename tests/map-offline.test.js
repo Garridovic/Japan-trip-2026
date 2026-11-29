@@ -26,6 +26,18 @@ test('the plan covers the zoom levels the map really opens at, for every city', 
   }
 });
 
+test('a far visit (Uji from Kioto, Yomiuriland from Tokio) keeps the centre in detail: zoom 14 only around the points', () => {
+  const center = [35.005, 135.765];
+  const points = [{ id: 'a', lat: 35.005, lng: 135.765 }, { id: 'west', lat: 35.05, lng: 135.68 }, { id: 'east', lat: 35.05, lng: 135.83 }, { id: 'far', lat: 34.8929, lng: 135.7842 }];
+  const plan = planCityTiles({ center, points });
+  const keys = new Set(plan.map(({ z, x, y }) => `${z}/${x}/${y}`));
+  assert.ok(plan.length <= MAX_SAVED_TILES);
+  assert.deepEqual(zoomRange(plan), [11, 15]);
+  for (const point of points) assert.ok(keys.has(`14/${tileX(point.lng, 14)}/${tileY(point.lat, 14)}`), `${point.id} at zoom 14`);
+  // Halfway between the centre and the far point there is nothing to visit: no street tiles there.
+  assert.ok(!keys.has(`14/${tileX(135.775, 14)}/${tileY(34.95, 14)}`));
+});
+
 test('texts say what is saved, how big it is and what to do next', () => {
   const opts = { city: 'Osaka', range: [11, 15] };
   assert.match(describeSaveState({ kind: 'none', total: 100 }, opts).text, /Mapa sin guardar\. Guárdalo \(≈ 2 MB\) para ver Osaka sin conexión/);

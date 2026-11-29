@@ -41,13 +41,21 @@ export const MIN_ZOOM = 11;
 
 /**
  * The tiles worth keeping for a city. The map opens at an overview zoom (about 11–12, it fits all the points), so
- * the overview levels (11–14) cover the whole area of the points and zoom 15 adds the centre in detail.
+ * the overview levels (11–14) cover the whole area of the points (zoom 14 only around each point when the area is too
+ * big) and zoom 15 adds the centre in detail.
  * Capped at MAX_SAVED_TILES: the most detailed tiles are dropped first, never the overview ones.
  */
 export function planCityTiles({ center, points }) {
   const area = points.length ? boxOfPoints(points, 1) : boxAround(center, 4);
-  const overview = [11, 12, 13, 14].flatMap((zoom) => tilesForBox(area, zoom));
-  const plans = [overview, tilesForBox(boxAround(center, 1.6), 15)];
+  const overview = [11, 12, 13].flatMap((zoom) => tilesForBox(area, zoom));
+  const detail = tilesForBox(boxAround(center, 1.6), 15);
+  // Zoom 14 covers the whole box when it fits; when a far visit (Uji from Kioto) makes the box too big, only the
+  // streets around each point, so the empty tiles in between do not push zoom 15 out of the cap.
+  let streets = tilesForBox(area, 14);
+  if (points.length && overview.length + streets.length + detail.length > MAX_SAVED_TILES) {
+    streets = points.flatMap((point) => tilesForBox(boxAround([point.lat, point.lng], 0.8), 14));
+  }
+  const plans = [overview, streets, detail];
   const unique = new Map();
   for (const tile of plans.flat()) unique.set(`${tile.z}/${tile.x}/${tile.y}`, tile);
   return [...unique.values()].sort((a, b) => a.z - b.z).slice(0, MAX_SAVED_TILES);

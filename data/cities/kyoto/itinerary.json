@@ -204,25 +204,25 @@
       "key": "14",
       "date": "2026-12-14",
       "label": "14 diciembre",
-      "route": "Yamashina",
-      "focus": "Yamashina Gishi Matsuri y actividades relacionadas con el Kanji del Año",
+      "route": "Yamashina → Uji",
+      "focus": "Desfile del Yamashina Gishi Matsuri por la mañana y Museo Nintendo a las 16:00 en Uji",
       "quick": {
         "date": "Lun · 14 dic",
-        "zone": "Yamashina + Higashiyama",
-        "title": "Yamashina Gishi + Kanji del Año",
+        "zone": "Yamashina + Uji",
+        "title": "Desfile de Yamashina + Museo Nintendo",
         "route": [
           "Bishamondō",
           "desfile",
-          "Centro Cultural",
-          "Ōishi Jinja"
+          "Tōbu Hall",
+          "Museo Nintendo"
         ],
-        "note": "Festival 10:00–15:00 · anuncio del Kanji"
+        "note": "Desfile 10:00 · Museo Nintendo 16:00 (reservado)"
       },
       "detail": {
         "dayOfWeek": "lun",
-        "title": "Yamashina Gishi Matsuri + Kanji del Año",
-        "summary": "Dos acontecimientos especiales que coinciden este lunes en Kioto.",
-        "lead": "Dedicad la mañana y primeras horas de la tarde al desfile de los 47 rōnin en Yamashina. El acto «Kanji del Año» también se celebra el 14 en Kiyomizu-dera, pero la organización restringe el acceso del público al lugar de la caligrafía: no se puede asistir a la ceremonia en sí.",
+        "title": "Yamashina Gishi Matsuri + Museo Nintendo",
+        "summary": "Mañana de festival en Yamashina y, por la tarde, la cita fija del día: Museo Nintendo en Uji a las 16:00.",
+        "lead": "El ancla es el Museo Nintendo a las 16:00, con entradas ya compradas. Por la mañana, la salida del desfile de los 47 rōnin y las actuaciones; el tramo final hasta Ōishi Jinja (14:30–15:00) no cabe. El acto «Kanji del Año» también se celebra el 14 en Kiyomizu-dera, pero el público no puede acceder a la ceremonia.",
         "stops": [
           {
             "time": "08:45–09:40",
@@ -240,27 +240,34 @@
             "text": "Representaciones de escenas de la historia de los 47 rōnin, incluida «Matsu no Rōka». Hora orientativa publicada por la organización turística regional; confirmad el programa cercano a la fecha."
           },
           {
-            "time": "12:30–14:30",
-            "title": "Comida y continuación del festival",
-            "text": "Podéis seguir el recorrido hacia Iwayadera y Ōishi Jinja o terminar aquí y regresar al centro. Seguir todo el desfile supone caminar bastante."
+            "time": "12:30–14:00",
+            "title": "Comida cerca de Nagitsuji",
+            "text": "Comed sin prisa por la zona de Nagitsuji o de la estación de Yamashina. Si queréis ver algo más del desfile, que sea cerca de Tōbu Culture Hall: a Ōishi Jinja no da tiempo."
           },
           {
-            "time": "14:30–15:00 aprox.",
-            "title": "Tramo final · Iwayadera / Ōishi Jinja",
-            "text": "El desfile termina en Ōishi Jinja. La llegada está publicada como aproximada; consultad el programa definitivo y el punto de observación más conveniente."
+            "time": "14:15–15:15",
+            "title": "Yamashina → Uji (JR Ogura)",
+            "text": "Metro Tozai de Nagitsuji a Rokujizō (≈6 min), JR Nara de Rokujizō a JR Ogura (≈10 min, trenes locales) y unos 8 minutos a pie desde la salida norte. Calculad ≈45–60 min con transbordos (estimación mía: confirmad en Google Maps). Así llegáis con margen.",
+            "suggestion": "El museo pide no llegar en coche, moto, bici ni taxi."
           },
           {
-            "time": "Tarde",
-            "title": "Regreso al centro y tiempo libre",
-            "text": "Volved al hotel, descansad y disfrutad de vuestra última tarde-noche en Kioto. Gion, Pontocho o Kiyamachi son buenas opciones para cenar."
+            "time": "16:00",
+            "title": "Museo Nintendo",
+            "text": "Entrada a las 16:00 (reservada). Historia de Nintendo desde las cartas hanafuda y juegos para probar en la planta baja. Llevad las entradas a mano en el móvil.",
+            "suggestion": "Cierra los martes; el lunes 14 abre. La hora de cierre varía según la fuente: comprobadla en la web oficial."
+          },
+          {
+            "time": "18:30 en adelante",
+            "title": "Regreso al centro y cena",
+            "text": "Kintetsu desde Ogura hacia Kioto; muchos trenes siguen por la línea Karasuma del metro hasta Shijō (≈35–45 min). Última noche en Kioto: Pontocho, Kiyamachi o cerca del hotel."
           }
         ],
         "highlight": {
           "label": "También el 14: «Kanji del Año» en Kiyomizu-dera.",
           "text": "La asociación oficial confirma la fecha y el lugar, pero advierte que el área de la caligrafía queda restringida a personas relacionadas con el acto. No planifiquéis desplazaros allí para presenciar la ceremonia: podéis seguir el anuncio en la web oficial. La visita turística a Kiyomizu-dera la mantenemos el sábado 12."
         },
-        "transport": "hotel → Yamashina en metro Tozai; Yamashina → Bishamondō a pie (aprox. 20 min). Para volver desde Tōbu Culture Hall, metro desde Nagitsuji. Si acabáis en Ōishi Jinja, comprobad las conexiones de autobús antes de seguir el desfile.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Oishi+Shrine,+Kyoto&waypoints=Bishamondo,+Kyoto%7CKyoto+City+Tobu+Culture+Hall,+Kyoto&travelmode=transit"
+        "transport": "hotel → Yamashina en metro Tozai; Yamashina → Bishamondō a pie (≈20 min); Nagitsuji → Rokujizō en metro Tozai y JR Nara hasta JR Ogura; vuelta en Kintetsu desde Ogura con enlace a la línea Karasuma. Tiempos orientativos: confirmad en Google Maps.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Nintendo+Museum,+Uji&waypoints=Bishamondo,+Kyoto%7CKyoto+City+Tobu+Culture+Hall,+Kyoto&travelmode=transit"
       }
     },
     {

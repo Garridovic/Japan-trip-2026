@@ -75,3 +75,20 @@ test('works with the points of every city', () => {
   finds(all, 'meiji jingu', 'Meiji');
   assert.ok(names(all, 'templo').length > 5);
 });
+
+test('keywords make a place findable by the words people use for it', () => {
+  const sample = buildMapIndex([
+    { id: 'k', name: 'Teatro Kabukiza', keywords: 'teatro kabuki ginza', desc: 'Función de diciembre' },
+    { id: 'p', name: 'PokéPark Kanto', keywords: 'pokemon parque yomiuriland', desc: 'Parque temático' },
+    { id: 'o', name: 'Otro sitio', desc: 'Nada que ver' }
+  ]);
+  assert.deepEqual(names(sample, 'pokemon'), ['PokéPark Kanto']);
+  assert.deepEqual(names(sample, 'kabuki'), ['Teatro Kabukiza']);
+  assert.deepEqual(names(sample, 'yomiuriland'), ['PokéPark Kanto']);
+});
+
+test('the Nintendo Museum of the 14th is found in Kyoto by «nintendo» and «museo»', () => {
+  for (const query of ['nintendo', 'museo', 'museo nintendo', 'nintendo uji', 'nintedo']) {
+    assert.equal(names(kyoto, query)[0], 'Museo Nintendo · Uji', `«${query}»: ${names(kyoto, query).slice(0, 3)}`);
+  }
+});
