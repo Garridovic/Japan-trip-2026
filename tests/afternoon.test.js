@@ -8,7 +8,7 @@ import { parseStartMinutes, stopPlace } from '../js/modules/today.js';
 const read = async (city) => JSON.parse(await readFile(new URL(`../data/cities/${city}/itinerary.json`, import.meta.url), 'utf8'));
 const cities = Object.fromEntries(await Promise.all(['tokyo', 'hakone', 'kyoto', 'osaka', 'nara'].map(async (id) => [id, await read(id)])));
 const day = (city, key) => cities[city].days.find((entry) => entry.key === key);
-const THEMED = { tokyo: ['9', '19', '20', '21', '22'], kyoto: ['11', '12', '13', '14'], osaka: ['16'], nara: ['17'], hakone: [] };
+const THEMED = { tokyo: ['19', '20', '21', '22'], kyoto: ['11', '12', '13', '14'], osaka: ['16'], nara: ['17'], hakone: [] };
 
 test('city days have one «Tarde a elegir»; travel days keep a fixed plan', () => {
   for (const [city, itinerary] of Object.entries(cities)) {
@@ -46,8 +46,8 @@ test('the morning is fixed until 13:00 with lunch; booked days and arrivals are 
       assert.ok(parseStartMinutes(stops[0].time) >= 8 * 60, `${city} ${key}: nothing before 8:00`);
     }
   }
-  // Exceptions: the booked appointment (9, 14, 21) and the arrival from Hakone (11) move the afternoon.
-  assert.equal(parseStartMinutes(afternoonStop(day('tokyo', '9')).time), 15 * 60);
+  // Exceptions: the booked appointment (14, 21) and the arrival from Hakone (11) move the afternoon; the 9th has no afternoon to choose.
+  assert.equal(afternoonStop(day('tokyo', '9')), null, 'the 9th follows the shared itinerary: a fixed afternoon');
   assert.equal(parseStartMinutes(afternoonStop(day('tokyo', '21')).time), 17 * 60 + 30);
   assert.equal(parseStartMinutes(afternoonStop(day('kyoto', '14')).time), 14 * 60);
   assert.equal(parseStartMinutes(afternoonStop(day('kyoto', '11')).time), 16 * 60 + 30);
@@ -99,4 +99,20 @@ test('seen places skip the hotel and the afternoon placeholder', () => {
 test('«Cómo llegar» from the Hoy card goes to the first place of the recommended theme', () => {
   assert.equal(stopPlace(afternoonStop(day('kyoto', '11'))), 'Mercado Nishiki');
   assert.equal(stopPlace(afternoonStop(day('kyoto', '13'))), 'Ryoan-ji');
+});
+
+test('copying: the Clipboard API first, then the select-and-copy way iOS accepts, and false only when both fail', async () => {
+  const { copy } = await import('../js/modules/afternoon-ui.js');
+  const field = () => ({ value: 'hola', readOnly: false, calls: [], focus() { this.calls.push('focus'); }, setSelectionRange(a, b) { this.calls.push(`select ${a}-${b}`); } });
+  const doc = (result) => ({ execCommand: (command) => { if (result instanceof Error) throw result; return command === 'copy' && result; } });
+  let written = '';
+  assert.equal(await copy('hola', field(), doc(false), { clipboard: { writeText: async (text) => { written = text; } } }), true);
+  assert.equal(written, 'hola');
+  const area = field();
+  assert.equal(await copy('hola', area, doc(true), { clipboard: { writeText: async () => { throw new Error('denied'); } } }), true);
+  assert.deepEqual(area.calls, ['focus', 'select 0-4']);
+  assert.equal(area.readOnly, false, 'the field is editable again');
+  assert.equal(await copy('hola', field(), doc(true), {}), true, 'no Clipboard API at all (old iOS): the classic way');
+  assert.equal(await copy('hola', field(), doc(false), {}), false);
+  assert.equal(await copy('hola', field(), doc(new Error('no')), {}), false);
 });

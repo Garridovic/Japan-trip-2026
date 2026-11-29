@@ -1118,10 +1118,14 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .ai-sheet p { margin: 0; }
 .ai-label { font-size: var(--t-xs); font-weight: 750; color: var(--muted); }
 .ai-idea { min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; }
-.ai-prompt { min-height: 200px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font: .8125rem/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; resize: vertical; }
-.ai-copy { min-height: 48px; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 850; cursor: pointer; }
+.ai-prompt { flex: 1 1 200px; min-height: 96px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font: 1rem/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; resize: vertical; } /* 16 px: below that iOS Safari zooms in when the field is touched */
+.ai-copy { position: sticky; bottom: 0; z-index: 1; flex: none; box-shadow: 0 0 0 8px var(--surface); min-height: 48px; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 850; cursor: pointer; }
 .ai-hint { text-align: center; }
 .ai-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .ai-steps[hidden] { display: none; }
 .ai-steps li { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: var(--r-s); background: var(--accent-soft); color: var(--ink); font-size: var(--t-xs); line-height: 1.35; }
 .ai-steps b { color: var(--accent-text); font-size: var(--t-s); }
+/* Low screens (320×640): the text shrinks before anything else, and «Copiar texto» stays at the bottom of the sheet even when it scrolls. */
+@media (max-height: 700px) { .ai-steps li { padding: 6px; } .ai-sheet { gap: 6px; } }
+.ai-prompt-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.ai-copy-top { flex: none; min-height: 44px; min-width: 44px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font: inherit; font-size: var(--t-s); font-weight: 850; cursor: pointer; }

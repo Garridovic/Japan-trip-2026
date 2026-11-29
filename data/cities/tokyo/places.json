@@ -449,5 +449,77 @@
     "query": "Shinjuku Gyoen National Garden",
     "pinApproximate": true,
     "keywords": "jardin parque shinjuku gyoen"
+  },
+  {
+    "id": "scai",
+    "name": "SCAI the Bathhouse y Kayaba Coffee",
+    "lat": 35.7234,
+    "lng": 139.7701,
+    "day": "9",
+    "type": "itinerary",
+    "desc": "Galería de arte contemporáneo en un baño público de 200 años (gratis; mar–sáb), con Kayaba Coffee enfrente.",
+    "query": "SCAI the Bathhouse Yanaka",
+    "pinApproximate": true,
+    "keywords": "galeria arte cafe kayaba scai yanaka"
+  },
+  {
+    "id": "daienji",
+    "name": "Daienji",
+    "lat": 35.7253,
+    "lng": 139.766,
+    "day": "9",
+    "type": "itinerary",
+    "desc": "Templo de Yanaka con dos entradas, una para cada una de sus dos deidades.",
+    "query": "Daienji Temple Yanaka",
+    "pinApproximate": true,
+    "keywords": "templo yanaka daienji"
+  },
+  {
+    "id": "asakura",
+    "name": "Museo Asakura de escultura",
+    "lat": 35.7271,
+    "lng": 139.7686,
+    "day": "9",
+    "type": "itinerary",
+    "desc": "Casa-taller del escultor Asakura Fumio con jardín de agua. Opcional: cierra lunes y jueves; última entrada 16:00.",
+    "query": "Asakura Museum of Sculpture Taito",
+    "pinApproximate": true,
+    "keywords": "museo escultura asakura yanaka"
+  },
+  {
+    "id": "isetatsu",
+    "name": "Isetatsu (papel chiyogami)",
+    "lat": 35.7234,
+    "lng": 139.7652,
+    "day": "9",
+    "type": "itinerary",
+    "desc": "Tienda de papel estampado de la época Edo, cerca de Sendagi. Opcional.",
+    "query": "Isetatsu Yanaka chiyogami",
+    "pinApproximate": true,
+    "keywords": "papel tienda chiyogami isetatsu sendagi"
+  },
+  {
+    "id": "superpotato",
+    "name": "Super Potato (juegos retro)",
+    "lat": 35.7003,
+    "lng": 139.771,
+    "day": "9",
+    "type": "itinerary",
+    "desc": "Tienda de consolas y videojuegos antiguos en Akihabara. Opcional.",
+    "query": "Super Potato Akihabara",
+    "pinApproximate": true,
+    "keywords": "juegos retro videojuegos consolas super potato akihabara"
+  },
+  {
+    "id": "kandamyojin",
+    "name": "Kanda Myojin",
+    "lat": 35.702,
+    "lng": 139.7679,
+    "day": "9",
+    "type": "itinerary",
+    "desc": "El santuario de Akihabara, a 5 min a pie. Opcional; mejor antes de que anochezca.",
+    "query": "Kanda Myojin Shrine",
+    "pinApproximate": true,
+    "keywords": "santuario kanda myojin akihabara"
   }
 ]
