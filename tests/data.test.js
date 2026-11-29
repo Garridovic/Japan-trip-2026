@@ -253,3 +253,16 @@ test('journey optionalData lists exactly the optional files each city has, so no
     assert.deepEqual([...(city.optionalData ?? [])].sort(), present.sort(), `optionalData of ${city.id}`);
   }
 });
+
+test('the three appointments already booked are on the map at their time', async () => {
+  const places = async (city) => JSON.parse(await readFile(new URL(`../data/cities/${city}/places.json`, import.meta.url), 'utf8'));
+  const booked = (list, id) => list.find((place) => place.id === id)?.booked?.time;
+  const tokyo = await places('tokyo');
+  const kyoto = await places('kyoto');
+  assert.equal(booked(tokyo, 'pokepark'), '12:00'); // 9 dic, Pokémon Forest 12:00–13:00
+  assert.equal(booked(kyoto, 'nintendo'), '16:00'); // 14 dic, Uji
+  assert.equal(booked(tokyo, 'kabukiza'), '14:30'); // 21 dic, Ginza
+  assert.equal(tokyo.find(({ id }) => id === 'pokepark').day, '9');
+  assert.equal(kyoto.find(({ id }) => id === 'nintendo').day, '14');
+  assert.equal(tokyo.find(({ id }) => id === 'kabukiza').day, '21');
+});

@@ -87,8 +87,22 @@ test('keywords make a place findable by the words people use for it', () => {
   assert.deepEqual(names(sample, 'yomiuriland'), ['PokéPark Kanto']);
 });
 
+test('a booked place comes first among the name matches', () => {
+  const sample = buildMapIndex([
+    { id: 's', name: 'Tienda Pokémon', desc: 'Tienda' },
+    { id: 'p', name: 'PokéPark Kanto', keywords: 'pokemon', booked: { time: '12:00' }, desc: 'Parque' }
+  ]);
+  assert.deepEqual(names(sample, 'pokemon'), ['PokéPark Kanto', 'Tienda Pokémon']);
+});
+
 test('the Nintendo Museum of the 14th is found in Kyoto by «nintendo» and «museo»', () => {
   for (const query of ['nintendo', 'museo', 'museo nintendo', 'nintendo uji', 'nintedo']) {
     assert.equal(names(kyoto, query)[0], 'Museo Nintendo · Uji', `«${query}»: ${names(kyoto, query).slice(0, 3)}`);
   }
+});
+
+test('the booked places of Tokio are found by what people call them', async () => {
+  const tokyo = buildMapIndex(await read('data/cities/tokyo/places.json'));
+  for (const query of ['pokemon', 'pokepark', 'yomiuriland']) assert.match(names(tokyo, query)[0], /PokéPark/, `«${query}»`);
+  for (const query of ['kabuki', 'teatro', 'kabukiza']) assert.match(names(tokyo, query)[0], /Kabukiza/, `«${query}»`);
 });

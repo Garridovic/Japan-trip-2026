@@ -127,8 +127,9 @@ export function initMap({ openDetail }) {
     return element;
   }
 
-  /** «Reserva · 16:00 · Entradas compradas» under the name of a booked place (nothing for the rest). */
-  const bookedLine = (point) => point.booked && h('div', { class: 'popup-booked' }, ['Reserva', point.booked.time, point.booked.label].filter(Boolean).join(' · '));
+  /** «Reserva · 16:00 · Entradas compradas» under the name of a booked place (the time once, even if the label has it). */
+  const bookedLine = (point) => point.booked && h('div', { class: 'popup-booked' },
+    ['Reserva', point.booked.label?.includes(point.booked.time) ? null : point.booked.time, point.booked.label].filter(Boolean).join(' · '));
 
   /** Bottom card of the full-screen map: the name (opens the place sheet), one line, and three actions with icons. */
   function buildCard(point) {
@@ -208,7 +209,7 @@ export function initMap({ openDetail }) {
   }
 
   /** Name shown on hover / long press: a booked place says its time («Reserva 16:00»). */
-  const markerLabel = (point) => (point.booked?.time ? `${point.name} · Reserva ${point.booked.time}` : point.name);
+  const markerLabel = (point) => (point.booked?.time && !point.name.includes(point.booked.time) ? `${point.name} · Reserva ${point.booked.time}` : point.name);
 
   /** Visited places fade out and get a check in their label; pending ones stay as bright as before. */
   function paintMarker(point) {
