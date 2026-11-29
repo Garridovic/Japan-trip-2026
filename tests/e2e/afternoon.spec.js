@@ -88,3 +88,81 @@ test('travel days have no afternoon to choose', async ({ page }) => {
   await expect(page.locator('#dia18 .stop.is-afternoon')).toHaveCount(0);
   await expect(page.locator('#dia8 .stop.is-afternoon, #dia10 .stop.is-afternoon')).toHaveCount(0);
 });
+
+for (const [width, height] of [[320, 640], [320, 568], [390, 844]]) {
+  test(`at ${width}×${height} «Copiar texto» is inside the screen and can be pressed without scrolling`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/?city=tokyo#dia21');
+    const button = page.locator('#dia21 .ai-button');
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    await expect(page.locator('#ai-sheet')).toBeVisible();
+    await expect(page.locator('#ai-steps')).toBeVisible(); // the tallest state: the 1·2·3 steps are still shown
+    const copy = page.locator('#ai-copy');
+    const box = await copy.boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    const onTop = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('#ai-copy') !== null, [box.x + box.width / 2, box.y + box.height / 2]);
+    expect(onTop).toBe(true); // nothing covers it
+    expect((await page.locator('#ai-prompt').boundingBox()).height).toBeGreaterThanOrEqual(90); // the text is still readable
+    await copy.click();
+    await expect(page.locator('#ai-hint')).toHaveText('Copiado. Ahora pégalo en Gemini o ChatGPT.');
+  });
+}
+
+test.describe('the «Copiar» button next to the text', () => {
+  test.use({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+  const open = async (page) => {
+    await page.goto('/?city=tokyo#dia21');
+    const button = page.locator('#dia21 .ai-button');
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    await expect(page.locator('#ai-sheet')).toBeVisible();
+  };
+  const FAILED = 'No se ha podido copiar';
+
+  test('is on screen right above the text and copies it in one tap, saying «Copiado»', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await open(page);
+    const top = page.locator('#ai-copy-top');
+    const box = await top.boundingBox();
+    const text = await page.locator('#ai-prompt').boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(text.y + 1); // just above the text
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    await top.click();
+    await expect(top).toHaveText('Copiado ✓');
+    await expect(page.locator('#ai-copy')).toHaveText('Copiado ✓');
+    await expect(page.locator('#ai-hint')).toHaveText('Copiado. Ahora pégalo en Gemini o ChatGPT.');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await page.locator('#ai-prompt').inputValue());
+    await expect(top).toHaveText('Copiar', { timeout: 5_000 });
+  });
+
+  test('when the Clipboard API is refused (as iOS sometimes does) it copies the selected text and never says it failed', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('NotAllowedError')) }, configurable: true });
+      const original = document.execCommand.bind(document);
+      document.execCommand = (command, ...rest) => { if (command === 'copy') { window.__copied = document.activeElement.value.slice(document.activeElement.selectionStart, document.activeElement.selectionEnd); return true; } return original(command, ...rest); };
+    });
+    await open(page);
+    await page.locator('#ai-copy-top').click();
+    await expect(page.locator('#ai-hint')).toHaveText('Copiado. Ahora pégalo en Gemini o ChatGPT.');
+    await expect(page.locator('#ai-hint')).not.toContainText(FAILED);
+    expect(await page.evaluate(() => window.__copied)).toBe(await page.locator('#ai-prompt').inputValue()); // the whole text, not a part
+    expect(await page.locator('#ai-prompt').evaluate((field) => field.readOnly)).toBe(false); // still editable afterwards
+  });
+
+  test('only when every way fails it says so, with the text left selected', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+      document.execCommand = () => false;
+    });
+    await open(page);
+    await page.locator('#ai-copy').click();
+    await expect(page.locator('#ai-hint')).toContainText(FAILED);
+    await expect(page.locator('#ai-copy-top')).toHaveText('Copiar');
+  });
+});

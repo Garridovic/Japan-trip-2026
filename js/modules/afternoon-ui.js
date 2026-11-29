@@ -39,14 +39,27 @@ export function renderAfternoon(stop, { itinerary, day }) {
     h('button', { type: 'button', class: 'ai-button', onclick: (event) => sheet?.open({ itinerary, day, theme: themes[chosen], from: event.currentTarget }) }, 'Pedir ideas a una IA'));
 }
 
-async function copy(text, area) {
+/**
+ * Copies the text. First the Clipboard API (needs https and the tap that called us); if the browser refuses, the classic way that
+ * iOS Safari also accepts: the field, made read-only so no keyboard opens, is selected from start to end and copied with execCommand.
+ */
+export async function copy(text, area, doc = document, nav = navigator) {
   try {
-    await navigator.clipboard.writeText(text);
+    if (!nav.clipboard?.writeText) throw new Error('no clipboard');
+    await nav.clipboard.writeText(text);
     return true;
   } catch {
-    area.focus();
-    area.select(); // the phone refused: leave it selected so a long press copies it
-    try { return document.execCommand('copy'); } catch { return false; }
+    const wasReadOnly = area.readOnly;
+    try {
+      area.readOnly = true;
+      area.focus({ preventScroll: true });
+      area.setSelectionRange(0, area.value.length);
+      return doc.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      area.readOnly = wasReadOnly; // the text stays selected, so a long press can still copy it if everything failed
+    }
   }
 }
 
@@ -78,6 +91,7 @@ export function initAiSheet() {
       idea.value = '';
       hint.textContent = HINT;
       byId('ai-steps').hidden = readFlag();
+      document.querySelectorAll('#ai-copy, #ai-copy-top').forEach((button) => { if (button.dataset.label) button.textContent = button.dataset.label; });
       fill();
       const wasHidden = box.hidden;
       box.hidden = false; scrim.hidden = false;
@@ -87,11 +101,18 @@ export function initAiSheet() {
     }
   };
   idea.addEventListener('input', fill); // «Mi idea» takes the place of the theme; it rewrites the text
-  byId('ai-copy').addEventListener('click', async () => {
+  let resetLabels = null;
+  const onCopy = async () => {
     const copied = await copy(area.value, area);
     hint.textContent = copied ? 'Copiado. Ahora pégalo en Gemini o ChatGPT.' : 'No se ha podido copiar: el texto está seleccionado, cópialo a mano.';
-    if (copied) writeFlag(); // the steps stay this time and are gone the next one
-  });
+    if (!copied) return;
+    writeFlag(); // the steps stay this time and are gone the next one
+    for (const button of copyButtons) button.textContent = 'Copiado ✓';
+    clearTimeout(resetLabels);
+    resetLabels = setTimeout(() => { copyButtons.forEach((button) => { button.textContent = button.dataset.label; }); }, 2500);
+  };
+  const copyButtons = [byId('ai-copy-top'), byId('ai-copy')];
+  copyButtons.forEach((button) => { button.dataset.label = button.textContent; button.addEventListener('click', onCopy); });
   byId('ai-close').addEventListener('click', () => close());
   scrim.addEventListener('click', () => close());
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !box.hidden) close(); });

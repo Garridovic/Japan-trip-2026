@@ -47,19 +47,26 @@ test('12 and 13 dic: the busiest places go first (Kiyomizu, then the bamboo grov
 });
 
 test('9 and 14 dic: lunch before the Pokémon Forest and the museum door at 15:50', () => {
-  const day9 = stops(tokyo, '9'); // the shared Tokyo itinerary: early lunch in the park, then Yanaka → Nezu, Ameyoko and Akihabara
-  assert.ok(day9.indexOf(find(day9, 'Comida temprana')) < day9.indexOf(find(day9, 'Pokémon Forest')));
-  assert.equal(find(day9, 'Salida hacia PokéPark').time, '8:45');
-  assert.equal(themed(tokyo, '9')[0].name, 'Tennō-ji y cementerio de Yanaka');
-  assert.ok(offered(tokyo, '9', 'Santuario Nezu') && offered(tokyo, '9', 'Yanaka Ginza'));
-  assert.ok(day9.indexOf(find(day9, 'Ameyoko y Akihabara')) > day9.indexOf(day9.find((stop) => stop.afternoon)));
+  const day9 = stops(tokyo, '9'); // exactly the shared Tokyo itinerary of 29 Nov
+  assert.deepEqual(day9.map(({ time, title }) => `${time} ${title}`), [
+    '7:30 Desayuno en Asakusa', '8:45 Salida hacia PokéPark Kanto (Yomiuriland)', '10:00–11:15 Sedge Town', '11:15–12:00 Comida temprana en el parque',
+    '12:00–13:00 Pokémon Forest', '13:15–14:45 Vuelta a Nippori', '15:00–16:30 Yanaka → santuario Nezu', '16:30–17:30 Yanaka Ginza al anochecer',
+    '18:00 Ameyoko y Akihabara', 'Opcional Si hay tiempo'
+  ]);
+  const yanaka = find(day9, 'Yanaka → santuario Nezu').text;
+  const order = ['Tennō-ji', 'cementerio de Yanaka', 'Kannon-ji', 'SCAI the Bathhouse', 'Kayaba Coffee', 'Daienji', 'santuario Nezu', 'Otome Inari'].map((words) => yanaka.indexOf(words));
+  assert.ok(order.every((at, index) => at >= 0 && (index === 0 || at > order[index - 1])), `stops in the itinerary order: ${order}`);
+  assert.match(find(day9, 'Salida hacia PokéPark').text, /30 min antes de que abra el parque/);
+  assert.match(find(day9, 'Ameyoko y Akihabara').suggestion, /CoCo Ichibanya, Hidakaya/);
+  assert.match(find(day9, 'Ameyoko y Akihabara').suggestion, /Ichiran, en Ueno y en Akihabara/);
+  assert.match(find(day9, 'Si hay tiempo').text, /goshuin-cho/);
   const day14 = stops(kyoto, '14');
   assert.deepEqual(day14.slice(3, 7).map(({ title }) => title), ['Nagitsuji → Uji', 'Comida en Uji', 'Tarde a elegir', 'JR Uji → JR Ogura']);
   assert.ok(offered(kyoto, '14', 'Byōdō-in'));
 });
 
 test('the suitcases travel ahead twice: Tokio → Kioto on the 9th and Osaka → Tokio on the 16th', () => {
-  assert.match(find(stops(tokyo, '9'), 'Vuelta al hotel').suggestion, /maletas grandes .* hotel de Kioto/);
+  assert.match(tokyo.days.find(({ key }) => key === '9').detail.highlight.text, /maletas grandes .* hotel de Kioto/);
   assert.match(stops(osaka, '16').at(-1).suggestion, /maletas grandes .* hotel de Tokio/);
   assert.match(tips.items.find(({ title }) => title.includes('equipaje')).text, /takkyūbin/);
 });

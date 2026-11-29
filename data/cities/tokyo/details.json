@@ -416,5 +416,71 @@
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6852,139.7101&travelmode=walking"
     },
     "verificationNote": "Coordenada orientativa; horario de invierno de fuentes turísticas: comprobadlo."
+  },
+  {
+    "id": "scai",
+    "description": "Galería de arte contemporáneo instalada en un antiguo baño público de Yanaka de unos 200 años. La entrada es gratis y abre de martes a sábado. En la esquina de enfrente, Kayaba Coffee, un café clásico en una casa de madera.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7234,139.7701",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7234,139.7701&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7234,139.7701&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros)."
+  },
+  {
+    "id": "daienji",
+    "description": "Pequeño templo de Yanaka con dos fachadas, porque honra a dos deidades y cada una tiene su entrada. Está de camino entre SCAI the Bathhouse y el santuario Nezu.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7253,139.766",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7253,139.766&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7253,139.766&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa."
+  },
+  {
+    "id": "asakura",
+    "description": "Casa y taller del escultor Asakura Fumio, con un patio-jardín de agua y una azotea con vistas sobre Yanaka. Cierra lunes y jueves; última entrada a las 16:00. Opcional el día 9 si PokéPark termina pronto.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7271,139.7686",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7271,139.7686&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7271,139.7686&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horario del itinerario compartido (fuentes de terceros)."
+  },
+  {
+    "id": "isetatsu",
+    "description": "Tienda de papel estampado tradicional (chiyogami) con diseños de la época Edo, cerca de la estación de Sendagi. Buen regalo ligero para llevar.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7234,139.7652",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7234,139.7652&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7234,139.7652&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horario sin verificar."
+  },
+  {
+    "id": "superpotato",
+    "description": "Tienda de videojuegos y consolas antiguas en varias plantas de un edificio de Akihabara, con una pequeña sala de recreativas retro.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7003,139.771",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7003,139.771&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7003,139.771&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa; horario sin verificar."
+  },
+  {
+    "id": "kandamyojin",
+    "description": "Santuario sintoísta fundado, según la tradición, en el año 730, a unos 5 minutos a pie de Akihabara; muy ligado a la cultura otaku del barrio. Mejor visitarlo antes de que anochezca.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.702,139.7679",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.702,139.7679&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.702,139.7679&travelmode=walking"
+    },
+    "verificationNote": "Coordenada orientativa."
   }
 ]

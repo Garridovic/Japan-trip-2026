@@ -283,3 +283,9 @@ test('booked stops of «Día a día» are notices: «Cita fija» and when to be 
       .forEach((stop) => assert.ok(stop.booked.label && typeof stop.booked.label === 'string', `${city} ${stop.title}: booked needs a label`));
   }
 });
+
+test('the map of the 9th has a point for every place of the shared itinerary', async () => {
+  const tokyo = JSON.parse(await readFile(new URL('../data/cities/tokyo/places.json', import.meta.url), 'utf8'));
+  const ninth = tokyo.filter(({ day }) => String(day).split(',').includes('9')).map(({ id }) => id).sort();
+  assert.deepEqual(ninth, ['akihabara', 'ameyoko', 'asakura', 'daienji', 'isetatsu', 'kandamyojin', 'nezu', 'pokepark', 'scai', 'superpotato', 'yanaka', 'yanakaginza']);
+});
