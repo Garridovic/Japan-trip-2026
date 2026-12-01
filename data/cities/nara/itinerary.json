@@ -169,8 +169,8 @@
       "detail": {
         "dayOfWeek": "vie",
         "title": "Salida hacia Tokio",
-        "summary": "Salida temprana para tener la tarde en Asakusa.",
-        "lead": "Kasuga Taisha ya va el 17, así que salís a las 9:00 y llegáis a Asakusa hacia las 12:30–13:00. Si os apetece madrugar, los senderos de farolillos de Kasuga abren a las 7:00.",
+        "summary": "Salida temprana: a las 17:00 hay una cita en Tokio.",
+        "lead": "Kasuga Taisha ya va el 17, así que salís a las 9:00 y llegáis a Tokio hacia las 12:30 (a las 17:00 tenéis la cita en Okta, en Shibuya). Si os apetece madrugar, los senderos de farolillos de Kasuga abren a las 7:00.",
         "stops": [
           {
             "time": "07:00–07:45",

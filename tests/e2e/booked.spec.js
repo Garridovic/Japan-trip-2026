@@ -34,7 +34,7 @@ for (const width of [390, 320]) {
       await page.goto('/?city=tokyo&view=mapa');
       await expect(page.locator('#city-map')).toHaveAttribute('data-clustered', 'true', { timeout: 20_000 });
       await expect(page.locator(GROUPS).first()).toBeVisible({ timeout: 20_000 });
-      await expect(page.locator(BOOKED)).toHaveCount(2); // PokéPark and Kabukiza are loose even at the overview zoom
+      await expect(page.locator(BOOKED)).toHaveCount(3); // PokéPark, Okta and Kabukiza are loose even at the overview zoom
       await input(page).fill('pokemon');
       await expect(rows(page).first()).toContainText('PokéPark');
       for (const query of ['teatro', 'kabuki']) {
@@ -43,6 +43,32 @@ for (const width of [390, 320]) {
       }
       await rows(page).first().click();
       await expect(page.locator('#map-card-body .popup-booked')).toHaveText('Reserva · Kabuki 14:30 · entradas compradas');
+      for (const query of ['okta', 'hikarie']) {
+        await input(page).fill(query);
+        await expect(rows(page).first()).toContainText('Okta');
+      }
+      await rows(page).first().click();
+      await expect(page.locator('#map-card-body .popup-booked')).toHaveText('Reserva · Okta 17:00 · cita confirmada');
+    });
+
+    test('Tokio 18 dic: «Día a día» shows the Okta appointment and the fixed dinner with no venue', async ({ page }) => {
+      await page.goto('/?city=tokyo#dia18');
+      const day = page.locator('#dia18');
+      await expect.poll(() => day.evaluate((element) => element.open)).toBe(true);
+      const notices = day.locator('.stop.is-booked');
+      await expect(notices).toHaveCount(2);
+      await expect(notices.nth(0).locator('.stop-booked-label')).toHaveText('Cita fija');
+      await expect(notices.nth(0).locator('.stop-booked-arrive')).toHaveText('En Hikarie a las 16:45');
+      await expect(notices.nth(0).locator('.time')).toHaveText('17:00');
+      await expect(notices.nth(0)).toContainText('Okta');
+      await expect(notices.nth(1).locator('.stop-booked-label')).toHaveText('Cena fija');
+      await expect(notices.nth(1)).toContainText('Cena con un compañero de la oficina');
+      await expect(notices.nth(1).locator('.stop-booked-arrive')).toHaveText('Local y hora por confirmar');
+      await expect(day.locator('.stop.is-afternoon')).toHaveCount(0);
+      await notices.nth(1).scrollIntoViewIfNeeded();
+      const box = await notices.nth(1).boundingBox();
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     });
 
     test('Tokio 21 dic: «Día a día» shows the theatre notice between the morning and the afternoon', async ({ page }) => {

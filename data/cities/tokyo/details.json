@@ -110,8 +110,19 @@
     "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
   },
   {
+    "id": "okta",
+    "description": "Cita confirmada el vie 18 a las 17:00 en las oficinas de Okta Japan: Shibuya Hikarie, planta 30 (2-21-1 Shibuya, Shibuya-ku, Tokio). Línea Ginza directa desde Asakusa (≈35 min); el edificio se conecta con la estación de Shibuya. Estad allí a las 16:45. Después, cena con un compañero de la oficina (local y hora por confirmar).",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.6591,139.7037",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6591,139.7037&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6591,139.7037&travelmode=walking"
+    },
+    "verificationNote": "Dirección de la web oficial de Okta (okta.com/jp/contact). Coordenada del edificio Hikarie, orientativa; la hora de fin de la cita no está confirmada."
+  },
+  {
     "id": "azumabashi",
-    "description": "Después de cenar (≈45 min): Azuma-bashi para ver la Skytree y la «llama dorada» de Asahi, Sumida Park y la pasarela Sumida River Walk junto al tren hasta Tokyo Mizumachi, que sigue hacia la Skytree.",
+    "description": "Opcional (≈45 min): Azuma-bashi para ver la Skytree y la «llama dorada» de Asahi, Sumida Park y la pasarela Sumida River Walk junto al tren hasta Tokyo Mizumachi, que sigue hacia la Skytree.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.7103,139.8003",
@@ -353,7 +364,7 @@
   },
   {
     "id": "skytree",
-    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). La web muestra «10:00–22:00, última entrada 21:00» como horario del día, pero no el de diciembre: confirmadlo. Plan opcional: ir el vie 18 desde el paseo por el río (la Skytree queda a unos 15 min andando de Tokyo Mizumachi); última entrada hacia las 21:00.",
+    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). La web muestra «10:00–22:00, última entrada 21:00» como horario del día, pero no el de diciembre: confirmadlo. Plan opcional para una noche libre, tras el paseo por el río (la Skytree queda a unos 15 min andando de Tokyo Mizumachi); última entrada hacia las 21:00.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.7101,139.8107",

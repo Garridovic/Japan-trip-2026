@@ -265,7 +265,7 @@ test('journey optionalData lists exactly the optional files each city has, so no
   }
 });
 
-test('the three appointments already booked are on the map at their time', async () => {
+test('the four appointments already booked are on the map at their time', async () => {
   const places = async (city) => JSON.parse(await readFile(new URL(`../data/cities/${city}/places.json`, import.meta.url), 'utf8'));
   const booked = (list, id) => list.find((place) => place.id === id)?.booked?.time;
   const tokyo = await places('tokyo');
@@ -273,9 +273,11 @@ test('the three appointments already booked are on the map at their time', async
   assert.equal(booked(tokyo, 'pokepark'), '12:00'); // 9 dic, Pokémon Forest 12:00–13:00
   assert.equal(booked(kyoto, 'nintendo'), '16:00'); // 14 dic, Uji
   assert.equal(booked(tokyo, 'kabukiza'), '14:30'); // 21 dic, Ginza
+  assert.equal(booked(tokyo, 'okta'), '17:00'); // 18 dic, Shibuya Hikarie 30F
   assert.equal(tokyo.find(({ id }) => id === 'pokepark').day, '9');
   assert.equal(kyoto.find(({ id }) => id === 'nintendo').day, '14');
   assert.equal(tokyo.find(({ id }) => id === 'kabukiza').day, '21');
+  assert.equal(tokyo.find(({ id }) => id === 'okta').day, '18');
 });
 
 test('booked stops of «Día a día» are notices: «Cita fija» and when to be there', async () => {
@@ -286,9 +288,14 @@ test('booked stops of «Día a día» are notices: «Cita fija» and when to be 
   const [forest] = booked(tokyo, '9');
   const [nintendo] = booked(kyoto, '14');
   const [kabuki] = booked(tokyo, '21');
+  const [okta, dinner] = booked(tokyo, '18');
   assert.deepEqual([forest.time, forest.booked.label, forest.booked.arrive], ['12:00–13:00', 'Cita fija', 'Franja de 12:00 a 13:00']);
   assert.deepEqual([nintendo.time, nintendo.booked.arrive], ['16:00', 'En la puerta a las 15:50']);
   assert.deepEqual([kabuki.time, kabuki.title, kabuki.booked.arrive], ['14:30', 'Kabuki en el Kabukiza', 'En la puerta a las 14:00']);
+  assert.deepEqual([okta.time, okta.title, okta.booked.label, okta.booked.arrive], ['17:00', 'Cita en las oficinas de Okta', 'Cita fija', 'En Hikarie a las 16:45']);
+  assert.deepEqual([dinner.title, dinner.booked.label, dinner.booked.arrive], ['Cena con un compañero de la oficina', 'Cena fija', 'Local y hora por confirmar']);
+  assert.match(dinner.text, /sin reserva en ningún sitio concreto/, 'the dinner has no venue yet: do not invent one');
+  assert.ok(!(await itinerary('tokyo')).days.find((entry) => entry.key === '18').detail.stops.some((stop) => /Hoppy|Ichikawa|Shinpachi/.test(stop.title)), 'the old Asakusa dinner is gone from the 18th');
   for (const city of ['tokyo', 'hakone', 'kyoto', 'osaka', 'nara']) {
     (await itinerary(city)).days.flatMap((entry) => entry.detail?.stops ?? []).filter((stop) => stop.booked)
       .forEach((stop) => assert.ok(stop.booked.label && typeof stop.booked.label === 'string', `${city} ${stop.title}: booked needs a label`));

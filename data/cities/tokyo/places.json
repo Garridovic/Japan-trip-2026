@@ -130,15 +130,32 @@
     "pinApproximate": true
   },
   {
+    "id": "okta",
+    "name": "Okta Japan · oficinas Tokio 17:00",
+    "lat": 35.6591,
+    "lng": 139.7037,
+    "day": "18",
+    "type": "itinerary",
+    "desc": "Cita confirmada el vie 18 a las 17:00. Shibuya Hikarie, planta 30 (2-21-1 Shibuya). Después, cena con un compañero de la oficina.",
+    "query": "Shibuya Hikarie",
+    "pinApproximate": true,
+    "booked": {
+      "time": "17:00",
+      "label": "Okta 17:00 · cita confirmada"
+    },
+    "keywords": "okta oficina oficinas cita hikarie shibuya reunion trabajo"
+  },
+  {
     "id": "azumabashi",
     "name": "Puente Azuma-bashi y paseo por el río Sumida",
     "lat": 35.7103,
     "lng": 139.8003,
-    "day": "18",
-    "type": "itinerary",
-    "desc": "Vistas de la Skytree y del edificio Asahi desde el puente, parque de Sumida y pasarela hasta Tokyo Mizumachi.",
+    "day": "extra",
+    "type": "alternative",
+    "desc": "Opcional si algún día sobra tiempo en Asakusa: vistas de la Skytree y del edificio Asahi desde el puente, parque de Sumida y pasarela hasta Tokyo Mizumachi.",
     "query": "Azuma-bashi Bridge Asakusa",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "altCategory": "extra"
   },
   {
     "id": "jimbocho",
@@ -387,7 +404,7 @@
     "lng": 139.8107,
     "day": "extra",
     "type": "alternative",
-    "desc": "Torre de 634 m. Opcional el vie 18 tras cenar (≈2.100–3.500 ¥ según cubierta; más barato online).",
+    "desc": "Torre de 634 m. Opcional si sobra una noche (≈2.100–3.500 ¥ según cubierta; más barato online).",
     "query": "Tokyo Skytree",
     "pinApproximate": true,
     "altCategory": "extra"

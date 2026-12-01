@@ -3,7 +3,7 @@
   "year": 2026,
   "dates": "8–10 y 18–22 diciembre",
   "hotel": "HOTEL AMANEK Asakusa Sakurabashi",
-  "summaryNote": "Itinerario por días a partir del plan compartido el 29 nov 2026 para seis personas, con base en Asakusa. Los días en Tokio siguen una regla: desayuno terminado a las 8:00, ruta fija hasta las 13:00 con la comida y tarde a elegir por temáticas (la recomendada lleva ★). Las citas reservadas (9, 21) mandan sobre la regla. Vuelos de Iberia: llegada el 8 dic a las 18:30 y salida el 22 dic a las 22:10 (horas locales, por confirmar). Los horarios que no tienen enlace oficial salen de guías de terceros: comprobadlos el día.",
+  "summaryNote": "Itinerario por días a partir del plan compartido el 29 nov 2026 para seis personas, con base en Asakusa. Los días en Tokio siguen una regla: desayuno terminado a las 8:00, ruta fija hasta las 13:00 con la comida y tarde a elegir por temáticas (la recomendada lleva ★). Las citas reservadas (9, 18, 21) mandan sobre la regla. Vuelos de Iberia: llegada el 8 dic a las 18:30 y salida el 22 dic a las 22:10 (horas locales, por confirmar). Los horarios que no tienen enlace oficial salen de guías de terceros: comprobadlos el día.",
   "days": [
     {
       "key": "8",
@@ -190,54 +190,75 @@
       "key": "18",
       "date": "2026-12-18",
       "label": "18 diciembre",
-      "route": "Nara → Tokio · feria de Sensō-ji",
-      "focus": "Viaje de regreso y feria de fin de año en Sensō-ji",
+      "route": "Nara → Tokio · cita en Okta 17:00 · cena",
+      "focus": "Viaje de regreso, cita en las oficinas de Okta en Shibuya a las 17:00 y cena con un compañero",
       "quick": {
         "date": "Vie · 18 dic",
-        "zone": "Asakusa",
-        "title": "Regreso y feria Hagoita-ichi",
+        "zone": "Asakusa · Shibuya",
+        "title": "Cita en Okta y cena",
         "route": [
           "Viaje Nara → Tokio",
-          "Sensō-ji",
-          "Hoppy-dori",
-          "Río Sumida"
+          "Hotel y Sensō-ji",
+          "Okta 17:00",
+          "Cena con un compañero"
         ],
-        "note": "Poco caminar · llegada hacia las 13:00 · feria hasta las 20:00"
+        "note": "Poco caminar · cita en Okta 17:00 · en Hikarie a las 16:45"
       },
       "detail": {
         "dayOfWeek": "vie",
-        "title": "Llegada y feria de fin de año en Sensō-ji",
-        "summary": "Viaje por la mañana, templo y feria al caer la tarde y paseo nocturno por el río.",
-        "lead": "Salida de Nara a las 9:00 y llegada a Asakusa hacia las 12:30–13:00, con la tarde entera y luz para la feria. Las maletas os esperan en el hotel (enviadas desde Osaka). La Hagoita-ichi (17–19 dic, 9:00–20:00) vende raquetas ornamentales, muchas pintadas con actores de kabuki.",
+        "title": "Llegada, cita en Okta y cena con un compañero",
+        "summary": "Viaje por la mañana, hotel y un paseo corto por Sensō-ji; a las 17:00 cita en las oficinas de Okta en Shibuya y después cena con un compañero de la oficina.",
+        "lead": "Cita confirmada: viernes 18 a las 17:00 en las oficinas de Okta Japan (Shibuya Hikarie, planta 30). Salida de Nara a las 9:00 y llegada a Tokio hacia las 12:30, con margen para el hotel y salir hacia Shibuya a las 15:30. Las maletas os esperan en el hotel (enviadas desde Osaka). La Hagoita-ichi (17–19 dic, 9:00–20:00) queda como paseo corto antes de salir: la cita manda.",
         "stops": [
           {
-            "time": "9:00–13:00",
+            "time": "9:00–12:30",
             "title": "Nara → Kioto → Tokio",
-            "text": "Kintetsu Limited Express hasta Kioto (≈35 min, con reserva) y Nozomi hasta Tokio (≈2 h 15). Metro hasta Asakusa y check-in.",
-            "suggestion": "Reservad los seis asientos del Shinkansen juntos (dos filas de tres)."
+            "text": "Kintetsu Limited Express hasta Kioto (≈35 min, con reserva) y Nozomi hasta Tokio (≈2 h 15).",
+            "suggestion": "Reservad los seis asientos del Shinkansen juntos (dos filas de tres). Hoy no hay margen para perder un tren: la cita es a las 17:00."
           },
           {
-            "time": "14:00–16:30",
-            "title": "Sensō-ji y feria Hagoita-ichi (≈1,5–2 h)",
-            "text": "Kaminarimon, Nakamise-dori (una vez, para picar), puerta Hōzōmon, sala principal y pagoda de cinco pisos, puestos de la feria, santuario Asakusa, Denboin-dori y la galería Nishi-Sando. La sala principal cierra a las 17:00; el recinto sigue abierto e iluminado."
+            "time": "12:30–14:00",
+            "title": "Hotel, check-in y comida",
+            "text": "Metro hasta Asakusa y check-in; si todavía no se puede, dejad las cosas y cambiaos para la cita. Comida sencilla cerca del hotel."
           },
           {
-            "time": "18:00",
-            "title": "Cena en Hoppy-dori y paseo por el Sumida (≈45 min)",
-            "text": "Estofado nikomi, yakitori y Hoppy en mesas al aire libre con estufas. Después, puente Azuma-bashi (Skytree y llama de Asahi), parque de Sumida y pasarela Sumida River Walk hasta Tokyo Mizumachi.",
-            "suggestion": "Alternativas de cena: tempura Ichikawa (llamad antes para seis), Shinpachi Shokudo (abierto hasta las 22:00) o cadenas junto a la estación."
+            "time": "14:00–15:15",
+            "title": "Sensō-ji y feria Hagoita-ichi (≈1 h)",
+            "text": "Kaminarimon, Nakamise-dori (una vez, para picar), puerta Hōzōmon, sala principal y los puestos de la feria. La sala principal cierra a las 17:00; el recinto sigue abierto e iluminado.",
+            "suggestion": "Si vais justos de tiempo, saltaos esta visita: la cita manda."
           },
           {
-            "time": "Opcional",
-            "title": "Skytree tras cenar",
-            "text": "≈15 min a pie desde Tokyo Mizumachi. Cubiertas abiertas hasta las 22:00, última entrada hacia las 21:00 (confirmad el 18 en la web oficial); ≈1 h; Tembo Deck a 350 m y Galería a 450 m (extra). Entradas online ese mismo día. Tokyo Tower el mismo día no se recomienda: mejor verla iluminada el lun 21."
+            "time": "15:30–16:45",
+            "title": "Asakusa → Shibuya (≈35 min en metro)",
+            "text": "Línea Ginza directa de Asakusa a Shibuya, cuyo final está unido al edificio Hikarie (≈35 min, tiempo orientativo). Salid del hotel hacia las 15:30 para llegar con margen y localizar los ascensores a las oficinas.",
+            "suggestion": "Mirad el mapa del móvil dentro de Hikarie: la estación y el edificio se conectan por varias plantas y es fácil desorientarse."
+          },
+          {
+            "time": "17:00",
+            "title": "Cita en las oficinas de Okta",
+            "text": "Okta Japan, Shibuya Hikarie, planta 30 (2-21-1 Shibuya, Shibuya-ku; dirección de la web oficial de Okta). Duración por confirmar con vuestro contacto.",
+            "suggestion": "Preguntad al compañero a qué hora termina la cita para fijar la hora de la cena.",
+            "booked": {
+              "label": "Cita fija",
+              "arrive": "En Hikarie a las 16:45"
+            }
+          },
+          {
+            "time": "Tras la cita",
+            "title": "Cena con un compañero de la oficina",
+            "text": "Cena acordada para después de la cita. Local y hora por decidir con él; por ahora, sin reserva en ningún sitio concreto.",
+            "suggestion": "La línea Ginza vuelve directa de Shibuya a Asakusa; mirad el último tren si la cena se alarga.",
+            "booked": {
+              "label": "Cena fija",
+              "arrive": "Local y hora por confirmar"
+            }
           }
         ],
-        "transport": "Tren y metro; a pie por Asakusa.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Kaminarimon+Asakusa&travelmode=transit",
+        "transport": "Tren, metro y a pie; línea Ginza de Asakusa a Shibuya.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Shibuya+Hikarie&travelmode=transit",
         "highlight": {
           "label": "Pendiente:",
-          "text": "Tempura Ichikawa (si queréis ir el 18 o el 22): llamar con antelación para seis."
+          "text": "Hora de fin de la cita y local de la cena: confirmarlos con el compañero."
         }
       }
     },

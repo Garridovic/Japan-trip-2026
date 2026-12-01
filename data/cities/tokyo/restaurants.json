@@ -64,16 +64,17 @@
     "name": "Hoppy-dori · cena en Asakusa",
     "lat": 35.7135,
     "lng": 139.7937,
-    "day": "18",
+    "day": "extra",
     "type": "restaurant",
     "foodCategory": "izakaya",
-    "desc": "Mesas al aire libre con estufas: nikomi (estofado de menudillo), yakitori y Hoppy con shochu; encaja con seis.",
+    "desc": "Mesas al aire libre con estufas: nikomi (estofado de menudillo), yakitori y Hoppy con shochu; encaja con seis. El 18 dic la cena es con un compañero de la oficina; queda como alternativa para otra noche.",
     "query": "Hoppy Street Asakusa",
     "pinApproximate": true,
     "foodTypeLabel": "Izakaya · Asakusa",
-    "dayLabel": "18 dic · cena",
+    "dayLabel": "Alternativa · Asakusa",
     "note": "Alternativas: tempura Ichikawa (llamar antes), Shinpachi Shokudo (abierto hasta las 22:00) o cadenas. Marcador aproximado.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hoppy+Street+Asakusa"
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Hoppy+Street+Asakusa",
+    "altCategory": "extra"
   },
   {
     "id": "food-05",
