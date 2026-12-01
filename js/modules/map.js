@@ -151,6 +151,7 @@ export function initMap({ openDetail }) {
     return h('div', { class: 'map-card-content' },
       title,
       bookedLine(point),
+      point.recommended && !isRestaurant && h('div', { class: 'popup-booked popup-recommended' }, `★ ${point.recommendedBy}`),
       isRestaurant
         ? h('div', { class: 'popup-meta is-one-line' }, point.recommended ? `Recomendado · ${point.foodTypeLabel ?? point.desc}` : point.foodTypeLabel ?? point.desc)
         : point.desc && h('div', { class: 'popup-meta' }, point.desc),

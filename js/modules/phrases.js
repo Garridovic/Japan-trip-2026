@@ -24,8 +24,11 @@ export function matchesQuery(phrase, query) {
   return terms.every((term) => haystack.includes(term));
 }
 
+/** The phrases of the PDF come first (stable: each group keeps its own order). */
+const pdfFirst = (phrases) => [...phrases.filter(({ source }) => source === 'pdf'), ...phrases.filter(({ source }) => source !== 'pdf')];
+
 export function filterPhrases(phrases, { category = ALL_CATEGORY, query = '', favorites = new Set() } = {}) {
-  return phrases.filter((phrase) => {
+  return pdfFirst(phrases).filter((phrase) => {
     if (category === FAVORITES_CATEGORY && !favorites.has(phrase.id)) return false;
     if (category !== ALL_CATEGORY && category !== FAVORITES_CATEGORY && phrase.category !== category) return false;
     return matchesQuery(phrase, query);

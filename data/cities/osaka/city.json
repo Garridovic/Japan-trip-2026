@@ -57,7 +57,7 @@
         "id": "recomendados",
         "label": "Recomendados",
         "color": "#d99a1e",
-        "legend": "Comida recomendada en un audio"
+        "legend": "Recomendados por amigos (audios y PDF)"
       }
     ]
   },

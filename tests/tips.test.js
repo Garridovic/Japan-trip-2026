@@ -36,7 +36,7 @@ test('the original four guide tips are untouched', () => {
 
 test('data facts that need checking are flagged, and everything is attributed to a friend', () => {
   const verify = new Set(global.practical.items.filter(({ verify }) => verify).map(({ id }) => id));
-  ['sim', 'jr-pass', 'horarios-tiendas', 'goshuin'].forEach((id) => assert.ok(verify.has(id), `${id} should say "confirm before going"`));
+  ['sim', 'horarios-tiendas', 'goshuin'].forEach((id) => assert.ok(verify.has(id), `${id} should say "confirm before going"`));
   [...global.practical.items, ...[...cityTips.values()].flatMap(({ items }) => items)].forEach(({ source }) => assert.equal(source, 'Consejo de un amigo'));
 });
 
@@ -61,7 +61,7 @@ test('validateTips reports each kind of problem', () => {
 
 test('groupTips: global categories first, then cities in journey order, empty groups dropped', () => {
   const groups = groupTips(global.practical, cityTips, cities);
-  assert.deepEqual(groups.map(({ id }) => id), ['etiqueta', 'antes-y-durante', 'city-kyoto', 'city-osaka']);
+  assert.deepEqual(groups.map(({ id }) => id), ['etiqueta', 'antes-y-durante', 'fuera-de-ruta', 'city-kyoto', 'city-osaka']);
   assert.deepEqual(groupTips(global.practical, new Map([['osaka', cityTips.get('osaka')]]), cities).map(({ id }) => id).slice(-1), ['city-osaka']);
 });
 
@@ -69,4 +69,20 @@ test('«ki o tsukete» is in the phrases and the phrase data is still valid', as
   const phrases = await read('data/global/phrases.json');
   assert.deepEqual(validatePhrases(phrases), []);
   assert.ok(phrases.phrases.some(({ id, romaji }) => id === 'ki-o-tsukete' && romaji === 'ki o tsukete'));
+});
+
+test('everything that comes from the friend\'s PDF is marked «Recomendado»; the JR Pass is not mentioned; out-of-route ideas have no map points', async () => {
+  const items = [...global.practical.items, ...[...cityTips.values()].flatMap(({ items: list }) => list)];
+  items.filter(({ source }) => source === 'Consejo de un amigo').forEach(({ id, recommended }) => assert.equal(recommended, true, `${id} must be marked recommended`));
+  assert.ok(!JSON.stringify(items).match(/jr[ -]?pass/i), 'the JR Pass reference was removed');
+  assert.deepEqual(global.practical.items.filter(({ category }) => category === 'fuera-de-ruta').map(({ id }) => id), ['fuji', 'miyajima', 'toba']);
+});
+
+test('the PDF phrases come first and the added ones after', async () => {
+  const { filterPhrases } = await import('../js/modules/phrases.js');
+  const phrases = (await read('data/global/phrases.json')).phrases;
+  const sources = filterPhrases(phrases).map(({ source }) => source);
+  const firstAdded = sources.indexOf('added');
+  assert.ok(firstAdded > 0 && !sources.slice(0, firstAdded).includes('added') && !sources.slice(firstAdded).includes('pdf'));
+  assert.equal(filterPhrases(phrases).length, phrases.length);
 });

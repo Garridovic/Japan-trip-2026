@@ -139,6 +139,7 @@ export function initDishes(data, credits = [], { storage = safeStorage(), speech
       )
     ),
     h('div', { class: 'dish-meta' },
+      dish.recommended && h('span', { class: 'recommended-badge' }, '★ Recomendado'),
       badge(dish),
       dish.allergens?.length > 0 && allergenRow(dish.allergens, data.allergenLabels),
       dish.region && h('span', { class: 'dish-region' }, dish.region),

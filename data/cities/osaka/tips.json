@@ -4,7 +4,8 @@
       "id": "platos",
       "title": "Okonomiyaki y oden",
       "text": "Dos platos para probar en Osaka: el okonomiyaki (tortilla-crepe a la plancha) y el oden (caldo con ingredientes cocidos).",
-      "source": "Consejo de un amigo"
+      "source": "Consejo de un amigo",
+      "recommended": true
     },
     {
       "id": "ookini",
@@ -16,7 +17,8 @@
           "label": "Osaka Info",
           "href": "https://osaka-info.jp/en/"
         }
-      ]
+      ],
+      "recommended": true
     }
   ]
 }

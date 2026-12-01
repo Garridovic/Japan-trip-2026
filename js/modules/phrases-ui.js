@@ -123,9 +123,10 @@ export function initPhrases(data, { storage = safeStorage(), speech = createSpee
 
   const renderCard = (phrase) => {
     const trigger = h('button', { type: 'button', class: 'phrase-btn is-primary', onclick: (event) => openShow(phrase, event.currentTarget) }, '⤢ Mostrar');
-    return h('article', { class: 'phrase-card', dataset: { phraseId: phrase.id, category: phrase.category } },
+    return h('article', { class: 'phrase-card', dataset: { phraseId: phrase.id, category: phrase.category, ...(phrase.source === 'pdf' ? { recommended: 'true' } : {}) } },
       h('div', { class: 'phrase-top' },
         h('span', { class: 'phrase-cat' }, categoryLabels.get(phrase.category)),
+        phrase.source === 'pdf' && h('span', { class: 'recommended-badge', title: 'Frase de la lista del PDF de un amigo' }, '✓ Recomendada'),
         phrase.source === 'added' && h('span', { class: 'phrase-added', title: 'Frase añadida a las del PDF original' }, 'Añadida'),
         favoriteButton(phrase)
       ),

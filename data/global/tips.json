@@ -22,7 +22,7 @@
   "practical": {
     "kicker": "Antes y durante el viaje",
     "title": "Consejos prácticos",
-    "lead": "Costumbres y trucos de gente que ya ha estado. Son orientativos: lo que lleva «Confirmar antes de ir» conviene comprobarlo en la fuente oficial.",
+    "lead": "Costumbres y trucos de gente que ya ha estado. Lo marcado ★ Recomendado viene de un PDF de un amigo. Son orientativos: lo que lleva «Confirmar antes de ir» conviene comprobarlo en la fuente oficial.",
     "categories": [
       {
         "id": "etiqueta",
@@ -31,6 +31,10 @@
       {
         "id": "antes-y-durante",
         "label": "Antes y durante el viaje"
+      },
+      {
+        "id": "fuera-de-ruta",
+        "label": "Ideas fuera de la ruta"
       }
     ],
     "items": [
@@ -39,28 +43,32 @@
         "category": "etiqueta",
         "title": "Colas en metro y tren",
         "text": "En los andenes la gente hace cola en las marcas del suelo y deja salir antes de subir. Colócate en la fila, no en medio.",
-        "source": "Consejo de un amigo"
+        "source": "Consejo de un amigo",
+        "recommended": true
       },
       {
         "id": "bandeja",
         "category": "etiqueta",
         "title": "Pagar en la bandejita",
         "text": "En tiendas y restaurantes el dinero se deja en la bandejita junto a la caja, en vez de dárselo al cajero en la mano. El cambio también te lo devuelven ahí.",
-        "source": "Consejo de un amigo"
+        "source": "Consejo de un amigo",
+        "recommended": true
       },
       {
         "id": "devolver-bandeja",
         "category": "etiqueta",
         "title": "No devuelvas la bandeja",
         "text": "Salvo en cafeterías o donde un dibujo indique lo contrario, deja la bandeja en la mesa: lo normal es que la recojan ellos.",
-        "source": "Consejo de un amigo"
+        "source": "Consejo de un amigo",
+        "recommended": true
       },
       {
         "id": "ki-o-tsukete",
         "category": "etiqueta",
         "title": "«Ki o tsukete»",
         "text": "Se dice a quien se va («cuídate»). No se responde con las mismas palabras. Saber unas frases básicas ayuda y se agradece.",
-        "source": "Consejo de un amigo"
+        "source": "Consejo de un amigo",
+        "recommended": true
       },
       {
         "id": "sim",
@@ -68,21 +76,8 @@
         "title": "SIM o eSIM",
         "text": "Compra la SIM online antes de salir y recógela en el aeropuerto al llegar, así tienes datos desde el primer minuto.",
         "source": "Consejo de un amigo",
-        "verify": true
-      },
-      {
-        "id": "jr-pass",
-        "category": "antes-y-durante",
-        "title": "JR Pass solo si sale a cuenta",
-        "text": "Calcula antes los trayectos que vais a hacer: con el precio actual no siempre compensa frente a billetes sueltos.",
-        "source": "Consejo de un amigo",
         "verify": true,
-        "links": [
-          {
-            "label": "Cálculo en japan-guide",
-            "href": "https://www.japan-guide.com/e/e2361.html"
-          }
-        ]
+        "recommended": true
       },
       {
         "id": "horarios-tiendas",
@@ -90,14 +85,16 @@
         "title": "Tiendas cerradas a las 17:00",
         "text": "Muchas tiendas normales cierran sobre las 17:00. Los konbini (tiendas 24 h) siguen abiertos para lo que haga falta.",
         "source": "Consejo de un amigo",
-        "verify": true
+        "verify": true,
+        "recommended": true
       },
       {
         "id": "sellos",
         "category": "antes-y-durante",
         "title": "Sellos gratis",
         "text": "En estaciones y atracciones hay sellos para estampar gratis. Lleva una libreta pequeña en el bolsillo.",
-        "source": "Consejo de un amigo"
+        "source": "Consejo de un amigo",
+        "recommended": true
       },
       {
         "id": "goshuin",
@@ -105,14 +102,56 @@
         "title": "Goshuin en los templos",
         "text": "Son los sellos caligrafiados de templos y santuarios. Necesitas tu propia libreta (goshuincho) y se paga una pequeña ofrenda, de precio orientativo.",
         "source": "Consejo de un amigo",
-        "verify": true
+        "verify": true,
+        "recommended": true
       },
       {
         "id": "matsuri",
         "category": "antes-y-durante",
         "title": "Mira si hay matsuris",
         "text": "Antes de cada ciudad comprueba si coincide con algún matsuri (fiesta local): suelen ser de lo mejor del viaje.",
-        "source": "Consejo de un amigo"
+        "source": "Consejo de un amigo",
+        "recommended": true
+      },
+      {
+        "id": "idioma",
+        "category": "etiqueta",
+        "title": "Pocos hablan inglés: aprended cuatro frases",
+        "text": "Mucha gente no habla inglés y se pone nerviosa si se lo piden. Con «gracias», «por favor» y «¿se puede?» (suimasen) todo el mundo os querrá. Las frases del PDF están las primeras en la hoja de Frases.",
+        "source": "Consejo de un amigo",
+        "recommended": true
+      },
+      {
+        "id": "donki",
+        "category": "antes-y-durante",
+        "title": "Don Quijote («Donki»)",
+        "text": "Tiendas con un pingüino de mascota donde hay de todo, como un «todo a cien» gigante: sirven para regalos o necesidades de última hora. Hay una marcada en el mapa de Tokio.",
+        "source": "Consejo de un amigo",
+        "recommended": true
+      },
+      {
+        "id": "fuji",
+        "category": "fuera-de-ruta",
+        "title": "Monte Fuji: Kawaguchiko o Yamanashi",
+        "text": "Para ver el Fuji con lagos y templos, el amigo recomienda Kawaguchiko o Yamanashi. No está en vuestra ruta de diciembre: es una idea para otra vez.",
+        "source": "Consejo de un amigo",
+        "recommended": true
+      },
+      {
+        "id": "miyajima",
+        "category": "fuera-de-ruta",
+        "title": "Miyajima y Hiroshima",
+        "text": "Miyajima tiene la famosa puerta torii en el agua, se llega en ferry, hay ciervos sueltos (menos amigables que en Nara), cerveza local y un templo dedicado al mar. De Hiroshima dice que solo merecen la pena el parque de la paz y un templo reconstruido. Fuera de vuestra ruta.",
+        "source": "Consejo de un amigo",
+        "recommended": true
+      },
+      {
+        "id": "toba",
+        "category": "fuera-de-ruta",
+        "title": "Toba (Mie): ama-san, perlas y marisco",
+        "text": "En Toba aún hay ama-san, las buceadoras tradicionales, con demostraciones de cómo bucean. Además, perlas y marisco. Fuera de vuestra ruta.",
+        "source": "Consejo de un amigo",
+        "recommended": true
       }
     ]
   }

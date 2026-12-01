@@ -5,7 +5,7 @@ import { fetchJson, hasOptionalData } from './data.js';
 import { validateTips, groupTips } from './tips.js';
 
 const tipCard = (tip) => h('article', { class: 'tip-item', dataset: { tipId: tip.id } },
-  h('h4', {}, tip.title),
+  h('h4', {}, tip.title, tip.recommended ? h('span', { class: 'recommended-badge' }, '★ Recomendado') : null),
   h('p', {}, tip.text),
   h('p', { class: 'tip-meta' },
     tip.verify ? h('span', { class: 'tip-verify' }, 'Confirmar antes de ir') : null,

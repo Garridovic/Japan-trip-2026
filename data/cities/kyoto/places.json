@@ -59,7 +59,9 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
-    }
+    },
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo"
   },
   {
     "id": "kiyomizu",

@@ -28,7 +28,9 @@
     "type": "itinerary",
     "desc": "Gran parque con más de mil ciervos sueltos y las galletas shika senbei (≈ 200 ¥).",
     "query": "Nara Park deer",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo"
   },
   {
     "id": "todaiji",

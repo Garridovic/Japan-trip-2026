@@ -661,7 +661,8 @@
           "srcSet": "assets/images/dishes/okonomiyaki-480.webp 480w, assets/images/dishes/okonomiyaki-960.webp 960w",
           "alt": "Foto de tortilla de col"
         }
-      ]
+      ],
+      "recommended": true
     },
     {
       "id": "takoyaki",
@@ -861,7 +862,8 @@
           "srcSet": "assets/images/dishes/inari-480.webp 480w, assets/images/dishes/inari-960.webp 960w",
           "alt": "Foto de sushi inari"
         }
-      ]
+      ],
+      "recommended": true
     },
     {
       "id": "battera",
@@ -916,7 +918,8 @@
           "srcSet": "assets/images/dishes/oden-480.webp 480w, assets/images/dishes/oden-960.webp 960w",
           "alt": "Foto de oden"
         }
-      ]
+      ],
+      "recommended": true
     },
     {
       "id": "sukiyaki",

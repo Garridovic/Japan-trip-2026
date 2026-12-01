@@ -330,7 +330,9 @@
     "type": "itinerary",
     "desc": "Calle de utensilios de cocina: cuchillos (Kama-asa, Kamata), muestras de comida de plástico y cerámica. Abren hacia las 10:00.",
     "query": "Kappabashi Dogugai Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo"
   },
   {
     "id": "kuramae",
@@ -521,5 +523,31 @@
     "query": "Kanda Myojin Shrine",
     "pinApproximate": true,
     "keywords": "santuario kanda myojin akihabara"
+  },
+  {
+    "id": "donki",
+    "name": "MEGA Don Quijote Shibuya («Donki»)",
+    "lat": 35.660339,
+    "lng": 139.697739,
+    "day": "extra",
+    "type": "alternative",
+    "altCategory": "recomendados",
+    "desc": "Tienda de varias plantas, abierta 24 h, con un pingüino de mascota: hay de todo, para regalos o necesidades de última hora. Pin aproximado (dirección: Udagawacho 28-6).",
+    "query": "MEGA Don Quijote Shibuya Honten",
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo"
+  },
+  {
+    "id": "cat-cafe-mocha",
+    "name": "Cat Cafe MoCHA · Harajuku",
+    "lat": 35.669926,
+    "lng": 139.703018,
+    "day": "extra",
+    "type": "alternative",
+    "altCategory": "recomendados",
+    "desc": "Café de gatos en Harajuku, uno de los barrios con cafeterías de animales. Pin aproximado (Cross Avenue Harajuku, 4F).",
+    "query": "Cat Cafe MOCHA Harajuku",
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo"
   }
 ]

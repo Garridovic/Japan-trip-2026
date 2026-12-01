@@ -6,7 +6,7 @@ test('Viaje shows the practical tips with collapsible categories above the stays
   await expect(block).toBeVisible();
   await expect(block.locator('h2')).toHaveText('Consejos prácticos');
   const groups = block.locator('details.tips-group');
-  await expect(groups.locator('summary > span:first-child')).toHaveText(['Etiqueta', 'Antes y durante el viaje', 'Kioto', 'Osaka']);
+  await expect(groups.locator('summary > span:first-child')).toHaveText(['Etiqueta', 'Antes y durante el viaje', 'Ideas fuera de la ruta', 'Kioto', 'Osaka']);
   await expect(groups.first()).not.toHaveAttribute('open', '');
   const tip = block.locator('[data-tip-id="bandeja"]');
   await expect(tip).toBeHidden();
@@ -17,13 +17,24 @@ test('Viaje shows the practical tips with collapsible categories above the stays
   expect(above).toBe(true);
 });
 
-test('facts to check are flagged and links open in a new tab', async ({ page }) => {
+test('facts to check are flagged and every tip from the PDF says «Recomendado»', async ({ page }) => {
   await page.goto('/?view=viaje');
   await page.locator('details[data-tips-group="antes-y-durante"] summary').click();
-  const jr = page.locator('[data-tip-id="jr-pass"]');
-  await expect(jr.locator('.tip-verify')).toHaveText('Confirmar antes de ir');
-  await expect(jr.locator('a')).toHaveAttribute('target', '_blank');
-  await expect(jr.locator('a')).toHaveAttribute('href', /^https:\/\//);
+  await expect(page.locator('[data-tip-id="sim"] .tip-verify')).toHaveText('Confirmar antes de ir');
+  await expect(page.locator('[data-tip-id="sim"] .recommended-badge')).toHaveText('★ Recomendado');
+  await expect(page.locator('[data-tip-id="jr-pass"]')).toHaveCount(0);
+  await page.locator('details[data-tips-group="fuera-de-ruta"] summary').click();
+  await expect(page.locator('[data-tip-id="fuji"], [data-tip-id="miyajima"], [data-tip-id="toba"]')).toHaveCount(3);
+});
+
+test('the phrases of the PDF come first and carry the «Recomendada» mark', async ({ page }) => {
+  await page.goto('/?view=frases');
+  const first = page.locator('.phrase-card').first();
+  await expect(first.locator('.recommended-badge')).toHaveText('✓ Recomendada');
+  await expect(page.locator('.phrase-card:has(.phrase-added)').first()).toBeAttached();
+  const order = await page.evaluate(() => [...document.querySelectorAll('.phrase-card')].map((card) => !!card.querySelector('.recommended-badge')));
+  expect(order.indexOf(false)).toBeGreaterThan(0);
+  expect(order.slice(order.indexOf(false)).includes(true)).toBe(false);
 });
 
 test('city tips sit under their city whichever tab is active, with no mixing', async ({ page }) => {

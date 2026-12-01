@@ -482,5 +482,27 @@
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.702,139.7679&travelmode=walking"
     },
     "verificationNote": "Coordenada orientativa."
+  },
+  {
+    "id": "donki",
+    "description": "Tienda de varias plantas, abierta las 24 horas y con un pingüino de mascota. Sirve para regalos o cosas que hagan falta de golpe. Recomendada en el PDF de un amigo.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.660339,139.697739",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.660339,139.697739&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.660339,139.697739&travelmode=walking"
+    },
+    "verificationNote": "Confirmar antes de ir: horario (figura como 24 h, sin contrastar con la web oficial) y pin: sale de la dirección Udagawacho 28-6, no de la puerta."
+  },
+  {
+    "id": "cat-cafe-mocha",
+    "description": "Café de gatos en la 4.ª planta de Cross Avenue Harajuku. El PDF cita Shinjuku y Harajuku como zonas de cafés de gatos, perros y hurones; este es el único local con dirección confirmada en la web oficial.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.669926,139.703018",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.669926,139.703018&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.669926,139.703018&travelmode=walking"
+    },
+    "verificationNote": "Confirmar antes de ir: horario y tarifa en la web oficial (catmocha.jp). Pin aproximado según la dirección Jingumae 1-14-25."
   }
 ]
