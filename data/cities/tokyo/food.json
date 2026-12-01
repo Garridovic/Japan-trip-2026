@@ -1,5 +1,5 @@
 {
-  "kicker": "12 paradas junto al recorrido",
+  "kicker": "16 paradas, 4 recomendadas",
   "title": "Comer en Tokio",
   "lead": "Desayunos, izakayas, ramen y cocina japonesa, cerca de lo que ya vais a visitar.",
   "intro": "Selección del itinerario compartido el 29 nov 2026: por zonas y con locales concretos cuando el plan los cita. Cada ficha avisa de lo que falta por confirmar. Son ideas para elegir sobre la marcha: con seis, muchos mostradores tienen cuatro asientos, así que reservad o repartíos de tres en tres.",
@@ -54,6 +54,10 @@
     {
       "value": "22",
       "label": "22 dic · despedida"
+    },
+    {
+      "value": "extra",
+      "label": "Recomendados"
     }
   ],
   "typeFilters": [

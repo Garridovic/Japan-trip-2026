@@ -1026,6 +1026,10 @@ body:has(.theme-popover:not([hidden]), .offline-popover:not([hidden]), .poi-moda
 .poi-marker.is-event span { width: 20px; height: 20px; }
 .poi-marker.is-hotel span { width: 24px; height: 24px; border-width: 3px; }
 .poi-marker.is-restaurant span { width: 16px; height: 16px; border-radius: 3px; transform: rotate(45deg); }
+/* Recommended food (not in the plan): a star in its category colour, with a white edge (drop-shadow, since clip-path cuts borders). Red stays for what is chosen. */
+.poi-marker.is-recommended span { width: 26px; height: 26px; border: 0; border-radius: 0; transform: none; background: var(--marker-color); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); box-shadow: none; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.poi-marker.is-recommended.is-search-dim span { transform: scale(.6); }
+.poi-marker.is-recommended.is-search-hit span { transform: scale(1.35); }
 /* Booked appointment (tickets bought): bigger, with a ring in its day colour so it stands out among the other points. */
 .poi-marker.is-booked span { width: 22px; height: 22px; border-width: 3px; box-shadow: 0 0 0 3px var(--marker-color), 0 2px 6px rgba(0,0,0,.4); }
 .poi-marker.is-visited span { opacity: .35; }

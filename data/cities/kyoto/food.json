@@ -1,5 +1,5 @@
 {
-  "kicker": "27 paradas seleccionadas por zona",
+  "kicker": "29 paradas, 2 recomendadas",
   "title": "Comer en Kioto",
   "lead": "Platos típicos y sitios cerca de las visitas del itinerario. Cada ficha abre su ubicación en Google Maps.",
   "intro": "No hace falta recorrer la ciudad para comer: estas 27 opciones están agrupadas por los barrios que visitaréis. Son ideas para elegir sobre la marcha, no reservas obligatorias. Los horarios, cierres semanales y menús pueden cambiar; comprobadlos antes de ir.",
@@ -58,6 +58,10 @@
     {
       "value": "14",
       "label": "14 dic · Yamashina"
+    },
+    {
+      "value": "extra",
+      "label": "Recomendados"
     }
   ],
   "typeFilters": [

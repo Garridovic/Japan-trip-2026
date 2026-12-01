@@ -84,6 +84,12 @@
         "label": "Cultura",
         "color": "#7887a6",
         "legend": "Alternativas · museos y cultura"
+      },
+      {
+        "id": "recomendados",
+        "label": "Recomendados",
+        "color": "#d99a1e",
+        "legend": "Comida recomendada en un audio"
       }
     ]
   },

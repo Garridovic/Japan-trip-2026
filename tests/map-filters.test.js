@@ -76,3 +76,11 @@ test('the round Filtros button and the cloud have spoken names', () => {
   assert.equal(OFFLINE_LABELS.complete, 'Mapa guardado sin conexión');
   assert.equal(OFFLINE_LABELS.none, 'Mapa sin guardar');
 });
+
+test('«Solo recomendados» keeps only the food recommended by friends and combines with the kind', () => {
+  const withRecommended = [...points, { id: 'torikizoku', day: 'extra', type: 'restaurant', recommended: true }];
+  const pick = (filters) => withRecommended.filter((point) => matchesFilters(point, filters)).map((point) => point.id);
+  assert.deepEqual(pick({ ...emptyFilters(), only: ['recomendados'] }), ['torikizoku']);
+  assert.deepEqual(pick({ ...emptyFilters(), kinds: ['visitas'], only: ['recomendados'] }), []);
+  assert.deepEqual(activeFilterList({ ...emptyFilters(), only: ['recomendados'] }).map((item) => item.label), ['Recomendados']);
+});

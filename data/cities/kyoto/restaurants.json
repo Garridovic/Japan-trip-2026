@@ -514,5 +514,55 @@
         "url": "https://tabelog.com/en/kyoto/A2601/A260301/26002504/"
       }
     ]
+  },
+  {
+    "id": "food-28",
+    "name": "Torikizoku · Shijo-Kawaramachi",
+    "lat": 35.003662,
+    "lng": 135.770691,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "carne",
+    "desc": "Izakaya de yakitori con carta con fotos, cerveza y pinchos a precio único, a dos minutos de Kawaramachi.",
+    "query": "Torikizoku Shijo Kawaramachi Kyoto",
+    "pinApproximate": true,
+    "foodTypeLabel": "Yakitori · Kawaramachi",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Hashimoto-cho 109, 5F. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Torikizoku+Shijo+Kawaramachi+Kyoto",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Torikizoku · web oficial ↗",
+        "url": "https://www.torikizoku.co.jp/"
+      }
+    ]
+  },
+  {
+    "id": "food-29",
+    "name": "Ichiran · Kyoto Kawaramachi",
+    "lat": 35.005634,
+    "lng": 135.768311,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "fideos",
+    "desc": "Ramen en cabina individual, mirando a la pared, cerca de Shinkyogoku.",
+    "query": "Ichiran Kyoto Kawaramachi",
+    "pinApproximate": true,
+    "foodTypeLabel": "Ramen · Kawaramachi",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Uradera-cho 598 (junto a Takoyakushi). Solo se encontró el barrio, no el número: el pin es aproximado a nivel de calle. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ichiran+Kyoto+Kawaramachi",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Ichiran · web oficial ↗",
+        "url": "https://en.ichiran.com/"
+      }
+    ]
   }
 ]

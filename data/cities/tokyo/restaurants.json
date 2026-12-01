@@ -220,5 +220,105 @@
     "dayLabel": "22 dic · cena temprana (por decidir)",
     "note": "Solo con la opción A. Con la B o la C, cenad en Asakusa (Hoppy-dori, Ichiran, Shinpachi Shokudo o gyudon). Marcador aproximado.",
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Chanko+nabe+Ryogoku+Tokyo"
+  },
+  {
+    "id": "food-13",
+    "name": "Sekai no Yamachan · Shibuya Center-gai",
+    "lat": 35.660793,
+    "lng": 139.698273,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "izakaya",
+    "desc": "Alitas de pollo al estilo Nagoya, picantes o suaves, ya partidas por la mitad para comerlas fácil. Gran favorita de quien lo recomendó.",
+    "query": "Sekai no Yamachan Shibuya Center-gai Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Alitas · Shibuya",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Udagawacho 30-1, 2F. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sekai+no+Yamachan+Shibuya+Center-gai+Tokyo",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Sekai no Yamachan · web oficial ↗",
+        "url": "https://www.yamachan.co.jp/"
+      }
+    ]
+  },
+  {
+    "id": "food-14",
+    "name": "Torikizoku · Shibuya Dogenzaka",
+    "lat": 35.658951,
+    "lng": 139.697861,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "izakaya",
+    "desc": "Izakaya de yakitori para guiris: se pide con la carta con fotos, cerveza y pinchos a precio único.",
+    "query": "Torikizoku Shibuya Dogenzaka Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Yakitori · Shibuya",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Dogenzaka 2-9-9, 2F. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Torikizoku+Shibuya+Dogenzaka+Tokyo",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Torikizoku · web oficial ↗",
+        "url": "https://www.torikizoku.co.jp/"
+      }
+    ]
+  },
+  {
+    "id": "food-15",
+    "name": "Uobei Sushi · Shibuya Dogenzaka",
+    "lat": 35.659473,
+    "lng": 139.697754,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "japonesa",
+    "desc": "Sushi barato y rico: lo pides en pantalla y te llega por la cinta, como un trenecito.",
+    "query": "Uobei Shibuya Dogenzaka Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Sushi en cinta · Shibuya",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Dogenzaka 2-29-11, planta baja. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Uobei+Shibuya+Dogenzaka+Tokyo",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Uobei · web oficial ↗",
+        "url": "https://www.uobei.info/"
+      }
+    ]
+  },
+  {
+    "id": "food-16",
+    "name": "Ichiran · Shibuya (Jinnan)",
+    "lat": 35.661076,
+    "lng": 139.700928,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "ramen",
+    "desc": "Ramen en cabina individual, mirando a la pared y servido por unas manos. Está masificado, pero a quien lo recomendó le encanta. Ya tenéis el de Ueno.",
+    "query": "Ichiran Shibuya Jinnan Tokyo",
+    "pinApproximate": true,
+    "foodTypeLabel": "Ramen · Shibuya",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Jinnan 1-22-7, B1. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ichiran+Shibuya+Jinnan+Tokyo",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Ichiran · web oficial ↗",
+        "url": "https://en.ichiran.com/"
+      }
+    ]
   }
 ]

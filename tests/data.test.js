@@ -164,6 +164,17 @@ for (const { id: cityId } of cities) {
     });
   });
 
+  test(`[${cityId}] recommended food is marked, sourced and kept out of the day plan`, () => {
+    data.restaurants.filter(({ recommended }) => recommended).forEach(({ id, day, altCategory, recommendedBy, links = [], pinApproximate, type }) => {
+      assert.equal(type, 'restaurant', id);
+      assert.equal(day, 'extra', `${id}: recommended food is not part of a day`);
+      assert.equal(altCategory, 'recomendados', id);
+      assert.ok(recommendedBy, `${id}: say who recommended it`);
+      assert.ok(links.length > 0, `${id}: needs a source link`);
+      assert.equal(pinApproximate, true, `${id}: the pin comes from an address, not from the door`);
+    });
+  });
+
   test(`[${cityId}] extra places use declared categories`, () => {
     if (!data.extras) return;
     const categoryIds = new Set(data.city.map.alternativeCategories.map(({ id }) => id));

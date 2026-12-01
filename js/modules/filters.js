@@ -28,9 +28,10 @@ export function renderFood(food, restaurants, queryContext = '') {
   typeContainer.replaceChildren(...food.typeFilters.map((filter, index) => filterButton('food-type-filter', 'foodType', filter, index === 0)));
 
   const cards = restaurants.map((item) =>
-    h('article', { class: 'food-card', dataset: { foodCategory: item.foodCategory, foodDay: item.day, foodId: item.id } },
+    h('article', { class: 'food-card', dataset: { foodCategory: item.foodCategory, foodDay: item.day, foodId: item.id, ...(item.recommended ? { recommended: 'true' } : {}) } },
       item.photo ? null : artBanner(foodArtKind(item)),
       h('div', { class: 'food-card-top' }, h('span', { class: 'food-type' }, item.foodTypeLabel), h('span', { class: 'food-day' }, item.dayLabel)),
+      item.recommended ? h('p', { class: 'food-recommended' }, h('strong', {}, item.recommendedBy), ' · no está en el plan del itinerario.') : null,
       h('h3', {}, item.name),
       h('p', {}, item.desc),
       h('div', { class: 'food-meta' }, item.note),

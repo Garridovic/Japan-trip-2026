@@ -2,10 +2,10 @@
 // Pure functions (no DOM, no Leaflet) so the rules can be tested on their own.
 //   days:  day values ('8', '9', 'extra'…). Empty = every day.
 //   kinds: 'visitas' (everything that is not a restaurant) and/or 'restaurantes'. Empty = both.
-//   only:  'pendientes' (visitable places not yet visited) and/or 'sellos' (places with a stamp). Each one narrows the result.
+//   only:  'pendientes' (visitable places not yet visited), 'sellos' (places with a stamp) and/or 'recomendados' (food recommended by friends, not in the plan). Each one narrows the result.
 
 export const KIND_LABELS = { visitas: 'Visitas', restaurantes: 'Comida' };
-export const ONLY_LABELS = { pendientes: 'Pendientes', sellos: 'Con sello' };
+export const ONLY_LABELS = { pendientes: 'Pendientes', sellos: 'Con sello', recomendados: 'Recomendados' };
 
 export function emptyFilters() {
   return { days: [], kinds: [], only: [] };
@@ -32,6 +32,7 @@ export function matchesKind(point, kinds) {
 export function matchesOnly(point, only, isPending) {
   if (only.includes('pendientes') && !isPending(point)) return false;
   if (only.includes('sellos') && !point.stamp) return false;
+  if (only.includes('recomendados') && !point.recommended) return false;
   return true;
 }
 

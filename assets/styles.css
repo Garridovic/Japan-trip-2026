@@ -120,6 +120,8 @@
     .food-day { border-radius:999px; padding:4px 8px; background:#f0eee8; color:#58666b; font-size:.75rem; font-weight:800; }
     .food-card h3 { font-size:1.04rem; }
     .food-card p { color:var(--muted); font-size:.875rem; }
+    .food-recommended { margin:0 0 6px; padding:6px 10px; border:1.5px dashed var(--line); border-radius:12px; font-size:.8125rem; }
+    .food-card[data-recommended="true"] { border-style:dashed; }
     .food-meta { margin-top:5px; padding-top:9px; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; }
     .food-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:12px; }
     .food-actions a { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:8px 11px; background:var(--ink); color:#fff; text-decoration:none; font-size:.76rem; font-weight:850; }

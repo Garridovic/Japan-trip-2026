@@ -152,7 +152,7 @@ export function initMap({ openDetail }) {
       title,
       bookedLine(point),
       isRestaurant
-        ? h('div', { class: 'popup-meta is-one-line' }, point.foodTypeLabel ?? point.desc)
+        ? h('div', { class: 'popup-meta is-one-line' }, point.recommended ? `Recomendado · ${point.foodTypeLabel ?? point.desc}` : point.foodTypeLabel ?? point.desc)
         : point.desc && h('div', { class: 'popup-meta' }, point.desc),
       h('div', { class: 'map-card-actions' },
         cardAction('a', { href: googleDirectionsUrl(point), target: '_blank', rel: 'noopener', class: 'is-primary', 'aria-label': 'Cómo llegar con Google Maps' }, 'go', 'Cómo llegar'),
@@ -167,6 +167,7 @@ export function initMap({ openDetail }) {
     return h('div', {},
       h('div', { class: 'popup-title' }, point.name),
       bookedLine(point),
+      point.recommended && h('div', { class: 'popup-booked popup-recommended' }, `Recomendado · ${point.recommendedBy}`),
       h('div', { class: 'popup-meta' }, point.desc),
       isRestaurant && h('div', { class: 'popup-meta' }, 'Marcador orientativo. Abre Google Maps para confirmar la entrada exacta y navegar.'),
       isVisitable(point) && buildVisitButton(point),
@@ -186,6 +187,7 @@ export function initMap({ openDetail }) {
     const classes = ['poi-marker', `is-${point.type === 'restaurant' ? 'restaurant' : point.type === 'hotel' ? 'hotel' : point.type === 'event' ? 'event' : 'visit'}`,
       point.type === 'restaurant' ? 'restaurant-map-marker' : 'visit-map-marker'];
     if (point.booked) classes.push('is-booked');
+    if (point.recommended) classes.push('is-recommended');
     if (done) classes.push('is-visited');
     if (state === 'hit') classes.push('is-search-hit');
     if (state === 'dim') classes.push('is-search-dim');

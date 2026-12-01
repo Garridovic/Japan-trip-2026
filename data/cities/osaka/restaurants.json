@@ -236,5 +236,105 @@
         "url": "https://tabelog.com/en/osaka/A2701/A270206/27008417/"
       }
     ]
+  },
+  {
+    "id": "food-12",
+    "name": "Sekai no Yamachan · Sennichimae",
+    "lat": 34.667454,
+    "lng": 135.503189,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "varios",
+    "desc": "Alitas de pollo al estilo Nagoya, picantes o suaves, ya partidas por la mitad. A un paso de Namba y Dotonbori.",
+    "query": "Sekai no Yamachan Sennichimae Osaka",
+    "pinApproximate": true,
+    "foodTypeLabel": "Alitas · Namba",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Sennichimae 1-9-15, 2F. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sekai+no+Yamachan+Sennichimae+Osaka",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Sekai no Yamachan · web oficial ↗",
+        "url": "https://www.yamachan.co.jp/"
+      }
+    ]
+  },
+  {
+    "id": "food-13",
+    "name": "Sekai no Yamachan · Honmachi",
+    "lat": 34.683445,
+    "lng": 135.505051,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "varios",
+    "desc": "Mismo local de alitas, en Honmachi (centro de negocios, entre Namba y el castillo).",
+    "query": "Sekai no Yamachan Honmachi Osaka",
+    "pinApproximate": true,
+    "foodTypeLabel": "Alitas · Honmachi",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Honmachi 2-3-8, B1. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Sekai+no+Yamachan+Honmachi+Osaka",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Sekai no Yamachan · web oficial ↗",
+        "url": "https://www.yamachan.co.jp/"
+      }
+    ]
+  },
+  {
+    "id": "food-14",
+    "name": "Torikizoku · Dotonbori",
+    "lat": 34.668797,
+    "lng": 135.501846,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "varios",
+    "desc": "Izakaya de yakitori con carta con fotos, cerveza y pinchos a precio único, en pleno Dotonbori.",
+    "query": "Torikizoku Dotonbori Osaka",
+    "pinApproximate": true,
+    "foodTypeLabel": "Yakitori · Dotonbori",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Dotonbori 1-6-15, 3F. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Torikizoku+Dotonbori+Osaka",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Torikizoku · web oficial ↗",
+        "url": "https://www.torikizoku.co.jp/"
+      }
+    ]
+  },
+  {
+    "id": "food-15",
+    "name": "Ichiran · Dotonbori (Honkan)",
+    "lat": 34.668461,
+    "lng": 135.503174,
+    "day": "extra",
+    "altCategory": "recomendados",
+    "type": "restaurant",
+    "foodCategory": "varios",
+    "desc": "Ramen en cabina individual, mirando a la pared. En Dotonbori, junto al río.",
+    "query": "Ichiran Dotonbori Honkan Osaka",
+    "pinApproximate": true,
+    "foodTypeLabel": "Ramen · Dotonbori",
+    "dayLabel": "Recomendado · sin día fijo",
+    "note": "Cadena con varios locales: si este queda lejos, entrad en el más cercano. Dirección: Dotonbori 1-4-16. Pin aproximado (según la dirección de Gurunavi): confirmadlo en Google Maps.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ichiran+Dotonbori+Honkan+Osaka",
+    "recommended": true,
+    "recommendedBy": "Recomendado en un audio de un amigo",
+    "links": [
+      {
+        "label": "Ichiran · web oficial ↗",
+        "url": "https://en.ichiran.com/"
+      }
+    ]
   }
 ]
