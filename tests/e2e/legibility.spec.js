@@ -57,10 +57,13 @@ function scan() {
   const items = [...document.querySelectorAll(selector)].filter((el) => visible(el) && !el.closest('.leaflet-container, .visually-hidden, .app-bar')) // the bottom bar is a fixed strip whose tabs sit side by side by design
     .filter((el) => !(el.tagName === 'A' && getComputedStyle(el).display === 'inline')) // links inside a sentence
     .map((el) => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width > 0 && r.height > 0);
+  // A target scrolled out of view inside its own scroller (the weather strip, a carousel) cannot be touched by mistake: it only counts once it is on screen.
+  const clipped = (el, r) => { for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) { if (getComputedStyle(e).overflowX === 'visible') continue; const b = e.getBoundingClientRect(); if (r.right > b.right + 0.5 || r.left < b.left - 0.5) return true; } return false; };
   for (const { el, r } of items) {
     if (Math.min(r.width, r.height) < 43.5 && el.closest('#city-view, #view-viaje, #view-frases, #view-platos, .poi-detail')) found.targets.push(`${name(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
     for (const other of items) {
       if (other.el === el || el.contains(other.el) || other.el.contains(el)) continue;
+      if (clipped(el, r) || clipped(other.el, other.r)) continue;
       const dx = Math.max(other.r.left - r.right, r.left - other.r.right, 0);
       const dy = Math.max(other.r.top - r.bottom, r.top - other.r.bottom, 0);
       if (Math.hypot(dx, dy) < 4 && el.compareDocumentPosition(other.el) & Node.DOCUMENT_POSITION_FOLLOWING) found.touching.push(`${name(el)} ↔ ${name(other.el)}`);
