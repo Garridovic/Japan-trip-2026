@@ -690,5 +690,60 @@
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.8893,135.8077&travelmode=walking"
     },
     "verificationNote": "Coordenada orientativa; horarios de la web oficial sin volver a comprobar."
+  },
+  {
+    "id": "maiko-gion-maikoya",
+    "description": "Experiencia en Gion para ver una representación de maikos de cerca: té, juegos, turno de preguntas y respuestas y una danza. Suele durar entre 60 y 90 minutos y se recomienda reservar online. La web de Maikoya indica que tiene varias sedes: comprobad cuál es la de vuestra reserva antes de ir, porque llegar a la equivocada acorta el tiempo con la maiko.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.001999,135.772049",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.001999,135.772049&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.001999,135.772049&travelmode=walking"
+    },
+    "links": [
+      {
+        "label": "Web de Maikoya (reservas) ↗",
+        "url": "https://mai-ko.com/organizer/geisha-kyoto-show-experience-gion-maikoya"
+      }
+    ],
+    "verificationNote": "Confirmar antes de ir: horarios, precio y sede exacta de la reserva (no los he podido confirmar). El pin es aproximado: sale de la dirección Rokurocho 100 (Higashiyama), no de la puerta."
+  },
+  {
+    "id": "maiko-show-kamaza",
+    "description": "Una maiko baila danza de Kioto (dos canciones), se presenta, responde preguntas y se hace fotos con el público, mientras tomáis té y dulces o una comida. Se hace en Higashiyama, al comienzo de Ninenzaka, a unos 15 minutos andando de la estación Gion-Shijo. La reserva es obligatoria y se confirma al recibir el depósito.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=34.998562,135.780441",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=34.998562,135.780441&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=34.998562,135.780441&travelmode=walking"
+    },
+    "links": [
+      {
+        "label": "The Maiko Show · web oficial ↗",
+        "url": "https://www.kamanza.co.jp/en/maiko/"
+      }
+    ],
+    "verificationNote": "Confirmar antes de ir: horario del espectáculo, precio y condiciones de cancelación (en la web se cita cancelación gratuita hasta 10 días antes, sin contrastar). El local figura abierto de 11:00 a 16:30 (último pedido) y cerrado los martes. El pin sale de la dirección Masuyacho 363-12, no de la puerta."
+  },
+  {
+    "id": "maiko-gion-corner",
+    "description": "Espectáculo de unos 60 minutos que reúne varias artes tradicionales (el PDF lo recomienda como representación de maikos). Está en el Yasaka Hall (Gion Kaikan), junto al teatro Gion Kobu Kaburenjo. Las entradas se compran online o en taquilla.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.003597,135.774017",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.003597,135.774017&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.003597,135.774017&travelmode=walking"
+    },
+    "links": [
+      {
+        "label": "Gion Corner · web oficial ↗",
+        "url": "https://www.kyoto-gioncorner.com/"
+      },
+      {
+        "label": "Gion Corner · Kioto Turismo ↗",
+        "url": "https://kyoto.travel/en/other_attractions/gion_corner.html"
+      }
+    ],
+    "verificationNote": "Confirmar antes de ir: días, horarios, precio y si en diciembre actúa una maiko (no lo he podido confirmar). El pin sale de la dirección Gionmachi Minamigawa 570-2, no de la puerta."
   }
 ]

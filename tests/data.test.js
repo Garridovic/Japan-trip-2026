@@ -175,6 +175,10 @@ for (const { id: cityId } of cities) {
     });
   });
 
+  test(`[${cityId}] detail links are https with a label`, () => {
+    data.details.forEach(({ id, links = [] }) => links.forEach((link) => assert.ok(link.label && /^https:\/\//.test(link.url), `${id}: bad detail link`)));
+  });
+
   test(`[${cityId}] extra places use declared categories`, () => {
     if (!data.extras) return;
     const categoryIds = new Set(data.city.map.alternativeCategories.map(({ id }) => id));

@@ -103,6 +103,10 @@ export function initDetails() {
       if (detail.directions?.[key]) directions.append(externalLink(detail.directions[key], label));
     });
 
+    const info = detail.links ?? [];
+    byId('poi-info-section').hidden = info.length === 0;
+    byId('poi-info-links').replaceChildren(...info.map((link) => externalLink(link.url, link.label)));
+
     const guides = detail.audioGuides ?? [];
     byId('poi-audio-section').hidden = guides.length === 0;
     byId('poi-audio-links').replaceChildren(...guides.flatMap((guide) => [h('p', {}, guide.note || ''), externalLink(guide.url, guide.label)]));

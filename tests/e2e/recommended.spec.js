@@ -19,10 +19,26 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
 test('on the map, recommended food in Kyoto has its own marker and a «Solo recomendados» filter', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?view=mapa');
-  await expect(page.locator('.poi-marker.is-recommended')).toHaveCount(3, { timeout: 20_000 });
+  await expect(page.locator('.poi-marker.is-recommended')).toHaveCount(6, { timeout: 20_000 });
   await page.getByRole('button', { name: 'Filtros', exact: true }).click();
   await page.locator('#map-sheet [data-map-only="recomendados"]').click();
   await page.locator('#map-sheet-apply').click();
-  await expect(page.locator('.poi-marker.is-recommended')).toHaveCount(3);
+  await expect(page.locator('.poi-marker.is-recommended')).toHaveCount(6);
   await expect(page.locator('.poi-marker:not(.is-recommended)')).toHaveCount(0);
+});
+
+test('the three maiko shows of Kyoto are starred points; the sheet of Gion Corner says what is not confirmed and links to its page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?view=mapa');
+  await expect(page.locator('.poi-marker.is-recommended')).toHaveCount(6, { timeout: 20_000 });
+  const search = page.locator('#map-search-input');
+  await search.fill('gion corner');
+  await search.press('Enter');
+  await expect(page.locator('#map-card-body')).toContainText('Gion Corner');
+  await expect(page.locator('#map-card-body')).toContainText('★');
+  await page.locator('#map-card-body .popup-detail-button').click();
+  await expect(page.locator('#poi-title')).toContainText('Gion Corner');
+  await expect(page.locator('#poi-verification')).toContainText('Confirmar antes de ir');
+  await expect(page.locator('#poi-info-links a')).toHaveCount(2);
+  await expect(page.locator('#poi-info-links a').first()).toHaveAttribute('href', /^https:\/\//);
 });

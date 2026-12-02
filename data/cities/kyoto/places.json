@@ -502,5 +502,44 @@
     "query": "Byodoin Temple Uji",
     "pinApproximate": true,
     "keywords": "templo fenix uji byodoin"
+  },
+  {
+    "id": "maiko-gion-maikoya",
+    "name": "Gion MAIKOYA · espectáculo de maikos",
+    "lat": 35.001999,
+    "lng": 135.772049,
+    "day": "extra",
+    "type": "alternative",
+    "altCategory": "recomendados",
+    "desc": "Encuentro cercano con una maiko: té, juegos, preguntas y respuestas, y danza. Entre 60 y 90 min; se recomienda reservar online. Pin aproximado (barrio Rokurocho).",
+    "query": "Gion Maikoya Kyoto",
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)"
+  },
+  {
+    "id": "maiko-show-kamaza",
+    "name": "The Maiko Show · Kamaza (Kamanza)",
+    "lat": 34.998562,
+    "lng": 135.780441,
+    "day": "extra",
+    "type": "alternative",
+    "altCategory": "recomendados",
+    "desc": "Danza de una maiko con té y dulces o con comida, cerca de Ninenzaka y Kiyomizu-dera. Entre 60 y 90 min; reserva previa por teléfono o email. Pin aproximado.",
+    "query": "The Maiko Show Kamanza Kyoto Ninenzaka",
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)"
+  },
+  {
+    "id": "maiko-gion-corner",
+    "name": "Gion Corner · artes tradicionales",
+    "lat": 35.003597,
+    "lng": 135.774017,
+    "day": "extra",
+    "type": "alternative",
+    "altCategory": "recomendados",
+    "desc": "Espectáculo teatral con varias artes tradicionales japonesas, de aproximadamente una hora. Entradas online o en taquilla. Pin aproximado.",
+    "query": "Gion Corner Yasaka Hall Kyoto",
+    "recommended": true,
+    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)"
   }
 ]
