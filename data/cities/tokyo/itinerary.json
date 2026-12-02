@@ -190,25 +190,25 @@
       "key": "18",
       "date": "2026-12-18",
       "label": "18 diciembre",
-      "route": "Nara → Tokio · cita en Okta 17:00 · cena",
-      "focus": "Viaje de regreso, cita en las oficinas de Okta en Shibuya a las 17:00 y cena con un compañero",
+      "route": "Nara → Tokio · cita en Okta 17:00 · Yakitori Tsunada",
+      "focus": "Viaje de regreso, cita en Okta (Shibuya) a las 17:00 y cena en Yakitori Tsunada",
       "quick": {
         "date": "Vie · 18 dic",
         "zone": "Asakusa · Shibuya",
-        "title": "Cita en Okta y cena",
+        "title": "Cita en Okta y yakitori",
         "route": [
           "Viaje Nara → Tokio",
           "Hotel y Sensō-ji",
           "Okta 17:00",
-          "Cena con un compañero"
+          "Yakitori Tsunada"
         ],
-        "note": "Poco caminar · cita en Okta 17:00 · en Hikarie a las 16:45"
+        "note": "Poco caminar · cita en Okta 17:00 (≈30 min) · cena en Shibuya"
       },
       "detail": {
         "dayOfWeek": "vie",
-        "title": "Llegada, cita en Okta y cena con un compañero",
-        "summary": "Viaje por la mañana, hotel y un paseo corto por Sensō-ji; a las 17:00 cita en las oficinas de Okta en Shibuya y después cena con un compañero de la oficina.",
-        "lead": "Cita confirmada: viernes 18 a las 17:00 en las oficinas de Okta Japan (Shibuya Hikarie, planta 30). Salida de Nara a las 9:00 y llegada a Tokio hacia las 12:30, con margen para el hotel y salir hacia Shibuya a las 15:30. Las maletas os esperan en el hotel (enviadas desde Osaka). La Hagoita-ichi (17–19 dic, 9:00–20:00) queda como paseo corto antes de salir: la cita manda.",
+        "title": "Llegada, cita en Okta y yakitori en Shibuya",
+        "summary": "Viaje por la mañana, hotel y un paseo corto por Sensō-ji; a las 17:00 cita en Okta (unos 30 min) y después cena en Yakitori Tsunada, en Shibuya, con un compañero de la oficina.",
+        "lead": "Cita confirmada: viernes 18 a las 17:00 en las oficinas de Okta Japan (Shibuya Hikarie, planta 30), de unos 30 minutos; después, cena en Yakitori Tsunada (Shibuya). Salida de Nara a las 9:00 y llegada a Tokio hacia las 12:30, con margen para el hotel y salir hacia Shibuya a las 15:30. Las maletas os esperan en el hotel (enviadas desde Osaka). La Hagoita-ichi (17–19 dic, 9:00–20:00) queda como paseo corto antes de salir: la cita manda.",
         "stops": [
           {
             "time": "9:00–12:30",
@@ -234,23 +234,23 @@
             "suggestion": "Mirad el mapa del móvil dentro de Hikarie: la estación y el edificio se conectan por varias plantas y es fácil desorientarse."
           },
           {
-            "time": "17:00",
+            "time": "17:00–17:30",
             "title": "Cita en las oficinas de Okta",
-            "text": "Okta Japan, Shibuya Hikarie, planta 30 (2-21-1 Shibuya, Shibuya-ku; dirección de la web oficial de Okta). Duración por confirmar con vuestro contacto.",
-            "suggestion": "Preguntad al compañero a qué hora termina la cita para fijar la hora de la cena.",
+            "text": "Okta Japan, Shibuya Hikarie, planta 30 (2-21-1 Shibuya, Shibuya-ku; dirección de la web oficial de Okta). Estaréis allí unos 30 minutos.",
+            "suggestion": "Si la cita se alarga, avisad al compañero para mover la cena.",
             "booked": {
               "label": "Cita fija",
               "arrive": "En Hikarie a las 16:45"
             }
           },
           {
-            "time": "Tras la cita",
-            "title": "Cena con un compañero de la oficina",
-            "text": "Cena acordada para después de la cita. Local y hora por decidir con él; por ahora, sin reserva en ningún sitio concreto.",
-            "suggestion": "La línea Ginza vuelve directa de Shibuya a Asakusa; mirad el último tren si la cena se alarga.",
+            "time": "17:30 aprox.",
+            "title": "Cena en Yakitori Tsunada (Shibuya)",
+            "text": "Tras la cita, cena de yakitori con un compañero de la oficina. Está en Shibuya, cerca de Hikarie. Dirección, hora de mesa y si hay reserva: sin confirmar.",
+            "suggestion": "Confirmad la dirección exacta en el mapa del móvil antes de ir (no la he podido verificar). Línea Ginza de vuelta a Asakusa; mirad el último tren si la cena se alarga.",
             "booked": {
               "label": "Cena fija",
-              "arrive": "Local y hora por confirmar"
+              "arrive": "Mesa y hora por confirmar"
             }
           }
         ],
@@ -258,7 +258,7 @@
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=HOTEL+AMANEK+Asakusa+Sakurabashi&destination=Shibuya+Hikarie&travelmode=transit",
         "highlight": {
           "label": "Pendiente:",
-          "text": "Hora de fin de la cita y local de la cena: confirmarlos con el compañero."
+          "text": "Yakitori Tsunada: confirmar la dirección exacta, la hora de mesa y si hace falta reserva."
         }
       }
     },

@@ -321,5 +321,21 @@
         "url": "https://en.ichiran.com/"
       }
     ]
+  },
+  {
+    "id": "food-17",
+    "name": "Yakitori Tsunada · cena tras la cita",
+    "lat": 35.6595,
+    "lng": 139.7005,
+    "day": "18",
+    "type": "restaurant",
+    "foodCategory": "izakaya",
+    "desc": "Cena de yakitori en Shibuya con un compañero de la oficina, tras la cita de Okta del vie 18. Dirección y hora de mesa sin confirmar.",
+    "query": "Yakitori Tsunada Shibuya",
+    "pinApproximate": true,
+    "foodTypeLabel": "Yakitori · Shibuya",
+    "dayLabel": "18 dic · cena",
+    "note": "Marcador aproximado y sin verificar: está puesto en el centro de Shibuya. No he encontrado el local en las fuentes públicas; comprobad el nombre y la dirección.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Yakitori+Tsunada+Shibuya"
   }
 ]
