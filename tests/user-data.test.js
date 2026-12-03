@@ -73,3 +73,15 @@ test('subscribers hear about synced changes only', () => {
   userData.storage.setItem('theme', 'dark');
   assert.deepEqual(heard, [CHECKLIST_KEY]);
 });
+
+test('the previous checklist format is converted on start, in the base and on the way in; the old copy stays', () => {
+  const old = '{"checked":["sim"],"custom":[],"removed":["seguro"]}';
+  const storage = memory({ 'checklist-v1': old, 'user-data-synced-base': JSON.stringify({ 'checklist-v1': old }) });
+  const userData = createUserData(storage);
+  assert.deepEqual(JSON.parse(storage.getItem(CHECKLIST_KEY)), { lists: {}, items: { seguro: { del: true, t: 1 } }, done: ['sim'] });
+  assert.equal(userData.getBase()[CHECKLIST_KEY], storage.getItem(CHECKLIST_KEY));
+  assert.equal(storage.getItem('checklist-v1'), old);
+  const fresh = memory();
+  createUserData(fresh).apply({ data: { 'checklist-v1': old } });
+  assert.equal(fresh.getItem(CHECKLIST_KEY), storage.getItem(CHECKLIST_KEY));
+});

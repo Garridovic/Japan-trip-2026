@@ -4,9 +4,11 @@
 //                 apply the result locally if it changed, write it back if the cloud copy differs, remember it as the base.
 // Everything is injected (fetch, timers, storage) so it can be tested without a network.
 import { mergeData, sameData } from './sync-merge.js';
-import { SYNCED_KEYS } from './user-data.js';
+import { SYNCED_KEYS, CHECKLIST_KEY } from './user-data.js';
+import { upgradeData } from './checklist.js';
 
-export const SCHEMA_VERSION = 1;
+// 2: checklists-v2. Apps that only know 1 stop syncing on seeing it (they do not overwrite).
+export const SCHEMA_VERSION = 2;
 export const META_KEY = 'japan_trip'; // one top-level user_metadata property; no dots or $ in keys
 export const SAVE_DELAY_MS = 5000; // Free plan: Management API allows ~2 requests/s for the whole tenant
 export const RETRY_DELAYS_MS = [5000, 15000, 60000, 300000];
@@ -52,11 +54,17 @@ export function createCloudSync({
     const profile = await call('GET');
     const remote = profile?.user_metadata?.[META_KEY] ?? null;
     if (remote && Number(remote.v) > SCHEMA_VERSION) throw new SyncError('newer-schema', { retry: false });
-    const remoteData = remote && typeof remote.data === 'object' && remote.data ? remote.data : {};
+    const stored = remote && typeof remote.data === 'object' && remote.data ? remote.data : {};
+    const remoteData = upgradeData(stored);
+    // An old app writing over a newer account (a race with its last read) knows nothing of the current checklists.
+    if (remote && Number(remote.v) < SCHEMA_VERSION && userData.seenSchema() >= SCHEMA_VERSION) delete remoteData[CHECKLIST_KEY];
     const local = userData.snapshot().data;
     const base = userData.getBase();
     const firstSync = Object.keys(base).length === 0;
-    const merged = mergeData(SYNCED_KEYS, base, local, remoteData);
+    // A key the account does not have means "no information", never "everything was deleted".
+    const known = { ...remoteData };
+    for (const key of SYNCED_KEYS) if (typeof known[key] !== 'string' && typeof base[key] === 'string') known[key] = base[key];
+    const merged = mergeData(SYNCED_KEYS, base, local, known);
 
     let changedLocal = false;
     if (!sameData(SYNCED_KEYS, merged, local)) {
@@ -68,7 +76,8 @@ export function createCloudSync({
       const payload = { v: SCHEMA_VERSION, updatedAt: now(), data: merged };
       if (JSON.stringify(payload).length > SIZE_WARNING_BYTES) console.warn('[cloud-sync] user_metadata is getting large');
       await call('PATCH', { user_metadata: { [META_KEY]: payload } });
-    }
+      userData.setSeenSchema(SCHEMA_VERSION);
+    } else if (Number(remote.v) >= SCHEMA_VERSION) userData.setSeenSchema(SCHEMA_VERSION);
     userData.setBase(merged);
     try { storage?.setItem(LAST_SYNC_KEY, String(now())); } catch { /* ignore */ }
     return { changedLocal, firstSync };

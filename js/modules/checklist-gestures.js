@@ -32,8 +32,9 @@ const buzz = () => { try { navigator.vibrate?.(10); } catch { /* not on iOS */ }
 /**
  * Wires one row. `row` is the <li>, `front` the part that slides over the buttons.
  * isOpen() / setOpen(bool): the swiped-open state. onDrop(index): the row was dropped somewhere else among its siblings.
+ * peers() are those siblings (the row included); onPickUp/onRelease let the caller fold things while dragging.
  */
-export function enableRowGestures(row, front, { isOpen, setOpen, onDrop }) {
+export function enableRowGestures(row, front, { isOpen, setOpen, onDrop, peers = () => [...row.parentElement.querySelectorAll('.checklist-item.is-swipeable')], onPickUp, onRelease }) {
   let mode = null; // 'pending' | 'swipe' | 'drag'
   let swallowClick = false; // the click that follows a gesture must not tick the item
 
@@ -43,7 +44,7 @@ export function enableRowGestures(row, front, { isOpen, setOpen, onDrop }) {
     const pointerId = down.pointerId;
     const startX = down.clientX;
     const startY = down.clientY;
-    const startScroll = window.scrollY;
+    let startScroll = window.scrollY;
     let y = startY;
     let offset = 0;
     let frame = 0;
@@ -72,13 +73,18 @@ export function enableRowGestures(row, front, { isOpen, setOpen, onDrop }) {
     };
     const pickUp = () => {
       if (wasOpen) return;
-      const rows = [...row.parentElement.querySelectorAll('.checklist-item.is-custom')];
+      const top = row.getBoundingClientRect().top;
+      row.parentElement.classList.add('is-sorting');
+      onPickUp?.();
+      // Folding moves things: keep the picked row under the finger.
+      window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
+      startScroll = window.scrollY;
+      const rows = peers();
       const boxes = rows.map((node) => { const box = node.getBoundingClientRect(); return { top: box.top, height: box.height }; });
       const from = rows.indexOf(row);
       mode = 'drag';
       swallowClick = true;
       drag = { rows, boxes, from, to: from };
-      row.parentElement.classList.add('is-sorting');
       row.classList.add('is-dragging');
       buzz();
     };
@@ -122,6 +128,7 @@ export function enableRowGestures(row, front, { isOpen, setOpen, onDrop }) {
         drag.rows.forEach((node) => { node.style.transform = ''; });
         row.parentElement.classList.remove('is-sorting');
         row.classList.remove('is-dragging');
+        onRelease?.();
         if (event.type === 'pointerup' && drag.to !== drag.from) { buzz(); onDrop(drag.to); }
       }
     };

@@ -4,6 +4,7 @@ import { byId, h } from './dom.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { toast } from './feedback.js';
 import { SYNCED_KEYS } from './user-data.js';
+import { LEGACY_KEY } from './checklist.js';
 import { createCloudSync, SAVE_DELAY_MS, BACKUP_KEY, LAST_SYNC_KEY } from './cloud-sync.js';
 import { createAuth, isConfigured, isAdmin } from './auth.js';
 import { updateSection } from './update-settings.js';
@@ -345,7 +346,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
       userData.disconnect();
       userData.clearBase(); // the next account that signs in on this device starts from a plain union
       if (wipe && storage) {
-        for (const key of [...SYNCED_KEYS, BACKUP_KEY, LAST_SYNC_KEY]) { try { storage.removeItem(key); } catch { /* ignore */ } }
+        for (const key of [...SYNCED_KEYS, LEGACY_KEY, BACKUP_KEY, LAST_SYNC_KEY]) { try { storage.removeItem(key); } catch { /* ignore */ } }
       }
       await auth.logout();
     } catch (error) { busy = false; console.warn('[account] logout failed', error); toast('No se ha podido cerrar la sesión.'); render(); }

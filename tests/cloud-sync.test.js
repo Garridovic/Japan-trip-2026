@@ -33,10 +33,10 @@ const setup = ({ local = {}, remote = null, failWith = null } = {}) => {
 };
 
 test('first login merges local and cloud, keeps a backup, writes one PATCH and sets the base', async () => {
-  const t = setup({ local: { 'visited-v1': json({ kyoto: ['a'] }) }, remote: { 'visited-v1': json({ kyoto: ['b'] }), [CHECKLIST_KEY]: json({ checked: ['pasaporte'], custom: [], removed: [] }) } });
+  const t = setup({ local: { 'visited-v1': json({ kyoto: ['a'] }) }, remote: { 'visited-v1': json({ kyoto: ['b'] }), 'checklist-v1': json({ checked: ['pasaporte'], custom: [], removed: [] }) } });
   await t.sync.reconcile();
   assert.deepEqual(JSON.parse(t.storage.getItem('visited-v1')), { kyoto: ['a', 'b'] });
-  assert.deepEqual(JSON.parse(t.storage.getItem(CHECKLIST_KEY)).checked, ['pasaporte']);
+  assert.deepEqual(JSON.parse(t.storage.getItem(CHECKLIST_KEY)).done, ['pasaporte']);
   assert.ok(t.storage.getItem(BACKUP_KEY), 'a local backup is kept before the first merge');
   assert.deepEqual(JSON.parse(t.storage.getItem(BACKUP_KEY)).data, { 'visited-v1': json({ kyoto: ['a'] }) });
   assert.equal(t.api.calls.filter((c) => c.method === 'PATCH').length, 1);
@@ -108,4 +108,35 @@ test('the connected backend saves through reconcile, debounced by delayMs', asyn
   await ud.flush();
   assert.equal(t.api.calls.filter((c) => c.method === 'PATCH').length, 1);
   assert.ok(SyncError);
+});
+
+const lists = (value = {}) => json({ lists: {}, items: {}, done: [], ...value });
+const old = json({ checked: ['pasaporte'], custom: [{ id: 'c1', text: 'Mía', group: 'mis' }], removed: [] });
+
+test('an account in the previous format is converted, merged and written back as version 2', async () => {
+  const t = setup({ local: { [CHECKLIST_KEY]: lists({ done: ['sim'] }) }, remote: { 'checklist-v1': old } });
+  await t.sync.reconcile();
+  const merged = JSON.parse(t.storage.getItem(CHECKLIST_KEY));
+  assert.deepEqual(merged.done, ['pasaporte', 'sim']);
+  assert.equal(merged.items.c1.text, 'Mía');
+  assert.equal(t.api.meta[META_KEY].v, 2);
+  assert.deepEqual(Object.keys(t.api.meta[META_KEY].data), [CHECKLIST_KEY]);
+});
+
+test('a key missing from the account is not a deletion: it is sent again', async () => {
+  const mine = lists({ done: ['sim'] });
+  const t = setup({ local: { [CHECKLIST_KEY]: mine, 'user-data-synced-base': json({ [CHECKLIST_KEY]: mine }) }, remote: { 'visited-v1': '{}' } });
+  await t.sync.reconcile();
+  assert.deepEqual(JSON.parse(t.storage.getItem(CHECKLIST_KEY)).done, ['sim']);
+  assert.equal(t.api.meta[META_KEY].data[CHECKLIST_KEY], mine);
+});
+
+test('an old app writing over a version 2 account does not undo the lists', async () => {
+  const mine = lists({ lists: { l1: { own: true, name: 'Regalos', t: 2 } }, done: ['sim'] });
+  const t = setup({ local: { [CHECKLIST_KEY]: mine } });
+  await t.sync.reconcile();
+  t.api.meta[META_KEY] = { v: 1, updatedAt: 3, data: { 'checklist-v1': old } };
+  await t.sync.reconcile();
+  assert.deepEqual(JSON.parse(t.storage.getItem(CHECKLIST_KEY)), JSON.parse(mine));
+  assert.equal(t.api.meta[META_KEY].v, 2);
 });

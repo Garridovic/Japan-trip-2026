@@ -1,15 +1,24 @@
 {
   "kicker": "Antes y durante el viaje",
   "title": "Checklist del viaje",
-  "lead": "Marca lo que ya tienes listo. Puedes añadir tus propias cosas; todo se guarda en este móvil.",
+  "lead": "Marca lo que ya tienes listo. Puedes cambiar, ordenar y borrar las listas a tu gusto.",
   "groups": [
     {
       "id": "documentos",
       "label": "Documentos y dinero"
     },
     {
-      "id": "maleta",
-      "label": "En la maleta"
+      "id": "mochila",
+      "label": "Mochila personal",
+      "note": "Siempre contigo. La batería externa nunca va en la maleta facturada."
+    },
+    {
+      "id": "cabina",
+      "label": "Maleta de cabina"
+    },
+    {
+      "id": "facturada",
+      "label": "Maleta facturada"
     },
     {
       "id": "antes",
@@ -18,6 +27,10 @@
     {
       "id": "durante",
       "label": "Durante el viaje"
+    },
+    {
+      "id": "mis",
+      "label": "Mis cosas"
     }
   ],
   "items": [
@@ -53,43 +66,108 @@
     },
     {
       "id": "cargador",
-      "group": "maleta",
+      "group": "mochila",
       "text": "Cargador del móvil"
     },
     {
-      "id": "adaptador",
-      "group": "maleta",
-      "text": "Adaptador de enchufe"
-    },
-    {
       "id": "bateria",
-      "group": "maleta",
+      "group": "mochila",
       "text": "Batería externa"
     },
     {
-      "id": "ropa-abrigo",
-      "group": "maleta",
-      "text": "Ropa de abrigo por capas"
-    },
-    {
-      "id": "calzado",
-      "group": "maleta",
-      "text": "Calzado cómodo para caminar mucho"
-    },
-    {
-      "id": "paraguas",
-      "group": "maleta",
-      "text": "Chubasquero o paraguas pequeño"
-    },
-    {
       "id": "medicinas",
-      "group": "maleta",
+      "group": "mochila",
       "text": "Medicinas personales con su receta"
     },
     {
       "id": "bolsa-basura",
-      "group": "maleta",
+      "group": "mochila",
       "text": "Bolsa pequeña para la basura (hay pocas papeleras)"
+    },
+    {
+      "id": "auriculares",
+      "group": "mochila",
+      "text": "Auriculares"
+    },
+    {
+      "id": "boligrafo",
+      "group": "mochila",
+      "text": "Bolígrafo para formularios"
+    },
+    {
+      "id": "gafas",
+      "group": "mochila",
+      "text": "Gafas o lentillas"
+    },
+    {
+      "id": "adaptador",
+      "group": "cabina",
+      "text": "Adaptador de enchufe"
+    },
+    {
+      "id": "muda",
+      "group": "cabina",
+      "text": "Muda de repuesto por si se retrasa la facturada"
+    },
+    {
+      "id": "liquidos",
+      "group": "cabina",
+      "text": "Líquidos de 100 ml o menos en bolsa transparente"
+    },
+    {
+      "id": "cepillo-dientes",
+      "group": "cabina",
+      "text": "Cepillo y pasta de dientes"
+    },
+    {
+      "id": "antifaz-tapones",
+      "group": "cabina",
+      "text": "Antifaz y tapones para dormir"
+    },
+    {
+      "id": "capa-avion",
+      "group": "cabina",
+      "text": "Una capa de abrigo para el avión"
+    },
+    {
+      "id": "camara",
+      "group": "cabina",
+      "text": "Cámara y objetos de valor"
+    },
+    {
+      "id": "ropa-abrigo",
+      "group": "facturada",
+      "text": "Ropa de abrigo por capas"
+    },
+    {
+      "id": "calzado",
+      "group": "facturada",
+      "text": "Calzado cómodo para caminar mucho"
+    },
+    {
+      "id": "paraguas",
+      "group": "facturada",
+      "text": "Chubasquero o paraguas pequeño"
+    },
+    {
+      "id": "ropa-interior",
+      "group": "facturada",
+      "text": "Ropa interior, calcetines sin agujeros y pijama"
+    },
+    {
+      "id": "neceser",
+      "group": "facturada",
+      "text": "Neceser grande y cortaúñas o tijeras"
+    },
+    {
+      "id": "bolsa-plegable",
+      "group": "facturada",
+      "text": "Bolsa plegable para las compras de vuelta"
+    },
+    {
+      "id": "etiqueta",
+      "group": "facturada",
+      "text": "Etiqueta con tu nombre en la maleta"
     },
     {
       "id": "sim",

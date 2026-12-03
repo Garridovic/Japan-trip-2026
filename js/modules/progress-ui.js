@@ -67,7 +67,7 @@ export function initProgress({ cities, global, storage = userStorage(), load = f
     const dishList = global.dishes?.dishes ?? [];
     const dishIds = new Set(dishList.map(({ id }) => id));
     const phraseIds = new Set((global.phrases?.phrases ?? []).map(({ id }) => id));
-    const state = parseChecklist(storage.getItem('checklist-v1'));
+    const state = parseChecklist(storage.getItem('checklists-v2'));
     return {
       visited: parseVisited(storage.getItem(VISITED_KEY)),
       stampEntries: parseStamps(storage.getItem(STAMPS_KEY)),

@@ -38,29 +38,35 @@ const unflattenVisited = (set) => {
 const favouritesValue = (value) => asStrings(value);
 const serializeFavourites = (set) => JSON.stringify([...set].sort());
 
-// ---- checklist: { checked: [ids], custom: [{id,text,group,updatedAt?}], removed: [ids], order?: [ids], orderAt? } ----
-const customMap = (value) => new Map((Array.isArray(value?.custom) ? value.custom : [])
-  .filter((item) => item && typeof item.id === 'string').map((item) => [item.id, item]));
+// ---- checklists: { lists: { id: record }, items: { id: record }, done: [ids] } ----
+// A record holds only what differs from the app's list (see checklist.js). Each field merges on its own against the base:
+// the side that changed it wins; when both did, the record with the newest `t`. A missing record is "no changes".
+const records = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {});
+const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-function mergeChecklist(baseValue, localValue, remoteValue) {
-  const checked = mergeSets(asStrings(baseValue?.checked), asStrings(localValue?.checked), asStrings(remoteValue?.checked));
-  const removed = mergeSets(asStrings(baseValue?.removed), asStrings(localValue?.removed), asStrings(remoteValue?.removed));
-  const base = customMap(baseValue);
-  const local = customMap(localValue);
-  const remote = customMap(remoteValue);
-  const ids = mergeSets(new Set(base.keys()), new Set(local.keys()), new Set(remote.keys()));
-  const custom = [];
-  for (const id of ids) {
-    const a = local.get(id);
-    const b = remote.get(id);
-    if (a && b) custom.push((Number(b.updatedAt) || 0) > (Number(a.updatedAt) || 0) ? b : a);
-    else custom.push(a ?? b ?? base.get(id));
+function mergeRecords(base, local, remote) {
+  const out = {};
+  const ids = new Set([...Object.keys(base), ...Object.keys(local), ...Object.keys(remote)]);
+  for (const id of [...ids].sort()) {
+    const [o, a, b] = [records(base[id]), records(local[id]), records(remote[id])];
+    const newer = (Number(b.t) || 0) > (Number(a.t) || 0) ? b : a;
+    const record = {};
+    for (const field of new Set([...Object.keys(o), ...Object.keys(a), ...Object.keys(b)])) {
+      if (field === 't') continue;
+      const value = equal(a[field], o[field]) ? b[field] : equal(b[field], o[field]) ? a[field] : newer[field];
+      if (value !== undefined) record[field] = value;
+    }
+    if (!Object.keys(record).length) continue;
+    const t = Math.max(Number(a.t) || 0, Number(b.t) || 0);
+    out[id] = t ? { ...record, t } : record;
   }
-  custom.sort((x, y) => String(x.id).localeCompare(String(y.id)));
-  // The order of the user's items is taken whole from whoever reordered last.
-  const latest = (Number(remoteValue?.orderAt) || 0) > (Number(localValue?.orderAt) || 0) ? remoteValue : localValue?.order ? localValue : remoteValue;
-  const order = Array.isArray(latest?.order) && latest.order.length ? { order: latest.order, orderAt: latest.orderAt ?? 0 } : {};
-  return JSON.stringify({ checked: [...checked].sort(), custom, removed: [...removed].sort(), ...order });
+  return out;
+}
+
+function mergeChecklist(base, local, remote) {
+  const merge = (name) => mergeRecords(records(base?.[name]), records(local?.[name]), records(remote?.[name]));
+  const done = mergeSets(asStrings(base?.done), asStrings(local?.done), asStrings(remote?.done));
+  return JSON.stringify({ lists: merge('lists'), items: merge('items'), done: [...done].sort() });
 }
 
 // ---- stamp book: { entries: [{ id, label, place?, date, updatedAt }] } ----
@@ -81,7 +87,7 @@ const CODECS = {
   'japan-trip:phrase-favorites': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },
   'japan-trip:dish-favorites': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },
   'japan-trip:dish-tried': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },
-  'checklist-v1': { merge: mergeChecklist },
+  'checklists-v2': { merge: mergeChecklist },
   'stamps-v1': { merge: mergeStamps }
 };
 

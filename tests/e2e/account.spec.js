@@ -124,7 +124,7 @@ test.describe('optional account (Auth0, Google)', () => {
     await page.getByRole('checkbox', { name: 'Pasaporte en vigor' }).uncheck();
     await page.getByRole('checkbox', { name: 'Pasaporte en vigor' }).check();
     await expect.poll(() => api.requests.filter((request) => request.method === 'PATCH').length, { timeout: 12000 }).toBe(before + 1);
-    expect(JSON.parse(api.cloud.data['checklist-v1']).checked).toContain('pasaporte');
+    expect(JSON.parse(api.cloud.data['checklists-v2']).done).toContain('pasaporte');
   });
 
   test('when the account cannot be reached the guide keeps working and says changes are pending', async ({ page }) => {

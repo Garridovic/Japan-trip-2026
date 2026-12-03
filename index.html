@@ -372,15 +372,11 @@
       </section>
 
       <section id="checklist" class="checklist" hidden>
-        <div class="section-head checklist-head"><div><h2 id="checklist-title"></h2></div><button type="button" class="filter checklist-edit" id="checklist-edit" aria-pressed="false">Editar</button></div>
+        <div class="section-head checklist-head"><div><h2 id="checklist-title"></h2></div></div>
         <div class="checklist-summary"><strong id="checklist-count" aria-live="polite"></strong><div class="checklist-bar" id="checklist-bar" role="progressbar" aria-label="Progreso de la checklist" aria-valuemin="0"></div></div>
+        <p class="checklist-hint" id="checklist-hint">Desliza una cosa o una lista a la derecha para editarla o borrarla. Mantén pulsado para moverla.</p>
         <div class="checklist-groups" id="checklist-groups"></div>
-        <form class="checklist-form" id="checklist-form">
-          <label class="visually-hidden" for="checklist-input">Añadir a la checklist</label>
-          <input type="text" id="checklist-input" maxlength="80" placeholder="Añadir algo a la lista…" autocomplete="off" enterkeyhint="done">
-          <button type="submit" class="filter">Añadir</button>
-        </form>
-        <button type="button" class="filter checklist-reset" id="checklist-reset">Quitar todas las marcas</button>
+        <div id="checklist-footer" class="checklist-footer"></div>
       </section>
 
       <section id="consejos" class="tips-practical" hidden>

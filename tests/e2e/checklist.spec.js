@@ -1,5 +1,13 @@
 import { test, expect } from '@playwright/test';
 
+const openList = (page, id) => page.locator(`#checklist-groups details[data-group="${id}"]`).evaluate((el) => { el.open = true; });
+const addTo = async (page, id, text) => {
+  await openList(page, id);
+  const form = page.locator(`#checklist-groups details[data-group="${id}"] .checklist-form`);
+  await form.getByRole('textbox').fill(text);
+  await form.getByRole('button', { name: 'Añadir' }).click();
+};
+
 test.describe('checklist in Viaje', () => {
   test('shows the base list with progress; checking an item persists after reload', async ({ page }) => {
     await page.goto('/?view=viaje');
@@ -16,8 +24,7 @@ test.describe('checklist in Viaje', () => {
 
   test('the user can add their own item, tick it, and remove it', async ({ page }) => {
     await page.goto('/?view=viaje');
-    await page.locator('#checklist-input').fill('Cámara de fotos');
-    await page.locator('#checklist-form button').click();
+    await addTo(page, 'mis', 'Cámara de fotos');
     const mine = page.locator('.checklist-item', { hasText: 'Cámara de fotos' });
     await expect(mine).toBeVisible();
     await mine.getByRole('checkbox').check();
@@ -46,8 +53,8 @@ test.describe('checklist in Viaje', () => {
     await page.locator('#checklist-groups details[data-group="documentos"]').evaluate((el) => { el.open = true; });
     await page.getByRole('checkbox', { name: 'Pasaporte en vigor' }).check();
     const snapshot = await page.evaluate(() => window.japanTripUserData.snapshot());
-    expect(Object.keys(snapshot.data)).toContain('checklist-v1');
-    expect(JSON.parse(snapshot.data['checklist-v1']).checked).toContain('pasaporte');
+    expect(Object.keys(snapshot.data)).toContain('checklists-v2');
+    expect(JSON.parse(snapshot.data['checklists-v2']).done).toContain('pasaporte');
   });
 
   test('a connected backend receives changes and can restore data before the app starts', async ({ page }) => {
@@ -63,19 +70,16 @@ test.describe('checklist in Viaje', () => {
       }, 1);
     });
     await page.goto('/?view=viaje');
-    await page.locator('#checklist-groups details[data-group="maleta"]').evaluate((el) => { el.open = true; });
+    await page.locator('#checklist-groups details[data-group="mochila"]').evaluate((el) => { el.open = true; });
     await expect(page.getByRole('checkbox', { name: 'Cargador del móvil' })).toBeChecked();
-    await page.getByRole('checkbox', { name: 'Adaptador de enchufe' }).check();
+    await page.getByRole('checkbox', { name: 'Auriculares' }).check();
     await expect.poll(() => page.evaluate(() => window.__saved.length)).toBeGreaterThan(0);
   });
 });
 
 const addOwn = async (page, ...texts) => {
   await page.goto('/?view=viaje');
-  for (const text of texts) {
-    await page.locator('#checklist-input').fill(text);
-    await page.locator('#checklist-form button').click();
-  }
+  for (const text of texts) await addTo(page, 'mis', text);
   await page.locator('details[data-group="mis"]').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
 };
 const ownTexts = (page) => page.locator('#checklist-groups details[data-group="mis"] .checklist-item label span');
@@ -129,7 +133,7 @@ for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorSc
       expect(await field.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
       await field.fill('gorra');
       await field.press('Enter');
-      await expect(page.getByRole('alert')).toHaveText('Ya tienes otra cosa con ese texto.');
+      await expect(page.getByRole('alert')).toHaveText('Esa lista ya tiene una cosa con ese texto.');
       await page.getByRole('button', { name: 'Cancelar' }).click();
       await expect(ownTexts(page)).toHaveText(['Cámara', 'Gorra']);
       await swipe(page, 'Cámara');
@@ -180,6 +184,134 @@ for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorSc
       await expect(own(page, 'Uno').getByRole('checkbox')).toBeFocused();
       await page.getByRole('button', { name: 'Editar «Uno»' }).focus();
       await expect(own(page, 'Uno')).toHaveClass(/is-open/);
+    });
+  });
+}
+
+const OLD = JSON.stringify({ checked: ['pasaporte'], custom: [{ id: 'c1', text: 'Mi cosa de antes', group: 'mis' }], removed: ['seguro'] });
+const block = (page, id) => page.locator(`.checklist-block[data-list-id="${id}"]`);
+const summary = (page, id) => block(page, id).locator('summary');
+const listNames = (page) => page.locator('#checklist-groups summary > span:first-child');
+const items = (page, id) => block(page, id).locator('.checklist-item label span');
+/** Centres it and waits for the page to stop moving (data above the checklist can still be arriving after a reload). */
+const settle = async (locator) => {
+  let last = '';
+  await expect.poll(async () => {
+    const now = await locator.evaluate((el) => { el.scrollIntoView({ block: 'center', behavior: 'instant' }); const r = el.getBoundingClientRect(); return `${Math.round(r.top)}/${Math.round(scrollY)}/${el.getAnimations({ subtree: true }).length}`; });
+    const still = now === last;
+    last = now;
+    return still;
+  }, { intervals: [250] }).toBe(true);
+};
+const swipeOn = async (page, locator) => { await settle(locator); const at = await middle(locator); await finger(page, at, { x: at.x + 200, y: at.y }); };
+const FACTORY = ['Documentos y dinero', 'Mochila personal', 'Maleta de cabina', 'Maleta facturada', 'Antes de salir', 'Durante el viaje', 'Mis cosas'];
+
+for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorScheme: 'light' }, { width: 320, height: 640, colorScheme: 'dark' }]) {
+  test.describe(`editable lists · ${width} px ${colorScheme}`, () => {
+    test.use({ viewport: { width, height }, hasTouch: true, isMobile: true, colorScheme });
+
+    test('what was saved before the change is still there', async ({ page }) => {
+      await page.addInitScript((old) => { if (!localStorage.getItem('checklists-v2')) localStorage.setItem('checklist-v1', old); }, OLD);
+      await page.goto('/?view=viaje');
+      await expect(listNames(page)).toHaveText(FACTORY);
+      await expect(page.locator('#checklist-count')).toHaveText(/^1 de \d+ listos$/);
+      await expect(page.getByRole('checkbox', { name: 'Pasaporte en vigor' })).toBeChecked();
+      await expect(items(page, 'documentos')).not.toContainText(['Seguro de viaje y teléfono de asistencia']);
+      await openList(page, 'mis');
+      await expect(items(page, 'mis')).toHaveText(['Mi cosa de antes']);
+      await page.getByRole('button', { name: 'Opciones · 1 eliminado' }).click();
+      await page.getByRole('button', { name: 'Recuperar «Seguro de viaje y teléfono de asistencia»' }).click();
+      await expect(items(page, 'documentos')).toContainText(['Seguro de viaje y teléfono de asistencia']);
+    });
+
+    test('an app item: edit, move to another list, go back to the original', async ({ page }) => {
+      await page.goto('/?view=viaje');
+      await openList(page, 'antes');
+      const row = block(page, 'antes').locator('[data-item-id="sim"]');
+      await swipeOn(page, row);
+      await row.getByRole('button', { name: /Editar/ }).click();
+      const field = page.getByRole('textbox', { name: /Nuevo texto/ });
+      await expect(field).toBeFocused();
+      expect((await field.boundingBox()).width).toBeGreaterThan((await block(page, 'antes').boundingBox()).width - 40);
+      await field.fill('eSIM activada');
+      const select = page.getByRole('combobox', { name: 'Lista' });
+      expect(await select.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+      await select.selectOption('mochila');
+      await page.getByRole('button', { name: 'Guardar' }).click();
+      await page.reload();
+      await openList(page, 'mochila');
+      await expect(items(page, 'mochila').last()).toHaveText('eSIM activada');
+      const moved = block(page, 'mochila').locator('[data-item-id="sim"]');
+      await swipeOn(page, moved);
+      await moved.getByRole('button', { name: /Editar/ }).click();
+      await page.getByRole('button', { name: 'Volver al original' }).click();
+      await openList(page, 'antes');
+      await expect(items(page, 'antes').first()).toHaveText('SIM o eSIM contratada');
+    });
+
+    test('a list: swipe to rename, delete with confirmation, undo, recover and restore', async ({ page }) => {
+      await page.goto('/?view=viaje');
+      await swipeOn(page, summary(page, 'antes'));
+      await expect(block(page, 'antes')).toHaveClass(/is-open/);
+      await expect(block(page, 'antes').locator('details')).not.toHaveAttribute('open', '');
+      for (const button of await block(page, 'antes').locator('.checklist-action').all()) {
+        const box = await button.boundingBox();
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      }
+      // The header slides inside its card, and the form takes the whole width.
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      await page.getByRole('button', { name: 'Renombrar la lista «Antes de salir»' }).click();
+      await page.getByRole('textbox', { name: 'Nuevo nombre para «Antes de salir»' }).fill('Pendientes');
+      await page.getByRole('button', { name: 'Guardar' }).click();
+      await expect(summary(page, 'antes')).toContainText('Pendientes');
+
+      page.on('dialog', (dialog) => dialog.accept());
+      await swipeOn(page, summary(page, 'antes'));
+      await page.getByRole('button', { name: 'Borrar la lista «Pendientes»' }).click();
+      await expect(block(page, 'antes')).toHaveCount(0);
+      await page.locator('.toast', { hasText: 'Borrada la lista' }).getByRole('button', { name: 'Deshacer' }).click();
+      await expect(block(page, 'antes')).toHaveCount(1);
+      await swipeOn(page, summary(page, 'antes'));
+      await page.getByRole('button', { name: 'Borrar la lista «Pendientes»' }).click();
+      await page.reload();
+      await expect(block(page, 'antes')).toHaveCount(0);
+      await page.getByRole('button', { name: /^Opciones/ }).click();
+      await page.getByRole('button', { name: 'Recuperar la lista «Pendientes»' }).click();
+      await page.getByRole('button', { name: 'Restaurar las listas originales' }).click();
+      await expect(listNames(page)).toHaveText(FACTORY);
+    });
+
+    test('create a list, add to it and keep it after reload', async ({ page }) => {
+      await page.goto('/?view=viaje');
+      await page.getByRole('button', { name: '+ Nueva lista' }).click();
+      const name = page.getByRole('textbox', { name: 'Nombre de la lista nueva' });
+      await expect(name).toBeFocused();
+      await name.fill('Regalos');
+      await name.press('Enter');
+      await expect(listNames(page)).toHaveText([...FACTORY, 'Regalos']);
+      const added = page.getByRole('textbox', { name: 'Añadir a «Regalos»' });
+      await added.fill('Té para casa');
+      await added.press('Enter');
+      await expect(added).toBeFocused();
+      expect(await added.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+      await page.reload();
+      await expect(listNames(page)).toHaveText([...FACTORY, 'Regalos']);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    });
+
+    test('press and hold a list header to move it; Alt and arrows do the same', async ({ page }) => {
+      await page.goto('/?view=viaje');
+      await settle(summary(page, 'cabina'));
+      const from = await middle(summary(page, 'cabina'));
+      await finger(page, from, { x: from.x, y: from.y - 130 }, { holdMs: 500 });
+      const order = await listNames(page).allTextContents();
+      expect(order.indexOf('Maleta de cabina')).toBeLessThan(2);
+      await expect(block(page, 'cabina').locator('details')).not.toHaveAttribute('open', '');
+      await page.reload();
+      await expect(listNames(page)).toHaveText(order);
+      await summary(page, 'mis').press('Alt+ArrowUp');
+      await expect(listNames(page).nth(5)).toHaveText('Mis cosas');
+      await expect(summary(page, 'mis')).toBeFocused();
     });
   });
 }

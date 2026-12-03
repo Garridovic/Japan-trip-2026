@@ -9,12 +9,16 @@
 //   - `save` runs (debounced by `delayMs`) after every change of a synced key, with the full snapshot.
 //   - `getBase()/setBase()` keep the last version both sides agreed on, for the three-way merge in sync-merge.js.
 // A snapshot is { updatedAt, data: { <key>: <string> } } where the keys are SYNCED_KEYS. The UI never needs to change.
+// The previous checklist format (`checklist-v1`) is converted on start and on the way in; the old copy stays as a backup.
 // Keys are literal on purpose (visited.js imports this module, so importing it back would be a cycle);
 // tests/user-data.test.js checks they match the stores' own constants.
-export const CHECKLIST_KEY = 'checklist-v1';
+import { STORE_KEY, LEGACY_KEY, migrateChecklist, upgradeData } from './checklist.js';
+
+export const CHECKLIST_KEY = STORE_KEY;
 export const SYNCED_KEYS = Object.freeze(['visited-v1', 'japan-trip:phrase-favorites', 'japan-trip:dish-favorites', 'japan-trip:dish-tried', CHECKLIST_KEY, 'stamps-v1']);
 const UPDATED_KEY = 'user-data-updated-at';
 const BASE_KEY = 'user-data-synced-base';
+const SCHEMA_KEY = 'user-data-synced-schema';
 const SAVE_DELAY_MS = 800;
 
 export function createUserData(storage, { now = () => Date.now(), setTimer = setTimeout, clearTimer = clearTimeout } = {}) {
@@ -25,6 +29,14 @@ export function createUserData(storage, { now = () => Date.now(), setTimer = set
 
   const read = (key) => { try { return storage?.getItem(key) ?? null; } catch { return null; } };
   const write = (key, value) => { try { storage?.setItem(key, value); } catch { /* private mode: kept for this visit only */ } };
+
+  // One-off conversion of what this phone had, and of the last agreed base, so the account merge compares like with like.
+  const legacy = read(LEGACY_KEY);
+  if (legacy !== null && read(STORE_KEY) === null) { const converted = migrateChecklist(legacy); if (converted !== null) write(STORE_KEY, converted); }
+  try {
+    const base = JSON.parse(read(BASE_KEY) ?? 'null');
+    if (base && typeof base[LEGACY_KEY] === 'string') write(BASE_KEY, JSON.stringify(upgradeData(base)));
+  } catch { /* unreadable base: getBase() ignores it */ }
 
   const snapshot = () => {
     const data = {};
@@ -58,7 +70,8 @@ export function createUserData(storage, { now = () => Date.now(), setTimer = set
     /** Replaces the synced keys with a snapshot (only known keys, only strings). Call before the stores are created. */
     apply(incoming) {
       if (!incoming || typeof incoming.data !== 'object') return false;
-      for (const key of SYNCED_KEYS) if (typeof incoming.data[key] === 'string') write(key, incoming.data[key]);
+      const data = upgradeData(incoming.data);
+      for (const key of SYNCED_KEYS) if (typeof data[key] === 'string') write(key, data[key]);
       if (incoming.updatedAt) write(UPDATED_KEY, String(incoming.updatedAt));
       return true;
     },
@@ -69,8 +82,11 @@ export function createUserData(storage, { now = () => Date.now(), setTimer = set
     hasPendingSave: () => timer !== null,
     /** Last data both sides agreed on ({ key: rawString }); empty before the first sync. */
     getBase() { try { const parsed = JSON.parse(read(BASE_KEY) ?? '{}'); return parsed && typeof parsed === 'object' ? parsed : {}; } catch { return {}; } },
+    /** True once this phone has seen the account in the current format (see cloud-sync.js). */
+    seenSchema: () => Number(read(SCHEMA_KEY)) || 0,
+    setSeenSchema(version) { write(SCHEMA_KEY, String(version)); },
     setBase(data) { write(BASE_KEY, JSON.stringify(data ?? {})); },
-    clearBase() { try { storage?.removeItem(BASE_KEY); } catch { /* ignore */ } },
+    clearBase() { try { storage?.removeItem(BASE_KEY); storage?.removeItem(SCHEMA_KEY); } catch { /* ignore */ } },
     /** Loads from the backend (if any). Never throws and never blocks the app for long. */
     async load({ timeoutMs = 3000 } = {}) {
       if (!backend) return false;
