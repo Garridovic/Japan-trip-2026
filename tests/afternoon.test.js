@@ -8,9 +8,9 @@ import { parseStartMinutes, stopPlace } from '../js/modules/today.js';
 const read = async (city) => JSON.parse(await readFile(new URL(`../data/cities/${city}/itinerary.json`, import.meta.url), 'utf8'));
 const cities = Object.fromEntries(await Promise.all(['tokyo', 'hakone', 'kyoto', 'osaka', 'nara'].map(async (id) => [id, await read(id)])));
 const day = (city, key) => cities[city].days.find((entry) => entry.key === key);
-const THEMED = { tokyo: ['19', '20', '21', '22'], kyoto: ['11', '12', '13', '14'], osaka: ['16'], nara: ['17'], hakone: [] };
+const THEMED = { tokyo: ['19', '20', '21', '22'], kyoto: ['11', '12', '13', '14'], osaka: ['15', '16'], nara: ['17'], hakone: [] };
 
-test('city days have one «Tarde a elegir»; travel days keep a fixed plan', () => {
+test('city days have one «Tarde a elegir»; travel days keep a fixed plan (the 15th arrives in Osaka at 10:00, so it has one)', () => {
   for (const [city, itinerary] of Object.entries(cities)) {
     for (const entry of itinerary.days.filter((item) => item.detail)) {
       const count = entry.detail.stops.filter((stop) => stop.afternoon).length;
@@ -36,7 +36,7 @@ test('every afternoon has 2–5 themes, exactly one recommended, and places with
 });
 
 test('the morning is fixed until 13:00 with lunch; booked days and arrivals are the exceptions', () => {
-  const regular = { tokyo: ['19', '20', '22'], kyoto: ['12', '13'] };
+  const regular = { tokyo: ['19', '20', '22'], kyoto: ['12', '13'], osaka: ['15'] };
   for (const [city, keys] of Object.entries(regular)) {
     for (const key of keys) {
       const stops = day(city, key).detail.stops;

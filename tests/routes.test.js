@@ -23,16 +23,21 @@ test('11 dic: Hakone and Kioto agree on the Hikari of 12:15, and Nijō starts be
   assert.ok(!stops(hakone, '11').some(({ title }) => title.includes('Onshi')), 'the Onshi park does not fit the midday train');
 });
 
-test('15 dic: a Kioto morning that ends with the train, before the Osaka arrival at 15:00', () => {
+test('15 dic: an early train, in Osaka at 10:00; the Kioto visits of that morning are offered on other days', () => {
   const morning = stops(kyoto, '15');
-  assert.deepEqual(morning.map(({ title }) => title.split(' · ')[0]), ['Check-out y taxis a Sanjūsangen-dō', 'Sanjūsangen-dō', 'Mercado Nishiki', 'Comida cerca del hotel', 'Agora Kyoto Karasuma']);
-  assert.ok(parseEndMinutes(morning.at(-1).time) <= parseStartMinutes(stops(osaka, '15')[0].time));
-  assert.match(kyoto.days.find(({ key }) => key === '15').detail.lead, /Nijō cierra los martes/);
+  assert.deepEqual(morning.map(({ title }) => title.split(' · ')[0]), ['Desayuno y check-out', 'Agora Kyoto Karasuma']);
+  const arrival = parseStartMinutes(stops(osaka, '15')[0].time);
+  assert.equal(arrival, 10 * 60);
+  assert.equal(parseEndMinutes(morning.at(-1).time), arrival);
+  assert.match(offered(kyoto, '12', 'Sanjūsangen-dō').hours, /última entrada 15:30/);
+  assert.ok(offered(kyoto, '11', 'Mercado Nishiki'));
+  assert.match(find(stops(kyoto, '13'), 'Regreso al hotel').suggestion, /Nishiki/);
 });
 
 test('17 dic: straight from Osaka to Nara at 9:00, with Kasuga Taisha and Nigatsu-dō in daylight', () => {
   assert.equal(parseEndMinutes(stops(osaka, '17').at(-1).time), 9 * 60);
   assert.equal(parseStartMinutes(stops(nara, '17')[0].time), 9 * 60);
+  assert.ok(find(stops(osaka, '15'), 'Sumiyoshi Taisha'), 'Sumiyoshi moved to the 15th');
   assert.ok(!stops(osaka, '17').some(({ title, text }) => /Sumiyoshi/.test(title + text)));
   assert.ok(parseEndMinutes(find(stops(nara, '17'), 'Tōdai-ji').time) <= 17 * 60);
   for (const words of ['Kasuga Taisha', 'Nigatsu-dō']) assert.ok(offered(nara, '17', words), `${words} is in the afternoon themes`);

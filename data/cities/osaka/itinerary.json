@@ -9,31 +9,102 @@
       "key": "15",
       "date": "2026-12-15",
       "label": "15 diciembre",
-      "route": "Kioto → Osaka · Dotonbori",
-      "focus": "Llegada, hotel y primera noche andando por Dotonbori",
+      "route": "Kioto → Osaka · Sumiyoshi · Dotonbori",
+      "focus": "Llegada a las 10:00, Sumiyoshi Taisha, tarde a elegir y noche en Dotonbori",
       "quick": {
         "date": "Mar · 15 dic",
-        "zone": "Shinsaibashi · Dotonbori",
-        "title": "Llegada y primera noche",
+        "zone": "Sumiyoshi · Namba · Dotonbori",
+        "title": "Llegada y primer día",
         "route": [
           "Hotel",
-          "Dotonbori",
-          "Hozenji Yokocho",
-          "Shinsaibashi-suji"
+          "Sumiyoshi Taisha",
+          "Tarde a elegir",
+          "Dotonbori"
         ],
-        "note": "Todo andando desde el hotel"
+        "note": "Llegada 10:00 · Dotonbori desde las 17:00"
       },
       "detail": {
         "dayOfWeek": "mar",
-        "title": "Llegada a Osaka y noche en Dotonbori",
-        "summary": "Un primer día tranquilo: instalarse y pasear de noche entre luces y callejones.",
-        "lead": "Plan de Victor, con horas orientativas. Todo el recorrido es andando desde el hotel. El sol se pone hacia las 16:50, así que a las 17:30 Dotonbori ya está iluminado.",
+        "title": "Sumiyoshi, tarde libre y noche en Dotonbori",
+        "summary": "Llegada a las 10:00: Sumiyoshi Taisha por la mañana, tarde a elegir y de noche entre luces y callejones.",
+        "lead": "Llegáis a las 10:00 y dejáis las maletas. Mañana en Sumiyoshi Taisha, que no cabía otro día; tarde a elegir hasta las 17:00 y, desde ahí, el plan de Victor por Dotonbori. El sol se pone hacia las 16:50.",
         "stops": [
           {
-            "time": "15:00–17:00",
+            "time": "10:00–10:30",
             "title": "Llegada desde Kioto, hotel y dejar equipaje",
-            "text": "Opciones según las fuentes: tren JR Special Rapid de Kioto a Osaka (unos 27–30 min, ≈580 ¥) o Hankyu desde Karasuma a Osaka-Umeda (unos 40–45 min, ≈410 ¥), y luego la línea Midosuji hasta Shinsaibashi (3–4 paradas desde Umeda). El hotel queda a unos 3–5 min de la estación.",
-            "suggestion": "El check-in del hotel será posiblemente de 12:00 a 14:00 (por confirmar), así que llegando sobre las 15:00 ya podéis entrar a la habitación. Si llegarais antes, dejad las maletas en recepción."
+            "text": "El hotel queda a unos 3–5 min de la estación Shinsaibashi. Dejad las maletas en recepción.",
+            "suggestion": "El check-in será posiblemente de 12:00 a 14:00 (por confirmar). Si no guardan maletas antes, probad las consignas de Shinsaibashi o Namba (disponibilidad sin verificar)."
+          },
+          {
+            "time": "10:30–12:15",
+            "title": "Sumiyoshi Taisha",
+            "text": "Midosuji a Namba (1 parada) y tren local Nankai hasta Sumiyoshitaisha (≈10 min; los rápidos no paran). Puente arqueado Sorihashi y cuatro santuarios principales, entrada gratuita. Abre de 6:30 a 17:00 en invierno según fuentes turísticas."
+          },
+          {
+            "time": "12:15–13:00",
+            "title": "Comida en Namba",
+            "text": "Vuelta en el Nankai a Namba y comida por la zona."
+          },
+          {
+            "time": "13:00–17:00",
+            "title": "Tarde a elegir",
+            "text": "Elegid una temática y haced sus sitios en el orden que queráis. A las 17:00, hacia Dotonbori.",
+            "afternoon": {
+              "area": "Namba",
+              "themes": [
+                {
+                  "name": "Barrios y compras",
+                  "recommended": true,
+                  "options": [
+                    {
+                      "name": "Namba Parks",
+                      "text": "Centro comercial con jardín en terrazas, junto a la estación Nankai",
+                      "hours": "hasta 21:00"
+                    },
+                    {
+                      "name": "Horie · Orange Street",
+                      "text": "Tiendas de diseño y cafés, al oeste de Amerikamura",
+                      "hours": "~11:00–20:00 · comprobad"
+                    },
+                    {
+                      "name": "Amerikamura",
+                      "text": "Ropa de segunda mano y tiendas jóvenes, junto al hotel",
+                      "hours": "~12:00–20:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Tennōji y Abeno",
+                  "options": [
+                    {
+                      "name": "Shitennō-ji",
+                      "text": "Uno de los templos más antiguos de Japón",
+                      "hours": "cierra ~16:30 · comprobad"
+                    },
+                    {
+                      "name": "Abeno Harukas 300",
+                      "text": "El mirador más alto de Osaka",
+                      "hours": "hasta 22:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Museos",
+                  "options": [
+                    {
+                      "name": "Museo de Cerámica Oriental",
+                      "text": "Porcelana china y coreana en Nakanoshima",
+                      "hours": "9:30–17:00 · lunes cerrado"
+                    },
+                    {
+                      "name": "Museo de Arte de Nakanoshima",
+                      "text": "Arte moderno y diseño, al oeste de la isla",
+                      "hours": "~10:00–17:00 · lunes cerrado · comprobad"
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "time": "17:00–17:30",
@@ -62,8 +133,8 @@
             "suggestion": "A esa hora Mizuno suele tener cola: ir a las 19:30 sin reserva puede alargar la espera. El orden del plan tiene sentido: Hozenji y Shinsaibashi-suji quedan a pocos minutos de Dotonbori, y volvéis a cenar cerca."
           }
         ],
-        "transport": "Todo a pie desde el hotel (unos 7–9 min a Dotonbori). Desde Kioto: tren hasta Umeda o Osaka y metro Midosuji hasta Shinsaibashi.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Shinsaibashi-suji,+Osaka&waypoints=Dotonbori,+Osaka%7CHozenji+Yokocho,+Osaka&travelmode=walking"
+        "transport": "Desde Kioto: Hankyu y metro Midosuji. Sumiyoshi: Midosuji a Namba y Nankai local. El resto, metro y a pie; Dotonbori queda a unos 7–9 min del hotel.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Shinsaibashi-suji,+Osaka&waypoints=Sumiyoshi+Taisha,+Osaka%7CDotonbori,+Osaka%7CHozenji+Yokocho,+Osaka&travelmode=transit"
       }
     },
     {
@@ -253,7 +324,7 @@
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Umeda+Sky+Building&waypoints=Osaka+Castle%7CKuromon+Market%7CNamba+Yasaka+Shrine%7CNipponbashi+Den+Den+Town%7CTsutenkaku&travelmode=transit",
         "highlight": {
           "label": "Visita extra · Nakanoshima:",
-          "text": "cabe la noche del 16 (Hikari-Renaissance, de paso hacia el hotel). Sumiyoshi Taisha no cabe este día sin recortar Shinsekai."
+          "text": "cabe la noche del 16 (Hikari-Renaissance, de paso hacia el hotel)."
         }
       }
     },
@@ -278,7 +349,7 @@
         "dayOfWeek": "jue",
         "title": "Salida directa a Nara",
         "summary": "Tren corto de Namba a Nara a primera hora, para tener Nara entera con luz.",
-        "lead": "Borrador mío: Sumiyoshi Taisha sale del plan para llegar a Nara a las 9:00 (sigue en el mapa como visita extra). Las maletas grandes viajan a Tokio desde anoche.",
+        "lead": "Borrador mío: salida temprana para llegar a Nara a las 9:00. Las maletas grandes viajan a Tokio desde anoche.",
         "stops": [
           {
             "time": "08:00–08:15",

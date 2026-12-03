@@ -10,6 +10,20 @@
     "query": "The Bridge Hotel Shinsaibashi Osaka"
   },
   {
+    "id": "sumiyoshi",
+    "name": "Sumiyoshi Taisha",
+    "lat": 34.613,
+    "lng": 135.4931,
+    "day": "15",
+    "type": "itinerary",
+    "desc": "Gran santuario con el puente arqueado Sorihashi. Mañana del martes 15, tras dejar las maletas.",
+    "query": "Sumiyoshi Taisha Osaka",
+    "proximity": {
+      "kind": "temple",
+      "radius": 250
+    }
+  },
+  {
     "id": "dotonbori",
     "name": "Dotonbori · puente Ebisu y cartel de Glico",
     "lat": 34.66907,
@@ -128,21 +142,6 @@
     "type": "itinerary",
     "desc": "Isla fluvial con la Sala Central de Osaka. Visita extra opcional por la noche del 16.",
     "query": "Osaka City Central Public Hall Nakanoshima"
-  },
-  {
-    "id": "sumiyoshi",
-    "name": "Sumiyoshi Taisha (visita extra)",
-    "lat": 34.613,
-    "lng": 135.4931,
-    "day": "extra",
-    "type": "alternative",
-    "desc": "Gran santuario con el puente arqueado Sorihashi. Visita extra: no cabe el 16 y el 17 salís directos a Nara.",
-    "query": "Sumiyoshi Taisha Osaka",
-    "proximity": {
-      "kind": "temple",
-      "radius": 250
-    },
-    "altCategory": "extra"
   },
   {
     "id": "kaiyukan",

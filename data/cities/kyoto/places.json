@@ -14,7 +14,7 @@
     "name": "Mercado Nishiki",
     "lat": 35.00503,
     "lng": 135.76471,
-    "day": "11,15",
+    "day": "11",
     "type": "itinerary",
     "desc": "Mercado gastronómico cubierto del centro.",
     "query": "Nishiki Market Kyoto"
@@ -350,9 +350,9 @@
     "name": "Sanjūsangen-dō",
     "lat": 34.9879,
     "lng": 135.7718,
-    "day": "15",
+    "day": "12",
     "type": "itinerary",
-    "desc": "Templo conocido por sus 1.001 figuras de Kannon. Mañana del martes 15, antes del tren a Osaka.",
+    "desc": "Templo conocido por sus 1.001 figuras de Kannon. Opción de la tarde del sábado 12: en invierno cierra a las 16:00.",
     "query": "Sanjusangendo Kyoto",
     "proximity": {
       "kind": "temple",
