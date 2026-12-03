@@ -249,34 +249,63 @@ for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorSc
       await expect(items(page, 'antes').first()).toHaveText('SIM o eSIM contratada');
     });
 
-    test('a list: swipe to rename, delete with confirmation, undo, recover and restore', async ({ page }) => {
+    test('a list: «⋯» only while open; rename, delete with confirmation, undo, recover and restore', async ({ page }) => {
       await page.goto('/?view=viaje');
+      const more = block(page, 'antes').locator('.checklist-more');
+      const sheet = page.locator('#list-sheet');
+      await expect(more).toBeHidden();
+      // A header no longer swipes: sliding it neither shows buttons nor opens the list.
       await swipeOn(page, summary(page, 'antes'));
-      await expect(block(page, 'antes')).toHaveClass(/is-open/);
+      await expect(block(page, 'antes').locator('.checklist-actions').first()).toHaveCSS('opacity', '0');
+      await expect(block(page, 'antes').locator(':scope > .checklist-actions')).toHaveCount(0);
       await expect(block(page, 'antes').locator('details')).not.toHaveAttribute('open', '');
-      for (const button of await block(page, 'antes').locator('.checklist-action').all()) {
-        const box = await button.boundingBox();
-        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
-      }
-      // The header slides inside its card, and the form takes the whole width.
+      await openList(page, 'antes');
+      const button = await more.boundingBox();
+      expect(Math.min(button.width, button.height)).toBeGreaterThanOrEqual(48);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      await page.getByRole('button', { name: 'Renombrar la lista «Antes de salir»' }).click();
-      await page.getByRole('textbox', { name: 'Nuevo nombre para «Antes de salir»' }).fill('Pendientes');
+
+      await more.click();
+      await expect(sheet.getByRole('heading')).toHaveText('Antes de salir');
+      for (const option of await sheet.getByRole('button').all()) expect((await option.boundingBox()).height).toBeGreaterThanOrEqual(48);
+      await sheet.getByRole('button', { name: 'Renombrar' }).click();
+      await expect(sheet).toBeHidden();
+      const field = page.getByRole('textbox', { name: 'Nuevo nombre para «Antes de salir»' });
+      await expect(field).toBeFocused();
+      await field.fill('Pendientes');
       await page.getByRole('button', { name: 'Guardar' }).click();
       await expect(summary(page, 'antes')).toContainText('Pendientes');
 
-      page.on('dialog', (dialog) => dialog.accept());
-      await swipeOn(page, summary(page, 'antes'));
-      await page.getByRole('button', { name: 'Borrar la lista «Pendientes»' }).click();
-      await expect(block(page, 'antes')).toHaveCount(0);
+      // Cancel, Escape and Back leave the list as it was.
+      await more.click();
+      await sheet.getByRole('button', { name: 'Borrar lista…' }).click();
+      await expect(sheet).toContainText('Se borra la lista con sus 4 cosas.');
+      await sheet.getByRole('button', { name: 'Cancelar' }).click();
+      await expect(sheet).toBeHidden();
+      await expect(more).toBeFocused();
+      await more.click();
+      await page.keyboard.press('Escape');
+      await expect(sheet).toBeHidden();
+      await more.click();
+      await page.goBack();
+      await expect(sheet).toBeHidden();
+      await expect(block(page, 'antes')).toHaveCount(1);
+
+      const remove = async () => {
+        await more.click();
+        await sheet.getByRole('button', { name: 'Borrar lista…' }).click();
+        await sheet.getByRole('button', { name: 'Borrar lista y 4 cosas' }).click();
+        await expect(block(page, 'antes')).toHaveCount(0);
+      };
+      await remove();
       await page.locator('.toast', { hasText: 'Borrada la lista' }).getByRole('button', { name: 'Deshacer' }).click();
       await expect(block(page, 'antes')).toHaveCount(1);
-      await swipeOn(page, summary(page, 'antes'));
-      await page.getByRole('button', { name: 'Borrar la lista «Pendientes»' }).click();
+      await openList(page, 'antes');
+      await remove();
       await page.reload();
       await expect(block(page, 'antes')).toHaveCount(0);
       await page.getByRole('button', { name: /^Opciones/ }).click();
       await page.getByRole('button', { name: 'Recuperar la lista «Pendientes»' }).click();
+      page.on('dialog', (dialog) => dialog.accept());
       await page.getByRole('button', { name: 'Restaurar las listas originales' }).click();
       await expect(listNames(page)).toHaveText(FACTORY);
     });

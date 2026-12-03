@@ -1,4 +1,5 @@
-// Touch gestures for the user's own checklist rows: swipe right to show «Editar» and «Borrar», press and hold to drag.
+// Touch gestures for the checklist: on an item, swipe right to show «Editar» and «Borrar»; items and list headers are dragged
+// after pressing and holding. List actions are behind «⋯» instead, so a header does not swipe (`swipe: false`).
 // A mouse does the same. The first three functions are pure (unit tested); the last one wires a row.
 
 export const HOLD_MS = 350; // press and hold this long to pick a row up
@@ -34,7 +35,7 @@ const buzz = () => { try { navigator.vibrate?.(10); } catch { /* not on iOS */ }
  * isOpen() / setOpen(bool): the swiped-open state. onDrop(index): the row was dropped somewhere else among its siblings.
  * peers() are those siblings (the row included); onPickUp/onRelease let the caller fold things while dragging.
  */
-export function enableRowGestures(row, front, { isOpen, setOpen, onDrop, peers = () => [...row.parentElement.querySelectorAll('.checklist-item.is-swipeable')], onPickUp, onRelease }) {
+export function enableRowGestures(row, front, { isOpen, setOpen, onDrop, peers = () => [...row.parentElement.querySelectorAll('.checklist-item.is-swipeable')], onPickUp, onRelease, swipe = true }) {
   let mode = null; // 'pending' | 'swipe' | 'drag'
   let swallowClick = false; // the click that follows a gesture must not tick the item
 
@@ -100,6 +101,7 @@ export function enableRowGestures(row, front, { isOpen, setOpen, onDrop, peers =
         if (!axis) return;
         clearTimeout(hold);
         if (axis === 'scroll') { end(event); return; }
+        if (!swipe) { swallowClick = true; end(event); return; } // a sideways slip is not a tap either
         mode = 'swipe';
         swallowClick = true;
         row.classList.add('is-swiping');

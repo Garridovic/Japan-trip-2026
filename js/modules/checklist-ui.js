@@ -4,11 +4,14 @@ import { createChecklistStore, progress, validateChecklist, MAX_TEXT, MAX_NAME }
 import { userStorage } from './user-data.js';
 import { toast } from './feedback.js';
 import { enableRowGestures } from './checklist-gestures.js';
+import { openOverlay, releaseOverlay } from './overlay-history.js';
+import { enableSheetDrag } from './sheet-drag.js';
 
 const UNDO_MS = 7000;
 const ICONS = {
   edit: 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4',
-  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+  more: 'M5 12h.01M12 12h.01M19 12h.01'
 };
 const ITEM_ERRORS = { empty: 'Escribe algo antes de guardar.', duplicate: 'Esa lista ya tiene una cosa con ese texto.', full: 'No caben más cosas. Borra alguna para añadir otra.' };
 const LIST_ERRORS = { empty: 'Ponle un nombre a la lista.', duplicate: 'Ya tienes una lista con ese nombre.', full: 'No caben más listas.' };
@@ -42,7 +45,7 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
   const live = h('p', { class: 'visually-hidden', 'aria-live': 'polite' });
   section.append(live);
   let editing = null; // { kind: 'item' | 'list' | 'new-list', id, draft, list?, error }
-  let openKey = null; // the row swiped open ('item:id' or 'list:id'), one at a time
+  let openKey = null; // the item swiped open ('item:id'), one at a time
   let options = false; // the «Opciones» panel
 
   const rowOf = (id) => list.querySelector(`.checklist-item[data-item-id="${CSS.escape(id)}"]`);
@@ -64,11 +67,68 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
     undoToast(`Borrado «${item.text}»`, () => { openGroups.add(item.list); store.recover(item.id); });
   }
 
+  const thingCount = (total) => (total === 1 ? '1 cosa' : `${total} cosas`);
+
+  // ---------- the sheet behind «⋯»: what can be done with a whole list ----------
+  const sheetTitle = h('h2', { id: 'list-sheet-title' });
+  const sheetBody = h('div', { class: 'list-sheet-body' });
+  const sheetHead = h('div', { class: 'weather-sheet-head' }, sheetTitle);
+  const scrim = h('div', { class: 'weather-scrim', id: 'list-scrim', hidden: true });
+  const sheet = h('section', { class: 'weather-sheet list-sheet', id: 'list-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'list-sheet-title', hidden: true },
+    h('div', { class: 'weather-grab', 'aria-hidden': 'true' }), sheetHead, sheetBody);
+  document.body.append(scrim, sheet);
+  let sheetList = null; // id of the list the open sheet is about
+
+  function closeSheet({ fromHistory = false } = {}) {
+    if (sheet.hidden) return;
+    const id = sheetList;
+    sheetList = null;
+    sheet.hidden = true; scrim.hidden = true;
+    document.body.classList.remove('has-weather-sheet');
+    if (!fromHistory) releaseOverlay('list-actions');
+    blockOf(id)?.querySelector('.checklist-more')?.focus({ preventScroll: true });
+  }
+
+  const sheetButton = (name, label, onclick) => h('button', { type: 'button', class: `filter list-sheet-button is-${name}`, onclick }, label);
+
+  function showActions(group) {
+    sheetTitle.textContent = group.label;
+    sheetBody.replaceChildren(
+      sheetButton('rename', 'Renombrar', () => { closeSheet(); startEdit({ kind: 'list', id: group.id, draft: group.label }); }),
+      sheetButton('delete', 'Borrar lista…', () => confirmRemoval(group)),
+      sheetButton('cancel', 'Cancelar', () => closeSheet()));
+  }
+
+  function confirmRemoval(group) {
+    const total = group.items.length;
+    const things = total === 1 ? 'su única cosa' : `sus ${total} cosas`;
+    sheetTitle.textContent = `¿Borrar «${group.label}»?`;
+    sheetBody.replaceChildren(
+      h('p', {}, `Se borra la lista${total ? ` con ${things}` : ''}. Podrás recuperarla en «Opciones».`),
+      sheetButton('confirm', total ? `Borrar lista y ${thingCount(total)}` : 'Borrar lista', () => { closeSheet(); removeList(group); }),
+      sheetButton('cancel', 'Cancelar', () => closeSheet()));
+    sheetBody.querySelector('.is-cancel').focus({ preventScroll: true });
+  }
+
+  function openSheet(id) {
+    const group = store.groups().find((entry) => entry.id === id);
+    if (!group) return;
+    setOpen(null);
+    sheetList = id;
+    showActions(group);
+    sheet.hidden = false; scrim.hidden = false;
+    document.body.classList.add('has-weather-sheet');
+    openOverlay('list-actions', () => closeSheet({ fromHistory: true }));
+    sheetBody.querySelector('button').focus({ preventScroll: true });
+  }
+
+  scrim.addEventListener('click', () => closeSheet());
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !sheet.hidden) closeSheet(); });
+  enableSheetDrag(sheet, { close: () => closeSheet(), regions: [sheetHead] });
+
   function removeList(group) {
-    const things = group.items.length === 1 ? 'su única cosa' : `sus ${group.items.length} cosas`;
-    if (!window.confirm(`¿Borrar la lista «${group.label}»${group.items.length ? ` y ${things}` : ''}? Podrás recuperarla en «Opciones».`)) { setOpen(null); return; }
     openKey = null;
-    store.removeList(group.id);
+    if (!store.removeList(group.id)) return;
     undoToast(`Borrada la lista «${group.label}»`, () => store.recoverList(group.id));
   }
 
@@ -202,7 +262,6 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
   }
 
   function listBlock(group, index, groups) {
-    const key = `list:${group.id}`;
     const done = group.items.filter(({ checked }) => checked).length;
     const summary = h('summary', { 'aria-keyshortcuts': 'Alt+ArrowUp Alt+ArrowDown' }, h('span', {}, group.label), h('span', { class: 'tips-count' }, `${done}/${group.items.length}`));
     const renaming = editing?.kind === 'list' && editing.id === group.id;
@@ -224,19 +283,17 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
       h('ul', { class: 'checklist-items' }, group.items.map((item, position) => row(item, position, groups))),
       h('div', { class: 'checklist-add' }, addForm(group)));
     details.addEventListener('toggle', () => { if (!details.isConnected) return; if (details.open) openGroups.add(group.id); else openGroups.delete(group.id); });
-    const actions = h('div', { class: 'checklist-actions' },
-      action('edit', `Renombrar la lista «${group.label}»`, 'Renombrar', () => startEdit({ kind: 'list', id: group.id, draft: group.label })),
-      action('trash', `Borrar la lista «${group.label}»`, 'Borrar', () => removeList(group)));
-    const block = h('div', { class: `checklist-block${openKey === key ? ' is-open' : ''}`, dataset: { listId: group.id, swipe: key } }, actions, details);
+    // «⋯» sits over the right end of the header (not inside it: a summary cannot hold a button). Shown only while open.
+    const more = renaming ? null : h('button', { type: 'button', class: 'checklist-more', 'aria-label': `Acciones de la lista «${group.label}»`, 'aria-haspopup': 'dialog', onclick: () => openSheet(group.id) }, icon('more'));
+    const block = h('div', { class: 'checklist-block', dataset: { listId: group.id } }, details, more);
     enableRowGestures(block, summary, {
-      isOpen: () => openKey === key,
-      setOpen: (open) => setOpen(open ? key : null),
+      swipe: false,
+      isOpen: () => false,
+      setOpen: () => {},
       onDrop: (to) => moveList(group, to),
       peers: () => [...list.querySelectorAll('.checklist-block')]
     });
-    showOnFocus(actions, key);
     summary.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') setOpen(null);
       const step = altArrow(event);
       if (!step) return;
       event.preventDefault();
