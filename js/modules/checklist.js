@@ -230,6 +230,104 @@ export function createChecklistStore(data, storage, { key = STORE_KEY, makeId = 
       save();
       return { id, text: value, list: listId };
     },
+    /**
+     * Many things at once (pasted or received): into `listId`, or into a new list called `name`. Things already there and
+     * what does not fit are left out. Returns { list, added: [ids], repeated, left, created } or { error }.
+     */
+    addMany(entries, { listId = null, name = '' } = {}) {
+      refresh();
+      const value = clean(name, MAX_NAME);
+      const created = !listId;
+      if (created) {
+        if (!value) return { error: 'empty' };
+        if (repeatedList(value)) return { error: 'duplicate' };
+        if (full() || groups().length >= MAX_LISTS) return { error: 'full' };
+      } else if (!groups().some((list) => list.id === listId)) return { error: 'missing' };
+      const target = created ? makeId('l') : listId;
+      if (created) patch('lists', target, { own: true, name: value, pos: endOf(resolve(data, state).lists) });
+      const everything = resolve(data, state).items.filter((item) => item.list === target);
+      const present = new Set(everything.filter((item) => !item.deleted).map((item) => item.text.toLowerCase()));
+      let own = Object.values(state.items).filter((record) => record.own && !record.del).length;
+      let pos = endOf(everything);
+      const added = [];
+      let repeatedCount = 0;
+      let left = 0;
+      for (const entry of entries) {
+        const text = clean(entry.text);
+        if (!text) continue;
+        if (present.has(text.toLowerCase())) { repeatedCount += 1; continue; }
+        if (own >= MAX_OWN_ITEMS || full()) { left += 1; continue; }
+        const id = makeId('c');
+        patch('items', id, { own: true, list: target, text, pos });
+        if (entry.done) state.done.add(id);
+        present.add(text.toLowerCase());
+        added.push(id);
+        own += 1;
+        pos += STEP;
+      }
+      if (added.length || created) save();
+      return { list: target, added, repeated: repeatedCount, left, created };
+    },
+    /**
+     * The list becomes exactly what comes in: same things in that order, ticks as they arrive, the rest deleted (recoverable).
+     * Returns { list, count, removed, before } for `restore`, or { error: 'missing' | 'empty' | 'full' } with nothing changed.
+     */
+    replaceList(listId, entries) {
+      refresh();
+      if (!groups().some((list) => list.id === listId)) return { error: 'missing' };
+      const wanted = new Map();
+      for (const entry of entries) {
+        const text = clean(entry.text);
+        if (text && !wanted.has(text.toLowerCase())) wanted.set(text.toLowerCase(), { text, done: Boolean(entry.done) });
+      }
+      if (!wanted.size) return { error: 'empty' };
+      const previous = serializeChecklist(state);
+      const everything = resolve(data, state).items.filter((item) => item.list === listId);
+      const before = new Map();
+      const keep = (id) => before.set(id, { record: state.items[id] ? { ...state.items[id] } : null, done: state.done.has(id) });
+      const used = new Set();
+      let pos = STEP;
+      for (const [lower, { text, done }] of wanted) {
+        const match = everything.find((item) => !used.has(item.id) && !item.deleted && same(item.text, lower)) ?? everything.find((item) => !used.has(item.id) && same(item.text, lower));
+        const id = match?.id ?? makeId('c');
+        keep(id);
+        used.add(id);
+        const seed = seedItem(id);
+        patch('items', id, match ? { text: seed && seed.text === text ? undefined : text, pos, del: undefined } : { own: true, list: listId, text, pos });
+        if (done) state.done.add(id); else state.done.delete(id);
+        pos += STEP;
+      }
+      const gone = everything.filter((item) => !item.deleted && !used.has(item.id));
+      for (const { id } of gone) {
+        keep(id);
+        patch('items', id, { del: true });
+        state.done.delete(id);
+      }
+      const own = Object.values(state.items).filter((record) => record.own && !record.del).length;
+      if (own > MAX_OWN_ITEMS || serializeChecklist(state).length >= MAX_CHARS) {
+        state = parseChecklist(previous);
+        return { error: 'full' };
+      }
+      forgetOldDeleted('items');
+      save();
+      return { list: listId, count: wanted.size, removed: gone.length, before };
+    },
+    /** Takes back a replaceList: only the things it touched go back to how they were. */
+    restore({ before }) {
+      refresh();
+      for (const [id, { record, done }] of before) {
+        if (record) state.items[id] = { ...record }; else delete state.items[id];
+        if (done) state.done.add(id); else state.done.delete(id);
+      }
+      save();
+    },
+    /** Takes back an addMany: those things (and the list it created, if nothing else is in it) leave without a trace. */
+    discard({ list, added, created }) {
+      refresh();
+      added.forEach((id) => { delete state.items[id]; state.done.delete(id); });
+      if (created && !Object.values(state.items).some((record) => record.list === list)) delete state.lists[list];
+      save();
+    },
     /** New text and/or list for any item. Returns 'ok', 'empty', 'duplicate' or 'missing'. */
     edit(id, { text, list } = {}) {
       refresh();

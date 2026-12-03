@@ -6,6 +6,9 @@ import { toast } from './feedback.js';
 import { enableRowGestures } from './checklist-gestures.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
+import { keepAboveKeyboard } from './keyboard-sheet.js';
+import { createShareViews } from './list-share-ui.js';
+import { findCode } from './list-share.js';
 
 const UNDO_MS = 7000;
 const ICONS = {
@@ -28,7 +31,7 @@ function icon(name) {
   return svg;
 }
 
-export async function initChecklist(data, { storage = userStorage() } = {}) {
+export async function initChecklist(data, { storage = userStorage(), account = null } = {}) {
   const section = byId('checklist');
   if (!data?.items?.length) { section.hidden = true; return null; }
   validateChecklist(data).forEach((problem) => console.warn(`[checklist] ${problem}`));
@@ -78,15 +81,18 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
     h('div', { class: 'weather-grab', 'aria-hidden': 'true' }), sheetHead, sheetBody);
   document.body.append(scrim, sheet);
   let sheetList = null; // id of the list the open sheet is about
+  let sheetOpener = null; // where the focus goes back when the sheet is not about a list
+  let sheetTurn = 0; // answers that arrive after the sheet has moved on are ignored
 
   function closeSheet({ fromHistory = false } = {}) {
     if (sheet.hidden) return;
     const id = sheetList;
     sheetList = null;
+    sheetTurn += 1;
     sheet.hidden = true; scrim.hidden = true;
     document.body.classList.remove('has-weather-sheet');
     if (!fromHistory) releaseOverlay('list-actions');
-    blockOf(id)?.querySelector('.checklist-more')?.focus({ preventScroll: true });
+    (blockOf(id)?.querySelector('.checklist-more') ?? footer.parentElement.querySelector(sheetOpener))?.focus({ preventScroll: true });
   }
 
   const sheetButton = (name, label, onclick) => h('button', { type: 'button', class: `filter list-sheet-button is-${name}`, onclick }, label);
@@ -94,6 +100,7 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
   function showActions(group) {
     sheetTitle.textContent = group.label;
     sheetBody.replaceChildren(
+      sheetButton('share', 'Compartir lista…', () => share.openShare(group.id)),
       sheetButton('rename', 'Renombrar', () => { closeSheet(); startEdit({ kind: 'list', id: group.id, draft: group.label }); }),
       sheetButton('delete', 'Borrar lista…', () => confirmRemoval(group)),
       sheetButton('cancel', 'Cancelar', () => closeSheet()));
@@ -110,17 +117,38 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
     sheetBody.querySelector('.is-cancel').focus({ preventScroll: true });
   }
 
-  function openSheet(id) {
-    const group = store.groups().find((entry) => entry.id === id);
-    if (!group) return;
+  function showSheet() {
     setOpen(null);
-    sheetList = id;
-    showActions(group);
     sheet.hidden = false; scrim.hidden = false;
     document.body.classList.add('has-weather-sheet');
     openOverlay('list-actions', () => closeSheet({ fromHistory: true }));
+  }
+
+  function openSheet(id) {
+    const group = store.groups().find((entry) => entry.id === id);
+    if (!group) return;
+    sheetList = id;
+    showActions(group);
+    showSheet();
     sheetBody.querySelector('button').focus({ preventScroll: true });
   }
+
+  /** The same sheet for sharing and pasting (list-share-ui.js fills it). `view` replaces what it shows. */
+  const shareSheet = {
+    view(title, nodes) {
+      sheetTurn += 1;
+      const turn = sheetTurn;
+      sheetTitle.textContent = title;
+      sheetBody.replaceChildren(...nodes.filter(Boolean));
+      sheet.scrollTop = 0;
+      return () => turn === sheetTurn && !sheet.hidden;
+    },
+    open(opener) { if (sheet.hidden) { sheetList = null; sheetOpener = opener; showSheet(); } },
+    close: () => closeSheet(),
+    focus: (selector) => sheetBody.querySelector(selector)?.focus({ preventScroll: true })
+  };
+  keepAboveKeyboard(sheet);
+  const share = createShareViews({ store, sheet: shareSheet, button: sheetButton, account, storage, reveal: (id) => { openGroups.add(id); render(); }, onChange: () => renderFooter() });
 
   scrim.addEventListener('click', () => closeSheet());
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !sheet.hidden) closeSheet(); });
@@ -327,6 +355,7 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
             h('button', { type: 'button', class: 'filter', 'aria-label': `Recuperar ${thing.kind === 'list' ? 'la lista ' : ''}«${thing.text}»`, onclick: () => { if (thing.kind === 'list') store.recoverList(thing.id); else { openGroups.add(thing.list); store.recover(thing.id); } } }, 'Recuperar'));
         }))
         : h('p', { class: 'muted small' }, 'No has borrado nada.'),
+      ...share.orphanLinks(),
       h('button', { type: 'button', class: 'filter', onclick: () => { if (window.confirm('¿Dejar las listas de la app como venían? Tus listas, tus cosas añadidas y las marcas se quedan.')) store.restoreAll(); } }, 'Restaurar las listas originales'),
       h('button', { type: 'button', class: 'filter', onclick: () => { if (window.confirm('¿Quitar todas las marcas? Tus listas y cosas se quedan.')) store.uncheckAll(); } }, 'Quitar todas las marcas'),
       h('p', { class: 'muted small' }, 'Tus listas se guardan en este móvil y, si entras con tu cuenta, también en ella. No escribas PINs ni datos de reservas.'));
@@ -345,7 +374,7 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
     list.replaceChildren(
       ...groups.map((group, index) => listBlock(group, index, groups)),
       ...(groups.length ? [] : [h('p', { class: 'muted' }, 'No tienes ninguna lista. Crea una o recupera las originales en «Opciones».')]),
-      newList());
+      h('div', { class: 'checklist-more-lists' }, newList(), h('button', { type: 'button', class: 'filter checklist-paste', 'aria-haspopup': 'dialog', onclick: () => share.openPaste() }, 'Pegar lista')));
     renderFooter();
   }
   store.subscribe(render);
@@ -353,5 +382,14 @@ export async function initChecklist(data, { storage = userStorage() } = {}) {
     if (openKey && !event.target.closest?.(`[data-swipe="${CSS.escape(openKey)}"]`)) setOpen(null);
   });
   render();
-  return { store };
+  /** `?lista=CODE`: someone shared a list. The parameter leaves the address at once so a reload does not ask again. */
+  function openSharedFromUrl(win = window) {
+    const url = new URL(win.location.href);
+    if (!url.searchParams.has('lista')) return;
+    const code = findCode(url.search);
+    url.searchParams.delete('lista');
+    win.history.replaceState(win.history.state, '', url);
+    if (code) share.openReceived(code);
+  }
+  return { store, openSharedFromUrl };
 }

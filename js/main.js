@@ -94,7 +94,7 @@ async function start() {
   const stamps = initStamps(cities, { // stamp book; "Ver en el mapa" opens the map with only the places that have a real stamp
     openMap: async () => { await navigateViewRef('mapa'); map.setFilters({ only: ['sellos'] }); }
   });
-  initChecklist(global.checklist);
+  const checklist = initChecklist(global.checklist, { account });
   initTaxi(global.lodging?.stays); // the taxi screen opens from any button with data-taxi
   initLodging(global.lodging);
   const tips = initTips(global.tips?.practical, cities); // city tips.json files are fetched the first time Viaje opens
@@ -298,6 +298,7 @@ async function start() {
   }
   proximity.start();
   account?.markStarted();
+  checklist.then((ready) => ready?.openSharedFromUrl()); // a list someone shared (?lista=CODE)
   import('./modules/notices.js').then(({ initNotices }) => initNotices()).catch((error) => console.warn('[notices] disabled:', error)); // best effort: never blocks the guide
   import('./modules/onboarding.js').then(({ initOnboarding }) => {
     const tripStart = cities.map((city) => city.arrivalDate).filter(Boolean).sort()[0] ?? '';

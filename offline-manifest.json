@@ -1,7 +1,7 @@
 {
-  "version": "c6ac665132",
+  "version": "1d71321741",
   "sizes": {
-    "required": 1521643,
+    "required": 1551665,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -108,6 +108,8 @@
     "js/modules/ids.js",
     "js/modules/journey.js",
     "js/modules/keyboard-sheet.js",
+    "js/modules/list-share-ui.js",
+    "js/modules/list-share.js",
     "js/modules/lodging-ui.js",
     "js/modules/lodging.js",
     "js/modules/map-cluster.js",

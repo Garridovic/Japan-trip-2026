@@ -1,0 +1,14 @@
+name = "japon-listas"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Todo lo de aquí es público (sin secretos).
+[vars]
+AUTH0_DOMAIN = "dev-garridovic.eu.auth0.com"
+AUTH0_CLIENT_ID = "FnWreTgXGxLlaHtggoJjPt4jzxugh1Wj"
+ALLOWED_ORIGIN = "https://garridovic.github.io"
+
+# Antes del primer despliegue: `npx wrangler kv namespace create LISTAS` (desde esta carpeta) y pegar aquí el id.
+[[kv_namespaces]]
+binding = "LISTAS"
+id = "PENDIENTE"

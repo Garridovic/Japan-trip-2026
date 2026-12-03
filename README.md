@@ -152,3 +152,10 @@ Full-screen sheets (place sheet, phrase show mode, dish sheet) push a history en
 
 * In **Viaje**, every stay has a private block (PIN or access code, booking number, notes). It is typed on the phone and saved **only in that device's localStorage** (`japan-trip:lodging-private`): it is never in the repository, never sent to a server and never stored by the service worker. It keeps working offline, survives "Borrar datos sin conexión", and has an export / import backup file (`japon-2026-datos-privados.json`) and a "Borrar mis datos privados" button. Nobody must paste real PINs or booking numbers into the repo; `tests/lodging.test.js` and `tests/private-notes.test.js` enforce it.
 * **"Descargar PDF" exists only in Viaje.** It opens the browser's print view (`window.print()`), whose single `@media print` block hides everything except the Viaje view and writes the private data as text; choose "Guardar como PDF". The other views have no print button and no print CSS.
+
+## Compartir listas
+
+En la checklist, «⋯» → «Compartir lista…» envía una lista como texto (una cosa por línea) o como enlace corto; «Pegar lista» importa texto o un enlace. El enlace usa el Worker `japon-listas` (`worker-listas/`): crear y retirar necesita sesión, leer es público, 20 enlaces al día por persona, 200 cosas por lista y caducidad de 30 días. Solo se suben el nombre y los textos.
+
+Despliegue (una vez, desde `worker-listas/`): `npx wrangler kv namespace create LISTAS`, pegar el id en `wrangler.toml` y `npx wrangler deploy`.
+

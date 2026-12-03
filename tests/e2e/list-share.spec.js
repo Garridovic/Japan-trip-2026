@@ -1,0 +1,164 @@
+import { test, expect } from '@playwright/test';
+
+const CODE = 'ABCDEFGH23';
+const CONFIG = "export const AUTH_CONFIG = { enabled: true, domain: 'test.eu.auth0.com', clientId: 'test-client' };";
+const FAKE_SDK = `
+export class Auth0Client {
+  async isAuthenticated() { return Boolean(localStorage.getItem('fake-session')); }
+  async getUser() { return JSON.parse(localStorage.getItem('fake-session') || 'null'); }
+  async getIdTokenClaims() { return { __raw: 'fake-id-token' }; }
+  async getTokenSilently() { return 'fake-token'; }
+}`;
+
+/** The Worker, faked: what was sent is kept so the test can look at it. */
+async function fakeWorker(page, { list = { name: 'Compras en Akiba', items: ['Matcha', 'Palillos'] }, status = 200 } = {}) {
+  const calls = [];
+  await page.route('https://japon-listas.garridovic.workers.dev/**', (route) => {
+    const request = route.request();
+    calls.push({ method: request.method(), url: request.url(), auth: request.headers().authorization, body: request.postData() });
+    const json = (body, code = 200) => route.fulfill({ status: code, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
+    if (request.method() === 'POST') return json({ code: CODE, expires: Date.now() + 30 * 86400000 }, 201);
+    if (request.method() === 'DELETE') return json({ ok: true });
+    return status === 200 ? json(list) : json({ error: 'not found' }, status);
+  });
+  return calls;
+}
+async function account(page, { signedIn }) {
+  await page.route('**/assets/auth-config.js', (route) => route.fulfill({ contentType: 'text/javascript', body: CONFIG }));
+  await page.route('**/assets/vendor/auth0-spa-js.production.esm.js', (route) => route.fulfill({ contentType: 'text/javascript', body: FAKE_SDK }));
+  await page.route('https://test.eu.auth0.com/api/v2/**', (route) => route.fulfill({ contentType: 'application/json', body: '{"user_metadata":{}}' }));
+  if (signedIn) await page.addInitScript(() => localStorage.setItem('fake-session', JSON.stringify({ sub: 'u|1', name: 'Alex' })));
+}
+const sheet = (page) => page.locator('#list-sheet');
+const openShare = async (page, id) => {
+  await page.locator(`#checklist-groups details[data-group="${id}"]`).evaluate((el) => { el.open = true; });
+  await page.locator(`.checklist-block[data-list-id="${id}"] .checklist-more`).click();
+  await sheet(page).getByRole('button', { name: 'Compartir lista…' }).click();
+};
+const touchSizes = (page) => sheet(page).evaluate((el) => [...el.querySelectorAll('button, select, textarea, input[type="text"], label.share-check')]
+  .filter((node) => node.checkVisibility())
+  .map((node) => ({ name: node.textContent.trim() || node.tagName, height: Math.round(node.getBoundingClientRect().height), font: node.matches('select, textarea, input') ? parseFloat(getComputedStyle(node).fontSize) : 16 }))
+  .filter((node) => node.height < 48 || node.font < 16));
+
+for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorScheme: 'light' }, { width: 320, height: 640, colorScheme: 'dark' }]) {
+  test.describe(`share and paste lists · ${width} px ${colorScheme}`, () => {
+    test.use({ viewport: { width, height }, colorScheme, hasTouch: true, isMobile: true });
+
+    test('as text: one thing per line, copied when the phone has no share sheet', async ({ page }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'share', { value: undefined });
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text) => { window.__copied = text; } } });
+      });
+      await page.goto('/?view=viaje');
+      await page.getByRole('button', { name: 'Pegar lista' }).waitFor();
+      await openShare(page, 'documentos');
+      expect(await touchSizes(page)).toEqual([]);
+      await sheet(page).getByRole('button', { name: 'Compartir texto' }).click();
+      await expect(page.locator('.toast')).toContainText('Texto copiado.');
+      const copied = await page.evaluate(() => window.__copied);
+      expect(copied.split('\n')[0]).toBe('Pasaporte en vigor');
+      expect(copied).not.toContain('Documentos y dinero');
+    });
+
+    test('paste: preview, new list, ticks kept, undo', async ({ page }) => {
+      await page.goto('/?view=viaje');
+      await page.getByRole('button', { name: 'Pegar lista' }).click();
+      await expect(sheet(page).getByRole('textbox', { name: 'Texto o enlace de la lista' })).toBeFocused();
+      await sheet(page).getByRole('textbox', { name: 'Texto o enlace de la lista' }).fill('☐ Adaptador\n- [x] Cargador\nAdaptador');
+      await expect(sheet(page).getByRole('status')).toHaveText('1 repetida');
+      await sheet(page).getByRole('button', { name: 'Añadir 2 cosas' }).click();
+      await expect(sheet(page).getByRole('alert')).toHaveText('Ponle un nombre a la lista.');
+      await sheet(page).getByRole('textbox', { name: 'Nombre de la lista' }).fill('Mis cosas');
+      await expect(sheet(page).locator('.share-mode legend')).toHaveText('Ya tienes «Mis cosas»');
+      await sheet(page).getByRole('textbox', { name: 'Nombre de la lista' }).fill('De mamá');
+      await expect(sheet(page).locator('.share-mode')).toBeHidden();
+      expect(await touchSizes(page)).toEqual([]);
+      await sheet(page).getByRole('button', { name: 'Añadir 2 cosas' }).click();
+      await expect(sheet(page)).toBeHidden();
+      const block = page.locator('.checklist-block', { hasText: 'De mamá' });
+      await expect(block.locator('.checklist-item')).toHaveCount(2);
+      await expect(block.getByRole('checkbox', { name: 'Cargador' })).toBeChecked();
+      await page.locator('.toast').getByRole('button', { name: 'Deshacer' }).click();
+      await expect(block).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+
+    test('opening a shared link shows a preview and adds only when asked; the address is cleaned', async ({ page }) => {
+      const calls = await fakeWorker(page);
+      await page.goto(`/?view=viaje&lista=${CODE}`);
+      await expect(sheet(page).locator('.share-preview li')).toHaveText(['Matcha', 'Palillos']);
+      expect(page.url()).not.toContain('lista=');
+      expect(calls[0].auth).toBeUndefined();
+      await expect(page.locator('.checklist-block', { hasText: 'Compras en Akiba' })).toHaveCount(0);
+      expect(await touchSizes(page)).toEqual([]);
+      await sheet(page).getByRole('button', { name: 'Añadir 2 cosas' }).click();
+      await expect(page.locator('.checklist-block', { hasText: 'Compras en Akiba' }).locator('.checklist-item')).toHaveCount(2);
+    });
+
+    test('same name: add only what is missing keeping ticks, or reset the list; both can be undone', async ({ page }) => {
+      await fakeWorker(page, { list: { name: 'mis cosas', items: ['Matcha', 'Gorra'] } });
+      await page.goto('/?view=viaje');
+      const mine = page.locator('#checklist-groups details[data-group="mis"]');
+      await mine.evaluate((el) => { el.open = true; });
+      for (const text of ['Gorra', 'Cámara']) {
+        await mine.locator('.checklist-form input').fill(text);
+        await mine.getByRole('button', { name: 'Añadir' }).click();
+      }
+      await mine.getByRole('checkbox', { name: 'Gorra' }).check();
+      const rows = mine.locator('.checklist-item label span');
+
+      await page.goto(`/?view=viaje&lista=${CODE}`);
+      await expect(sheet(page).locator('.share-mode legend')).toHaveText('Ya tienes «Mis cosas»');
+      await expect(sheet(page).getByRole('radio', { name: /Añadir solo lo nuevo/ })).toBeChecked();
+      expect(await touchSizes(page)).toEqual([]);
+      await sheet(page).getByRole('button', { name: 'Añadir 1 cosa' }).click();
+      await mine.evaluate((el) => { el.open = true; });
+      await expect(rows).toHaveText(['Gorra', 'Cámara', 'Matcha']);
+      await expect(mine.getByRole('checkbox', { name: 'Gorra' })).toBeChecked();
+
+      await page.goto(`/?view=viaje&lista=${CODE}`);
+      await sheet(page).getByRole('radio', { name: /Restablecer la lista/ }).check();
+      await sheet(page).getByRole('button', { name: 'Restablecer la lista' }).click();
+      await mine.evaluate((el) => { el.open = true; });
+      await expect(rows).toHaveText(['Matcha', 'Gorra']);
+      await expect(mine.getByRole('checkbox', { name: 'Gorra' })).not.toBeChecked();
+      await page.locator('.toast').getByRole('button', { name: 'Deshacer' }).click();
+      await expect(rows).toHaveText(['Gorra', 'Cámara', 'Matcha']);
+      await expect(mine.getByRole('checkbox', { name: 'Gorra' })).toBeChecked();
+    });
+
+    test('creating a link asks first, uploads only name and texts, and can be withdrawn', async ({ page }) => {
+      await account(page, { signedIn: true });
+      const calls = await fakeWorker(page);
+      await page.goto('/?view=viaje');
+      await openShare(page, 'mochila');
+      await sheet(page).getByRole('button', { name: 'Crear enlace…' }).click();
+      await expect(sheet(page)).toContainText('Cualquiera que tenga el enlace');
+      expect(calls).toHaveLength(0);
+      await sheet(page).getByRole('button', { name: 'Subir y crear enlace' }).click();
+      await expect(sheet(page).getByRole('textbox', { name: 'Enlace de la lista' })).toHaveValue(new RegExp(`\\?view=viaje&lista=${CODE}$`));
+      expect(calls[0].auth).toBe('Bearer fake-id-token');
+      expect(Object.keys(JSON.parse(calls[0].body))).toEqual(['name', 'items']);
+      expect(await touchSizes(page)).toEqual([]);
+      await sheet(page).getByRole('button', { name: 'Dejar de compartir' }).click();
+      await expect(sheet(page).getByRole('button', { name: 'Crear enlace…' })).toBeVisible();
+      expect(calls.at(-1)).toMatchObject({ method: 'DELETE' });
+    });
+  });
+}
+
+test('without a session the link asks to sign in and nothing is uploaded; a pasted dead link says so', async ({ page }) => {
+  await account(page, { signedIn: false });
+  const calls = await fakeWorker(page, { status: 404 });
+  await page.goto('/?view=viaje');
+  await openShare(page, 'mochila');
+  await sheet(page).getByRole('button', { name: 'Crear enlace…' }).click();
+  await expect(sheet(page).getByRole('button', { name: 'Entrar con Google' })).toBeVisible();
+  expect(calls).toHaveLength(0);
+  await page.keyboard.press('Escape');
+  await expect(sheet(page)).toBeHidden();
+  await page.getByRole('button', { name: 'Pegar lista' }).click();
+  await sheet(page).getByRole('textbox').first().fill(`Mira https://garridovic.github.io/Japan-trip-2026/?view=viaje&lista=${CODE}`);
+  await sheet(page).getByRole('button', { name: 'Ver la lista del enlace' }).click();
+  await expect(sheet(page).getByRole('alert')).toContainText('No se encuentra esa lista');
+});

@@ -356,6 +356,9 @@ export async function initAccount({ config, userData, win = window, storage = nu
   try { const done = win.sessionStorage.getItem(RESET_DONE_KEY); if (done) { win.sessionStorage.removeItem(RESET_DONE_KEY); toast(done); } } catch { /* ignore */ }
   return {
     user, markStarted() { started = true; },
+    /** For sharing a list: the signed ID token the Worker verifies, and the sign-in. */
+    getIdToken: (options) => auth.getIdToken(options),
+    signIn: () => signIn(false),
     /** For tests and the QA thread. */
     get status() { return status; }
   };
