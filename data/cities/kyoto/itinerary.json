@@ -26,7 +26,7 @@
         "dayOfWeek": "vie",
         "title": "Llegada, centro de Kioto y Pontocho",
         "summary": "Un primer día corto: el castillo antes de que cierre, el mercado y cena junto al río.",
-        "lead": "Llegáis de Hakone en el Hikari de mediodía, ya comidos en el tren. El castillo primero, porque su última entrada es a las 16:00, y el mercado Nishiki justo antes de que cierre. Hoy es el único día para Nijō: el martes 15 el palacio Ninomaru cierra. Por eso hoy no hay mañana fija: el castillo es la parada fija y la tarde es corta.",
+        "lead": "Llegáis de Hakone en el Hikari de mediodía, ya comidos en el tren. El castillo primero, porque su última entrada es a las 16:00, y el mercado Nishiki justo antes de que cierre. Hoy es el día de Nijō: el martes 15 el palacio Ninomaru cierra y salís temprano a Osaka. Por eso hoy no hay mañana fija: el castillo es la parada fija y la tarde es corta.",
         "stops": [
           {
             "time": "12:15–14:15",
@@ -57,7 +57,7 @@
                   "options": [
                     {
                       "name": "Mercado Nishiki",
-                      "text": "Picoteo antes de que cierre: encurtidos, tamagoyaki y dulces; el 15 por la mañana volvéis con calma",
+                      "text": "Picoteo antes de que cierre: encurtidos, tamagoyaki y dulces; si os quedáis con ganas, hay otro rato el 13",
                       "hours": "muchos puestos cierran 17:00–18:00"
                     },
                     {
@@ -184,6 +184,11 @@
                       "name": "Tōfuku-ji",
                       "text": "Puente Tsūten-kyō y jardines del Hōjō; ≈15–20 min en taxi desde Higashiyama",
                       "hours": "cierra ~16:00 en invierno · comprobad"
+                    },
+                    {
+                      "name": "Sanjūsangen-dō",
+                      "text": "1.001 estatuas de Kannon en una sala de 120 m; junto a Keihan Shichijō, entre Tōfuku-ji y Gion",
+                      "hours": "invierno 9:00–16:00 · última entrada 15:30"
                     },
                     {
                       "name": "Santuario Yasaka y parque Maruyama",
@@ -478,7 +483,8 @@
           {
             "time": "16:00–17:30",
             "title": "Regreso al hotel y descanso",
-            "text": "Taxi o autobús al centro para descansar antes de la última iluminación especial de Tō-ji."
+            "text": "Taxi o autobús al centro para descansar antes de la última iluminación especial de Tō-ji.",
+            "suggestion": "Alternativa: Mercado Nishiki, cerca del hotel, si el 11 no os dio tiempo o quedan compras. Muchos puestos cierran entre las 17:00 y las 18:00."
           },
           {
             "time": "18:00–20:00",
@@ -642,53 +648,38 @@
       "date": "2026-12-15",
       "label": "15 diciembre",
       "route": "Kioto → Osaka",
-      "focus": "Mañana en Kioto y tren corto a Osaka",
+      "focus": "Salida temprana a Osaka",
       "quick": {
         "date": "Mar · 15 dic",
-        "zone": "Centro + Higashiyama sur",
-        "title": "Última mañana y Osaka",
+        "zone": "Centro → Osaka",
+        "title": "Salida temprana a Osaka",
         "route": [
-          "Sanjūsangen-dō",
-          "Mercado Nishiki",
-          "Comida",
-          "Tren a Osaka"
+          "Hotel",
+          "Hankyu Karasuma",
+          "Osaka"
         ],
-        "note": "Tren hacia las 13:15 · Osaka hacia las 14:45"
+        "note": "Salida 8:30 · Osaka a las 10:00"
       },
       "detail": {
         "dayOfWeek": "mar",
-        "title": "Sanjūsangen-dō, Nishiki y salida a Osaka",
-        "summary": "Una mañana más en Kioto antes de un tren corto a Osaka.",
-        "lead": "Osaka os espera a las 15:00, así que la mañana es libre. El palacio del Castillo Nijō cierra los martes de diciembre: por eso el castillo va el viernes 11.",
+        "title": "Salida temprana a Osaka",
+        "summary": "Desayuno, check-out y tren corto para estar en Osaka a las 10:00.",
+        "lead": "Día de traslado, sin visitas en Kioto: Sanjūsangen-dō pasa a la tarde del 12 y Nishiki queda para el 11 o el 13.",
         "stops": [
           {
             "time": "08:00–08:30",
-            "title": "Check-out y taxis a Sanjūsangen-dō",
-            "text": "Dejad las maletas en recepción. Dos taxis, ≈15 min."
+            "title": "Desayuno y check-out",
+            "text": "Maletas hechas desde la noche anterior."
           },
           {
-            "time": "09:00–10:00",
-            "title": "Sanjūsangen-dō",
-            "text": "1.001 estatuas de Kannon en una sala de madera de 120 m. Horario de invierno: de 9:00 a 16:00, con última entrada a las 15:30."
-          },
-          {
-            "time": "10:15–11:45",
-            "title": "Mercado Nishiki",
-            "text": "Taxi o autobús de vuelta al centro. Compras de última hora y picoteo con calma, sin las prisas del día 11. Los puestos abren hacia las 9:00–10:00."
-          },
-          {
-            "time": "12:00–13:00",
-            "title": "Comida cerca del hotel",
-            "text": "Por Karasuma y Nishiki: soba, udon o el sótano de Daimaru."
-          },
-          {
-            "time": "13:15–14:45",
-            "title": "Agora Kyoto Karasuma · recoger maletas y tren a Osaka",
-            "text": "Hankyu desde Karasuma, al lado del hotel, hasta Osaka-Umeda (≈40–45 min) y metro Midosuji hasta Shinsaibashi; o JR Special Rapid desde la estación de Kioto. Seguid en la guía de Osaka."
+            "time": "08:30–10:00",
+            "title": "Agora Kyoto Karasuma · maletas y tren a Osaka",
+            "text": "A pie a Karasuma, Hankyu hasta Osaka-Umeda (≈40–45 min, ≈410 ¥) y metro Midosuji hasta Shinsaibashi. En el hotel hacia las 10:00. Horarios sin verificar: miradlos el día antes. Seguid en la guía de Osaka.",
+            "suggestion": "Es hora punta de un martes y vais 6 con maletas: contad con trenes llenos. Alternativa: JR Special Rapid desde la estación de Kioto (≈30 min hasta Osaka) y metro."
           }
         ],
-        "transport": "Dos taxis a Sanjūsangen-dō y vuelta al centro en taxi o autobús; Hankyu de Karasuma a Osaka-Umeda y metro Midosuji.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Nishiki+Market%2C+Kyoto&waypoints=Sanjusangendo%2C+Kyoto&travelmode=transit"
+        "transport": "Hankyu de Karasuma a Osaka-Umeda y metro Midosuji hasta Shinsaibashi.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=The+Bridge+Hotel+Shinsaibashi&travelmode=transit"
       }
     }
   ],

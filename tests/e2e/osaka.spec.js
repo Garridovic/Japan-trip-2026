@@ -42,7 +42,7 @@ test("Victor's two Osaka days are rendered with their times, and suggestions are
   await page.goto('/?city=osaka');
   await expect(page.locator('.day-detail')).toHaveCount(3);
   const day15 = page.locator('#dia15');
-  await expect(day15.locator('.stop .time')).toHaveText(['15:00–17:00', '17:00–17:30', '17:30–18:15', '18:15–18:45', '18:45–19:30', '19:30–21:00']);
+  await expect(day15.locator('.stop .time')).toHaveText(['10:00–10:30', '10:30–12:15', '12:15–13:00', '13:00–17:00', '17:00–17:30', '17:30–18:15', '18:15–18:45', '18:45–19:30', '19:30–21:00']);
   const day16 = page.locator('#dia16');
   await expect(day16.locator('.stop')).toHaveCount(8); // his morning (6 stops), «Tarde a elegir» with his afternoon as the recommended theme, dinner
   await expect(day16.locator('.stop .time').first()).toHaveText('08:30–09:00');

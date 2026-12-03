@@ -38,9 +38,12 @@ test('every place is in Osaka (coordinates inside the city) and every dated stop
   ['dotonbori', 'hozenji', 'shinsaibashisuji', 'osakajo', 'nambayasaka', 'kuromon', 'nipponbashi', 'shinsekai', 'umeda', 'nakanoshima', 'sumiyoshi'].forEach((id) => assert.ok(ids.has(id), id));
 });
 
-test("Victor's plan for the 15th is kept exactly (times and order)", () => {
+test("the 15th: arrival at 10:00, then Victor's evening plan kept exactly from 17:00", () => {
   assert.deepEqual(stops('15').map(({ time, title }) => `${time} ${title.split(' · ')[0].split('.')[0]}`), [
-    '15:00–17:00 Llegada desde Kioto, hotel y dejar equipaje',
+    '10:00–10:30 Llegada desde Kioto, hotel y dejar equipaje',
+    '10:30–12:15 Sumiyoshi Taisha',
+    '12:15–13:00 Comida en Namba',
+    '13:00–17:00 Tarde a elegir',
     '17:00–17:30 Paseo hacia Dotonbori',
     '17:30–18:15 Dotonbori',
     '18:15–18:45 Hozenji Yokocho',
@@ -74,8 +77,8 @@ test('problems with the plan are shown as visible suggestions, never applied sil
 test('the extra visits have a clear verdict and are marked optional', () => {
   const byName = Object.fromEntries(extras.items.map((item) => [item.name, item]));
   assert.match(byName['Nakanoshima y Hikari-Renaissance'].desc, /^Cabe/);
-  assert.match(byName['Sumiyoshi Taisha'].desc, /^No cabe el día 16/);
-  assert.match(places.find(({ id }) => id === 'sumiyoshi').name, /visita extra/);
+  assert.equal(byName['Sumiyoshi Taisha'], undefined, 'it is part of the 15th now');
+  assert.equal(places.find(({ id }) => id === 'sumiyoshi').day, '15');
   assert.match(places.find(({ id }) => id === 'nakanoshima').name, /visita extra/);
   assert.match(day('17').detail.lead, /Borrador/);
 });

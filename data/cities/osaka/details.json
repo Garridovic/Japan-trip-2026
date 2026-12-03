@@ -191,12 +191,12 @@
   },
   {
     "id": "sumiyoshi",
-    "description": "Visita extra opcional. Uno de los santuarios más antiguos de Japón, con el puente arqueado Sorihashi y cuatro santuarios principales. Abre de 6:30 a 17:00 de octubre a marzo y la entrada es gratuita. Se llega con la línea principal Nankai desde Namba en unos 10 minutos (solo paran los trenes locales) y de la estación al santuario hay unos 3 minutos andando. Veredicto: no cabe el día 16 sin recortar Shinsekai; sí cabe por la mañana del 17, antes de salir hacia Nara.",
+    "description": "Uno de los santuarios más antiguos de Japón, con el puente arqueado Sorihashi y cuatro santuarios principales. Abre de 6:30 a 17:00 de octubre a marzo y la entrada es gratuita. Se llega con la línea principal Nankai desde Namba en unos 10 minutos (solo paran los trenes locales) y de la estación al santuario hay unos 3 minutos andando.",
     "photos": [
       {
         "src": "assets/images/osaka/sumiyoshi-1-1600.webp",
         "srcSet": "assets/images/osaka/sumiyoshi-1-480.webp 480w, assets/images/osaka/sumiyoshi-1-960.webp 960w, assets/images/osaka/sumiyoshi-1-1600.webp 1600w",
-        "alt": "Sumiyoshi Taisha (visita extra) — 住吉大社 反橋"
+        "alt": "Sumiyoshi Taisha — 住吉大社 反橋"
       }
     ],
     "directions": {
