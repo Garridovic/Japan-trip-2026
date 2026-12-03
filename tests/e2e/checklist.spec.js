@@ -26,11 +26,17 @@ test.describe('checklist in Viaje', () => {
     await page.locator('#checklist-groups details[data-group="mis"]').evaluate((el) => { el.open = true; });
     await expect(page.locator('.checklist-item', { hasText: 'Cámara de fotos' })).toBeVisible();
     const row = page.locator('.checklist-item', { hasText: 'Cámara de fotos' });
-    const box = await row.boundingBox();
-    await page.mouse.move(box.x + 60, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + 220, box.y + box.height / 2, { steps: 6 });
-    await page.mouse.up();
+    // After a reload the old scroll position can come back late and leave the row under the fixed header,
+    // where the mouse would hit the header: bring it to the middle and swipe again until it opens.
+    await expect(async () => {
+      await row.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const box = await row.boundingBox();
+      await page.mouse.move(box.x + 60, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 220, box.y + box.height / 2, { steps: 6 });
+      await page.mouse.up();
+      await expect(row).toHaveClass(/is-open/, { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
     await row.getByRole('button', { name: /Borrar/ }).click();
     await expect(page.locator('.checklist-item', { hasText: 'Cámara de fotos' })).toHaveCount(0);
   });
