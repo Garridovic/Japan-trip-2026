@@ -30,11 +30,24 @@ async function account(page, { signedIn }) {
   if (signedIn) await page.addInitScript(() => localStorage.setItem('fake-session', JSON.stringify({ sub: 'u|1', name: 'Alex' })));
 }
 const sheet = (page) => page.locator('#list-sheet');
-const openShare = async (page, id) => {
+const openMenu = async (page, id) => {
   await page.locator(`#checklist-groups details[data-group="${id}"]`).evaluate((el) => { el.open = true; });
   await page.locator(`.checklist-block[data-list-id="${id}"] .checklist-more`).click();
-  await sheet(page).getByRole('button', { name: 'Compartir lista…' }).click();
 };
+const shareTap = async (page, id) => {
+  await openMenu(page, id);
+  await sheet(page).getByRole('button', { name: 'Compartir enlace' }).click();
+};
+/** A clipboard that keeps what it is given, whichever way (a promised ClipboardItem or writeText), or refuses. */
+const fakeClipboard = (page, { works = true } = {}) => page.addInitScript((ok) => {
+  const refuse = () => Promise.reject(new DOMException('denied', 'NotAllowedError'));
+  Object.defineProperty(navigator, 'clipboard', { value: {
+    write: ok ? async ([item]) => { window.__copied = await (await item.getType('text/plain')).text(); } : refuse,
+    writeText: ok ? async (text) => { window.__copied = text; } : refuse
+  } });
+}, works);
+const copied = (page) => page.evaluate(() => window.__copied);
+const LINK = new RegExp(`\\?view=viaje&lista=${CODE}$`);
 const touchSizes = (page) => sheet(page).evaluate((el) => [...el.querySelectorAll('button, select, textarea, input[type="text"], label.share-check')]
   .filter((node) => node.checkVisibility())
   .map((node) => ({ name: node.textContent.trim() || node.tagName, height: Math.round(node.getBoundingClientRect().height), font: node.matches('select, textarea, input') ? parseFloat(getComputedStyle(node).fontSize) : 16 }))
@@ -43,22 +56,6 @@ const touchSizes = (page) => sheet(page).evaluate((el) => [...el.querySelectorAl
 for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorScheme: 'light' }, { width: 320, height: 640, colorScheme: 'dark' }]) {
   test.describe(`share and paste lists · ${width} px ${colorScheme}`, () => {
     test.use({ viewport: { width, height }, colorScheme, hasTouch: true, isMobile: true });
-
-    test('as text: one thing per line, copied when the phone has no share sheet', async ({ page }) => {
-      await page.addInitScript(() => {
-        Object.defineProperty(navigator, 'share', { value: undefined });
-        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text) => { window.__copied = text; } } });
-      });
-      await page.goto('/?view=viaje');
-      await page.getByRole('button', { name: 'Pegar lista' }).waitFor();
-      await openShare(page, 'documentos');
-      expect(await touchSizes(page)).toEqual([]);
-      await sheet(page).getByRole('button', { name: 'Compartir texto' }).click();
-      await expect(page.locator('.toast')).toContainText('Texto copiado.');
-      const copied = await page.evaluate(() => window.__copied);
-      expect(copied.split('\n')[0]).toBe('Pasaporte en vigor');
-      expect(copied).not.toContain('Documentos y dinero');
-    });
 
     test('paste: preview, new list, ticks kept, undo', async ({ page }) => {
       await page.goto('/?view=viaje');
@@ -117,6 +114,7 @@ for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorSc
       await expect(mine.getByRole('checkbox', { name: 'Gorra' })).toBeChecked();
 
       await page.goto(`/?view=viaje&lista=${CODE}`);
+      await expect(sheet(page).getByRole('radio', { name: /Restablecer la lista/ })).toHaveAccessibleName(/y se quita 1\./);
       await sheet(page).getByRole('radio', { name: /Restablecer la lista/ }).check();
       await sheet(page).getByRole('button', { name: 'Restablecer la lista' }).click();
       await mine.evaluate((el) => { el.open = true; });
@@ -127,22 +125,59 @@ for (const { width, height, colorScheme } of [{ width: 440, height: 956, colorSc
       await expect(mine.getByRole('checkbox', { name: 'Gorra' })).toBeChecked();
     });
 
-    test('creating a link asks first, uploads only name and texts, and can be withdrawn', async ({ page }) => {
+    test('one tap creates the link and copies it; unchanged lists reuse it; it can be withdrawn from the menu', async ({ page }) => {
+      await fakeClipboard(page);
       await account(page, { signedIn: true });
       const calls = await fakeWorker(page);
       await page.goto('/?view=viaje');
-      await openShare(page, 'mochila');
-      await sheet(page).getByRole('button', { name: 'Crear enlace…' }).click();
-      await expect(sheet(page)).toContainText('Cualquiera que tenga el enlace');
-      expect(calls).toHaveLength(0);
-      await sheet(page).getByRole('button', { name: 'Subir y crear enlace' }).click();
-      await expect(sheet(page).getByRole('textbox', { name: 'Enlace de la lista' })).toHaveValue(new RegExp(`\\?view=viaje&lista=${CODE}$`));
+      await openMenu(page, 'mochila');
+      await expect(sheet(page).getByRole('button', { name: 'Dejar de compartir' })).toHaveCount(0);
+      expect(await touchSizes(page)).toEqual([]);
+      await sheet(page).getByRole('button', { name: 'Compartir enlace' }).click();
+      await expect(page.locator('.toast').last()).toContainText('Enlace copiado');
+      await expect(sheet(page)).toBeHidden();
+      expect(await copied(page)).toMatch(LINK);
       expect(calls[0].auth).toBe('Bearer fake-id-token');
       expect(Object.keys(JSON.parse(calls[0].body))).toEqual(['name', 'items']);
-      expect(await touchSizes(page)).toEqual([]);
+
+      await page.evaluate(() => { window.__copied = ''; });
+      await shareTap(page, 'mochila');
+      await expect.poll(() => copied(page)).toMatch(LINK);
+      expect(calls).toHaveLength(1); // nothing changed: the same link, nothing uploaded again
+
+      await openMenu(page, 'mochila');
       await sheet(page).getByRole('button', { name: 'Dejar de compartir' }).click();
-      await expect(sheet(page).getByRole('button', { name: 'Crear enlace…' })).toBeVisible();
+      await expect(page.locator('.toast').last()).toContainText('Has dejado de compartir');
       expect(calls.at(-1)).toMatchObject({ method: 'DELETE' });
+      await openMenu(page, 'mochila');
+      await expect(sheet(page).getByRole('button', { name: 'Dejar de compartir' })).toHaveCount(0);
+    });
+
+    test('when copying is refused the link is shown to copy or send by hand', async ({ page }) => {
+      await fakeClipboard(page, { works: false });
+      await account(page, { signedIn: true });
+      await fakeWorker(page);
+      await page.goto('/?view=viaje');
+      await shareTap(page, 'mochila');
+      await expect(sheet(page).getByRole('textbox', { name: 'Enlace de la lista' })).toHaveValue(LINK);
+      expect(await touchSizes(page)).toEqual([]);
+    });
+
+    test('a list that looks like it has a PIN asks before uploading it', async ({ page }) => {
+      await fakeClipboard(page);
+      await account(page, { signedIn: true });
+      const calls = await fakeWorker(page);
+      await page.goto('/?view=viaje');
+      const mine = page.locator('#checklist-groups details[data-group="mis"]');
+      await mine.evaluate((el) => { el.open = true; });
+      await mine.locator('.checklist-form input').fill('PIN del hotel 4821');
+      await mine.getByRole('button', { name: 'Añadir' }).click();
+      await shareTap(page, 'mis');
+      await expect(sheet(page)).toContainText('Parece que hay un PIN');
+      expect(calls).toHaveLength(0);
+      await sheet(page).getByRole('button', { name: 'Compartir de todos modos' }).click();
+      await expect(page.locator('.toast').last()).toContainText('Enlace copiado');
+      expect(calls).toHaveLength(1);
     });
   });
 }
@@ -151,8 +186,7 @@ test('without a session the link asks to sign in and nothing is uploaded; a past
   await account(page, { signedIn: false });
   const calls = await fakeWorker(page, { status: 404 });
   await page.goto('/?view=viaje');
-  await openShare(page, 'mochila');
-  await sheet(page).getByRole('button', { name: 'Crear enlace…' }).click();
+  await shareTap(page, 'mochila');
   await expect(sheet(page).getByRole('button', { name: 'Entrar con Google' })).toBeVisible();
   expect(calls).toHaveLength(0);
   await page.keyboard.press('Escape');
@@ -161,4 +195,22 @@ test('without a session the link asks to sign in and nothing is uploaded; a past
   await sheet(page).getByRole('textbox').first().fill(`Mira https://garridovic.github.io/Japan-trip-2026/?view=viaje&lista=${CODE}`);
   await sheet(page).getByRole('button', { name: 'Ver la lista del enlace' }).click();
   await expect(sheet(page).getByRole('alert')).toContainText('No se encuentra esa lista');
+});
+
+// Playwright runs Chromium, which honours the height anyway: `appearance: none` is what makes WebKit honour it too.
+test('the list selectors are 48 px tall and not drawn by the system', async ({ page }) => {
+  const check = async (select) => {
+    await expect(select).toHaveCSS('appearance', 'none');
+    expect((await select.boundingBox()).height).toBeGreaterThanOrEqual(48);
+  };
+  await page.goto('/?view=viaje');
+  await page.getByRole('button', { name: 'Pegar lista' }).click();
+  await sheet(page).getByRole('textbox', { name: 'Texto o enlace de la lista' }).fill('Uno');
+  await check(sheet(page).getByRole('combobox'));
+  await page.keyboard.press('Escape');
+  await page.locator('#checklist-groups details[data-group="documentos"]').evaluate((el) => { el.open = true; });
+  const row = page.locator('.checklist-item[data-item-id="pasaporte"]');
+  await row.locator('.checklist-action.is-edit').focus();
+  await page.keyboard.press('Enter');
+  await check(page.locator('.checklist-move select'));
 });

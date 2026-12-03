@@ -1,9 +1,9 @@
 // The views of the list sheet that share a checklist and bring one in. The sheet itself belongs to checklist-ui.js.
 import { h } from './dom.js';
 import { toast } from './feedback.js';
-import { copy } from './afternoon-ui.js';
+import { whenOverlaySettled } from './overlay-history.js';
 import { MAX_NAME } from './checklist.js';
-import { createShare, deleteShare, fetchShare, findCode, looksSensitive, parseLines, shareLink, shareRegistry, shareText, SHARE_ERRORS, MAX_SHARE_ITEMS, MAX_PASTE } from './list-share.js';
+import { createShare, deleteShare, fetchShare, findCode, looksSensitive, parseLines, shareLink, shareRegistry, SHARE_ERRORS, MAX_SHARE_ITEMS, MAX_PASTE } from './list-share.js';
 
 const UNDO_MS = 7000;
 const NEW = '';
@@ -18,103 +18,103 @@ export function createShareViews({ store, sheet, button, account, storage, revea
   const preview = (texts) => h('ul', { class: 'share-preview', tabindex: '0' }, texts.map((text) => h('li', {}, text)));
   const signedIn = () => Boolean(account?.user);
 
-  async function copyText(text, done) {
-    const area = h('textarea', { class: 'visually-hidden', 'aria-hidden': 'true', tabindex: '-1' });
-    area.value = text;
-    doc.getElementById('list-sheet').append(area);
-    const ok = await copy(text, area, doc, nav);
-    area.remove();
-    toast(ok ? done : 'No se ha podido copiar.');
-  }
-  /** The share sheet of the phone; where there is none, the clipboard. */
-  async function send(payload, fallback, done) {
-    if (nav.share) {
-      try { await nav.share(payload); return; } catch (error) { if (error?.name === 'AbortError') return; }
+  /**
+   * Puts the link on the clipboard. Safari only allows it within the tap, and the link may not exist yet: the clipboard is
+   * handed a promise right away. Where that is not supported, plain writeText once the link is there.
+   */
+  async function copyLink(url) {
+    const Item = doc.defaultView.ClipboardItem;
+    if (Item && nav.clipboard?.write) {
+      try {
+        await nav.clipboard.write([new Item({ 'text/plain': url.then((value) => new Blob([value], { type: 'text/plain' })) })]);
+        return true;
+      } catch { /* refused: try the other way */ }
     }
-    await copyText(fallback, done);
+    try { await nav.clipboard.writeText(await url); return true; } catch { return false; }
   }
 
-  async function withdraw(entry, after) {
-    if (!signedIn()) { toast('Entra en tu cuenta para dejar de compartir.'); return; }
-    const result = await deleteShare(entry.code, { getIdToken: account.getIdToken });
-    if (!result.ok) { toast(SHARE_ERRORS[result.reason]); return; }
-    links.remove(entry.code);
-    toast('Enlace retirado. Puede tardar un minuto en dejar de abrirse.');
-    after();
-  }
-
-  function linkPart(group) {
-    const entry = links.forList(group.id);
-    if (!entry) return [button('link', 'Crear enlace…', () => confirmLink(group))];
-    const url = shareLink(entry.code, doc.baseURI);
-    return [
-      note(`Enlace creado, caduca el ${day(entry.expires)}. Lleva la lista como estaba al crearlo.`),
-      h('input', { type: 'text', readonly: true, value: url, 'aria-label': 'Enlace de la lista' }),
-      button('send-link', 'Compartir enlace', () => send({ title: group.label, url }, url, 'Enlace copiado.')),
-      button('copy-link', 'Copiar enlace', () => copyText(url, 'Enlace copiado.')),
-      button('delete', 'Dejar de compartir', () => withdraw(entry, () => { openShare(group.id); onChange(); }))
-    ];
-  }
-
-  function openShare(listId) {
-    const group = store.groups().find((entry) => entry.id === listId);
-    if (!group) return;
-    const pending = h('input', { type: 'checkbox' });
-    const text = () => shareText(group.items, { pendingOnly: pending.checked });
-    const sendText = (action) => () => { if (!text()) { toast('No hay nada que compartir.'); return; } action(text()); };
-    sheet.view(`Compartir «${group.label}»`, group.items.length ? [
-      h('h3', {}, 'Como texto'),
-      note('Una cosa por línea. En Notas: pega, selecciona y toca el botón de lista. En Keep: pega y toca «Casillas».'),
-      h('label', { class: 'share-check' }, pending, h('span', {}, 'Solo lo pendiente')),
-      button('send-text', 'Compartir texto', sendText((value) => send({ title: group.label, text: value }, value, 'Texto copiado.'))),
-      button('copy-text', 'Copiar texto', sendText((value) => copyText(value, 'Texto copiado.'))),
-      h('h3', {}, 'Como enlace'),
-      ...linkPart(group),
+  /** The link could not be copied: show it, to copy by hand or send with the share sheet. */
+  async function showLink(name, url) {
+    await whenOverlaySettled(); // the menu that has just closed still owns a history entry
+    const field = h('input', { type: 'text', readonly: true, value: url, 'aria-label': 'Enlace de la lista' });
+    field.addEventListener('focus', () => field.select());
+    sheet.open('.checklist-paste');
+    sheet.view(`Enlace de «${name}»`, [
+      note('No se ha podido copiar solo. Cópialo desde aquí.'),
+      field,
+      nav.share ? button('confirm', 'Compartir…', async () => { try { await nav.share({ title: name, url }); } catch { /* closed */ } }) : null,
       cancel('Cerrar')
-    ] : [note('La lista está vacía.'), cancel('Cerrar')]);
+    ]);
+    sheet.focus('input');
+  }
+
+  function message(title, nodes) {
+    sheet.open('.checklist-paste');
+    sheet.view(title, nodes);
     sheet.focus('button');
   }
 
-  function confirmLink(group) {
+  let creating = false;
+  /** One tap: the link of the list as it is now (the one already made if nothing changed), created and copied. */
+  async function shareList(listId, { confirmed = false } = {}) {
+    const group = store.groups().find((entry) => entry.id === listId);
+    if (!group || creating) return;
     const texts = group.items.map((item) => item.text);
-    const back = button('cancel', 'Volver', () => openShare(group.id));
-    if (!signedIn()) {
-      sheet.view('Crear enlace', [
-        note(account ? 'Para crear un enlace hay que entrar en tu cuenta. Quien lo reciba no la necesita.' : 'Ahora no se puede entrar en la cuenta, así que no se pueden crear enlaces. Comparte la lista como texto.'),
+    if (!texts.length) { sheet.close(); toast('La lista está vacía.'); return; }
+    if (texts.length > MAX_SHARE_ITEMS) { sheet.close(); toast(`Un enlace admite hasta ${MAX_SHARE_ITEMS} cosas.`); return; }
+    const signature = JSON.stringify([group.label, texts]);
+    const existing = links.forList(group.id);
+    const reuse = existing?.signature === signature ? existing : null;
+    if (!reuse && !signedIn()) {
+      message('Compartir enlace', [
+        note(account ? 'Para crear un enlace hay que entrar en tu cuenta. Quien lo reciba no la necesita.' : 'Ahora no se puede entrar en la cuenta, así que no se pueden crear enlaces.'),
         account ? button('confirm', 'Entrar con Google', () => account.signIn()) : null,
-        back
+        cancel()
       ]);
-      sheet.focus('button');
       return;
     }
-    if (texts.length > MAX_SHARE_ITEMS) {
-      sheet.view('Crear enlace', [note(`Un enlace admite hasta ${MAX_SHARE_ITEMS} cosas y esta lista tiene ${texts.length}.`), back]);
+    if (!reuse && !confirmed && looksSensitive([group.label, ...texts])) {
+      message('¿Compartir esta lista?', [
+        h('p', { class: 'share-warning' }, 'Parece que hay un PIN, una contraseña o un número de reserva. Cualquiera que tenga el enlace podrá verlo.'),
+        preview(texts),
+        button('confirm', 'Compartir de todos modos', () => shareList(group.id, { confirmed: true })),
+        cancel()
+      ]);
       return;
     }
-    const error = h('p', { class: 'share-warning', role: 'alert', hidden: true });
-    const create = button('confirm', 'Subir y crear enlace', async () => {
-      create.disabled = true;
-      create.textContent = 'Creando…';
-      error.hidden = true;
+    sheet.close();
+    creating = true;
+    if (!reuse) toast('Creando el enlace…', { duration: 1500 });
+    let failure = null;
+    const url = (async () => {
+      if (reuse) return shareLink(reuse.code, doc.baseURI);
       const result = await createShare({ name: group.label, items: texts }, { getIdToken: account.getIdToken });
-      if (result.ok) links.add(result.code, { list: group.id, name: group.label, expires: result.expires });
-      if (!current()) return;
-      if (result.ok) { openShare(group.id); sheet.focus('.is-send-link'); return; }
-      create.disabled = false;
-      create.textContent = 'Subir y crear enlace';
-      error.textContent = SHARE_ERRORS[result.reason];
-      error.hidden = false;
-    });
-    const current = sheet.view('Crear enlace', [
-      note(`Se subirá «${group.label}» con ${things(texts.length)}. Cualquiera que tenga el enlace podrá verla durante 30 días.`),
-      preview(texts),
-      h('p', { class: looksSensitive([group.label, ...texts]) ? 'share-warning' : '' }, looksSensitive([group.label, ...texts]) ? 'Ojo: parece que hay un PIN, una contraseña o un número de reserva. Quítalo antes de compartir.' : 'No compartas PINs, contraseñas ni datos de reservas.'),
-      error,
-      create,
-      back
-    ]);
-    sheet.focus('.is-cancel');
+      if (!result.ok) { failure = result.reason; throw new Error(result.reason); }
+      links.add(result.code, { list: group.id, name: group.label, expires: result.expires, signature });
+      return shareLink(result.code, doc.baseURI);
+    })();
+    url.catch(() => {});
+    const copied = await copyLink(url);
+    creating = false;
+    if (failure) { toast(SHARE_ERRORS[failure], { duration: UNDO_MS }); return; }
+    onChange();
+    if (copied) toast('Enlace copiado. Quien lo tenga puede ver la lista durante 30 días.');
+    else showLink(group.label, await url);
   }
+
+  /** Withdraws every link this phone made for a list. */
+  async function stopSharing(listId) {
+    if (!signedIn()) { toast('Entra en tu cuenta para dejar de compartir.'); return; }
+    for (const entry of links.all().filter((link) => link.list === listId)) {
+      const result = await deleteShare(entry.code, { getIdToken: account.getIdToken });
+      if (!result.ok) { toast(SHARE_ERRORS[result.reason]); return; }
+      links.remove(entry.code);
+    }
+    onChange();
+    toast('Has dejado de compartir. El enlace puede tardar un minuto en dejar de abrirse.');
+  }
+
+  const isShared = (listId) => Boolean(links.forList(listId));
 
   /**
    * Where the things go: a new list with its name, or an existing one. For an existing one (chosen, or with the same name)
@@ -173,7 +173,7 @@ export function createShareViews({ store, sheet, button, account, storage, revea
         const dropped = existing.items.filter((item) => !coming.has(item.text.toLowerCase())).length;
         choice.firstChild.textContent = `Ya tienes «${existing.label}»`;
         addMode.detail.textContent = `${fresh === 1 ? '1 nueva' : `${fresh} nuevas`}. Se mantiene lo marcado.`;
-        resetMode.detail.textContent = `Queda con ${things(incoming.length)}${dropped ? ` y se quitan ${dropped}` : ''}. Se pierde lo marcado.`;
+        resetMode.detail.textContent = `Queda con ${things(incoming.length)}${dropped ? ` y ${dropped === 1 ? 'se quita 1' : `se quitan ${dropped}`}` : ''}. Se pierde lo marcado.`;
         if (resetMode.radio.checked) label = 'Restablecer la lista';
         else { label = fresh ? `Añadir ${things(fresh)}` : 'No hay nada nuevo'; disabled = !fresh; }
       }
@@ -230,11 +230,11 @@ export function createShareViews({ store, sheet, button, account, storage, revea
   /** Links whose list is gone from this phone: they can still be withdrawn, from «Opciones». */
   function orphanLinks() {
     const alive = new Set(store.groups().map((group) => group.id));
-    const lost = links.all().filter((entry) => !alive.has(entry.list));
+    const lost = [...new Map(links.all().filter((entry) => !alive.has(entry.list)).map((entry) => [entry.list, entry])).values()];
     if (!lost.length) return [];
     return [h('h3', {}, 'Enlaces compartidos'), h('ul', { class: 'checklist-deleted' }, lost.map((entry) => h('li', {}, h('span', {}, entry.name, h('small', {}, `caduca el ${day(entry.expires)}`)),
-      h('button', { type: 'button', class: 'filter', 'aria-label': `Dejar de compartir «${entry.name}»`, onclick: () => withdraw(entry, onChange) }, 'Dejar de compartir'))))];
+      h('button', { type: 'button', class: 'filter', 'aria-label': `Dejar de compartir «${entry.name}»`, onclick: () => stopSharing(entry.list) }, 'Dejar de compartir'))))];
   }
 
-  return { openShare, openPaste, openReceived, orphanLinks };
+  return { shareList, stopSharing, isShared, openPaste, openReceived, orphanLinks };
 }

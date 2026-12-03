@@ -100,7 +100,8 @@ export async function initChecklist(data, { storage = userStorage(), account = n
   function showActions(group) {
     sheetTitle.textContent = group.label;
     sheetBody.replaceChildren(
-      sheetButton('share', 'Compartir lista…', () => share.openShare(group.id)),
+      sheetButton('share', 'Compartir enlace', () => share.shareList(group.id)),
+      ...(share.isShared(group.id) ? [sheetButton('unshare', 'Dejar de compartir', () => { closeSheet(); share.stopSharing(group.id); })] : []),
       sheetButton('rename', 'Renombrar', () => { closeSheet(); startEdit({ kind: 'list', id: group.id, draft: group.label }); }),
       sheetButton('delete', 'Borrar lista…', () => confirmRemoval(group)),
       sheetButton('cancel', 'Cancelar', () => closeSheet()));

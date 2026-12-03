@@ -1,5 +1,5 @@
-// Passing one checklist to someone else: as text (Notes, Keep, Messages), as a short link (japon-listas Worker), and back from
-// pasted text or a link. Pure logic and the Worker calls (no DOM). Only the list name and the texts of its things ever leave.
+// Passing one checklist to someone else as a short link (japon-listas Worker), and bringing one in from a link or pasted text.
+// Pure logic and the Worker calls (no DOM). Only the list name and the texts of its things ever leave.
 import { MAX_NAME, MAX_TEXT } from './checklist.js';
 
 export const SHARE_API = 'https://japon-listas.garridovic.workers.dev/listas';
@@ -13,9 +13,6 @@ export const shareLink = (code, base) => `${new URL('.', base).href}?view=viaje&
 
 /** The code of a shared list inside whatever was pasted (a whole message is fine), or null. */
 export const findCode = (text) => String(text ?? '').match(new RegExp(`[?&]lista=(${CODE})(?![A-Za-z0-9])`))?.[1] ?? null;
-
-/** One thing per line: what Notes and Keep need to turn the lines into a checklist. */
-export const shareText = (items, { pendingOnly = false } = {}) => items.filter((item) => !pendingOnly || !item.checked).map((item) => item.text).join('\n');
 
 /** Pasted text as things: bullets, numbers and Markdown or unicode boxes are removed; a ticked box arrives ticked. */
 export function parseLines(text) {

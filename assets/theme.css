@@ -1132,6 +1132,8 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .list-sheet-body textarea, .list-sheet-body input[type="text"], .list-sheet-body select { width: 100%; box-sizing: border-box; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
 .list-sheet-body textarea { min-height: 120px; resize: vertical; font-weight: 400; }
 .share-preview { max-height: 30vh; overflow-y: auto; margin: 0; padding: 8px 12px 8px 28px; border: 1px solid var(--line); border-radius: var(--r-s); overflow-wrap: anywhere; }
+/* WebKit ignores the height of a native <select> (23 px on the iPhone): it is drawn by us, arrow included */
+.checklist-move select, .list-sheet-body select { -webkit-appearance: none; appearance: none; height: 48px; padding-right: 40px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 21px center, right 15px center; background-size: 6px 6px; background-repeat: no-repeat; }
 .share-mode { display: grid; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .share-mode legend { padding: 0; font-weight: 800; overflow-wrap: anywhere; }
 .share-mode small { display: block; color: var(--muted); font-weight: 400; }

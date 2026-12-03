@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { findCode, parseLines, shareText, shareLink, looksSensitive, cleanShared, createShare, deleteShare, fetchShare, shareRegistry } from '../js/modules/list-share.js';
+import { findCode, parseLines, shareLink, looksSensitive, cleanShared, createShare, deleteShare, fetchShare, shareRegistry } from '../js/modules/list-share.js';
 import { createChecklistStore, MAX_OWN_ITEMS } from '../js/modules/checklist.js';
 import { mergeValue } from '../js/modules/sync-merge.js';
 
@@ -18,13 +18,6 @@ test('pasted text: one thing per line; bullets, numbers and boxes go; ticks stay
   assert.deepEqual(items.filter((i) => i.done).map((i) => i.text), ['Cargador', 'Mapa', 'Guía']);
   assert.equal(repeated, 1);
   assert.equal(cut, 1);
-});
-
-test('shared text is one thing per line, optionally only what is pending, and reads back', () => {
-  const items = [{ text: 'Uno', checked: false }, { text: 'Dos', checked: true }];
-  assert.equal(shareText(items), 'Uno\nDos');
-  assert.equal(shareText(items, { pendingOnly: true }), 'Uno');
-  assert.deepEqual(parseLines(shareText(items)).items.map((i) => i.text), ['Uno', 'Dos']);
 });
 
 test('the link opens Viaje with the code, and the code is found inside a whole message', () => {
