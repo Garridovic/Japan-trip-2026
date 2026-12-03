@@ -51,7 +51,7 @@ for (const width of [390, 320]) {
       await expect(page.locator('#map-card-body .popup-booked')).toHaveText('Reserva · Okta 17:00 · cita confirmada');
     });
 
-    test('Tokio 18 dic: «Día a día» shows the Okta appointment and the fixed dinner at Yakitori Tsunada', async ({ page }) => {
+    test('Tokio 18 dic: «Día a día» shows the Okta appointment and the fixed dinner at Yakitori Tsukada', async ({ page }) => {
       await page.goto('/?city=tokyo#dia18');
       const day = page.locator('#dia18');
       await expect.poll(() => day.evaluate((element) => element.open)).toBe(true);
@@ -62,7 +62,7 @@ for (const width of [390, 320]) {
       await expect(notices.nth(0).locator('.time')).toHaveText('17:00–17:30');
       await expect(notices.nth(0)).toContainText('Okta');
       await expect(notices.nth(1).locator('.stop-booked-label')).toHaveText('Cena fija');
-      await expect(notices.nth(1)).toContainText('Cena en Yakitori Tsunada');
+      await expect(notices.nth(1)).toContainText('Cena en Yakitori Tsukada');
       await expect(notices.nth(1).locator('.stop-booked-arrive')).toHaveText('Mesa y hora por confirmar');
       await expect(day.locator('.stop.is-afternoon')).toHaveCount(0);
       await notices.nth(1).scrollIntoViewIfNeeded();

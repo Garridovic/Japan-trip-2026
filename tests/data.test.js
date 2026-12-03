@@ -297,7 +297,7 @@ test('booked stops of «Día a día» are notices: «Cita fija» and when to be 
   assert.deepEqual([nintendo.time, nintendo.booked.arrive], ['16:00', 'En la puerta a las 15:50']);
   assert.deepEqual([kabuki.time, kabuki.title, kabuki.booked.arrive], ['14:30', 'Kabuki en el Kabukiza', 'En la puerta a las 14:00']);
   assert.deepEqual([okta.time, okta.title, okta.booked.label, okta.booked.arrive], ['17:00–17:30', 'Cita en las oficinas de Okta', 'Cita fija', 'En Hikarie a las 16:45']);
-  assert.deepEqual([dinner.title, dinner.booked.label, dinner.booked.arrive], ['Cena en Yakitori Tsunada (Shibuya)', 'Cena fija', 'Mesa y hora por confirmar']);
+  assert.deepEqual([dinner.title, dinner.booked.label, dinner.booked.arrive], ['Cena en Yakitori Tsukada (Shibuya)', 'Cena fija', 'Mesa y hora por confirmar']);
   assert.match(dinner.text, /sin confirmar/, 'address and table are not verified: say so');
   assert.ok(!(await itinerary('tokyo')).days.find((entry) => entry.key === '18').detail.stops.some((stop) => /Hoppy|Ichikawa|Shinpachi/.test(stop.title)), 'the old Asakusa dinner is gone from the 18th');
   for (const city of ['tokyo', 'hakone', 'kyoto', 'osaka', 'nara']) {
@@ -312,11 +312,12 @@ test('the map of the 9th has a point for every place of the shared itinerary', a
   assert.deepEqual(ninth, ['akihabara', 'ameyoko', 'asakura', 'daienji', 'isetatsu', 'kandamyojin', 'nezu', 'pokepark', 'scai', 'superpotato', 'yanaka', 'yanakaginza']);
 });
 
-test('Yakitori Tsunada (18 dic dinner) is on the food list with an approximate, unverified pin', async () => {
+test('Yakitori Tsukada (18 dic dinner) is on the food list with its Dogenzaka address and pin', async () => {
   const food = JSON.parse(await readFile(new URL('../data/cities/tokyo/restaurants.json', import.meta.url), 'utf8'));
-  const place = food.find(({ name }) => /Yakitori Tsunada/.test(name));
+  const place = food.find(({ name }) => /Yakitori Tsukada/.test(name));
   assert.ok(place, 'the dinner has a card');
   assert.equal(place.day, '18');
   assert.equal(place.pinApproximate, true);
-  assert.match(place.note, /sin verificar/);
+  assert.match(place.desc, /1-6-8 Dogenzaka/);
+  assert.deepEqual([place.lat, place.lng], [35.657852, 139.698959]);
 });
