@@ -64,3 +64,19 @@ test('sameData ignores key order and whitespace', () => {
   assert.ok(sameData([V], { [V]: '{"a":["x"]}' }, { [V]: '{ "a": ["x"] }' }));
   assert.ok(!sameData([V], { [V]: '{"a":["x"]}' }, { [V]: '{"a":["y"]}' }));
 });
+
+test('checklist: the newest edit and the newest order win, whichever device they come from', () => {
+  const item = (id, text, updatedAt) => ({ id, text, group: 'mis', ...(updatedAt ? { updatedAt } : {}) });
+  const list = (extra) => JSON.stringify({ checked: [], removed: [], custom: [item('c1', 'Uno'), item('c2', 'Dos')], ...extra });
+  const base = list();
+  const edited = JSON.stringify({ checked: [], removed: [], custom: [item('c1', 'Uno bis', 50), item('c2', 'Dos')] });
+  const reordered = list({ order: ['c2', 'c1'], orderAt: 40 });
+  for (const [local, remote] of [[edited, reordered], [reordered, edited]]) {
+    const merged = JSON.parse(mergeValue('checklist-v1', base, local, remote));
+    assert.deepEqual(merged.custom.map((c) => c.text), ['Uno bis', 'Dos']);
+    assert.deepEqual(merged.order, ['c2', 'c1']);
+  }
+  const newer = list({ order: ['c1', 'c2'], orderAt: 90 });
+  assert.deepEqual(JSON.parse(mergeValue('checklist-v1', base, reordered, newer)).order, ['c1', 'c2']);
+  assert.deepEqual(JSON.parse(mergeValue('checklist-v1', base, newer, reordered)).order, ['c1', 'c2']);
+});

@@ -71,3 +71,60 @@ test('serialize round-trips', () => {
   assert.deepEqual(back.custom.map((c) => c.text), ['Algo']);
   assert.deepEqual([...back.removed], ['bateria']);
 });
+
+const ids = (store) => groupChecklist(data, store.state()).find(({ id }) => id === 'mis').items.map((item) => item.id);
+const threeItems = (storage = memory()) => {
+  let next = 0;
+  const store = createChecklistStore(storage, 'k', () => `c${(next += 1)}`, () => 1000);
+  ['Uno', 'Dos', 'Tres'].forEach((text) => store.add(text));
+  return store;
+};
+
+test('edit changes the text of an own item, keeps its tick and rejects empty or repeated texts', () => {
+  const storage = memory();
+  const store = threeItems(storage);
+  store.toggle('c2');
+  assert.equal(store.edit('c2', '  Cámara  '), 'ok');
+  assert.equal(store.edit('c2', '   '), 'empty');
+  assert.equal(store.edit('c2', 'uno'), 'duplicate');
+  assert.equal(store.edit('c2', 'CÁMARA'), 'ok', 'its own text in another case is not a duplicate');
+  assert.equal(store.edit('pasaporte', 'x'), 'missing', 'base items cannot be edited');
+  const back = parseChecklist(storage.getItem('k'));
+  assert.deepEqual(back.custom[1], { id: 'c2', text: 'CÁMARA', group: 'mis', updatedAt: 1000 });
+  assert.ok(back.checked.has('c2'));
+});
+
+test('move reorders own items, stays inside the list and survives a reload', () => {
+  const storage = memory();
+  const store = threeItems(storage);
+  assert.equal(store.move('c3', 0), true);
+  assert.deepEqual(ids(store), ['c3', 'c1', 'c2']);
+  assert.equal(store.move('c3', -4), false);
+  assert.equal(store.move('c2', 99), false, 'already last');
+  assert.equal(store.move('pasaporte', 0), false);
+  assert.deepEqual(ids(createChecklistStore(storage, 'k')), ['c3', 'c1', 'c2']);
+  store.add('Cuatro');
+  assert.deepEqual(ids(store), ['c3', 'c1', 'c2', 'c4'], 'new items go to the end');
+});
+
+test('restore undoes a deletion: same place and same tick', () => {
+  const store = threeItems();
+  store.move('c3', 0);
+  store.toggle('c1');
+  const removed = store.remove('c1');
+  assert.deepEqual(ids(store), ['c3', 'c2']);
+  assert.equal(store.restore(removed), true);
+  assert.deepEqual(ids(store), ['c3', 'c1', 'c2']);
+  assert.ok(store.state().checked.has('c1'));
+  assert.equal(store.restore(removed), false, 'only once');
+});
+
+test('a change starts from what is stored, so it never overwrites what the account sync brought', () => {
+  const storage = memory();
+  const store = threeItems(storage);
+  const synced = parseChecklist(storage.getItem('k'));
+  synced.custom.push({ id: 'c9', text: 'Del otro móvil', group: 'mis' });
+  storage.setItem('k', serializeChecklist(synced));
+  store.edit('c1', 'Uno bis');
+  assert.deepEqual(parseChecklist(storage.getItem('k')).custom.map((item) => item.text), ['Uno bis', 'Dos', 'Tres', 'Del otro móvil']);
+});

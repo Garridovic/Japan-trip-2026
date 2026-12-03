@@ -1,7 +1,7 @@
 {
-  "version": "3e15ac2e2c",
+  "version": "d2daf032e1",
   "sizes": {
-    "required": 1445691,
+    "required": 1465024,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -85,6 +85,7 @@
     "js/modules/allergen-icons.js",
     "js/modules/anchors.js",
     "js/modules/auth.js",
+    "js/modules/checklist-gestures.js",
     "js/modules/checklist-ui.js",
     "js/modules/checklist.js",
     "js/modules/city-index.js",

@@ -38,7 +38,7 @@ const unflattenVisited = (set) => {
 const favouritesValue = (value) => asStrings(value);
 const serializeFavourites = (set) => JSON.stringify([...set].sort());
 
-// ---- checklist: { checked: [ids], custom: [{id,text,group,updatedAt?}], removed: [ids] } ----
+// ---- checklist: { checked: [ids], custom: [{id,text,group,updatedAt?}], removed: [ids], order?: [ids], orderAt? } ----
 const customMap = (value) => new Map((Array.isArray(value?.custom) ? value.custom : [])
   .filter((item) => item && typeof item.id === 'string').map((item) => [item.id, item]));
 
@@ -57,7 +57,10 @@ function mergeChecklist(baseValue, localValue, remoteValue) {
     else custom.push(a ?? b ?? base.get(id));
   }
   custom.sort((x, y) => String(x.id).localeCompare(String(y.id)));
-  return JSON.stringify({ checked: [...checked].sort(), custom, removed: [...removed].sort() });
+  // The order of the user's items is taken whole from whoever reordered last.
+  const latest = (Number(remoteValue?.orderAt) || 0) > (Number(localValue?.orderAt) || 0) ? remoteValue : localValue?.order ? localValue : remoteValue;
+  const order = Array.isArray(latest?.order) && latest.order.length ? { order: latest.order, orderAt: latest.orderAt ?? 0 } : {};
+  return JSON.stringify({ checked: [...checked].sort(), custom, removed: [...removed].sort(), ...order });
 }
 
 // ---- stamp book: { entries: [{ id, label, place?, date, updatedAt }] } ----
