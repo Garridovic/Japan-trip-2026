@@ -112,10 +112,25 @@ export function mergeData(keys, base = {}, local = {}, remote = {}) {
   return merged;
 }
 
-/** Same content regardless of key order / whitespace. */
+const sortKeys = (value) => {
+  if (Array.isArray(value)) return value.map(sortKeys);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, sortKeys(value[key])]));
+};
+
+/** One spelling per content: merging a value with itself puts its sets in order, then object keys are sorted. */
+function canonical(key, raw) {
+  const value = parse(raw);
+  if (value === undefined || value === null) return raw;
+  const codec = CODECS[key];
+  const ordered = codec ? JSON.parse(codec.merge(value, value, value)) : value;
+  return JSON.stringify(sortKeys(ordered));
+}
+
+/**
+ * Same content however it is written. The stores and the merge order ids and fields differently, and taking that for a
+ * change told the user that something had come from the account after every action of their own.
+ */
 export function sameData(keys, a = {}, b = {}) {
-  return keys.every((key) => {
-    if (a[key] === b[key]) return true;
-    try { return JSON.stringify(JSON.parse(a[key])) === JSON.stringify(JSON.parse(b[key])); } catch { return false; }
-  });
+  return keys.every((key) => a[key] === b[key] || canonical(key, a[key]) === canonical(key, b[key]));
 }

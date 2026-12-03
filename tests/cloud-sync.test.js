@@ -140,3 +140,27 @@ test('an old app writing over a version 2 account does not undo the lists', asyn
   assert.deepEqual(JSON.parse(t.storage.getItem(CHECKLIST_KEY)), JSON.parse(mine));
   assert.equal(t.api.meta[META_KEY].v, 2);
 });
+
+test('sending this phone\'s own changes is never announced as changes from the account', async () => {
+  const t = setup({});
+  await t.sync.reconcile();
+  // Written the way the stores write them: favourites in the order they were marked, cities in the order visited,
+  // checklist fields in an order that is not the merge's.
+  const actions = [
+    ['japan-trip:phrase-favorites', json(['b'])],
+    ['japan-trip:phrase-favorites', json(['b', 'a'])],
+    ['visited-v1', json({ tokyo: ['a'] })],
+    ['visited-v1', json({ tokyo: ['a'], kyoto: ['b'] })],
+    [CHECKLIST_KEY, json({ lists: {}, items: { c1: { own: true, list: 'mis', text: 'Uno', pos: 1, t: 1 } }, done: [] })],
+    [CHECKLIST_KEY, json({ lists: {}, items: { c1: { own: true, text: 'Uno', list: 'mis', pos: 1, t: 1 } }, done: ['c1'] })]
+  ];
+  for (const [key, value] of actions) {
+    t.userData.storage.setItem(key, value);
+    await t.sync.reconcile();
+  }
+  assert.equal(t.changed(), 0);
+  // A real change made elsewhere is still announced.
+  t.api.meta[META_KEY].data['japan-trip:phrase-favorites'] = json(['a', 'b', 'z']);
+  await t.sync.reconcile();
+  assert.equal(t.changed(), 1);
+});
