@@ -199,8 +199,13 @@ test('without a session the link asks to sign in and nothing is uploaded; a past
 
 // Playwright runs Chromium, which honours the height anyway: `appearance: none` is what makes WebKit honour it too.
 test('the list selectors are 48 px tall and not drawn by the system', async ({ page }) => {
+  const looks = [];
   const check = async (select) => {
     await expect(select).toHaveCSS('appearance', 'none');
+    const look = await select.evaluate((el) => { const s = getComputedStyle(el); return { arrow: s.backgroundImage, position: s.backgroundPosition, padding: s.paddingRight, font: s.fontSize, weight: s.fontWeight, radius: s.borderRadius }; });
+    expect(look.arrow).toContain('linear-gradient'); // the arrow is not erased by a later `background` shorthand
+    expect(look.font).toBe('16px');
+    looks.push(look);
     expect((await select.boundingBox()).height).toBeGreaterThanOrEqual(48);
   };
   await page.goto('/?view=viaje');
@@ -213,4 +218,6 @@ test('the list selectors are 48 px tall and not drawn by the system', async ({ p
   await row.locator('.checklist-action.is-edit').focus();
   await page.keyboard.press('Enter');
   await check(page.locator('.checklist-move select'));
+  expect(looks[1]).toEqual(looks[0]);
+  expect((await page.locator('.checklist-move > span').boundingBox()).height).toBeLessThan(30); // «Lista» on one line
 });
