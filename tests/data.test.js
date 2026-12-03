@@ -309,7 +309,16 @@ test('booked stops of «Día a día» are notices: «Cita fija» and when to be 
 test('the map of the 9th has a point for every place of the shared itinerary', async () => {
   const tokyo = JSON.parse(await readFile(new URL('../data/cities/tokyo/places.json', import.meta.url), 'utf8'));
   const ninth = tokyo.filter(({ day }) => String(day).split(',').includes('9')).map(({ id }) => id).sort();
-  assert.deepEqual(ninth, ['akihabara', 'ameyoko', 'asakura', 'daienji', 'isetatsu', 'kandamyojin', 'nezu', 'pokepark', 'scai', 'superpotato', 'yanaka', 'yanakaginza']);
+  assert.deepEqual(ninth, ['akihabara', 'ameyoko', 'asakura', 'daienji', 'isetatsu', 'kandamyojin', 'montbell', 'nezu', 'pokepark', 'scai', 'superpotato', 'yanaka', 'yanakaginza']);
+});
+
+test('9 dic: Montbell Okachimachi is an optional timed visit with its own pin', async () => {
+  const read = async (name) => JSON.parse(await readFile(new URL(`../data/cities/tokyo/${name}.json`, import.meta.url), 'utf8'));
+  const visit = (await read('itinerary')).days.find(({ key }) => key === '9').detail.stops.find(({ time }) => time === 'Opcional').visit;
+  assert.match(visit.label, /18:10–18:55 · Montbell Okachimachi/);
+  assert.match(visit.text, /10:00 a 21:00/);
+  const store = (await read('places')).find(({ id }) => id === 'montbell');
+  assert.deepEqual([store.day, store.lat, store.lng, store.pinApproximate], ['9', 35.7065, 139.7738, true]);
 });
 
 test('Yakitori Tsukada (18 dic dinner) is on the food list with its Dogenzaka address and pin', async () => {

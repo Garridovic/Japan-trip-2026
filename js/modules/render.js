@@ -86,7 +86,9 @@ function renderStop(stop, context) {
     stop.booked.arrive && h('span', { class: 'stop-booked-arrive' }, stop.booked.arrive));
   return h('div', { class: `stop${stop.booked ? ' is-booked' : ''}${stop.afternoon ? ' is-afternoon' : ''}` },
     h('span', { class: 'time' }, stop.time),
-    h('div', {}, booked, h('strong', {}, stop.title), h('p', {}, stop.text),
+    h('div', {}, booked, h('strong', {}, stop.title),
+      stop.visit && h('p', { class: 'stop-visit' }, h('strong', {}, stop.visit.label), ` ${stop.visit.text}`),
+      h('p', {}, stop.text),
       stop.afternoon && renderAfternoon(stop, context),
       stop.suggestion && h('p', { class: 'stop-suggestion' }, h('strong', {}, 'Sugerencia: '), stop.suggestion)));
 }

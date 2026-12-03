@@ -78,6 +78,25 @@
     }
   },
   {
+    "id": "montbell",
+    "name": "Montbell Okachimachi",
+    "lat": 35.7065,
+    "lng": 139.7738,
+    "day": "9",
+    "type": "itinerary",
+    "desc": "Opcional, 18:10–18:55: tienda de ropa y material de montaña de 4 plantas, junto a la salida sur de Okachimachi. Abre de 10:00 a 21:00.",
+    "query": "mont-bell Okachimachi",
+    "pinApproximate": true,
+    "keywords": "montbell mont-bell tienda ropa montaña outdoor okachimachi ueno",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Tienda: no se paga por entrar.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
+  },
+  {
     "id": "ameyoko",
     "name": "Ameyoko",
     "lat": 35.7102,

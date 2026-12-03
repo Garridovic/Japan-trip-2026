@@ -44,6 +44,17 @@
     "verificationNote": "Los horarios de las tiendas de Nakamise varían (la página de GO TOKYO no da una hora común). Coordenada orientativa."
   },
   {
+    "id": "montbell",
+    "description": "Tienda Montbell de cuatro plantas en Ueno 3-22-6 (Comterrace Okachimachi), junto a la salida sur de la estación JR Okachimachi. Visita opcional el día 9 de 18:10 a 18:55, al llegar desde Nippori y antes de cenar en Ameyoko.",
+    "photos": [],
+    "directions": {
+      "search": "https://www.google.com/maps/search/?api=1&query=35.7065,139.7738",
+      "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7065,139.7738&travelmode=transit",
+      "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7065,139.7738&travelmode=walking"
+    },
+    "verificationNote": "Dirección y horario (10:00–21:00, sin días de cierre) comprobados el 3 dic 2026 en la web oficial de Montbell. Coordenada orientativa; stock sin verificar."
+  },
+  {
     "id": "ameyoko",
     "description": "Ameyoko es el mercado callejero que corre junto a las vías entre Ueno y Okachimachi, con puestos de pescado, comida callejera, ropa y tiendas. Es un buen cierre de la mañana en Ueno para comer algo de pie.",
     "photos": [],
