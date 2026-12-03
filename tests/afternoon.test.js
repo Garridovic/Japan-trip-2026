@@ -36,7 +36,7 @@ test('every afternoon has 2–6 themes, exactly one recommended, and places with
 });
 
 test('each aquarium is an afternoon theme on the day that fits it, with its December hours', () => {
-  for (const [city, key, name] of [['tokyo', '19', 'Sunshine'], ['tokyo', '22', 'Sumida'], ['kyoto', '13', 'Acuario de Kioto'], ['osaka', '16', 'Kaiyukan']]) {
+  for (const [city, key, name] of [['tokyo', '19', 'Sunshine'], ['tokyo', '22', 'Sumida'], ['kyoto', '13', 'Acuario de Kioto'], ['osaka', '15', 'Kaiyukan'], ['osaka', '16', 'Kaiyukan']]) {
     const theme = afternoonStop(day(city, key)).afternoon.themes.find((item) => /^Acuario/.test(item.name));
     assert.ok(theme && !theme.recommended, `${city} ${key}: an optional aquarium theme`);
     assert.match(theme.options[0].name, new RegExp(name));

@@ -74,6 +74,26 @@
                   ]
                 },
                 {
+                  "name": "Acuario y bahía",
+                  "options": [
+                    {
+                      "name": "Acuario Kaiyukan",
+                      "text": "El tiburón ballena; unas 2 h de visita. Metro a Osakako (≈30 min desde Namba) y 5 min a pie. Adultos 2.700 ¥ ese día (web oficial); varía según el día: compradla antes en la web",
+                      "hours": "10:00–20:00 · última entrada 19:00"
+                    },
+                    {
+                      "name": "Noria gigante de Tempozan",
+                      "text": "Junto al acuario, la bahía desde arriba",
+                      "hours": "comprobad horario"
+                    },
+                    {
+                      "name": "Tempozan Marketplace",
+                      "text": "Centro comercial al lado, para merendar",
+                      "hours": "comprobad horario"
+                    }
+                  ]
+                },
+                {
                   "name": "Tennōji y Abeno",
                   "options": [
                     {
@@ -234,8 +254,8 @@
                   "options": [
                     {
                       "name": "Acuario Kaiyukan",
-                      "text": "El tiburón ballena; unas 2 h de visita. Metro a Osakako (≈30 min desde Namba) y 5 min a pie; el precio cambia según el día, compradlo antes en la web",
-                      "hours": "10:00–20:00"
+                      "text": "El tiburón ballena; unas 2 h de visita. Metro a Osakako (≈30 min desde Namba) y 5 min a pie. Adultos 2.700 ¥ ese día (web oficial); varía según el día: compradla antes en la web",
+                      "hours": "10:00–20:00 · última entrada 19:00"
                     },
                     {
                       "name": "Noria gigante de Tempozan",

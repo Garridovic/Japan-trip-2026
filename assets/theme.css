@@ -1188,6 +1188,17 @@ body[data-view="mapa"] .version-indicator { display: none; }
 /* Entrance fee: a line on the map card and a block in the place sheet. */
 .map-card .popup-admission { flex-basis: 100%; font-size: 1rem; font-weight: 800; color: var(--ink); }
 .map-card .popup-admission[data-kind="unverified"] { color: var(--warn); }
+/* Short phones: the nearby places stay whole under the price line without a taller card, which would hide the pin.
+   The description shrinks to one line (it is whole in the place sheet). */
+@media (max-height: 700px) {
+  .map-card { padding-top: 8px; padding-bottom: 8px; }
+  .map-card .map-card-content { gap: 4px; }
+  .map-card .map-card-content .popup-meta:not(.is-one-line) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .map-card .map-card-actions { margin-top: 2px; }
+  .map-card .map-card-action { padding-top: 4px; padding-bottom: 4px; }
+  .map-card .map-card-icon svg { width: 18px; height: 18px; }
+  .map-card .map-card-nearby { margin-top: 4px; }
+}
 .poi-admission { display: grid; gap: 4px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); color: var(--ink); }
 .poi-admission[hidden] { display: none; }
 .poi-admission-label { font-size: 1.125rem; font-weight: 850; }

@@ -234,9 +234,9 @@
     },
     "admission": {
       "kind": "paid",
-      "label": "Entrada: 2.700–3.500 ¥",
-      "note": "Precio variable según el día: mirad el calendario oficial.",
-      "source": "guides",
+      "label": "Entrada: 2.700 ¥ (15 y 16 dic)",
+      "note": "Adultos. El precio varía según el día; compradla antes en la web.",
+      "source": "official",
       "checked": "2026-12-03"
     }
   }
