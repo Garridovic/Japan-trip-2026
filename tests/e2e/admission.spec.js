@@ -34,6 +34,19 @@ for (const width of [390, 320]) {
       }
     });
 
+    test('long titles never run under the close button of the map card', async ({ page }) => {
+      for (const [city, query] of [['osaka', 'Kaiyukan'], ['nara', 'salida del desfile'], ['kyoto', 'Kinkaku']]) {
+        await page.goto(`/?city=${city}&view=mapa`);
+        await page.locator('#map-search-input').fill(query);
+        await page.locator('#map-search-drop .map-search-row-item').first().click({ timeout: 20_000 });
+        const title = await page.locator('#map-card-body .popup-title').boundingBox();
+        const close = await page.locator('#map-card-close').boundingBox();
+        expect(close.width, `${query}: close target`).toBeGreaterThanOrEqual(48);
+        expect(close.height, `${query}: close target`).toBeGreaterThanOrEqual(48);
+        expect(title.x + title.width, `${query}: title under the close button`).toBeLessThanOrEqual(close.x);
+      }
+    });
+
     test('a booked place keeps its reservation line without a second price line', async ({ page }) => {
       await page.goto('/?view=mapa');
       await page.locator('#map-search-input').fill('nintendo');

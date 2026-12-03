@@ -562,7 +562,7 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 /* ====== Mapa a pantalla completa: tarjeta inferior, carrusel y ruta del día ====== */
 .map-card { position: absolute; z-index: 1050; left: 8px; right: 8px; bottom: 8px; max-height: 52%; overflow: auto; padding: 14px 16px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 -6px 30px rgba(0,0,0,.25); animation: sheet-in .18s ease-out; }
 .map-card[hidden] { display: none; }
-.map-card-close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: inherit; font-size: 1.1rem; cursor: pointer; }
+.map-card-close { position: absolute; top: 4px; right: 4px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: inherit; font-size: 1.1rem; cursor: pointer; }
 .map-card-body { padding-right: 36px; }
 .map-card .popup-title { font-size: 1.05rem; font-weight: 800; }
 .map-card .popup-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -1081,7 +1081,8 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .map-card .popup-visit-button[aria-pressed="true"] { background: var(--ok-soft, var(--surface-2)); color: var(--ok, var(--ink)); }
 .map-card .map-card-action:focus-visible, .map-card button.popup-title:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .map-card-body { padding-right: 0; }
-.map-card-body > .map-card-content > .popup-title { margin-right: 44px; } /* room for the close button */
+/* Room for the close button: the title never gets the full width (the place-sheet button style asks for 100%), so long names wrap. */
+.map-card-body > .map-card-content > .popup-title { width: auto; max-width: calc(100% - 48px); margin-right: 48px; }
 .map-card-body > .map-card-content { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
 .map-card-body > .map-card-content > .popup-title { align-self: flex-start; }
 /* Checklist (UX review B3): the ✕ and «Quitar todas las marcas» only show in «Editar» mode. */
