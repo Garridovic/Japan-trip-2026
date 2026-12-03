@@ -47,6 +47,7 @@
   <link rel="modulepreload" href="js/modules/hotel-card.js">
   <link rel="modulepreload" href="js/modules/ids.js">
   <link rel="modulepreload" href="js/modules/journey.js">
+  <link rel="modulepreload" href="js/modules/keyboard-sheet.js">
   <link rel="modulepreload" href="js/modules/lodging-ui.js">
   <link rel="modulepreload" href="js/modules/lodging.js">
   <link rel="modulepreload" href="js/modules/map-cluster.js">
@@ -129,16 +130,16 @@
       <h2 id="currency-title">Yen y euro</h2>
       <button type="button" class="weather-close" id="currency-close" aria-label="Cerrar el conversor">✕</button>
     </div>
-    <form class="currency-card" id="currency-form" novalidate>
+    <form class="currency-card" id="currency-form" data-keep-visible novalidate>
       <label for="currency-input" id="currency-from">Yenes (¥)</label>
       <div class="currency-field"><span id="currency-symbol" aria-hidden="true">¥</span><input id="currency-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="12" placeholder="0"></div>
     </form>
-    <button type="button" class="currency-swap" id="currency-swap"><span aria-hidden="true">⇅</span> <span id="currency-swap-label">Invertir: € → ¥</span></button>
+    <button type="button" class="currency-swap" id="currency-swap" aria-label="Invertir: € → ¥"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5"/></svg></button>
     <div class="currency-card is-result"><span id="currency-to">Euros (€)</span><output id="currency-result" for="currency-input">—</output></div>
     <div class="currency-quick" id="currency-quick" role="group" aria-label="Cantidades rápidas"></div>
     <p class="currency-rate" id="currency-rate-line"></p>
     <p class="muted small" id="currency-status" role="status"></p>
-    <form class="currency-manual" id="currency-manual" novalidate hidden>
+    <form class="currency-manual" id="currency-manual" data-keep-visible novalidate hidden>
       <label for="currency-manual-rate">¿Cuántos yenes es 1 euro?</label>
       <div><input id="currency-manual-rate" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="8" placeholder="175"><button type="submit" class="filter">Guardar</button></div>
     </form>
@@ -239,7 +240,7 @@
         <button type="button" class="ai-copy-top" id="ai-copy-top">Copiar</button>
       </div>
       <textarea class="ai-prompt" id="ai-prompt" spellcheck="false" rows="10"></textarea>
-      <button type="button" class="ai-copy" id="ai-copy">Copiar texto</button>
+      <button type="button" class="ai-copy" id="ai-copy" data-sticky-bottom>Copiar texto</button>
       <p class="muted small ai-hint" id="ai-hint" role="status"></p>
     </section>
 

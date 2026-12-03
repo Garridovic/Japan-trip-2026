@@ -4,6 +4,7 @@ import { byId, h } from './dom.js';
 import { buildPrompt } from './afternoon.js';
 import { openOverlay, releaseOverlay, whenOverlaySettled } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
+import { keepAboveKeyboard } from './keyboard-sheet.js';
 
 export const COPIED_KEY = 'ai-ideas-copied'; // once something was copied, the 1·2·3 steps are no longer shown
 const readFlag = () => { try { return localStorage.getItem(COPIED_KEY) === '1'; } catch { return false; } };
@@ -117,4 +118,5 @@ export function initAiSheet() {
   scrim.addEventListener('click', () => close());
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !box.hidden) close(); });
   enableSheetDrag(box, { close: () => close(), regions: [box.querySelector('.weather-sheet-head')] });
+  keepAboveKeyboard(box);
 }

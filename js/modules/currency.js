@@ -57,5 +57,10 @@ export async function fetchRate({ fetchImpl = fetch, now = Date.now() } = {}) {
   } finally { clearTimeout(timer); }
 }
 
-/** How far the sheet must rise so the on-screen keyboard does not cover it (iOS does not resize the page for it). */
-export const keyboardInset = (windowHeight, viewport) => (viewport ? Math.max(0, Math.round(windowHeight - viewport.height - viewport.offsetTop)) : 0);
+/** The text for the field after inverting the direction: the converted amount, written as a person would type it. */
+export function swapAmount(text, rate, from) {
+  const amount = parseAmount(text);
+  if (amount === null || !rate) return '';
+  const value = convert(amount, rate, from);
+  return from === 'JPY' ? value.toFixed(2).replace(/\.00$/, '').replace('.', ',') : String(Math.round(value));
+}

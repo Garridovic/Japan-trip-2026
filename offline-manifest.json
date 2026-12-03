@@ -1,7 +1,7 @@
 {
-  "version": "1480481161",
+  "version": "2544b24548",
   "sizes": {
-    "required": 1484131,
+    "required": 1488135,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -106,6 +106,7 @@
     "js/modules/hotel-card.js",
     "js/modules/ids.js",
     "js/modules/journey.js",
+    "js/modules/keyboard-sheet.js",
     "js/modules/lodging-ui.js",
     "js/modules/lodging.js",
     "js/modules/map-cluster.js",

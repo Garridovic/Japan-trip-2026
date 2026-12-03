@@ -1166,6 +1166,10 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .theme-setting .theme-option { min-width: 0; border-radius: var(--r-s); font-size: var(--t-xs); }
 .theme-setting .theme-option[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
 
+/* A sheet with the keyboard open (keyboard-sheet.js): it stays at the bottom, its content ends above the keyboard and its
+   colour also runs below it, so nothing behind shows between the two. */
+.weather-sheet.is-keyboard { padding-bottom: calc(var(--keyboard) + 12px); scroll-padding-bottom: var(--keyboard); box-shadow: 0 -10px 30px rgba(0,0,0,.3), 0 200px 0 var(--surface); }
+
 /* Conversor yen ↔ euro (hoja inferior) */
 .currency-sheet p { margin: 8px 0 0; }
 .currency-card { display: block; margin: 8px 0 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--bg); }
@@ -1174,7 +1178,11 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .currency-field { display: flex; align-items: center; gap: 8px; font-size: var(--t-xl); font-weight: 800; }
 .currency-field input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; outline: none; }
 .currency-card output { display: block; min-height: 48px; font-size: var(--t-xl); font-weight: 800; line-height: 48px; overflow-wrap: anywhere; }
-.currency-swap { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 48px; margin: 8px 0 0; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 850; cursor: pointer; }
+.currency-swap { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; margin: -20px 10px -20px auto; padding: 0; border: 0; background: transparent; color: var(--accent-text); cursor: pointer; } /* astride the two amounts: 48 px square to touch, a 40 px circle to see */
+.currency-swap::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); }
+.currency-swap svg { position: relative; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.currency-card.is-result { margin-top: 0; }
+.currency-field, .currency-card output { padding-right: 52px; } /* long amounts stop before the button */
 .currency-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; }
 .currency-quick .filter { justify-content: center; padding: 0 2px; white-space: nowrap; }
 .currency-rate { font-size: var(--t-s); font-weight: 750; }

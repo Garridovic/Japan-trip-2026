@@ -3,7 +3,8 @@ import { byId, h, setPressed } from './dom.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { localISO } from './trip-status.js';
-import { parseAmount, convert, formatAmount, formatRate, shortDate, readRates, writeRates, isStale, fetchRate, validRate, keyboardInset } from './currency.js';
+import { parseAmount, convert, formatAmount, formatRate, shortDate, readRates, writeRates, isStale, fetchRate, validRate, swapAmount } from './currency.js';
+import { keepAboveKeyboard } from './keyboard-sheet.js';
 
 const NAMES = { JPY: { label: 'Yenes', symbol: '¥', other: 'EUR', mode: 'numeric', quick: [500, 1000, 3000, 10000] }, EUR: { label: 'Euros', symbol: '€', other: 'JPY', mode: 'decimal', quick: [5, 10, 20, 50] } };
 const FROM_KEY = 'currency-from';
@@ -25,6 +26,7 @@ export function initCurrency({ win = window } = {}) {
   try { if (storage?.getItem(FROM_KEY) === 'EUR') from = 'EUR'; } catch { /* ignore */ }
   let manualOpen = false;
   let loading = null;
+  let swapped = null; // { shown, original }: inverting twice gives back exactly what was typed
 
   const active = () => rates.manual ?? rates.auto;
   const online = () => win.navigator.onLine !== false;
@@ -43,7 +45,7 @@ export function initCurrency({ win = window } = {}) {
     byId('currency-from').textContent = `${here.label} (${here.symbol})`;
     byId('currency-symbol').textContent = here.symbol;
     byId('currency-to').textContent = `${there.label} (${there.symbol})`;
-    byId('currency-swap-label').textContent = `Invertir: ${there.symbol} → ${here.symbol}`;
+    byId('currency-swap').setAttribute('aria-label', `Invertir: ${there.symbol} → ${here.symbol}`);
     input.setAttribute('inputmode', here.mode);
     byId('currency-quick').replaceChildren(...here.quick.map((amount) => h('button', {
       type: 'button', class: 'filter', dataset: { amount }, 'aria-pressed': 'false',
@@ -82,15 +84,7 @@ export function initCurrency({ win = window } = {}) {
     });
   }
 
-  // iOS draws the keyboard over the page: lift the sheet by its height while it is open.
-  const viewport = win.visualViewport;
-  function fit() {
-    const inset = sheet.hidden ? 0 : keyboardInset(win.innerHeight, viewport);
-    sheet.style.bottom = inset ? `${inset}px` : '';
-    sheet.style.maxHeight = inset ? `${Math.round(viewport.height) - 8}px` : '';
-  }
-  viewport?.addEventListener('resize', fit);
-  viewport?.addEventListener('scroll', fit);
+  keepAboveKeyboard(sheet, { win });
 
   function open() {
     rates = readRates(storage);
@@ -107,7 +101,6 @@ export function initCurrency({ win = window } = {}) {
   function close({ fromHistory = false } = {}) {
     if (sheet.hidden) return;
     sheet.hidden = true; scrim.hidden = true;
-    fit();
     button.setAttribute('aria-expanded', 'false');
     win.document.body.classList.remove('has-weather-sheet');
     if (!fromHistory) releaseOverlay('currency');
@@ -122,9 +115,12 @@ export function initCurrency({ win = window } = {}) {
   input.addEventListener('input', renderResult);
   byId('currency-form').addEventListener('submit', (event) => { event.preventDefault(); input.blur(); });
   byId('currency-swap').addEventListener('click', () => {
+    const typed = input.value;
+    const shown = swapped?.shown === typed ? swapped.original : swapAmount(typed, active()?.rate, from);
+    swapped = { shown, original: typed };
     from = NAMES[from].other;
     try { storage?.setItem(FROM_KEY, from); } catch { /* ignore */ }
-    input.value = '';
+    input.value = shown;
     render();
   });
   byId('currency-refresh').addEventListener('click', () => refresh({ asked: true }));

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parseAmount, convert, formatAmount, shortDate, validRate, readRates, writeRates, isStale, fetchRate, keyboardInset, RATE_URL, MAX_AGE_MS } from '../js/modules/currency.js';
+import { parseAmount, convert, formatAmount, shortDate, validRate, readRates, writeRates, isStale, fetchRate, swapAmount, RATE_URL, MAX_AGE_MS } from '../js/modules/currency.js';
 
 const memoryStorage = () => { const data = {}; return { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = String(v); }, data }; };
 const answer = (body, ok = true) => async () => ({ ok, status: ok ? 200 : 500, json: async () => body });
@@ -55,10 +55,12 @@ test('the download sends no user data and rejects bad answers', async () => {
   await assert.rejects(fetchRate({ fetchImpl: answer({ date: '2026-12-03', rate: 0 }) }));
 });
 
-test('the sheet rises by the height of the on-screen keyboard', () => {
-  assert.equal(keyboardInset(844, { height: 508, offsetTop: 0 }), 336);
-  assert.equal(keyboardInset(844, { height: 844, offsetTop: 0 }), 0);
-  assert.equal(keyboardInset(844, null), 0);
+test('inverting the direction carries the converted amount into the field', () => {
+  assert.equal(swapAmount('1750', 175, 'JPY'), '10');
+  assert.equal(swapAmount('1000', 175, 'JPY'), '5,71');
+  assert.equal(swapAmount('12,5', 175, 'EUR'), '2188');
+  assert.equal(swapAmount('', 175, 'JPY'), '');
+  assert.equal(swapAmount('1000', undefined, 'JPY'), '');
 });
 
 test('the header shows the converter; the theme button is only a hidden fallback; fields are numeric', async () => {
