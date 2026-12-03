@@ -132,6 +132,49 @@
     }
   },
   {
+    "id": "tofukuji",
+    "name": "Tōfuku-ji",
+    "lat": 34.9767,
+    "lng": 135.7739,
+    "day": "12",
+    "type": "itinerary",
+    "desc": "Gran templo zen con el puente de madera Tsūten-kyō y jardines del Hōjō. Por la tarde, a ≈15–20 min en taxi desde Higashiyama.",
+    "query": "Tofukuji Temple Kyoto",
+    "pinApproximate": true,
+    "keywords": "templo zen tofukuji puente",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 600 ¥ por zona",
+      "note": "Puente Tsūten 600 ¥ y jardín Hōjō 600 ¥; las dos zonas juntas, 1.000 ¥.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
+  },
+  {
+    "id": "sanjusangen",
+    "name": "Sanjūsangen-dō",
+    "lat": 34.9879,
+    "lng": 135.7718,
+    "day": "12",
+    "type": "itinerary",
+    "desc": "Templo conocido por sus 1.001 figuras de Kannon. Opción de la tarde del sábado 12: en invierno cierra a las 16:00.",
+    "query": "Sanjusangendo Kyoto",
+    "proximity": {
+      "kind": "temple",
+      "radius": 100
+    },
+    "stamp": {
+      "kind": "goshuin",
+      "source": "https://www.princehotels.co.jp/nippon/article/050.html"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 600 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
+  },
+  {
     "id": "yasaka",
     "name": "Santuario Yasaka",
     "lat": 35.00349,
@@ -499,30 +542,6 @@
     }
   },
   {
-    "id": "sanjusangen",
-    "name": "Sanjūsangen-dō",
-    "lat": 34.9879,
-    "lng": 135.7718,
-    "day": "12",
-    "type": "itinerary",
-    "desc": "Templo conocido por sus 1.001 figuras de Kannon. Opción de la tarde del sábado 12: en invierno cierra a las 16:00.",
-    "query": "Sanjusangendo Kyoto",
-    "proximity": {
-      "kind": "temple",
-      "radius": 100
-    },
-    "stamp": {
-      "kind": "goshuin",
-      "source": "https://www.princehotels.co.jp/nippon/article/050.html"
-    },
-    "admission": {
-      "kind": "paid",
-      "label": "Entrada: 600 ¥",
-      "source": "official",
-      "checked": "2026-12-03"
-    }
-  },
-  {
     "id": "heian",
     "name": "Heian-jingū",
     "lat": 35.01617,
@@ -688,25 +707,6 @@
       "label": "De pago: entradas compradas",
       "note": "Precio de adulto: 3.300 ¥.",
       "source": "guides",
-      "checked": "2026-12-03"
-    }
-  },
-  {
-    "id": "tofukuji",
-    "name": "Tōfuku-ji",
-    "lat": 34.9767,
-    "lng": 135.7739,
-    "day": "12",
-    "type": "itinerary",
-    "desc": "Gran templo zen con el puente de madera Tsūten-kyō y jardines del Hōjō. Una parada de tren desde Fushimi Inari.",
-    "query": "Tofukuji Temple Kyoto",
-    "pinApproximate": true,
-    "keywords": "templo zen tofukuji puente",
-    "admission": {
-      "kind": "paid",
-      "label": "Entrada: 600 ¥ por zona",
-      "note": "Puente Tsūten 600 ¥ y jardín Hōjō 600 ¥; las dos zonas juntas, 1.000 ¥.",
-      "source": "official",
       "checked": "2026-12-03"
     }
   },

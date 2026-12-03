@@ -108,36 +108,48 @@
     "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Menami+Kyoto+Kiyamachi"
   },
   {
-    "id": "food-07",
-    "name": "Kanoko",
-    "lat": 34.96715,
-    "lng": 135.77265,
+    "id": "food-30",
+    "name": "Kiyomizu Junsei Okabeya",
+    "lat": 34.995747,
+    "lng": 135.781097,
     "day": "12",
     "type": "restaurant",
-    "foodCategory": "fideos",
-    "desc": "Restaurante tradicional junto al acceso de Fushimi Inari. Ofrece soba y cha-soba (fideos con té verde), una opción cómoda para comer después de recorrer los torii.",
-    "query": "Kanoko 59 Fukakusa Inari Nakanocho Kyoto",
+    "foodCategory": "tradicional",
+    "desc": "Yudofu y platos de tofu y yuba en una casa tradicional junto a la subida a Kiyomizu-dera, con salas amplias. Para la comida del día 12.",
+    "query": "Kiyomizu Junsei Okabeya Kyoto",
     "pinApproximate": true,
-    "foodTypeLabel": "Soba y cha-soba",
-    "dayLabel": "12 dic · Fushimi Inari",
-    "note": "A pocos minutos andando del santuario. Puede haber espera en las horas centrales.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kanoko+59+Fukakusa+Inari+Nakanocho+Kyoto"
+    "foodTypeLabel": "Yudofu · Kiyomizu",
+    "dayLabel": "12 dic · Higashiyama",
+    "note": "Ubicación aproximada (punto de la dirección según el geocodificador oficial GSI de Japón, no la puerta): confirmadla en Google Maps. Según la web oficial: 10:30–16:00 (último pedido 15:00); en diciembre de 2026 cierra del 21 al 30. Alérgenos no verificados: preguntad en el local.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kiyomizu+Junsei+Okabeya+Kyoto",
+    "links": [
+      {
+        "label": "Web oficial ↗",
+        "url": "https://www.okabeya.com/"
+      }
+    ]
   },
   {
-    "id": "food-08",
-    "name": "GYUKATSU Kyoto Katsugyu · Fushimi Inari",
-    "lat": 34.96655,
-    "lng": 135.7722,
+    "id": "food-31",
+    "name": "Okutan Kiyomizu",
+    "lat": 34.997559,
+    "lng": 135.78067,
     "day": "12",
     "type": "restaurant",
-    "foodCategory": "carne",
-    "desc": "Especialista en gyukatsu: filete de ternera empanado y frito, servido en formato de menú japonés. Alternativa contundente cerca del santuario.",
-    "query": "GYUKATSU Kyoto Katsugyu Fushimi Inari",
+    "foodCategory": "tradicional",
+    "desc": "Casa histórica de yudofu junto a Sannenzaka, con jardín. Comida pausada de tofu para el día 12.",
+    "query": "Okutan Kiyomizu Kyoto",
     "pinApproximate": true,
-    "foodTypeLabel": "Gyukatsu · ternera empanada",
-    "dayLabel": "12 dic · Fushimi Inari",
-    "note": "A unos pocos minutos de la estación JR Inari y de la zona de acceso al santuario. En horas punta puede haber cola.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=GYUKATSU+Kyoto+Katsugyu+Fushimi+Inari"
+    "foodTypeLabel": "Yudofu · Sannenzaka",
+    "dayLabel": "12 dic · Higashiyama",
+    "note": "Ubicación aproximada (punto de la dirección según el geocodificador oficial GSI de Japón, no la puerta): confirmadla en Google Maps. Según la web oficial: cierra los jueves; los fines de semana hasta las 17:30 (último pedido 17:00) y abre a las 11:00. Alérgenos no verificados: preguntad en el local.",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Okutan+Kiyomizu+Kyoto",
+    "links": [
+      {
+        "label": "Web oficial ↗",
+        "url": "https://www.tofuokutan.info/"
+      }
+    ]
   },
   {
     "id": "food-09",
@@ -468,28 +480,6 @@
       {
         "label": "Tabelog · Okaru ↗",
         "url": "https://tabelog.com/en/kyoto/A2601/A260301/26001282/"
-      }
-    ]
-  },
-  {
-    "id": "food-26",
-    "name": "Honkaku Teuchi-Udon Taiga",
-    "lat": 34.958202,
-    "lng": 135.764099,
-    "day": "12",
-    "type": "restaurant",
-    "foodCategory": "fideos",
-    "desc": "Udon hecho a mano, entre los 100 mejores de Tabelog. Está en Fukakusa, al sur de Fushimi Inari: solo merece la pena si os pilla de paso.",
-    "query": "Honkaku Teuchi Udon Taiga Kyoto Fushimi",
-    "pinApproximate": true,
-    "foodTypeLabel": "Udon · Fukakusa",
-    "dayLabel": "12 dic · cerca de Fushimi",
-    "note": "Ubicación aproximada (punto de la dirección según el geocodificador oficial GSI de Japón, no la puerta): confirmadla en Google Maps. Datos de Tabelog; alérgenos no verificados: preguntad en el local. Solo comida: 11:00–14:00, cerrado los martes; unos 1.000–2.000 ¥. Sin reserva. Solo efectivo. Es posible que se agote antes de cerrar.",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Honkaku+Teuchi+Udon+Taiga+Kyoto+Fushimi",
-    "links": [
-      {
-        "label": "Tabelog · Taiga ↗",
-        "url": "https://tabelog.com/en/kyoto/A2601/A260601/26020260/"
       }
     ]
   },

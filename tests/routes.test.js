@@ -109,3 +109,12 @@ test('8 and 22 dic: Skyliner and two taxis with the suitcases', () => {
   assert.match(stops(tokyo, '8')[1].text, /^Skyliner/);
   assert.match(find(stops(tokyo, '22'), 'Recoger maletas').text, /Skyliner a Narita/);
 });
+
+test('12 dic: lunch options are in Higashiyama and the map route follows the order of the day', async () => {
+  const read = async (name) => JSON.parse(await readFile(new URL(`../data/cities/kyoto/${name}.json`, import.meta.url), 'utf8'));
+  const stopIds = (await read('places')).filter(({ day }) => day === '12').map(({ id }) => id);
+  assert.deepEqual(stopIds, ['fushimi', 'kiyomizu', 'sannenzaka', 'tofukuji', 'sanjusangen', 'yasaka', 'kodaiji']);
+  const food = (await read('restaurants')).filter(({ day }) => day === '12');
+  assert.ok(food.every(({ lat }) => lat > 34.99), 'nothing for the day is down by Inari');
+  assert.equal(food.filter(({ dayLabel }) => dayLabel === '12 dic · Higashiyama').length, 2);
+});
