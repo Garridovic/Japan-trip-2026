@@ -46,6 +46,18 @@ test('12 and 13 dic: the busiest places go first (Kiyomizu, then the bamboo grov
   assert.match(offered(kyoto, '13', 'Ryoan-ji').hours, /última entrada 16:00/);
 });
 
+test('crowd avoidance: 12 dic Fushimi Inari from 10:10; Kinkaku-ji before Ryoan-ji; Osaka 16 dic Kuromon before noon and before Namba Yasaka', () => {
+  assert.ok(parseStartMinutes(find(stops(kyoto, '12'), 'Fushimi Inari').time) <= 10 * 60 + 10);
+  const options = kyoto.days.find(({ key }) => key === '13').detail.stops.find((stop) => stop.afternoon).afternoon.themes.find((theme) => theme.recommended).options;
+  assert.ok(options.findIndex(({ name }) => /Kinkaku/.test(name)) < options.findIndex(({ name }) => /Ryoan-ji/.test(name)));
+  assert.match(kyoto.days.find(({ key }) => key === '12').detail.lead, /evitar multitudes/);
+  assert.match(kyoto.days.find(({ key }) => key === '13').detail.lead, /evitar multitudes/);
+  const kuromon = find(stops(osaka, '16'), 'Kuromon y comida');
+  assert.ok(parseStartMinutes(kuromon.time) <= 11 * 60);
+  assert.ok(parseStartMinutes(kuromon.time) < parseStartMinutes(find(stops(osaka, '16'), 'Santuario Namba Yasaka').time));
+  assert.match(osaka.days.find(({ key }) => key === '16').detail.lead, /evitar multitudes/);
+});
+
 test('9 and 14 dic: lunch before the Pokémon Forest and the museum door at 15:50', () => {
   const day9 = stops(tokyo, '9'); // exactly the shared Tokyo itinerary of 29 Nov
   assert.deepEqual(day9.map(({ time, title }) => `${time} ${title}`), [

@@ -49,12 +49,12 @@ test("Victor's plan for the 15th is kept exactly (times and order)", () => {
   ]);
 });
 
-test("Victor's plan for the 16th: his morning kept exactly, his afternoon as the recommended theme", () => {
+test("Victor's plan for the 16th: castle first, Kuromon before the lunch rush, his afternoon as the recommended theme", () => {
   assert.deepEqual(stops('16').map(({ time }) => time), [
-    '08:30–09:00', '09:00–10:45', '10:45–11:20', '11:20–11:50', '11:50–12:10', '12:10–13:30', '13:30–19:00', '19:00 en adelante'
+    '08:30–09:00', '09:00–10:30', '10:30–11:00', '11:00–12:15', '12:15–12:35', '12:35–13:05', '13:15–19:00', '19:00 en adelante'
   ]);
   assert.deepEqual(stops('16').slice(0, 6).map(({ title }) => title.replace(/^\d\. /, '')), [
-    'Desayuno y traslado al castillo', 'Castillo de Osaka', 'Traslado a Namba Yasaka', 'Santuario Namba Yasaka', 'Paseo hasta Kuromon', 'Mercado Kuromon y comida'
+    'Desayuno y traslado al castillo', 'Castillo de Osaka', 'Traslado a Kuromon', 'Mercado Kuromon y comida', 'Paseo hasta Namba Yasaka', 'Santuario Namba Yasaka'
   ]);
   const afternoon = stops('16')[6].afternoon;
   const recommended = afternoon.themes.find((theme) => theme.recommended);

@@ -98,7 +98,7 @@ test('seen places skip the hotel and the afternoon placeholder', () => {
 
 test('«Cómo llegar» from the Hoy card goes to the first place of the recommended theme', () => {
   assert.equal(stopPlace(afternoonStop(day('kyoto', '11'))), 'Mercado Nishiki');
-  assert.equal(stopPlace(afternoonStop(day('kyoto', '13'))), 'Ryoan-ji');
+  assert.equal(stopPlace(afternoonStop(day('kyoto', '13'))), 'Kinkaku-ji');
 });
 
 test('copying: the Clipboard API first, then the select-and-copy way iOS accepts, and false only when both fail', async () => {

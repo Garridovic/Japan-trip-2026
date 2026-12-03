@@ -43,7 +43,7 @@
           {
             "time": "17:30–18:15",
             "title": "Dotonbori · canal, puente Ebisu y cartel de Glico",
-            "text": "Foto en el puente Ebisubashi con el cartel del corredor de Glico y los neones sobre el canal. Es la zona de takoyaki y okonomiyaki."
+            "text": "Foto en el puente Ebisubashi con el cartel del corredor de Glico y los neones sobre el canal. Es la zona de takoyaki y okonomiyaki. A las 17:30 llegáis antes de la hora punta de la cena, cuando el puente se llena (sin verificar)."
           },
           {
             "time": "18:15–18:45",
@@ -70,7 +70,7 @@
       "key": "16",
       "date": "2026-12-16",
       "label": "16 diciembre",
-      "route": "Castillo → Namba Yasaka → Kuromon → Den Den → Shinsekai → Umeda",
+      "route": "Castillo → Kuromon → Namba Yasaka → Den Den → Shinsekai → Umeda",
       "focus": "Día completo de visitas por Osaka",
       "quick": {
         "date": "Mié · 16 dic",
@@ -78,8 +78,8 @@
         "title": "Día completo por Osaka",
         "route": [
           "Castillo",
-          "Namba Yasaka",
           "Kuromon",
+          "Namba Yasaka",
           "Tarde a elegir"
         ],
         "note": "Visita extra opcional: Nakanoshima por la noche"
@@ -88,7 +88,7 @@
         "dayOfWeek": "mié",
         "title": "Castillo, mercados, Shinsekai y Umeda",
         "summary": "Seis visitas entre las 9:00 y las 18:30, con cena y, si queréis, luces en Nakanoshima.",
-        "lead": "Plan de Victor, con sus horas orientativas, en el formato de los demás días: la mañana fija hasta la comida en Kuromon y, por la tarde, a elegir. La recomendada es su ruta de la tarde (Den Den Town, Shinsekai y Umeda Sky). El sol se pone hacia las 16:50.",
+        "lead": "Plan de Victor, con el orden ajustado para evitar multitudes: el castillo nada más abrir a las 9:00 y el mercado Kuromon antes de la hora de comer (a las 11:00, no a las 12:10), cuando los puestos están completos y hay menos gente. Namba Yasaka, que casi no tiene afluencia, pasa a después de comer. Por la tarde, a elegir; la recomendada es su ruta de la tarde (Den Den Town, Shinsekai y Umeda Sky). El sol se pone hacia las 16:50.",
         "stops": [
           {
             "time": "08:30–09:00",
@@ -97,40 +97,40 @@
             "suggestion": "El hotel está a unos 3 km en línea recta del castillo, y desde la estación hay que cruzar el parque hasta la torre: contad 35–45 minutos. Es una estimación mía, sin verificar; salir hacia las 8:15 da margen para estar en la puerta a las 9:00."
           },
           {
-            "time": "09:00–10:45",
+            "time": "09:00–10:30",
             "title": "1. Castillo de Osaka",
             "text": "La torre principal abre a las 9:00; según Osaka Info cierra a las 18:00 con último acceso a las 17:30. Entrada de adultos: 1.200 yenes. Tiene museo y mirador. El parque es de acceso libre.",
-            "suggestion": "Algunas páginas antiguas dan 17:00 y último acceso 16:30; con entrada a las 9:00 no os afecta. 1 h 45 es holgado: sobra tiempo para el parque."
+            "suggestion": "1 h 30 basta para torre y museo; el resto de la hora que sobra va al parque. Algunas páginas antiguas dan 17:00 y último acceso 16:30; con entrada a las 9:00 no os afecta."
           },
           {
-            "time": "10:45–11:20",
-            "title": "Traslado a Namba Yasaka",
-            "text": "35 minutos según vuestro plan, en metro.",
-            "suggestion": "Orden alternativo (no aplicado): Castillo → Kuromon → Den Den Town → Shinsekai → Namba Yasaka → Umeda. Recorre unos 10,7 km en línea recta en lugar de 12,7 km (sin ir al sudoeste del castillo para volver al noreste) y Namba Yasaka queda de camino hacia Umeda por la línea Midosuji. Contras: coméis en Kuromon antes (hacia las 11:00) y Namba Yasaka (cierra a las 17:00) quedaría hacia las 15:30–16:00. Distancias calculadas con las coordenadas; los tiempos de metro no están verificados."
+            "time": "10:30–11:00",
+            "title": "Traslado a Kuromon",
+            "text": "30 minutos en metro hasta Nipponbashi (estimación mía, sin verificar).",
+            "suggestion": "Orden cambiado para evitar multitudes: Kuromon antes de mediodía (varias guías aconsejan 9:00–11:00) y Namba Yasaka después, porque es un santuario con poca gente a cualquier hora. Recorrido más corto en línea recta (≈10,7 km frente a ≈12,7 km). Los tiempos de metro no están verificados."
           },
           {
-            "time": "11:20–11:50",
-            "title": "2. Santuario Namba Yasaka",
+            "time": "11:00–12:15",
+            "title": "2. Mercado Kuromon y comida",
+            "text": "Las fuentes dan horarios muy distintos y cada puesto decide el suyo. A las 11:00 hay casi todo abierto y menos gente que a mediodía.",
+            "suggestion": "Varias guías aconsejan ir antes (9:00–11:00) y avisan de que muchos puestos de pescado empiezan a cerrar desde las 14:00–16:30. Llegar a las 11:00 evita la hora punta de comida; horarios sin verificar."
+          },
+          {
+            "time": "12:15–12:35",
+            "title": "Paseo hasta Namba Yasaka",
+            "text": "20 minutos a pie.",
+            "suggestion": "Entre Kuromon y Namba Yasaka hay unos 1,1 km en línea recta (calculado con las coordenadas): 20 minutos andando es razonable."
+          },
+          {
+            "time": "12:35–13:05",
+            "title": "3. Santuario Namba Yasaka",
             "text": "Entrada gratuita. Recintos de 6:00 a 17:00; oficina de sellos de 9:00 a 16:50 (Osaka Info). Su escenario en forma de cabeza de león mide unos 12 m de alto. Visita corta, como decís."
           },
           {
-            "time": "11:50–12:10",
-            "title": "Paseo hasta Kuromon",
-            "text": "20 minutos según vuestro plan.",
-            "suggestion": "Entre Namba Yasaka y Kuromon hay unos 1,1 km en línea recta (calculado con las coordenadas): 20 minutos andando es razonable."
-          },
-          {
-            "time": "12:10–13:30",
-            "title": "3. Mercado Kuromon y comida",
-            "text": "Las fuentes dan horarios muy distintos y cada puesto decide el suyo. A mediodía hay buen ambiente y casi todo abierto.",
-            "suggestion": "Varias guías aconsejan ir antes (9:00–11:00) y avisan de que muchos puestos de pescado empiezan a cerrar desde las 14:00–16:30. Vuestra comida a las 12:10 funciona; no lo dejéis para más tarde."
-          },
-          {
-            "time": "13:30–19:00",
+            "time": "13:15–19:00",
             "title": "Tarde a elegir",
             "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca.",
             "afternoon": {
-              "area": "el mercado Kuromon",
+              "area": "Namba Yasaka",
               "themes": [
                 {
                   "name": "Den Den, Shinsekai y Umeda (plan de Victor)",
@@ -138,7 +138,7 @@
                   "options": [
                     {
                       "name": "Nipponbashi · Den Den Town",
-                      "text": "Electrónica, anime, manga y videojuegos, a 10 min a pie de Kuromon",
+                      "text": "Electrónica, anime, manga y videojuegos, a 20 min a pie de Namba Yasaka",
                       "hours": "tiendas ~10:00–20:00"
                     },
                     {
@@ -250,7 +250,7 @@
           }
         ],
         "transport": "Mucho metro (Midosuji, Chuo, Sakaisuji) y algo de paseo. Una tarjeta IC (ICOCA, Suica…) evita comprar billetes sueltos.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Umeda+Sky+Building&waypoints=Osaka+Castle%7CNamba+Yasaka+Shrine%7CKuromon+Market%7CNipponbashi+Den+Den+Town%7CTsutenkaku&travelmode=transit",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Umeda+Sky+Building&waypoints=Osaka+Castle%7CKuromon+Market%7CNamba+Yasaka+Shrine%7CNipponbashi+Den+Den+Town%7CTsutenkaku&travelmode=transit",
         "highlight": {
           "label": "Visita extra · Nakanoshima:",
           "text": "cabe la noche del 16 (Hikari-Renaissance, de paso hacia el hotel). Sumiyoshi Taisha no cabe este día sin recortar Shinsekai."

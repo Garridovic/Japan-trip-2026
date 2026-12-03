@@ -131,13 +131,13 @@
           "Tarde a elegir",
           "Kōdai-ji"
         ],
-        "note": "Kiyomizu a primera hora · iluminación de Kōdai-ji"
+        "note": "Kiyomizu a primera hora · Fushimi 10:10 · iluminación de Kōdai-ji"
       },
       "detail": {
         "dayOfWeek": "sáb",
         "title": "Kiyomizu, Fushimi Inari, Tōfuku-ji y Kōdai-ji",
         "summary": "El gran día de santuarios, calles tradicionales y jardines iluminados.",
-        "lead": "Mañana fija: Kiyomizu-dera, que abre a las 6:00 y a primera hora está casi vacío, y Fushimi Inari a media mañana: allí la gente se queda abajo. Por la tarde, a elegir, hasta las 17:00, cuando se enciende Kōdai-ji. Es sábado y último fin de semana de su iluminación. Calzado cómodo: hay cuestas, escalones y adoquines.",
+        "lead": "Mañana fija, ajustada para evitar multitudes: Kiyomizu-dera, que abre a las 6:00 y a las 8:20 aún está casi vacío, y Fushimi Inari a las 10:10, veinte minutos antes que antes (acortando Sannenzaka) para subir por delante de los grupos grandes. Por la tarde, a elegir, hasta las 17:00, cuando se enciende Kōdai-ji. Es sábado y último fin de semana de su iluminación. Calzado cómodo: hay cuestas, escalones y adoquines.",
         "stops": [
           {
             "time": "08:00–08:20",
@@ -145,24 +145,24 @@
             "text": "Seis personas no caben en un taxi. ≈20 min desde el hotel; os dejan arriba, en Gojōzaka."
           },
           {
-            "time": "08:20–09:20",
+            "time": "08:20–09:15",
             "title": "Kiyomizu-dera",
-            "text": "Templo y terraza de madera con vistas sobre Kioto. Abre a las 6:00: a esta hora está casi sin gente, y a las 11:00 de un sábado es lo más lleno del viaje. La iluminación nocturna de otoño termina antes de vuestras fechas."
+            "text": "Templo y terraza de madera con vistas sobre Kioto. Abre a las 6:00 (horario de invierno sin verificar): a esta hora está casi sin gente, y a las 11:00 de un sábado es lo más lleno del viaje. La iluminación nocturna de otoño termina antes de vuestras fechas."
           },
           {
-            "time": "09:20–10:00",
+            "time": "09:15–09:45",
             "title": "Sannenzaka + Ninenzaka + Yasaka Pagoda",
             "text": "Calles de piedra y casas de madera casi vacías para las fotos. Las tiendas abren hacia las 9:00–10:00: las compras, por la tarde."
           },
           {
-            "time": "10:00–10:30",
+            "time": "09:45–10:10",
             "title": "Taxis a Fushimi Inari",
             "text": "≈15–20 min. También Keihan desde Kiyomizu-Gojō hasta Fushimi-Inari, tras ≈20 min de bajada a pie."
           },
           {
-            "time": "10:30–12:15",
+            "time": "10:10–12:15",
             "title": "Fushimi Inari Taisha",
-            "text": "Los torii rojos hasta el mirador Yotsutsuji (≈45 min de subida). Abajo hay mucha gente a esta hora; según subís, mucha menos. No es necesario subir hasta la cima."
+            "text": "Los torii rojos hasta el mirador Yotsutsuji (≈45 min de subida). Abajo hay mucha gente según avanza la mañana; llegando a las 10:10 subís por delante de los grupos grandes y según subís hay mucha menos. No es necesario subir hasta la cima. El recinto no cierra (sin verificar)."
           },
           {
             "time": "12:15–13:00",
@@ -337,7 +337,7 @@
         "dayOfWeek": "dom",
         "title": "Arashiyama, Ryoan-ji, Kinkaku-ji y Tō-ji",
         "summary": "Arashiyama antes de los grupos, los dos templos del noroeste por la tarde y la última iluminación de Tō-ji.",
-        "lead": "Mañana fija en Arashiyama, porque el bosque de bambú es lo que más cambia entre primera hora y media mañana. Por la tarde, a elegir; la recomendada son los dos templos del noroeste, Ryoan-ji y Kinkaku-ji. Por la noche, la última iluminación de Tō-ji.",
+        "lead": "Mañana fija en Arashiyama, porque el bosque de bambú es lo que más cambia entre primera hora y media mañana: por eso es lo primero. Por la tarde, a elegir; la recomendada son los dos templos del noroeste, Ryoan-ji y Kinkaku-ji, con Kinkaku-ji (el más concurrido) el primero para evitar multitudes. Por la noche, la última iluminación de Tō-ji.",
         "stops": [
           {
             "time": "08:00–08:30",
@@ -381,14 +381,14 @@
                   "recommended": true,
                   "options": [
                     {
-                      "name": "Ryoan-ji",
-                      "text": "Jardín zen de grava y piedras; dos taxis (≈20 min) o tren Randen hasta Ryoanji-michi",
-                      "hours": "8:30–16:30 · última entrada 16:00"
+                      "name": "Kinkaku-ji · Pabellón Dorado",
+                      "text": "El más concurrido de los dos, con grupos a cualquier hora: haced este primero. Ryoan-ji queda a ≈20 min a pie",
+                      "hours": "9:00–17:00"
                     },
                     {
-                      "name": "Kinkaku-ji · Pabellón Dorado",
-                      "text": "A ≈20 min a pie de Ryoan-ji; tiene grupos a cualquier hora",
-                      "hours": "9:00–17:00"
+                      "name": "Ryoan-ji",
+                      "text": "Jardín zen de grava y piedras, más tranquilo; a pie desde Kinkaku-ji, o dos taxis (≈20 min) o tren Randen hasta Ryoanji-michi",
+                      "hours": "8:30–16:30 · última entrada 16:00"
                     },
                     {
                       "name": "Ninna-ji",
@@ -475,8 +475,8 @@
           "label": "Prioridades si el día se alarga:",
           "text": "mantened el bosque de bambú, Tenryū-ji y Tō-ji. Okochi Sanso es opcional."
         },
-        "transport": "hotel → bosque de bambú en dos taxis (o Hankyu vía Katsura); Arashiyama → Ryoan-ji en taxi o Randen; Ryoan-ji → Kinkaku-ji a pie o en taxi; Kinkaku-ji → hotel en taxi o autobús. Para Tō-ji, taxi o transporte público vía Kyoto Station.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Toji+Temple%2C+Kyoto&waypoints=Arashiyama+Bamboo+Grove%2C+Kyoto%7CTenryu-ji%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto%7CRyoan-ji%2C+Kyoto%7CKinkaku-ji%2C+Kyoto&travelmode=transit"
+        "transport": "hotel → bosque de bambú en dos taxis (o Hankyu vía Katsura); Arashiyama → Kinkaku-ji en taxi (o Randen y a pie); Kinkaku-ji → Ryoan-ji a pie o en taxi; Ryoan-ji → hotel en taxi o autobús. Para Tō-ji, taxi o transporte público vía Kyoto Station.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Toji+Temple%2C+Kyoto&waypoints=Arashiyama+Bamboo+Grove%2C+Kyoto%7CTenryu-ji%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto%7CKinkaku-ji%2C+Kyoto%7CRyoan-ji%2C+Kyoto&travelmode=transit"
       }
     },
     {

@@ -46,11 +46,11 @@ test("Victor's two Osaka days are rendered with their times, and suggestions are
   const day16 = page.locator('#dia16');
   await expect(day16.locator('.stop')).toHaveCount(8); // his morning (6 stops), «Tarde a elegir» with his afternoon as the recommended theme, dinner
   await expect(day16.locator('.stop .time').first()).toHaveText('08:30–09:00');
-  await expect(day16.locator('.stop .time').nth(6)).toHaveText('13:30–19:00');
+  await expect(day16.locator('.stop .time').nth(6)).toHaveText('13:15–19:00');
   await expect(day16.locator('.stop.is-afternoon .afternoon-chip').first()).toContainText('plan de Victor');
   await expect(day16.locator('.stop .time').nth(7)).toHaveText('19:00 en adelante');
   await expect(day16.locator('.stop-suggestion').first()).toContainText('Sugerencia');
-  await expect(day16.locator('.stop-suggestion', { hasText: 'Orden alternativo (no aplicado)' })).toHaveCount(1);
+  await expect(day16.locator('.stop-suggestion', { hasText: 'Orden cambiado para evitar multitudes' })).toHaveCount(1);
   await expect(day16.locator('.stop-suggestion', { hasText: 'Nakanoshima' })).toHaveCount(1);
   await expect(page.locator('#quick-note')).toContainText('plan de Victor');
 });
