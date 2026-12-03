@@ -8,7 +8,7 @@ AUTH0_DOMAIN = "dev-garridovic.eu.auth0.com"
 AUTH0_CLIENT_ID = "FnWreTgXGxLlaHtggoJjPt4jzxugh1Wj"
 ALLOWED_ORIGIN = "https://garridovic.github.io"
 
-# Antes del primer despliegue: `npx wrangler kv namespace create LISTAS` (desde esta carpeta) y pegar aquí el id.
+# Almacén de los enlaces (creado con `npx wrangler kv namespace create LISTAS`). Despliegue: `npx wrangler deploy` desde esta carpeta (Node 22 o superior).
 [[kv_namespaces]]
 binding = "LISTAS"
-id = "PENDIENTE"
+id = "f1837ccc05c84089a275fb1f9a996924"

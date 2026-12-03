@@ -157,5 +157,5 @@ Full-screen sheets (place sheet, phrase show mode, dish sheet) push a history en
 
 En la checklist, «⋯» → «Compartir lista…» envía una lista como texto (una cosa por línea) o como enlace corto; «Pegar lista» importa texto o un enlace. El enlace usa el Worker `japon-listas` (`worker-listas/`): crear y retirar necesita sesión, leer es público, 20 enlaces al día por persona, 200 cosas por lista y caducidad de 30 días. Solo se suben el nombre y los textos.
 
-Despliegue (una vez, desde `worker-listas/`): `npx wrangler kv namespace create LISTAS`, pegar el id en `wrangler.toml` y `npx wrangler deploy`.
+Despliegue, desde `worker-listas/` (Node 22 o superior): `npx wrangler deploy`. Ya está publicado en `https://japon-listas.garridovic.workers.dev`.
 
