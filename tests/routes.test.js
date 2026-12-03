@@ -46,13 +46,15 @@ test('17 dic: straight from Osaka to Nara at 9:00, with Kasuga Taisha and Nigats
 
 test('17 dic: the On-matsuri fits — lunch ends before the 12:00 parade, then Ichi-no-torii, the afternoon and the Otabisho', () => {
   const day = stops(nara, '17');
-  const parade = find(day, 'Desfile del On-matsuri');
+  const parade = find(day, 'On-matsuri · desfile');
   assert.equal(parseStartMinutes(parade.time), 12 * 60);
   assert.ok(parseEndMinutes(find(day, 'Comida temprana').time) <= 12 * 60);
   assert.equal(parseStartMinutes(find(day, 'Ichi-no-torii').time), 13 * 60);
   assert.ok(parseStartMinutes(day.find((stop) => stop.afternoon).time) >= parseEndMinutes(find(day, 'Ichi-no-torii').time));
-  assert.match(find(day, 'Otabisho').text, /22:30/);
+  assert.match(find(day, 'danzas y hogueras').text, /22:30/);
   assert.match(parade.suggestion, /14 dic a las 17:30/);
+  assert.equal(day.filter(({ title }) => title.startsWith('Festival On-matsuri · ')).length, 3);
+  assert.equal(nara.days[0].quick.route.filter((name) => name.startsWith('Festival On-matsuri')).length, 2);
 });
 
 test('12 and 13 dic: the morning starts at Fushimi Inari (then Kiyomizu) and at the bamboo grove', () => {
