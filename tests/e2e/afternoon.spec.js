@@ -16,7 +16,7 @@ for (const width of [390, 320]) {
         await expect(afternoon).toHaveCount(1);
         await expect(afternoon.locator('strong').first()).toHaveText('Tarde a elegir');
         const chips = afternoon.locator('.afternoon-chip');
-        await expect(chips).toHaveCount(5);
+        await expect(chips).toHaveCount(6);
         await expect(chips.first()).toHaveAttribute('aria-pressed', 'true');
         await expect(chips.first()).toContainText('Jardín y ritual del fuego');
         await expect(afternoon.locator('.afternoon-rec')).toHaveText('Recomendada para hoy');

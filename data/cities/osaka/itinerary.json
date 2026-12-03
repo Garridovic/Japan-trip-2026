@@ -159,6 +159,26 @@
                   ]
                 },
                 {
+                  "name": "Acuario y bahía",
+                  "options": [
+                    {
+                      "name": "Acuario Kaiyukan",
+                      "text": "El tiburón ballena; unas 2 h de visita. Metro a Osakako (≈30 min desde Namba) y 5 min a pie; el precio cambia según el día, compradlo antes en la web",
+                      "hours": "10:00–20:00"
+                    },
+                    {
+                      "name": "Noria gigante de Tempozan",
+                      "text": "Junto al acuario, la bahía desde arriba",
+                      "hours": "comprobad horario"
+                    },
+                    {
+                      "name": "Tempozan Marketplace",
+                      "text": "Centro comercial al lado, para merendar",
+                      "hours": "comprobad horario"
+                    }
+                  ]
+                },
+                {
                   "name": "Miradores al atardecer",
                   "options": [
                     {

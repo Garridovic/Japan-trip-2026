@@ -344,6 +344,21 @@
                   ]
                 },
                 {
+                  "name": "Acuario",
+                  "options": [
+                    {
+                      "name": "Acuario Sunshine, Ikebukuro",
+                      "text": "Pingüinos «volando» sobre la ciudad. Unos 20 min en metro desde Jimbocho; adultos 2.600–3.200 ¥ según el día",
+                      "hours": "9:30–18:00 · última entrada 17:30"
+                    },
+                    {
+                      "name": "Ikebukuro: Pokémon Center Mega Tokyo",
+                      "text": "En Sunshine City, el mismo complejo que el acuario",
+                      "hours": "hasta 20:00"
+                    }
+                  ]
+                },
+                {
                   "name": "Museos",
                   "options": [
                     {
@@ -882,6 +897,21 @@
                       "name": "Santuario Kuramae",
                       "text": "Pequeño y tranquilo",
                       "hours": "recinto abierto"
+                    }
+                  ]
+                },
+                {
+                  "name": "Acuario",
+                  "options": [
+                    {
+                      "name": "Acuario de Sumida",
+                      "text": "Pingüinos y medusas bajo la Skytree, a unos 15 min de Asakusa; adultos 2.700 ¥",
+                      "hours": "10:00–20:00 · última entrada 19:00"
+                    },
+                    {
+                      "name": "Tokyo Solamachi (Skytree)",
+                      "text": "El centro comercial donde está el acuario: Pokémon Center y tienda Ghibli",
+                      "hours": "hasta 21:00"
                     }
                   ]
                 },

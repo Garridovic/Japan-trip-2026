@@ -19,19 +19,28 @@ test('city days have one «Tarde a elegir»; travel days keep a fixed plan', () 
   }
 });
 
-test('every afternoon has 2–5 themes, exactly one recommended, and places with a line each', () => {
+test('every afternoon has 2–6 themes, exactly one recommended, and places with a line each', () => {
   for (const [city, keys] of Object.entries(THEMED)) {
     for (const key of keys) {
       const { afternoon, title, text } = afternoonStop(day(city, key));
       assert.equal(title, 'Tarde a elegir');
       assert.ok(text && afternoon.area, `${city} ${key}: text and area`);
-      assert.ok(afternoon.themes.length >= 2 && afternoon.themes.length <= 5, `${city} ${key}: ${afternoon.themes.length} themes`);
+      assert.ok(afternoon.themes.length >= 2 && afternoon.themes.length <= 6, `${city} ${key}: ${afternoon.themes.length} themes`);
       assert.equal(afternoon.themes.filter((theme) => theme.recommended).length, 1, `${city} ${key}: one recommended theme`);
       afternoon.themes.forEach((theme) => {
         assert.ok(theme.name && theme.options.length >= 2 && theme.options.length <= 5, `${city} ${key} «${theme.name}»`);
         theme.options.forEach((option) => assert.ok(option.name && option.text, `${city} ${key} «${theme.name}»: ${option.name}`));
       });
     }
+  }
+});
+
+test('each aquarium is an afternoon theme on the day that fits it, with its December hours', () => {
+  for (const [city, key, name] of [['tokyo', '19', 'Sunshine'], ['tokyo', '22', 'Sumida'], ['kyoto', '13', 'Acuario de Kioto'], ['osaka', '16', 'Kaiyukan']]) {
+    const theme = afternoonStop(day(city, key)).afternoon.themes.find((item) => /^Acuario/.test(item.name));
+    assert.ok(theme && !theme.recommended, `${city} ${key}: an optional aquarium theme`);
+    assert.match(theme.options[0].name, new RegExp(name));
+    assert.match(theme.options[0].hours, /\d{1,2}:\d{2}–\d{2}:\d{2}/);
   }
 });
 
