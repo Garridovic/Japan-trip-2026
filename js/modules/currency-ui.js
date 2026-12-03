@@ -3,7 +3,8 @@ import { byId, h, setPressed } from './dom.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { localISO } from './trip-status.js';
-import { parseAmount, convert, formatAmount, formatRate, shortDate, readRates, writeRates, isStale, fetchRate, validRate, swapAmount } from './currency.js';
+import { parseAmount, convert, formatAmount, formatRate, shortDate, fullDate, pickRate, readRates, writeRates, isStale, fetchRate, validRate, swapAmount } from './currency.js';
+import { FALLBACK_RATE } from './currency-fallback.js';
 import { keepAboveKeyboard } from './keyboard-sheet.js';
 
 const NAMES = { JPY: { label: 'Yenes', symbol: '¥', other: 'EUR', mode: 'numeric', quick: [500, 1000, 3000, 10000] }, EUR: { label: 'Euros', symbol: '€', other: 'JPY', mode: 'decimal', quick: [5, 10, 20, 50] } };
@@ -26,16 +27,18 @@ export function initCurrency({ win = window } = {}) {
   try { if (storage?.getItem(FROM_KEY) === 'EUR') from = 'EUR'; } catch { /* ignore */ }
   let manualOpen = false;
   let loading = null;
+  let failed = false; // the last attempt did not bring a rate: the button offers to retry
   let swapped = null; // { shown, original }: inverting twice gives back exactly what was typed
 
-  const active = () => rates.manual ?? rates.auto;
+  const active = () => pickRate(rates, FALLBACK_RATE);
+  const hasOwnRate = () => Boolean(rates.manual ?? rates.auto);
   const online = () => win.navigator.onLine !== false;
 
   function renderResult() {
     const amount = parseAmount(input.value);
-    const rate = active()?.rate;
+    const { rate } = active();
     const to = NAMES[from].other;
-    byId('currency-result').textContent = amount === null || !rate ? '—' : formatAmount(convert(amount, rate, from), to);
+    byId('currency-result').textContent = amount === null ? '—' : formatAmount(convert(amount, rate, from), to);
     setPressed([...byId('currency-quick').children], (chip) => Number(chip.dataset.amount) === amount);
   }
 
@@ -52,22 +55,28 @@ export function initCurrency({ win = window } = {}) {
       onclick: () => { input.value = String(amount); input.blur(); renderResult(); }
     }, formatAmount(amount, from).replace(',00', ''))));
     const rate = active();
-    byId('currency-rate-line').textContent = rate
-      ? `1 € = ¥${formatRate(rate.rate)} · ${rates.manual ? 'tasa a mano del' : 'tasa de'} ${shortDate(rate.date)}`
-      : 'Aún no hay ninguna tasa guardada.';
+    const line = byId('currency-rate-line');
+    const value = `1 € = ¥${formatRate(rate.rate)}`;
+    line.textContent = rate.source === 'fallback'
+      ? `${value} · tasa aproximada de reserva (${fullDate(rate.date)}), sin actualizar`
+      : `${value} · ${rate.source === 'manual' ? 'tasa a mano del' : 'tasa de'} ${shortDate(rate.date)}`;
+    line.classList.toggle('is-fallback', rate.source === 'fallback');
     byId('currency-use-auto').hidden = !(rates.manual && rates.auto);
-    byId('currency-manual-toggle').hidden = !rate;
     byId('currency-manual-toggle').setAttribute('aria-expanded', String(manualOpen));
-    manualForm.hidden = Boolean(rate) && !manualOpen;
+    manualForm.hidden = !manualOpen;
     byId('currency-refresh').disabled = Boolean(loading);
-    byId('currency-refresh').textContent = loading ? 'Actualizando…' : 'Actualizar tasa';
+    byId('currency-refresh').textContent = loading ? 'Actualizando…' : failed ? 'Reintentar' : 'Actualizar tasa';
     renderResult();
   }
+
+  const inUse = () => (rates.manual ? 'tu tasa a mano' : rates.auto ? 'la tasa guardada' : 'la tasa aproximada de reserva');
 
   /** Downloads the rate. `asked` = the person pressed the button, so say what happened. A manual rate stays in charge. */
   function refresh({ asked = false } = {}) {
     if (!online()) {
-      if (asked || !active()) status.textContent = active() ? 'Sin conexión: se usa la tasa guardada.' : 'Sin conexión. Pon la tasa a mano o vuelve a intentarlo con internet.';
+      failed = true;
+      if (asked || !hasOwnRate()) status.textContent = `Sin conexión: se usa ${inUse()}.${hasOwnRate() ? '' : ' Reintenta con internet.'}`;
+      render();
       return Promise.resolve();
     }
     loading ??= fetchRate().then((auto) => {
@@ -78,8 +87,9 @@ export function initCurrency({ win = window } = {}) {
     const request = loading;
     render();
     return request.then((ok) => {
+      failed = !ok;
       if (ok) status.textContent = asked ? (rates.manual ? 'Tasa descargada. Sigue en uso la tuya.' : 'Tasa actualizada.') : '';
-      else if (asked || !active()) status.textContent = 'No se ha podido descargar la tasa.';
+      else if (asked || !hasOwnRate()) status.textContent = `No se ha podido descargar la tasa: se usa ${inUse()}.`;
       render();
     });
   }
@@ -89,6 +99,7 @@ export function initCurrency({ win = window } = {}) {
   function open() {
     rates = readRates(storage);
     manualOpen = false;
+    failed = false;
     status.textContent = '';
     sheet.hidden = false; scrim.hidden = false;
     button.setAttribute('aria-expanded', 'true');
@@ -116,7 +127,7 @@ export function initCurrency({ win = window } = {}) {
   byId('currency-form').addEventListener('submit', (event) => { event.preventDefault(); input.blur(); });
   byId('currency-swap').addEventListener('click', () => {
     const typed = input.value;
-    const shown = swapped?.shown === typed ? swapped.original : swapAmount(typed, active()?.rate, from);
+    const shown = swapped?.shown === typed ? swapped.original : swapAmount(typed, active().rate, from);
     swapped = { shown, original: typed };
     from = NAMES[from].other;
     try { storage?.setItem(FROM_KEY, from); } catch { /* ignore */ }

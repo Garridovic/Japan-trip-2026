@@ -1,7 +1,7 @@
 {
-  "version": "e4039fb5c4",
+  "version": "68d9b46c82",
   "sizes": {
-    "required": 1516142,
+    "required": 1517950,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -91,6 +91,7 @@
     "js/modules/city-index.js",
     "js/modules/cloud-sync.js",
     "js/modules/collapsible.js",
+    "js/modules/currency-fallback.js",
     "js/modules/currency-ui.js",
     "js/modules/currency.js",
     "js/modules/data.js",

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parseAmount, convert, formatAmount, shortDate, validRate, readRates, writeRates, isStale, fetchRate, swapAmount, RATE_URL, MAX_AGE_MS } from '../js/modules/currency.js';
+import { parseAmount, convert, formatAmount, shortDate, validRate, readRates, writeRates, isStale, fetchRate, swapAmount, fullDate, pickRate, RATE_URL, MAX_AGE_MS } from '../js/modules/currency.js';
+import { FALLBACK_RATE } from '../js/modules/currency-fallback.js';
 
 const memoryStorage = () => { const data = {}; return { getItem: (k) => data[k] ?? null, setItem: (k, v) => { data[k] = String(v); }, data }; };
 const answer = (body, ok = true) => async () => ({ ok, status: ok ? 200 : 500, json: async () => body });
@@ -53,6 +54,18 @@ test('the download sends no user data and rejects bad answers', async () => {
   assert.equal(call.options.referrerPolicy, 'no-referrer');
   await assert.rejects(fetchRate({ fetchImpl: answer({}, false) }));
   await assert.rejects(fetchRate({ fetchImpl: answer({ date: '2026-12-03', rate: 0 }) }));
+});
+
+test('the reserve rate is plausible, dated and only used with nothing else', () => {
+  assert.ok(validRate(FALLBACK_RATE.rate));
+  assert.match(fullDate(FALLBACK_RATE.date), /^\d{2}\/\d{2}\/\d{4}$/);
+  assert.equal(fullDate('2026-12-03'), '03/12/2026');
+  assert.equal(fullDate('nope'), '');
+  const auto = { rate: 170, date: '2026-12-02', fetchedAt: 1 };
+  const manual = { rate: 160, date: '2026-12-03' };
+  assert.equal(pickRate({ auto: null, manual: null }, FALLBACK_RATE).source, 'fallback');
+  assert.equal(pickRate({ auto, manual: null }, FALLBACK_RATE).source, 'auto');
+  assert.deepEqual(pickRate({ auto, manual }, FALLBACK_RATE), { ...manual, source: 'manual' });
 });
 
 test('inverting the direction carries the converted amount into the field', () => {

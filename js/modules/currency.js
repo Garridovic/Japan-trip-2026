@@ -1,6 +1,7 @@
 // Yen <-> euro: parsing, conversion, the saved rate and its download. No DOM here (see currency-ui.js).
 // The rate is "how many yen is 1 euro". It comes from Frankfurter (free, no key, CORS open); the request carries no user data.
 // Two rates are kept on the device: the last downloaded one and, optionally, one typed by hand (which wins until removed).
+// With neither, the reserve rate shipped with the code (currency-fallback.js) is used; it is never saved.
 
 export const RATE_URL = 'https://api.frankfurter.dev/v2/rate/EUR/JPY';
 export const RATE_KEY = 'currency-rate-v1';
@@ -29,6 +30,16 @@ export const formatRate = (rate) => new Intl.NumberFormat('es-ES', { maximumFrac
 
 /** "2026-12-03" -> "03/12" */
 export const shortDate = (iso) => { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(iso ?? ''); return m ? `${m[2]}/${m[1]}` : ''; };
+
+/** "2026-12-03" -> "03/12/2026" */
+export const fullDate = (iso) => (shortDate(iso) ? `${shortDate(iso)}/${iso.slice(0, 4)}` : '');
+
+/** The rate to convert with: typed by hand, else downloaded, else the reserve one. `source` says which. */
+export function pickRate({ auto, manual }, fallback) {
+  if (manual) return { ...manual, source: 'manual' };
+  if (auto) return { ...auto, source: 'auto' };
+  return { ...fallback, source: 'fallback' };
+}
 
 const entry = (value) => (value && validRate(value.rate) && typeof value.date === 'string' ? value : null);
 

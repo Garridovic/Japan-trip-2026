@@ -10,6 +10,7 @@
     "prepare:images": "node scripts/prepare-images.js",
     "prepare:dishes": "node scripts/prepare-dishes.js",
     "build:offline": "node scripts/build-offline.js",
+    "update:rate": "node scripts/update-fallback-rate.js",
     "make:icons": "node scripts/make-icons.js"
   },
   "devDependencies": {

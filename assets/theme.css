@@ -1225,6 +1225,9 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .currency-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; }
 .currency-quick .filter { justify-content: center; padding: 0 2px; white-space: nowrap; }
 .currency-rate { font-size: var(--t-s); font-weight: 750; }
+.currency-rate.is-fallback { padding: 6px 12px; border: 1px dashed var(--muted); border-radius: var(--r-s); }
+.currency-sheet .filter { min-height: 48px; }
+.currency-sheet .weather-close { width: 48px; height: 48px; }
 .currency-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
 .currency-actions .filter { flex: 1 1 0; justify-content: center; padding: 0 6px; text-align: center; line-height: 1.2; }
 .currency-actions [hidden], .currency-manual[hidden] { display: none; }
