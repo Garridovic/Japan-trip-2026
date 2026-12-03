@@ -188,7 +188,7 @@
   },
   {
     "id": "ueno-toshogu",
-    "description": "Camino por el parque: Kiyomizu Kannon-do con su «pino luna», el estanque Shinobazu con el Bentendo y el Toshogu, santuario de pan de oro dedicado a Tokugawa Ieyasu, con su avenida de linternas de piedra. El Toshogu cierra a las 16:30; el recinto interior cuesta unos 500 ¥ (itinerario compartido; tarifa y horario sin cotejar).",
+    "description": "Camino por el parque: Kiyomizu Kannon-do con su «pino luna», el estanque Shinobazu con el Bentendo y el Toshogu, santuario de pan de oro dedicado a Tokugawa Ieyasu, con su avenida de linternas de piedra. El Toshogu cierra a las 16:30; el recinto interior cuesta 700 ¥.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.716,139.7737",
@@ -338,7 +338,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.71,139.8105&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.71,139.8105&travelmode=walking"
     },
-    "verificationNote": "Confirmar antes de ir: horario (entre semana 10:00–20:00; fines de semana y festivos 9:00–21:00, última entrada una hora antes; hay cierres anticipados puntuales, por ejemplo el 6 de dic a las 18:00) y precio (GO TOKYO indica 2.500 ¥ de entrada general, sin desglosar). Coordenada orientativa."
+    "verificationNote": "Confirmar antes de ir: horario (entre semana 10:00–20:00; fines de semana y festivos 9:00–21:00, última entrada una hora antes; hay cierres anticipados puntuales, por ejemplo el 6 de dic a las 18:00) y precio (2.700 ¥ adultos según su web oficial, 3 dic 2026). Coordenada orientativa."
   },
   {
     "id": "shibuyasky",
@@ -386,7 +386,7 @@
   },
   {
     "id": "tokyotower",
-    "description": "Opcional el lun 21 por la noche: desde Shimbashi, línea Toei Asakusa hasta Daimon y 10 min a pie. Cubierta principal ≈1.200–1.500 ¥, abierta hasta ≈22:30–23:00; o solo verla iluminada al pie. No se recomienda el vie 18: otra torre con vista parecida tras un día de viaje.",
+    "description": "Opcional el lun 21 por la noche: desde Shimbashi, línea Toei Asakusa hasta Daimon y 10 min a pie. Cubierta principal 1.500 ¥, abierta hasta ≈22:30–23:00; o solo verla iluminada al pie. No se recomienda el vie 18: otra torre con vista parecida tras un día de viaje.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.6586,139.7454",

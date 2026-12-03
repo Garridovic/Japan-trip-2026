@@ -151,6 +151,8 @@ export function initMap({ openDetail }) {
     return h('div', { class: 'map-card-content' },
       title,
       bookedLine(point),
+      // A booked place already says «Entradas compradas»; its price stays in the sheet.
+      point.admission && !point.booked && h('div', { class: 'popup-admission', dataset: { kind: point.admission.kind } }, point.admission.label),
       point.recommended && !isRestaurant && h('div', { class: 'popup-booked popup-recommended' }, `★ ${point.recommendedBy}`),
       isRestaurant
         ? h('div', { class: 'popup-meta is-one-line' }, point.recommended ? `Recomendado · ${point.foodTypeLabel ?? point.desc}` : point.foodTypeLabel ?? point.desc)

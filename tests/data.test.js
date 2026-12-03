@@ -321,3 +321,23 @@ test('Yakitori Tsukada (18 dic dinner) is on the food list with its Dogenzaka ad
   assert.match(place.desc, /1-6-8 Dogenzaka/);
   assert.deepEqual([place.lat, place.lng], [35.657852, 139.698959]);
 });
+
+test('every place says whether it has an entrance fee, with the check date (the hotel and the Okta offices have none)', async () => {
+  const { admissionBlock, checkedText } = await import('../js/modules/admission.js');
+  for (const city of ['tokyo', 'hakone', 'kyoto', 'osaka', 'nara']) {
+    const places = JSON.parse(await readFile(new URL(`../data/cities/${city}/places.json`, import.meta.url), 'utf8'));
+    for (const { id, type, admission, booked } of places) {
+      const where = `${city}/${id}`;
+      if (type === 'hotel' || id === 'okta') { assert.equal(admission, undefined, where); continue; }
+      assert.ok(['free', 'paid', 'unverified'].includes(admission?.kind), where);
+      assert.match(admission.checked, /^\d{4}-\d{2}-\d{2}$/, where);
+      assert.ok(admission.label.length <= 34, `${where}: label too long for the map card`);
+      if (admission.kind === 'unverified') assert.equal(admission.label, 'Precio sin verificar', where);
+      else assert.ok(['official', 'guides', 'public'].includes(admission.source), where);
+      if (booked && id !== 'okta') assert.match(admission.label, /entradas compradas/, where);
+    }
+  }
+  assert.equal(checkedText({ kind: 'paid', source: 'official', checked: '2026-12-03' }), 'Comprobado el 3 dic 2026 en la web oficial');
+  assert.equal(checkedText({ kind: 'unverified', checked: '2026-12-03' }), 'Revisado el 3 dic 2026: sin confirmar');
+  assert.equal(admissionBlock(undefined), undefined);
+});

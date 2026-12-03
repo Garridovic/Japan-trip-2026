@@ -17,7 +17,14 @@
     "day": "17",
     "type": "itinerary",
     "desc": "Templo con pagoda de cinco pisos al borde del parque de Nara; los terrenos son de paso libre.",
-    "query": "Kofukuji Temple Nara"
+    "query": "Kofukuji Temple Nara",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · museo 900 ¥",
+      "note": "Museo del Tesoro 900 ¥ y salas Central y Oriental 500 ¥ cada una (las tres, 1.600 ¥).",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "nara-park",
@@ -30,7 +37,14 @@
     "query": "Nara Park deer",
     "pinApproximate": true,
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo"
+    "recommendedBy": "Recomendado en el PDF de un amigo",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Las galletas para ciervos cuestan unos 200 ¥.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "todaiji",
@@ -48,6 +62,13 @@
     "proximity": {
       "kind": "temple",
       "radius": 120
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 800 ¥",
+      "note": "Sala del Gran Buda.",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -58,7 +79,14 @@
     "day": "17",
     "type": "itinerary",
     "desc": "Antiguo barrio de comerciantes con casas machiya, tiendas y cafeterías, junto a Gangoji.",
-    "query": "Naramachi Nara"
+    "query": "Naramachi Nara",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Barrio abierto. El templo Gangōji cuesta 500 ¥.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kasuga",
@@ -68,7 +96,14 @@
     "day": "17,18",
     "type": "itinerary",
     "desc": "Gran santuario entre cedros con miles de farolillos de piedra y bronce.",
-    "query": "Kasuga Taisha Nara"
+    "query": "Kasuga Taisha Nara",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · interior 700 ¥",
+      "note": "La zona interior cuesta 700 ¥.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "toshodaiji",
@@ -79,7 +114,13 @@
     "type": "alternative",
     "desc": "Templo del año 759 con el salón principal restaurado, en el oeste de Nara.",
     "query": "Toshodaiji Temple Nara",
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.000 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "nigatsudo",
@@ -91,6 +132,12 @@
     "desc": "Sala de Tōdai-ji en la ladera con una terraza de madera gratis y siempre abierta: vista de Nara al atardecer.",
     "query": "Nigatsudo Hall Nara",
     "pinApproximate": true,
-    "keywords": "templo atardecer mirador todaiji nigatsudo"
+    "keywords": "templo atardecer mirador todaiji nigatsudo",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   }
 ]

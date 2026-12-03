@@ -1182,6 +1182,16 @@ body[data-view="mapa"] .version-indicator { display: none; }
 /* «Reserva · 16:00 · …» line under the name of a booked place (map card and popup). */
 .popup-booked { margin-top: 2px; font-size: .8125rem; font-weight: 700; color: var(--accent-text, var(--accent)); }
 
+/* Entrance fee: a line on the map card and a block in the place sheet. */
+.map-card .popup-admission { flex-basis: 100%; font-size: 1rem; font-weight: 800; color: var(--ink); }
+.map-card .popup-admission[data-kind="unverified"] { color: var(--warn); }
+.poi-admission { display: grid; gap: 4px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); color: var(--ink); }
+.poi-admission[hidden] { display: none; }
+.poi-admission-label { font-size: 1.125rem; font-weight: 850; }
+.poi-admission[data-kind="unverified"] .poi-admission-label { color: var(--warn); }
+.poi-admission p { margin: 0; font-size: 1rem; }
+.poi-admission small { color: var(--muted); font-size: .875rem; }
+
 /* «Tarde a elegir» (V14.22): theme chips, the places of the chosen theme and «Pedir ideas a una IA». */
 .stop.is-afternoon > div { min-width: 0; }
 @media (max-width: 560px) { .stop.is-afternoon { grid-template-columns: minmax(0, 1fr); gap: 2px; } } /* the themes use the whole width of the day on a phone */

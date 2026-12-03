@@ -4,6 +4,7 @@ import { findPoint, findDetail } from './city-index.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { visitedStore, isVisitable } from './visited.js';
 import { enableSheetDrag } from './sheet-drag.js';
+import { admissionBlock } from './admission.js';
 
 export function initDetails() {
   const modal = byId('poi-modal');
@@ -79,6 +80,13 @@ export function initDetails() {
     );
   }
 
+  function renderAdmission({ admission }) {
+    const box = byId('poi-admission');
+    box.hidden = !admission;
+    box.dataset.kind = admission?.kind ?? '';
+    box.replaceChildren(...(admissionBlock(admission) ?? []));
+  }
+
   function renderNote(detail) {
     const note = byId('poi-verification');
     note.textContent = detail.verificationNote ?? '';
@@ -111,6 +119,7 @@ export function initDetails() {
     byId('poi-audio-section').hidden = guides.length === 0;
     byId('poi-audio-links').replaceChildren(...guides.flatMap((guide) => [h('p', {}, guide.note || ''), externalLink(guide.url, guide.label)]));
 
+    renderAdmission(point);
     renderNote(detail);
     renderEvent(point, cityIndex.events);
     openId = localId;

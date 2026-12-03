@@ -17,7 +17,13 @@
     "day": "10",
     "type": "itinerary",
     "desc": "Museo de arte moderno medio enterrado en un bosque de hayas, a un paso de Sengokuhara.",
-    "query": "Pola Museum of Art Hakone"
+    "query": "Pola Museum of Art Hakone",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 2.200 ¥",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "pampas",
@@ -28,7 +34,14 @@
     "type": "itinerary",
     "desc": "Colina cubierta de susuki (pampa) con un camino único; en diciembre estará seca y marrón.",
     "query": "Sengokuhara Susuki Grassland Hakone",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Campo abierto junto a la carretera: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "glass",
@@ -39,7 +52,13 @@
     "type": "alternative",
     "desc": "Museo de cristal veneciano con jardín y esculturas de cristal, a unos 800 m del ryokan.",
     "query": "Hakone Glass no Mori Museum",
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.800 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "togendai",
@@ -49,7 +68,14 @@
     "day": "11",
     "type": "itinerary",
     "desc": "Punto de salida del crucero por el lago Ashi (barcos tipo galeón pirata).",
-    "query": "Togendai Port Lake Ashi Hakone"
+    "query": "Togendai Port Lake Ashi Hakone",
+    "admission": {
+      "kind": "paid",
+      "label": "Barco: 1.700 ¥",
+      "note": "Solo ida de Togendai a Moto-Hakone. El embarcadero no cobra entrada.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "motohakone",
@@ -59,7 +85,14 @@
     "day": "11",
     "type": "itinerary",
     "desc": "Final del crucero: pueblo a orillas del lago, con vistas al lago y, si hay claridad, al Fuji.",
-    "query": "Moto-Hakone Port Hakone"
+    "query": "Moto-Hakone Port Hakone",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Orilla del lago: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "hakonejinja",
@@ -77,6 +110,12 @@
     "proximity": {
       "kind": "temple",
       "radius": 120
+    },
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -88,7 +127,13 @@
     "type": "alternative",
     "desc": "Parque en un cabo del lago con vistas al lago y al Fuji; antiguo palacio de verano imperial. Visita extra: no cabe con el tren de mediodía del 11.",
     "query": "Onshi Hakone Park",
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "narukawa",
@@ -99,7 +144,13 @@
     "type": "alternative",
     "desc": "Museo de pintura nihonga con un salón-mirador sobre el lago y el Fuji, frente al embarcadero de Moto-Hakone.",
     "query": "Narukawa Art Museum Hakone",
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.500 ¥",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "sekisho",
@@ -110,7 +161,13 @@
     "type": "alternative",
     "desc": "Reconstrucción del control de caminos del Tokaido y avenida de cedros junto al lago.",
     "query": "Hakone Sekisho Checkpoint",
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 500 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "openair",
@@ -121,7 +178,13 @@
     "type": "alternative",
     "desc": "Parque de esculturas con sala Picasso y la torre-vidriera Symphonic Sculpture.",
     "query": "Hakone Open-Air Museum",
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 2.000 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "gora",
@@ -132,7 +195,14 @@
     "type": "alternative",
     "desc": "Parque de estilo francés con invernadero tropical y casa de té, sobre la estación de Gora.",
     "query": "Gora Park Hakone",
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 650 ¥",
+      "note": "Gratis con el Hakone Free Pass.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "trail-inicio",
@@ -143,7 +213,14 @@
     "type": "alternative",
     "desc": "Avenida de cedros de la antigua carretera: punto de salida del trail de 2 h hacia Hatajuku.",
     "query": "Hakone Old Tokaido Cedar Avenue",
-    "altCategory": "trail"
+    "altCategory": "trail",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Sendero público.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "trail-adoquines",
@@ -154,7 +231,14 @@
     "type": "alternative",
     "desc": "Tramo con los adoquines originales del Edo, el mejor conservado según Japan Guide.",
     "query": "Hakone Old Tokaido stone pavement Hatajuku",
-    "altCategory": "trail"
+    "altCategory": "trail",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Sendero público.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "trail-fin",
@@ -165,6 +249,13 @@
     "type": "alternative",
     "desc": "Pueblo de artesanía yosegi donde acaba el trail y se coge el autobús.",
     "query": "Hatajuku Hakone",
-    "altCategory": "trail"
+    "altCategory": "trail",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Sendero público. El autobús de vuelta se paga aparte.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   }
 ]

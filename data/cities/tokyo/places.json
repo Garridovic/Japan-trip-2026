@@ -26,7 +26,13 @@
       "kind": "goshuin",
       "source": "https://www.senso-ji.jp/faq/"
     },
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "asakusajinja",
@@ -45,7 +51,13 @@
       "kind": "goshuin",
       "source": "https://asakusajinja.jp/goshuin/"
     },
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kaminarimon",
@@ -56,7 +68,14 @@
     "type": "itinerary",
     "desc": "Puerta del Trueno con su gran farol rojo y calle comercial de unos 250 m hasta el Sensō-ji.",
     "query": "Kaminarimon Asakusa",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Puerta y calle de tiendas abiertas.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "ameyoko",
@@ -67,7 +86,14 @@
     "type": "itinerary",
     "desc": "Calle-mercado bajo y junto a las vías, con puestos de comida, ropa y frutos secos.",
     "query": "Ameyoko Ueno",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "akihabara",
@@ -78,7 +104,14 @@
     "type": "itinerary",
     "desc": "Barrio de electrónica, anime, manga y videojuegos.",
     "query": "Akihabara Electric Town Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Barrio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "pokepark",
@@ -94,7 +127,14 @@
       "time": "12:00",
       "label": "Pokémon Forest 12:00–13:00 · entradas compradas"
     },
-    "keywords": "pokemon pokepark yomiuriland parque"
+    "keywords": "pokemon pokepark yomiuriland parque",
+    "admission": {
+      "kind": "paid",
+      "label": "De pago: entradas compradas",
+      "note": "Trainer’s Pass desde 7.900 ¥, según el día. Góndola aparte: 500 ¥ ida y vuelta.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "yanaka",
@@ -105,7 +145,14 @@
     "type": "itinerary",
     "desc": "Paseo por templos de Yanaka (salida oeste de Nippori): Buda de bronce de 1690, cementerio con la tumba del último shogun y el muro de tierra de Kannon-ji.",
     "query": "Yanaka Cemetery Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Paseo por calles, templos y cementerio. La galería SCAI también es gratis.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "nezu",
@@ -116,7 +163,13 @@
     "type": "itinerary",
     "desc": "Santuario de la época Edo con pabellón lacado y el túnel de torii detrás. Cierra hacia las 17:00: llegad hacia las 16:15.",
     "query": "Nezu Shrine Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "yanakaginza",
@@ -127,7 +180,14 @@
     "type": "itinerary",
     "desc": "Calle comercial con puestos de bocados y la escalera «del atardecer» al final. Casi todo cierra entre las 18:00 y las 19:00.",
     "query": "Yanaka Ginza Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "okta",
@@ -155,7 +215,14 @@
     "desc": "Opcional si algún día sobra tiempo en Asakusa: vistas de la Skytree y del edificio Asahi desde el puente, parque de Sumida y pasarela hasta Tokyo Mizumachi.",
     "query": "Azuma-bashi Bridge Asakusa",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "jimbocho",
@@ -166,7 +233,14 @@
     "type": "itinerary",
     "desc": "Librerías de viejo en el lado sur de Yasukuni-dori: Isseido, Ohya Shobo (ukiyo-e y mapas) y Nyankodo (gatos). Sábado es el día: casi todo cierra el domingo.",
     "query": "Jimbocho Book Town Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Barrio de librerías: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "zojoji",
@@ -177,7 +251,14 @@
     "type": "itinerary",
     "desc": "Templo con la puerta Sangedatsumon de 1622 y la Tokyo Tower justo detrás; jardín de Jizō con molinillos.",
     "query": "Zojoji Temple Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · mausoleo 500 ¥",
+      "note": "Mausoleo de los Tokugawa: 500 ¥. Tokyo Tower aparte.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kiyosumi",
@@ -188,7 +269,13 @@
     "type": "itinerary",
     "desc": "Jardín de estanque con pasarela de piedras y casa de té sobre el agua. 150 ¥; última entrada 16:30.",
     "query": "Kiyosumi Gardens Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 150 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "fudodo",
@@ -199,7 +286,14 @@
     "type": "itinerary",
     "desc": "Ritual del fuego (goma) a las 17:00, gratis y opcional: monjes y tambores; sin fotos. Llegad a las 16:45 para sitio.",
     "query": "Fukagawa Fudodo Monzen-Nakacho",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "El ritual goma de las 17:00 también es gratis.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "tomioka",
@@ -210,7 +304,13 @@
     "type": "itinerary",
     "desc": "Santuario que luce de noche; cuna del sumo profesional (piedra de los yokozuna). Tatsumi Shindo, a 5 min.",
     "query": "Tomioka Hachimangu Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "ueno-toshogu",
@@ -221,7 +321,14 @@
     "type": "itinerary",
     "desc": "Parque con el Kiyomizu Kannon-do, el estanque Shinobazu y el santuario Toshogu, cubierto de pan de oro. Hoy toca antes del museo: Toshogu cierra a las 16:30.",
     "query": "Ueno Toshogu Shrine Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · Toshogu 700 ¥",
+      "note": "Parque gratis. Ver de cerca el santuario Toshogu: 700 ¥.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "oedo",
@@ -232,7 +339,14 @@
     "type": "itinerary",
     "desc": "Hacia 250 vendedores en el patio del Foro Internacional. Cancelado si llueve; llevad efectivo.",
     "query": "Oedo Antique Market Tokyo International Forum",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Mercado al aire libre.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "marunouchi",
@@ -243,7 +357,14 @@
     "type": "itinerary",
     "desc": "Calle Naka-dori con luces navideñas, estación de ladrillo rojo, jardín de la azotea de KITTE (6F) y té Ippodo.",
     "query": "Marunouchi Naka Dori Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "tnm",
@@ -254,7 +375,14 @@
     "type": "itinerary",
     "desc": "Armaduras, espadas, lacas y ukiyo-e. En diciembre de 2026 están cerrados el Toyokan y varias salas del Honkan (2–4 y 17–20).",
     "query": "Tokyo National Museum",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.000 ¥",
+      "note": "Colección permanente; las exposiciones especiales se pagan aparte.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "meiji",
@@ -265,7 +393,14 @@
     "type": "itinerary",
     "desc": "Gran santuario en un bosque en pleno Tokio: torii de madera, muro de barriles de sake y los alcanfores Meoto-kusu. Mejor a primera hora, antes de los grupos.",
     "query": "Meiji Jingu Shibuya",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · jardín 500 ¥",
+      "note": "El jardín interior pide 500 ¥ y el museo 1.000 ¥.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "shibuya",
@@ -276,7 +411,14 @@
     "type": "itinerary",
     "desc": "El cruce peatonal y Hachiko, más Miyashita Park y el Parco con Nintendo Tokyo y el Pokémon Center.",
     "query": "Shibuya Crossing",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "ginza",
@@ -287,7 +429,14 @@
     "type": "itinerary",
     "desc": "Barrio de tiendas y grandes almacenes: Itoya (12 plantas de papelería), Kyukyodo, el reloj de Wako y la azotea de Ginza Six.",
     "query": "Ginza Chuo Dori Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "harajuku",
@@ -298,7 +447,14 @@
     "type": "itinerary",
     "desc": "Tiendas desde las 10:00: crepes en Takeshita-dori, Togo-jinja, Ura-Harajuku y Cat Street hasta Shibuya.",
     "query": "Takeshita Street Harajuku",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "shibuyaparco",
@@ -309,7 +465,14 @@
     "type": "itinerary",
     "desc": "6F: Nintendo Tokyo, Pokémon Center, Capcom y Jump Shop (10:00–21:00). Kanazawa Maimon en la 7F.",
     "query": "Shibuya Parco Nintendo Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Tienda: no se paga por entrar.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kabukiza",
@@ -325,7 +488,14 @@
       "time": "14:30",
       "label": "Kabuki 14:30 · entradas compradas"
     },
-    "keywords": "teatro kabuki ginza"
+    "keywords": "teatro kabuki ginza",
+    "admission": {
+      "kind": "paid",
+      "label": "De pago: entradas compradas",
+      "note": "Diciembre 2026: de 4.500 a 17.000 ¥ según el asiento. Audioguía aparte: 1.000 ¥.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "shimbashi",
@@ -336,7 +506,14 @@
     "type": "itinerary",
     "desc": "Locomotora de vapor en SL Square y yakitori e izakayas bajo las vías. Noche del tour guiado de izakayas.",
     "query": "Shimbashi SL Square Tokyo",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle de bares: se paga solo lo que se consume.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kappabashi",
@@ -349,7 +526,14 @@
     "query": "Kappabashi Dogugai Tokyo",
     "pinApproximate": true,
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo"
+    "recommendedBy": "Recomendado en el PDF de un amigo",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kuramae",
@@ -360,7 +544,14 @@
     "type": "itinerary",
     "desc": "Barrio artesano: SyuRo, Koncent, Mokuba y la fábrica-café Dandelion Chocolate.",
     "query": "Kuramae Tokyo Dandelion Chocolate",
-    "pinApproximate": true
+    "pinApproximate": true,
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "sumida",
@@ -371,7 +562,13 @@
     "type": "alternative",
     "altCategory": "extra",
     "desc": "Acuario en las plantas 5 y 6 de Tokyo Skytree Town (Solamachi). Visita extra opcional. Coordenada orientativa.",
-    "query": "Sumida Aquarium Tokyo Skytree Town"
+    "query": "Sumida Aquarium Tokyo Skytree Town",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 2.700 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "shibuyasky",
@@ -383,7 +580,14 @@
     "desc": "Mirador en la azotea del Scramble Square. Opcional: 2.700 ¥ antes de las 15:00 y 3.400 ¥ después, con entrada online.",
     "query": "Shibuya Sky Scramble Square",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 2.700–3.400 ¥",
+      "note": "Online: 2.700 ¥ antes de las 15:00 y 3.400 ¥ después. En taquilla, 300 ¥ más.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "tsukiji",
@@ -395,7 +599,14 @@
     "desc": "Mercado exterior de marisco y tamagoyaki. Opcional: el itinerario lo deja fuera por las multitudes de diciembre; si vais, un martes después de las 9:00.",
     "query": "Tsukiji Outer Market",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Mercado en la calle: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "skytree",
@@ -407,7 +618,14 @@
     "desc": "Torre de 634 m. Opcional si sobra una noche (≈2.100–3.500 ¥ según cubierta; más barato online).",
     "query": "Tokyo Skytree",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: desde 1.800 ¥",
+      "note": "Mirador de 350 m online; con el de 450 m, desde 3.000 ¥. Varía según el día; en taquilla, 500 ¥ más.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "ryogoku",
@@ -419,7 +637,14 @@
     "desc": "POR DECIDIR (mar 22, última tarde): Museo Hokusai (cierra los lunes, ≈400 ¥), jardín Kyu-Yasuda, Kokugikan y chanko-nabe a las 16:45. Sin reserva.",
     "query": "Sumida Hokusai Museum Ryogoku",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Museo Hokusai: 400 ¥",
+      "note": "Colección permanente. El jardín Kyu-Yasuda es gratis.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "tokyotower",
@@ -428,10 +653,17 @@
     "lng": 139.7454,
     "day": "extra",
     "type": "alternative",
-    "desc": "Opcional el lun 21 tras Shimbashi: ≈1.200–1.500 ¥ para la cubierta principal (abierta hasta ≈22:30–23:00) o verla iluminada desde la calle.",
+    "desc": "Opcional el lun 21 tras Shimbashi: 1.500 ¥ para la cubierta principal (abierta hasta ≈22:30–23:00) o verla iluminada desde la calle.",
     "query": "Tokyo Tower",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.500 ¥",
+      "note": "Cubierta principal. Verla desde la calle es gratis.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "teamlab",
@@ -443,7 +675,14 @@
     "desc": "Opcional el lun 21 desde Shimbashi (Yurikamome): desde ≈3.600 ¥ según fecha y hora. Choca con el tour de izakayas: elegid uno.",
     "query": "teamLab Planets Tokyo",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: desde 3.600 ¥",
+      "note": "Precio variable según fecha y hora: confirmad al reservar.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "fukagawaedo",
@@ -455,7 +694,13 @@
     "desc": "Reconstrucción a tamaño real de una calle de ribera de Edo de 1840. 400 ¥; cierra a las 17:00. Sustituye bien al goma.",
     "query": "Fukagawa Edo Museum",
     "pinApproximate": true,
-    "altCategory": "extra"
+    "altCategory": "extra",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 400 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "shinjukugyoen",
@@ -467,7 +712,13 @@
     "desc": "Gran jardín junto a Shinjuku, antes del Romancecar a Hakone. Abre a las 9:00; cierra los lunes.",
     "query": "Shinjuku Gyoen National Garden",
     "pinApproximate": true,
-    "keywords": "jardin parque shinjuku gyoen"
+    "keywords": "jardin parque shinjuku gyoen",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 500 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "scai",
@@ -479,7 +730,13 @@
     "desc": "Galería de arte contemporáneo en un baño público de 200 años (gratis; mar–sáb), con Kayaba Coffee enfrente.",
     "query": "SCAI the Bathhouse Yanaka",
     "pinApproximate": true,
-    "keywords": "galeria arte cafe kayaba scai yanaka"
+    "keywords": "galeria arte cafe kayaba scai yanaka",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "daienji",
@@ -491,7 +748,13 @@
     "desc": "Templo de Yanaka con dos entradas, una para cada una de sus dos deidades.",
     "query": "Daienji Temple Yanaka",
     "pinApproximate": true,
-    "keywords": "templo yanaka daienji"
+    "keywords": "templo yanaka daienji",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "Templo pequeño de barrio; no he encontrado ninguna fuente sobre el precio.",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "asakura",
@@ -503,7 +766,13 @@
     "desc": "Casa-taller del escultor Asakura Fumio con jardín de agua. Opcional: cierra lunes y jueves; última entrada 16:00.",
     "query": "Asakura Museum of Sculpture Taito",
     "pinApproximate": true,
-    "keywords": "museo escultura asakura yanaka"
+    "keywords": "museo escultura asakura yanaka",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 500 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "isetatsu",
@@ -515,7 +784,14 @@
     "desc": "Tienda de papel estampado de la época Edo, cerca de Sendagi. Opcional.",
     "query": "Isetatsu Yanaka chiyogami",
     "pinApproximate": true,
-    "keywords": "papel tienda chiyogami isetatsu sendagi"
+    "keywords": "papel tienda chiyogami isetatsu sendagi",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Tienda: no se paga por entrar.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "superpotato",
@@ -527,7 +803,14 @@
     "desc": "Tienda de consolas y videojuegos antiguos en Akihabara. Opcional.",
     "query": "Super Potato Akihabara",
     "pinApproximate": true,
-    "keywords": "juegos retro videojuegos consolas super potato akihabara"
+    "keywords": "juegos retro videojuegos consolas super potato akihabara",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Tienda: no se paga por entrar.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kandamyojin",
@@ -539,7 +822,13 @@
     "desc": "El santuario de Akihabara, a 5 min a pie. Opcional; mejor antes de que anochezca.",
     "query": "Kanda Myojin Shrine",
     "pinApproximate": true,
-    "keywords": "santuario kanda myojin akihabara"
+    "keywords": "santuario kanda myojin akihabara",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "Santuario abierto, pero no he encontrado ninguna fuente que confirme que no se paga.",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "donki",
@@ -552,7 +841,14 @@
     "desc": "Tienda de varias plantas, abierta 24 h, con un pingüino de mascota: hay de todo, para regalos o necesidades de última hora. Pin aproximado (dirección: Udagawacho 28-6).",
     "query": "MEGA Don Quijote Shibuya Honten",
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo"
+    "recommendedBy": "Recomendado en el PDF de un amigo",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Tienda: no se paga por entrar.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "cat-cafe-mocha",
@@ -565,6 +861,13 @@
     "desc": "Café de gatos en Harajuku, uno de los barrios con cafeterías de animales. Pin aproximado (Cross Avenue Harajuku, 4F).",
     "query": "Cat Cafe MOCHA Harajuku",
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo"
+    "recommendedBy": "Recomendado en el PDF de un amigo",
+    "admission": {
+      "kind": "paid",
+      "label": "330 ¥ cada 10 min",
+      "note": "Entre semana, con impuestos; en fin de semana, 440 ¥.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   }
 ]

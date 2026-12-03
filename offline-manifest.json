@@ -1,7 +1,7 @@
 {
-  "version": "a47302caba",
+  "version": "3181cc63c3",
   "sizes": {
-    "required": 1554856,
+    "required": 1578378,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -80,6 +80,7 @@
     "index.html",
     "js/main.js",
     "js/modules/account.js",
+    "js/modules/admission.js",
     "js/modules/afternoon-ui.js",
     "js/modules/afternoon.js",
     "js/modules/allergen-icons.js",

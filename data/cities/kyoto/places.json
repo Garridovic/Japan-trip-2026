@@ -17,7 +17,14 @@
     "day": "11,15",
     "type": "itinerary",
     "desc": "Mercado gastronómico cubierto del centro.",
-    "query": "Nishiki Market Kyoto"
+    "query": "Nishiki Market Kyoto",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Mercado en una calle: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "nijo",
@@ -31,6 +38,13 @@
     "proximity": {
       "kind": "monument",
       "radius": 150
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.300 ¥",
+      "note": "Castillo y palacio Ninomaru. Sin el palacio, 800 ¥.",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -41,7 +55,14 @@
     "day": "11",
     "type": "itinerary",
     "desc": "Callejón de restaurantes y bares junto al río.",
-    "query": "Pontocho Kyoto"
+    "query": "Pontocho Kyoto",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "fushimi",
@@ -61,7 +82,13 @@
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
     },
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo"
+    "recommendedBy": "Recomendado en el PDF de un amigo",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kiyomizu",
@@ -79,6 +106,12 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 500 ¥",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -89,7 +122,14 @@
     "day": "12",
     "type": "itinerary",
     "desc": "Calles históricas tradicionales, tiendas y casas de té.",
-    "query": "Sannenzaka Ninenzaka Kyoto"
+    "query": "Sannenzaka Ninenzaka Kyoto",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Calle o espacio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "yasaka",
@@ -107,6 +147,12 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
+    },
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -125,6 +171,13 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.enjoy-osaka-kyoto-kobe.com/ja/article/a/kyoto-goshuin/"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 800 ¥",
+      "note": "La iluminación nocturna (hasta el 13 dic) cuesta lo mismo.",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -143,6 +196,12 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.shokoku-ji.jp/kinkakuji/"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 500 ¥",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -157,6 +216,12 @@
     "proximity": {
       "kind": "temple",
       "radius": 150
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 600 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -175,6 +240,13 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.200 ¥",
+      "note": "Hasta el 13 dic: salas Kondō y Kōdō con la pagoda. El recinto es gratis.",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -189,6 +261,13 @@
     "proximity": {
       "kind": "temple",
       "radius": 150
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 500 ¥",
+      "note": "Jardín. Entrar en los edificios suma 300 ¥.",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -203,6 +282,13 @@
     "proximity": {
       "kind": "park",
       "radius": 250
+    },
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Camino público: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -217,6 +303,13 @@
     "proximity": {
       "kind": "park",
       "radius": 150
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.000 ¥",
+      "note": "Incluye té matcha y un dulce.",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -231,6 +324,13 @@
     "proximity": {
       "kind": "monument",
       "radius": 100
+    },
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Puente público.",
+      "source": "public",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -245,6 +345,13 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.gltjp.com/ja/directory/item/15404/"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Templo: 1.000 ¥",
+      "note": "Para entrar en las salas. No he confirmado si hace falta el día del desfile para ver la salida.",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -255,7 +362,13 @@
     "day": "14",
     "type": "event",
     "desc": "Sede de las representaciones del festival. Dirección oficial: 1-8 Nishiura-cho, Nagitsuji, Yamashina-ku. Pin aproximado; abre el enlace para confirmar.",
-    "query": "Kyoto City Tobu Culture Hall"
+    "query": "Kyoto City Tobu Culture Hall",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "No he encontrado el precio de las actuaciones del festival.",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "oishi",
@@ -265,7 +378,13 @@
     "day": "14",
     "type": "event",
     "desc": "Punto final del recorrido del Yamashina Gishi Matsuri (14:30–15:00 aprox.). El 14 no da tiempo a llegar aquí y al Museo Nintendo a las 16:00.",
-    "query": "Oishi Shrine Yamashina Kyoto"
+    "query": "Oishi Shrine Yamashina Kyoto",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "Una fuente antigua dice que es gratis.",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "iwaya",
@@ -275,7 +394,13 @@
     "day": "14",
     "type": "event",
     "desc": "Templo histórico en el recorrido del Yamashina Gishi Matsuri, entre Tōbu Culture Hall y Ōishi Jinja. El 14 lo dejamos fuera para llegar al Museo Nintendo a las 16:00.",
-    "query": "Iwaya-dera Kyoto"
+    "query": "Iwaya-dera Kyoto",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "Una fuente antigua habla de 400 ¥.",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "ninnaji",
@@ -294,6 +419,13 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.enjoy-osaka-kyoto-kobe.com/ja/article/a/kyoto-goshuin/"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Jardín: 800 ¥",
+      "note": "Palacio Goten y sus jardines. El recinto es gratis.",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -313,6 +445,13 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.shokoku-ji.jp/ginkakuji/"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.000 ¥",
+      "note": "Precio nuevo desde abril de 2026.",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -324,7 +463,14 @@
     "type": "alternative",
     "altCategory": "naturaleza",
     "desc": "Paseo junto al canal en el noreste de Kioto. Pin aproximado del recorrido.",
-    "query": "Philosophers Path Kyoto"
+    "query": "Philosophers Path Kyoto",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Paseo público.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "nanzenji",
@@ -343,6 +489,13 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
+    },
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · salas 600 ¥",
+      "note": "El mirador de la puerta Sanmon y el jardín Hōjō cuestan 600 ¥ cada uno.",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -361,6 +514,12 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 600 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -380,6 +539,13 @@
     "stamp": {
       "kind": "goshuin",
       "source": "https://www.princehotels.co.jp/nippon/article/050.html"
+    },
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · jardín 600 ¥",
+      "note": "El jardín Shin-en cuesta 600 ¥.",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -395,6 +561,13 @@
     "proximity": {
       "kind": "park",
       "radius": 400
+    },
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Parque y visita al palacio.",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -406,7 +579,14 @@
     "type": "alternative",
     "altCategory": "barrios",
     "desc": "Distrito histórico de bodegas de sake y canales. Pin aproximado.",
-    "query": "Fushimi Sake District Kyoto"
+    "query": "Fushimi Sake District Kyoto",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Barrio abierto. Los museos y catas se pagan aparte.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "kamishichiken",
@@ -417,7 +597,14 @@
     "type": "alternative",
     "altCategory": "barrios",
     "desc": "Distrito histórico tradicional al norte de la ciudad. Pin aproximado.",
-    "query": "Kamishichiken Kyoto"
+    "query": "Kamishichiken Kyoto",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis",
+      "note": "Barrio abierto: no hay entrada.",
+      "source": "public",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "manga",
@@ -432,6 +619,12 @@
     "proximity": {
       "kind": "museum",
       "radius": 100
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.200 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -447,6 +640,12 @@
     "proximity": {
       "kind": "museum",
       "radius": 150
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 1.500 ¥",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -462,6 +661,12 @@
     "proximity": {
       "kind": "park",
       "radius": 150
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 800 ¥",
+      "source": "official",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -477,6 +682,13 @@
     "booked": {
       "time": "16:00",
       "label": "Entradas compradas"
+    },
+    "admission": {
+      "kind": "paid",
+      "label": "De pago: entradas compradas",
+      "note": "Precio de adulto: 3.300 ¥.",
+      "source": "guides",
+      "checked": "2026-12-03"
     }
   },
   {
@@ -489,7 +701,14 @@
     "desc": "Gran templo zen con el puente de madera Tsūten-kyō y jardines del Hōjō. Una parada de tren desde Fushimi Inari.",
     "query": "Tofukuji Temple Kyoto",
     "pinApproximate": true,
-    "keywords": "templo zen tofukuji puente"
+    "keywords": "templo zen tofukuji puente",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 600 ¥ por zona",
+      "note": "Puente Tsūten 600 ¥ y jardín Hōjō 600 ¥; las dos zonas juntas, 1.000 ¥.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "byodoin",
@@ -501,7 +720,14 @@
     "desc": "La sala del Fénix de la moneda de 10 ¥, con su estanque y el museo Hōshōkan. Tarde del 14, antes del Museo Nintendo.",
     "query": "Byodoin Temple Uji",
     "pinApproximate": true,
-    "keywords": "templo fenix uji byodoin"
+    "keywords": "templo fenix uji byodoin",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 700 ¥",
+      "note": "Entrar en la sala del Fénix suma 300 ¥.",
+      "source": "official",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "maiko-gion-maikoya",
@@ -514,7 +740,13 @@
     "desc": "Encuentro cercano con una maiko: té, juegos, preguntas y respuestas, y danza. Entre 60 y 90 min; se recomienda reservar online. Pin aproximado (barrio Rokurocho).",
     "query": "Gion Maikoya Kyoto",
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)"
+    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "Hay que reservar online; confirmad el precio al hacerlo.",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "maiko-show-kamaza",
@@ -527,7 +759,13 @@
     "desc": "Danza de una maiko con té y dulces o con comida, cerca de Ninenzaka y Kiyomizu-dera. Entre 60 y 90 min; reserva previa por teléfono o email. Pin aproximado.",
     "query": "The Maiko Show Kamanza Kyoto Ninenzaka",
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)"
+    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "Su web, sin actualizar hace tiempo, pide 5.500 ¥ más la comida.",
+      "checked": "2026-12-03"
+    }
   },
   {
     "id": "maiko-gion-corner",
@@ -540,6 +778,13 @@
     "desc": "Espectáculo teatral con varias artes tradicionales japonesas, de aproximadamente una hora. Entradas online o en taquilla. Pin aproximado.",
     "query": "Gion Corner Yasaka Hall Kyoto",
     "recommended": true,
-    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)"
+    "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)",
+    "admission": {
+      "kind": "paid",
+      "label": "Entrada: 5.500 ¥",
+      "note": "Confirmad que hay función ese día.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
   }
 ]
