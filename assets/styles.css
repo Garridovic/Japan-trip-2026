@@ -257,6 +257,7 @@
 .poi-action-links { display:flex; flex-wrap:wrap; gap:9px; }
 .poi-action-links a,.poi-audio-section a,.poi-event a { display:inline-flex; align-items:center; padding:10px 13px; border-radius:11px; background:#e9eee9; color:#254b47; text-decoration:none; font-weight:750; font-size:.9rem; }
 .poi-audio-section p,.poi-event p { line-height:1.55; color:#526066; }
+.poi-event a { min-height:48px; box-sizing:border-box; }
 .poi-event ol { padding-left:22px; margin:12px 0; }
 .poi-event li { padding:0 0 12px 4px; line-height:1.5; }
 .poi-event li strong { display:block; }

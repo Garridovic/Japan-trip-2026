@@ -54,7 +54,11 @@ test('17 dic: the On-matsuri fits — lunch ends before the 12:00 parade, then I
   assert.match(find(day, 'danzas y hogueras').text, /22:30/);
   assert.match(parade.suggestion, /14 dic a las 17:30/);
   assert.equal(day.filter(({ title }) => title.startsWith('Festival On-matsuri · ')).length, 3);
-  assert.equal(nara.days[0].quick.route.filter((name) => name.startsWith('Festival On-matsuri')).length, 2);
+  assert.equal(nara.days[0].quick.route.filter((name) => name.startsWith('Festival:')).length, 2);
+  // «Abrir recorrido» ends at the Otabisho (Ichi-no-torii), where the night dances are.
+  const route = new URL(nara.days[0].detail.mapUrl);
+  assert.equal(route.searchParams.get('destination'), '34.68208,135.8355');
+  assert.match(route.searchParams.get('waypoints'), /Nigatsudo/);
 });
 
 test('12 and 13 dic: the morning starts at Fushimi Inari (then Kiyomizu) and at the bamboo grove', () => {

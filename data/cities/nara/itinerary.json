@@ -13,15 +13,13 @@
       "focus": "Día grande del On-matsuri: templos pronto, desfile a las 12:00 y atardecer en Nigatsu-dō",
       "quick": {
         "date": "Jue · 17 dic",
-        "zone": "Parque de Nara · Naramachi",
-        "title": "Templos y desfile On-matsuri",
+        "zone": "Parque de Nara",
+        "title": "Templos y On-matsuri",
         "route": [
-          "Kofuku-ji",
-          "Tōdai-ji",
-          "Festival On-matsuri: desfile",
+          "Templos",
+          "Festival: desfile",
           "Kasuga",
-          "Nigatsu-dō",
-          "Festival On-matsuri: hogueras"
+          "Festival: hogueras"
         ],
         "note": "Llegada 9:00 · desfile 12:00"
       },
@@ -170,7 +168,7 @@
           }
         ],
         "transport": "Todo a pie. El 17 habrá cortes de tráfico y autobuses desviados por el desfile (en 2025, desde las 11:00 y como máximo hasta las 18:00; los de 2026 no están publicados).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Nigatsudo+Hall%2C+Nara&waypoints=Kofukuji+Temple%7CTodaiji+Temple%7CNara+Prefectural+Office%7CKasuga+Taisha&travelmode=walking"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=34.68208%2C135.8355&waypoints=Kofukuji+Temple%7CTodaiji+Temple%7CNara+Prefectural+Office%7CKasuga+Taisha%7CNigatsudo+Hall%2C+Nara&travelmode=walking"
       }
     },
     {
