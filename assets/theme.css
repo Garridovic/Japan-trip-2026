@@ -1249,9 +1249,9 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .phrase-show, .dish-show, .taxi-show, .onb-tip, footer { --focus-ring: #f0d7a7; }
 .toast { --focus-ring: var(--bg); }
 /* Controles dentro de contenedores que recortan (overflow): el anillo va por dentro */
-summary:focus-visible, #city-view > nav a:focus-visible, .checklist-action:focus-visible, .afternoon-chip:focus-visible, .leaflet-control-zoom a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+summary:focus-visible, #city-view > nav a:focus-visible, .checklist-action:focus-visible, .afternoon-chip:focus-visible, .leaflet-control-zoom a:focus-visible, .wd:focus-visible, .wchip:focus-visible, .map-near-chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 /* Sobre relleno rojo el anillo es del color del texto del botón */
-.checklist-action.is-trash, .afternoon-chip[aria-pressed="true"] { --focus-ring: var(--accent-ink); }
+.checklist-action.is-trash, .afternoon-chip[aria-pressed="true"], .wchip.is-active { --focus-ring: var(--accent-ink); }
 
 /* ====== Escribiendo con el teclado en pantalla (keyboard-sheet.js): la barra inferior y lo que cuelga de ella se apartan ====== */
 /* visibility y no display: no cambia el tamaño de nada, así la página no salta */

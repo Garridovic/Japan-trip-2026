@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockWeather } from './helpers.js';
 
 // The focus ring replaces the blue one of Safari/WebKit, and the bottom bar steps aside while typing.
 // Chromium paints and has no on-screen keyboard: how iOS draws both can only be checked on the phone.
@@ -46,6 +47,8 @@ for (const colorScheme of ['light', 'dark']) {
   test.describe(`focus ring and keyboard, ${colorScheme}`, () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme });
 
+    test.beforeEach(async ({ page }) => { await mockWeather(page); });
+
     test('«Añadir algo…» and the rename field take an inner red ring that keeps their size', async ({ page }) => {
       const input = await openList(page, 'mis');
       await input.tap();
@@ -79,6 +82,21 @@ for (const colorScheme of ['light', 'dark']) {
         await page.waitForTimeout(300);
         await page.keyboard.press('Shift'); // focus() then counts as keyboard focus
         expect(await badRings(page), url).toEqual([]);
+      }
+    });
+
+    test('the rings of the weather strip and its sheet, which scroll sideways, are whole', async ({ page }) => {
+      await page.clock.setFixedTime(new Date('2026-12-09T10:00:00+09:00'));
+      await page.goto('/?city=kyoto');
+      await expect(page.locator('button.wd').first()).toBeVisible();
+      await page.keyboard.press('Shift');
+      expect(await badRings(page)).toEqual([]);
+      await page.locator('button.wd').first().click();
+      await expect(page.locator('.wchip').first()).toBeVisible();
+      await page.keyboard.press('Shift');
+      for (const chip of await page.locator('.wchip').all()) {
+        await chip.focus();
+        await expect(chip).toHaveCSS('outline-offset', '-3px');
       }
     });
 
