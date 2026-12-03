@@ -3,64 +3,77 @@
   "year": 2026,
   "dates": "17–18 diciembre",
   "hotel": "Yuzan apartment Sanjo",
-  "summaryNote": "Horas orientativas propuestas por mí a partir de Japan Guide y la guía de turismo de Nara. Trayectos revisados el 29 nov 2026: llegada desde Namba hacia las 9:00 del 17 y salida hacia Tokio a las 9:00 del 18; sin verificar.",
+  "summaryNote": "Horas orientativas propuestas por mí a partir de Japan Guide y la guía de turismo de Nara. El 17 sigue el programa oficial del Kasuga Wakamiya On-matsuri (consultado el 3 dic 2026). Trayectos revisados el 29 nov 2026: llegada desde Namba hacia las 9:00 del 17 y salida hacia Tokio a las 9:00 del 18; sin verificar.",
   "days": [
     {
       "key": "17",
       "date": "2026-12-17",
       "label": "17 diciembre",
-      "route": "Osaka → Nara · Kofuku-ji, Tōdai-ji, Kasuga Taisha",
-      "focus": "Nara entera con luz: templos por la mañana, Kasuga y atardecer en Nigatsu-dō",
+      "route": "Osaka → Nara · Kofuku-ji, Tōdai-ji, On-matsuri, Kasuga Taisha",
+      "focus": "Día grande del On-matsuri: templos pronto, desfile a las 12:00 y atardecer en Nigatsu-dō",
       "quick": {
         "date": "Jue · 17 dic",
         "zone": "Parque de Nara · Naramachi",
-        "title": "Templos, ciervos y atardecer",
+        "title": "Templos y desfile On-matsuri",
         "route": [
           "Kofuku-ji",
-          "Ciervos",
           "Tōdai-ji",
-          "Tarde a elegir",
-          "Naramachi"
+          "Desfile",
+          "Kasuga",
+          "Nigatsu-dō"
         ],
-        "note": "Llegada 9:00 · todo a pie"
+        "note": "Llegada 9:00 · desfile 12:00"
       },
       "detail": {
         "dayOfWeek": "jue",
-        "title": "Kofuku-ji, Tōdai-ji, Kasuga Taisha y Naramachi",
-        "summary": "Un día entero a pie por el parque, con los grandes templos antes de comer.",
-        "lead": "Llegáis a las 9:00: los templos grandes por la mañana, antes de los grupos, con la comida al final, y la tarde a elegir. La recomendada sube a Kasuga Taisha y termina en la terraza de Nigatsu-dō al atardecer. Tōdai-ji cierra a las 17:00 en invierno.",
+        "title": "Templos, desfile del On-matsuri, Kasuga Taisha y hogueras",
+        "summary": "El 17 es el día grande del Kasuga Wakamiya On-matsuri: templos temprano y festival desde las 12:00.",
+        "lead": "Coincidís con el día grande del Kasuga Wakamiya On-matsuri: desfile de época a las 12:00 y danzas en el Otabisho (santuario provisional) de 14:30 a ≈22:30. Los templos van antes y la comida se adelanta. Habrá mucha gente y calles cortadas.",
         "stops": [
           {
             "time": "09:00–09:15",
             "title": "Llegada a Nara y mochilas al apartamento",
             "text": "El alojamiento está en Sanjocho, a ≈0,7 km de la estación Kintetsu Nara (unos 10 minutos a pie, calculado con las coordenadas).",
-            "suggestion": "No sé la hora de check-in: si aún no podéis entrar, dejad las mochilas al anfitrión o en las consignas de la estación."
+            "suggestion": "No sé la hora de check-in: si aún no podéis entrar, dejad las mochilas al anfitrión o en las consignas de la estación. Hacedlo ahora: el desfile pasa a mediodía por Sanjo-dori, vuestra calle."
           },
           {
-            "time": "09:15–10:15",
+            "time": "09:15–10:00",
             "title": "Kofuku-ji",
             "text": "Terrenos abiertos todo el día; edificios y museo de 9:00 a 17:00. Pagoda de cinco pisos y Salón Dorado Central (500 ¥)."
           },
           {
-            "time": "10:15–11:00",
+            "time": "10:00–10:20",
             "title": "Parque de Nara y ciervos",
             "text": "Galletas shika senbei a ≈ 200 ¥. Mansos pero insistentes: guardad la comida en la mochila hasta que decidáis."
           },
           {
-            "time": "11:00–12:15",
+            "time": "10:20–11:10",
             "title": "Tōdai-ji",
             "text": "Daibutsuden de 8:00 a 17:00 en invierno, 800 ¥. Gran puerta Nandaimon, guardianes Nio y pilar con agujero.",
-            "suggestion": "Desde Kofuku-ji hay unos 20 minutos andando (estimación mía, sin verificar). A media mañana aún hay sitio en el Daibutsuden."
+            "suggestion": "Desde Kofuku-ji hay unos 20 minutos andando (estimación mía, sin verificar). Salid a las 11:10 para comer antes del desfile."
           },
           {
-            "time": "12:15–13:15",
-            "title": "Yomogi mochi en Nakatanidou y comida en Sanjo-dori",
-            "text": "Nakatanidou, citada por la guía oficial de turismo de Nara por su mochi de artemisa machacado a toda velocidad, queda en Sanjo-dori, a unos pasos del apartamento. Para comer, kakinoha-zushi en Hompo Tanaka (Higashimuki)."
+            "time": "11:30–11:55",
+            "title": "Comida temprana en Higashimuki",
+            "text": "Kakinoha-zushi en Hompo Tanaka (para llevar si no hay mesa), a pocos minutos de la salida del desfile.",
+            "suggestion": "El yomogi mochi de Nakatanidou está en Sanjo-dori, por donde pasa el desfile: compradlo solo si no hay cola, o dejadlo para la noche."
           },
           {
-            "time": "13:30–17:00",
+            "time": "12:00–12:45",
+            "title": "Desfile del On-matsuri (Owatari-shiki)",
+            "text": "Sale a las 12:00 frente a la prefectura: jinetes, trajes de época y unas mil personas. Recorre Kintetsu Nara, JR Nara y Sanjo-dori. Se ve gratis desde la acera.",
+            "suggestion": "Tribuna opcional en la salida (Noboriōji, 2.000 ¥, 11:30–12:30, sin asiento asignado): se reserva en NARA Time hasta el 14 dic a las 17:30 y se paga allí. Con lluvia que obligue a suspender, lo anuncian hacia las 9:00 en la web de turismo de Nara: seguid entonces con los templos y el museo."
+          },
+          {
+            "time": "13:00–14:30",
+            "title": "Ichi-no-torii: ofrendas, caballos y arco",
+            "text": "Junto a la primera puerta de Kasuga: artes escénicas ante el pino sagrado (Matsu-no-shita, ≈13:00), carreras de caballos y, hacia las 14:30, tiro con arco a caballo por niños.",
+            "suggestion": "Hay tribunas de pago (5.000–5.500 ¥). A las 14:30 empiezan las ceremonias del Otabisho, al lado."
+          },
+          {
+            "time": "14:45–18:15",
             "title": "Tarde a elegir",
-            "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca.",
+            "text": "Elegid una temática para el rato entre el festival y la noche; lo de fuera, antes de que anochezca.",
             "afternoon": {
               "area": "Sanjo-dori",
               "themes": [
@@ -74,14 +87,19 @@
                       "hours": "7:00–17:00 · interior 700 ¥"
                     },
                     {
-                      "name": "Bosque primigenio de Kasugayama",
-                      "text": "Sendero entre árboles centenarios detrás del santuario",
-                      "hours": "con luz, antes de las 16:00"
-                    },
-                    {
                       "name": "Nigatsu-dō",
                       "text": "Sala de Tōdai-ji en la ladera con terraza de madera gratis: la vista al ponerse el sol",
                       "hours": "abierta siempre · sol ~16:50"
+                    },
+                    {
+                      "name": "Museo Nacional de Nara",
+                      "text": "Al volver de Nigatsu-dō, con la muestra sobre el On-matsuri",
+                      "hours": "hoy gratis y hasta las 19:00"
+                    },
+                    {
+                      "name": "Bosque primigenio de Kasugayama",
+                      "text": "Sendero entre árboles centenarios detrás del santuario",
+                      "hours": "con luz, antes de las 16:00"
                     }
                   ]
                 },
@@ -125,8 +143,8 @@
                   "options": [
                     {
                       "name": "Museo Nacional de Nara",
-                      "text": "Esculturas budistas; el jueves abre",
-                      "hours": "9:30–17:00 · lunes cerrado"
+                      "text": "Esculturas budistas y muestra sobre el On-matsuri",
+                      "hours": "17 dic gratis y hasta las 19:00"
                     },
                     {
                       "name": "Tesoro de Kofuku-ji (Kokuhōkan)",
@@ -139,13 +157,19 @@
             }
           },
           {
-            "time": "17:00–19:30",
-            "title": "Naramachi y cena",
-            "text": "El barrio se pasea de tarde-noche; los templos ya habrán cerrado. No he verificado restaurantes concretos de cena: elegid en Naramachi o Sanjo-dori."
+            "time": "18:30–19:30",
+            "title": "Otabisho: danzas junto a las hogueras",
+            "text": "Kagura, dengaku, nō y bugaku ofrecidos desde las 15:30 hasta ≈22:30 en un escenario de hierba. Quedaos un rato, bien abrigados.",
+            "suggestion": "La tribuna del Otabisho cuesta 10.000 ¥ (con manta y audioguía). No he verificado cuánto se ve de pie desde fuera."
+          },
+          {
+            "time": "19:30–21:00",
+            "title": "Cena en Naramachi o Sanjo-dori",
+            "text": "De vuelta hacia el apartamento. No he verificado restaurantes concretos de cena y hoy puede haber colas."
           }
         ],
-        "transport": "Casi todo a pie. Autobuses Nara Kotsu por el parque; los pases de 1 día cuestan 600 ¥ (según Japan Guide).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Nigatsudo+Hall%2C+Nara&waypoints=Kofukuji+Temple%7CTodaiji+Temple%7CKasuga+Taisha&travelmode=walking"
+        "transport": "Todo a pie. El 17 habrá cortes de tráfico y autobuses desviados por el desfile (en 2025, desde las 11:00 y como máximo hasta las 18:00; los de 2026 no están publicados).",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=Nigatsudo+Hall%2C+Nara&waypoints=Kofukuji+Temple%7CTodaiji+Temple%7CNara+Prefectural+Office%7CKasuga+Taisha&travelmode=walking"
       }
     },
     {

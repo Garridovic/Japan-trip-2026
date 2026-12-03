@@ -1,0 +1,42 @@
+{
+  "title": "Kasuga Wakamiya On-matsuri",
+  "date": "17 diciembre 2026",
+  "officialHours": "desfile 12:00–14:30 · Otabisho 14:30–22:30",
+  "recommendedArrival": "11:45",
+  "start": "la prefectura",
+  "finish": "el Otabisho",
+  "routeStops": [
+    {
+      "id": "onmatsuri-salida",
+      "name": "Salida del desfile",
+      "time": "12:00",
+      "kind": "start",
+      "note": "Frente a la prefectura; después Kintetsu Nara, JR Nara y Sanjo-dori."
+    },
+    {
+      "id": "kofukuji",
+      "name": "Antigua puerta sur de Kofuku-ji",
+      "time": "≈12:50",
+      "kind": "stop",
+      "note": "El desfile se presenta ante el templo."
+    },
+    {
+      "id": "onmatsuri-otabisho",
+      "name": "Ichi-no-torii (Matsu-no-shita)",
+      "time": "≈13:00",
+      "kind": "performance",
+      "note": "Representaciones ante el pino sagrado, carreras de caballos y arco a caballo (≈14:30)."
+    },
+    {
+      "id": "onmatsuri-otabisho",
+      "name": "Otabisho",
+      "time": "14:30–≈22:30",
+      "kind": "finish",
+      "note": "Ceremonias y, desde las 15:30, danzas y música junto a las hogueras."
+    }
+  ],
+  "officialSource": "https://onmatsuri.kasugataisha.or.jp/gyouji/",
+  "sourceLabel": "Programa oficial del On-matsuri",
+  "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=Nara+Prefectural+Office&destination=Kasuga+Taisha+Ichi+no+Torii&waypoints=Kintetsu+Nara+Station%7CJR+Nara+Station&travelmode=walking",
+  "note": "Si el tiempo obliga a suspender el desfile, se anuncia hacia las 9:00 en la web de turismo de Nara. Los cortes de tráfico de 2026 no están publicados."
+}

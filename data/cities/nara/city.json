@@ -2,9 +2,9 @@
   "id": "nara",
   "timezone": "Asia/Tokyo",
   "pageTitle": "Nara · 17–18 diciembre 2026",
-  "description": "Guía de Nara (17–18 diciembre 2026): Kofuku-ji, ciervos, Tōdai-ji y Kasuga Taisha, con comida típica. Primera versión.",
+  "description": "Guía de Nara (17–18 diciembre 2026): Kofuku-ji, ciervos, Tōdai-ji, el festival Kasuga Wakamiya On-matsuri y Kasuga Taisha, con comida típica.",
   "hero": {
-    "subtitle": "Una noche junto a Sanjo-dori: templos, ciervos y dulces de mochi, y Kasuga Taisha por la mañana antes de seguir a Tokio. Primera versión: revisad horarios antes de ir.",
+    "subtitle": "Una noche junto a Sanjo-dori coincidiendo con el On-matsuri: templos, desfile de época, hogueras y dulces de mochi. Revisad horarios antes de ir.",
     "meta": [
       "17–18 diciembre 2026",
       "1 noche",
@@ -29,7 +29,7 @@
         "label": "17 dic",
         "short": "17 dic",
         "color": "#c45a4a",
-        "legend": "17 dic · templos, Kasuga Taisha y Nigatsu-dō"
+        "legend": "17 dic · templos, On-matsuri, Kasuga Taisha y Nigatsu-dō"
       },
       {
         "value": "18",

@@ -44,6 +44,17 @@ test('17 dic: straight from Osaka to Nara at 9:00, with Kasuga Taisha and Nigats
   assert.equal(find(stops(nara, '18'), 'Salida hacia Tokio').time, '09:00');
 });
 
+test('17 dic: the On-matsuri fits — lunch ends before the 12:00 parade, then Ichi-no-torii, the afternoon and the Otabisho', () => {
+  const day = stops(nara, '17');
+  const parade = find(day, 'Desfile del On-matsuri');
+  assert.equal(parseStartMinutes(parade.time), 12 * 60);
+  assert.ok(parseEndMinutes(find(day, 'Comida temprana').time) <= 12 * 60);
+  assert.equal(parseStartMinutes(find(day, 'Ichi-no-torii').time), 13 * 60);
+  assert.ok(parseStartMinutes(day.find((stop) => stop.afternoon).time) >= parseEndMinutes(find(day, 'Ichi-no-torii').time));
+  assert.match(find(day, 'Otabisho').text, /22:30/);
+  assert.match(parade.suggestion, /14 dic a las 17:30/);
+});
+
 test('12 and 13 dic: the morning starts at Fushimi Inari (then Kiyomizu) and at the bamboo grove', () => {
   assert.match(stops(kyoto, '12')[1].title, /^Fushimi Inari/);
   assert.ok(stops(kyoto, '12').findIndex(({ title }) => title === 'Kiyomizu-dera') > 1);

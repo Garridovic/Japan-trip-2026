@@ -139,5 +139,41 @@
       "source": "guides",
       "checked": "2026-12-03"
     }
+  },
+  {
+    "id": "onmatsuri-salida",
+    "name": "On-matsuri · salida del desfile",
+    "lat": 34.68528,
+    "lng": 135.83288,
+    "day": "17",
+    "type": "event",
+    "desc": "Frente a la prefectura de Nara: a las 12:00 sale el desfile del Kasuga Wakamiya On-matsuri.",
+    "query": "Nara Prefectural Office",
+    "keywords": "festival desfile owatari onmatsuri tribuna",
+    "admission": {
+      "kind": "free",
+      "label": "Gratis · tribuna 2.000 ¥",
+      "note": "Ver el desfile desde la acera es gratis; la tribuna de Noboriōji cuesta 2.000 ¥ y es opcional.",
+      "source": "guides",
+      "checked": "2026-12-03"
+    }
+  },
+  {
+    "id": "onmatsuri-otabisho",
+    "name": "On-matsuri · Ichi-no-torii y Otabisho",
+    "lat": 34.68208,
+    "lng": 135.8355,
+    "day": "17",
+    "type": "event",
+    "desc": "Primera puerta de Kasuga y santuario provisional: llegada del desfile y danzas junto a las hogueras.",
+    "query": "Kasuga Taisha Ichi no Torii Nara",
+    "pinApproximate": true,
+    "keywords": "festival danzas hogueras onmatsuri otabisho yabusame",
+    "admission": {
+      "kind": "unverified",
+      "label": "Precio sin verificar",
+      "note": "Las tribunas cuestan 5.000–5.500 ¥ junto a la puerta y 10.000 ¥ ante el Otabisho (web oficial). No he verificado cuánto se ve de pie sin pagar.",
+      "checked": "2026-12-03"
+    }
   }
 ]

@@ -1,7 +1,7 @@
 {
-  "version": "4d096cdc89",
+  "version": "41eeea2c61",
   "sizes": {
-    "required": 1580337,
+    "required": 1587688,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -47,6 +47,7 @@
     "data/cities/kyoto/tips.json",
     "data/cities/nara/city.json",
     "data/cities/nara/details.json",
+    "data/cities/nara/events.json",
     "data/cities/nara/extras.json",
     "data/cities/nara/food.json",
     "data/cities/nara/itinerary.json",

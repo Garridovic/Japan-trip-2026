@@ -76,7 +76,7 @@ export function initDetails() {
       list,
       externalLink(eventPlan.routeUrl, 'Ver recorrido y paradas en Google Maps'),
       h('p', {}, eventPlan.note),
-      externalLink(eventPlan.officialSource, 'Programa oficial de Kyoto City')
+      externalLink(eventPlan.officialSource, eventPlan.sourceLabel ?? 'Programa oficial')
     );
   }
 
