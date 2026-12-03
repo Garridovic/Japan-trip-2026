@@ -26,6 +26,7 @@ import { initDayLinks, openDay, setBeforeOpenDay } from './modules/anchors.js';
 import { initDishes } from './modules/dishes-ui.js';
 import { initTheme } from './modules/theme.js';
 import { initCurrency } from './modules/currency-ui.js';
+import { hideBarWhileTyping } from './modules/keyboard-sheet.js';
 import { initMapView } from './modules/map-view.js';
 import { initMapSearch } from './modules/map-search-ui.js';
 import { initUpdates } from './modules/updates.js';
@@ -56,6 +57,7 @@ initDayLinks();
 initOffline();
 const theme = initTheme();
 initCurrency();
+hideBarWhileTyping();
 initUpdates();
 
 /** Optional account (Auth0). Loaded lazily so that a failure there can never stop the guide from starting. */

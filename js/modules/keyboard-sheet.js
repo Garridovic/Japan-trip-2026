@@ -47,3 +47,36 @@ export function keepAboveKeyboard(sheet, { win = window } = {}) {
   sheet.addEventListener('focusin', () => win.requestAnimationFrame(reveal));
   new win.MutationObserver(resized).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
 }
+
+// ---- The bottom bar vs. the keyboard: iOS leaves a `position: fixed` bar floating over the middle of the page ----
+const NOT_TYPED = ['button', 'checkbox', 'color', 'file', 'hidden', 'image', 'radio', 'range', 'reset', 'submit'];
+
+/** Does focusing this element open the on-screen keyboard? */
+export function opensKeyboard(el) {
+  if (!el) return false;
+  if (el.isContentEditable) return true;
+  if (el.tagName === 'TEXTAREA') return !el.readOnly && !el.disabled;
+  return el.tagName === 'INPUT' && !NOT_TYPED.includes(el.type) && !el.readOnly && !el.disabled;
+}
+
+/**
+ * Marks <body> with `is-typing` while a text field has the focus on a touch screen. Focus, not the viewport size, decides:
+ * it is immediate and Safari's keyboard numbers are not reliable. Coming back waits a moment, so that going from one field
+ * to the next (or «Añadir», which gives the focus back) does not flash the bar under the finger.
+ */
+export function hideBarWhileTyping({ win = window, delay = 120 } = {}) {
+  const doc = win.document;
+  const touch = win.matchMedia('(pointer: coarse)');
+  let timer = 0;
+  const typing = () => touch.matches && opensKeyboard(doc.activeElement);
+  function sync() {
+    win.clearTimeout(timer);
+    if (typing()) doc.body.classList.add('is-typing');
+    else if (doc.body.classList.contains('is-typing')) timer = win.setTimeout(() => doc.body.classList.toggle('is-typing', typing()), delay);
+  }
+  doc.addEventListener('focusin', sync);
+  doc.addEventListener('focusout', sync);
+  // Safari sends no focusout when the focused field is removed (a list repaints): these catch it.
+  doc.addEventListener('click', () => win.setTimeout(sync, 0), true);
+  win.visualViewport?.addEventListener('resize', sync);
+}

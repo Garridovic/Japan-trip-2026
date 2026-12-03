@@ -86,7 +86,7 @@ a:hover { color: var(--accent); }
 .city-tabs { background: transparent; border-bottom: 0; }
 .city-tab { border-color: transparent; color: var(--muted); }
 .city-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.city-tab:focus-visible, .app-bar-button:focus-visible, .offline-chip:focus-visible, .theme-button:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.city-tab:focus-visible, .app-bar-button:focus-visible, .offline-chip:focus-visible, .theme-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
 /* Chip de modo sin conexión: un tono por estado, con texto legible en claro y oscuro */
 .offline-chip { background: var(--surface); color: var(--ink); border: 0; box-shadow: inset 0 0 0 1px var(--line); }
@@ -195,7 +195,7 @@ body[data-view="mapa"] { overflow: hidden; }
 .map-view.has-sheet .map-view-tools, .map-view.has-sheet .leaflet-bottom { visibility: hidden; }
 .map-fab { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; }
 .map-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.map-fab:focus-visible, .map-view-pill:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.map-fab:focus-visible, .map-view-pill:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .map-filters-fab.is-filtered { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .map-fab-badge { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border: 2px solid var(--bg); border-radius: 10px; background: var(--ink); color: var(--bg); font-size: .75rem; font-weight: 850; line-height: 16px; text-align: center; }
 .map-fab-badge[hidden] { display: none; }
@@ -217,7 +217,7 @@ body[data-view="mapa"] { overflow: hidden; }
 .map-city-card.is-active { border: 2px solid var(--accent); padding: 7px 13px; background: var(--accent-soft); }
 .map-city-card.is-active strong { color: var(--accent-text); }
 .map-city-tick { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: .8rem; font-weight: 900; }
-.map-city-card:focus-visible, .map-city-chip:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.map-city-card:focus-visible, .map-city-chip:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 /* Buscador del mapa: campo + botón de filtros en una fila; la lista de resultados cae bajo el campo (hoja de aspecto, radio 20). */
 .map-search-row { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .map-search-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: 44px; padding-left: 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
@@ -244,7 +244,7 @@ body[data-view="mapa"] { overflow: hidden; }
 .map-search-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .map-search-action { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: .875rem; font-weight: 800; cursor: pointer; }
 .map-search-action.is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.map-search-row-item:focus-visible, .map-search-foot:focus-visible, .map-search-action:focus-visible, .map-search-clear:focus-visible { outline: 3px solid var(--net); outline-offset: -3px; }
+.map-search-row-item:focus-visible, .map-search-foot:focus-visible, .map-search-action:focus-visible, .map-search-clear:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 .map-offline-fab[data-state="complete"] { color: var(--ok); }
 .map-offline-fab[data-state="saving"], .map-offline-fab[data-state="partial"] { color: var(--warn); }
 .map-offline-fab[data-state="error"] { color: var(--err); }
@@ -332,7 +332,7 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .city-select[hidden] { display: none; }
 .city-select-chevron { color: var(--muted); transition: transform .2s; }
 .city-select[aria-expanded="true"] .city-select-chevron { transform: rotate(180deg); }
-.city-select:focus-visible, .city-option:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.city-select:focus-visible, .city-option:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .city-menu { position: absolute; z-index: 10; top: calc(100% - 4px); left: max(16px, calc((100vw - 1080px) / 2 + 16px)); display: grid; min-width: 220px; max-height: 60vh; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 18px 50px rgba(18,30,36,.28); }
 .city-menu[hidden] { display: none; }
 .city-option { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; font-weight: 750; text-align: left; cursor: pointer; }
@@ -587,7 +587,7 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .account-button { flex: none; position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0 6px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; font-weight: 850; overflow: visible; }
 .account-button[hidden] { display: none; }
 .account-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.account-button:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.account-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .account-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 850; }
 .account-button[data-state="signed-in"] { border-color: var(--accent); }
 .account-dot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface); background: var(--ok); }
@@ -665,7 +665,7 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .stamp-name { font-size: var(--t-xs); line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .stamp-meta { color: var(--muted); font-size: var(--t-xs); overflow-wrap: anywhere; }
 .stamp-remove { position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); font: inherit; cursor: pointer; border-radius: 50%; }
-.stamp-remove:focus-visible { outline: 3px solid var(--accent); }
+.stamp-remove:focus-visible { outline: 3px solid var(--focus-ring); }
 .stamp.is-new .stamp-art { animation: stamp-press .7s cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes stamp-press { 0% { transform: rotate(var(--tilt, 0deg)) scale(1.9); opacity: 0; } 60% { transform: rotate(var(--tilt, 0deg)) scale(.92); opacity: 1; } 100% { transform: rotate(var(--tilt, 0deg)) scale(1); opacity: .92; } }
 @media (prefers-reduced-motion: reduce) { .stamp.is-new .stamp-art { animation: none; } }
@@ -688,7 +688,7 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .hero-head .account-greeting { margin: 0 0 2px; color: var(--accent-text); font-size: .75rem; font-weight: 750; }
 .hero-viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 2px var(--s-4) 4px; scroll-padding: 0 var(--s-4); }
 .hero-viewport::-webkit-scrollbar { display: none; }
-.hero-viewport:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: var(--r-m); }
+.hero-viewport:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; border-radius: var(--r-m); }
 .hero-track { display: flex; gap: var(--s-2); }
 .hero-slide { flex: 0 0 min(calc(100% - 28px), 420px); scroll-snap-align: start; box-sizing: border-box; min-height: 112px; margin: 0; padding: 10px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; border-radius: var(--r-m); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); min-width: 0; }
 .hero-slide[hidden] { display: none; }
@@ -724,7 +724,7 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .wd { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 1px; border-radius: var(--r-s); border: 0; background: var(--surface-2); color: var(--ink); font: inherit; font-size: .75rem; line-height: 1.15; min-height: 48px; cursor: pointer; min-width: 44px; }
 .wd.is-today { background: var(--accent-soft); outline: 1px solid var(--accent); }
 .wd.is-empty { opacity: .8; cursor: default; }
-.wd:focus-visible { outline: 3px solid var(--accent); }
+.wd:focus-visible { outline: 3px solid var(--focus-ring); }
 .wday { font-weight: 700; white-space: nowrap; }
 .wt b { font-size: .75rem; }
 .wt { font-size: .75rem; white-space: nowrap; }
@@ -776,7 +776,7 @@ body.has-weather-sheet { overflow: hidden; }
 .progress-card, .progress-sheet { --pr-none: var(--idle); --pr-start: var(--warn); --pr-half: var(--warn); --pr-almost: var(--ok); --pr-done: var(--ok); --pr-neutral: var(--muted); }
 .hero-slide.progress-card { padding: 0; }
 .progress-open { display: flex; align-items: center; gap: 12px; width: 100%; flex: 1; min-height: 44px; padding: 10px 14px; border: 0; border-radius: var(--r-m); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.progress-open:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.progress-open:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 .progress-ring { position: relative; flex: none; width: 48px; height: 48px; }
 .progress-sheet .progress-ring { width: 64px; height: 64px; }
 .progress-ring-svg { width: 100%; height: 100%; }
@@ -905,7 +905,7 @@ body.account-open { overflow: hidden; }
 .account-bar { flex: none; display: flex; align-items: center; gap: 8px; box-sizing: border-box; height: 60px; padding: 0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); padding-top: env(safe-area-inset-top); background: var(--bg); border-bottom: 1px solid var(--line); }
 .account-bar h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
 .account-back { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
-.account-back:focus-visible, .account-row:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.account-back:focus-visible, .account-row:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .account-back-icon, .account-chevron { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .account-chevron { width: 18px; height: 18px; color: var(--muted); flex: none; }
 .account-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; width: min(560px, 100%); margin: 0 auto; padding: 4px 16px calc(88px + env(safe-area-inset-bottom)); }
@@ -1019,7 +1019,7 @@ body:has(.theme-popover:not([hidden]), .offline-popover:not([hidden]), .poi-moda
 
 /* Map points: every point is a 44 × 44 px tap area (invisible) with its shape drawn in the middle. */
 .poi-marker { display: grid; place-items: center; background: transparent; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.poi-marker:focus-visible { outline: 3px solid var(--net); outline-offset: -6px; }
+.poi-marker:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -6px; }
 .poi-marker span { display: block; box-sizing: border-box; width: 18px; height: 18px; border: 2px solid #fff; border-radius: 50%; background: var(--marker-color); box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: opacity .15s, transform .15s; }
 .poi-marker.is-event span { width: 20px; height: 20px; }
 .poi-marker.is-hotel span { width: 24px; height: 24px; border-width: 3px; }
@@ -1038,7 +1038,7 @@ body:has(.theme-popover:not([hidden]), .offline-popover:not([hidden]), .poi-moda
 /* Groups of nearby points: a dark numbered circle (red stays for what is chosen). Tapping zooms until they split. */
 .poi-cluster { display: grid; place-items: center; background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .poi-cluster span { display: grid; place-items: center; box-sizing: border-box; min-width: 38px; height: 38px; padding: 0 6px; border: 3px solid #fff; border-radius: 19px; background: #22303c; color: #fff; font-size: .9rem; font-weight: 850; font-variant-numeric: tabular-nums; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
-.poi-cluster:focus-visible { outline: 3px solid var(--net); outline-offset: -2px; border-radius: 50%; }
+.poi-cluster:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-spider-leg { transition: none !important; } }
 
 /* Touch targets (UX review, Nov 2026): 48 px where people tap most (Material 48 dp; iOS asks for 44 pt).
@@ -1076,7 +1076,7 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .map-card .map-card-action.is-primary { background: var(--accent); color: var(--accent-ink, #fff); }
 .map-card-icon svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .map-card .popup-visit-button[aria-pressed="true"] { background: var(--ok-soft, var(--surface-2)); color: var(--ok, var(--ink)); }
-.map-card .map-card-action:focus-visible, .map-card button.popup-title:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.map-card .map-card-action:focus-visible, .map-card button.popup-title:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .map-card-body { padding-right: 0; }
 .map-card-body > .map-card-content > .popup-title { margin-right: 44px; } /* room for the close button */
 .map-card-body > .map-card-content { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
@@ -1145,7 +1145,7 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .checklist-deleted small { display: block; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .checklist-front, .checklist-items.is-sorting .checklist-item, .checklist-groups.is-sorting > .checklist-block { transition: none; } }
 .checklist-edit-form { display: grid; gap: 8px; }
-.checklist-edit-form input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; border: 2px solid var(--accent); border-radius: 14px; background: var(--surface); color: var(--ink); font-family: inherit; }
+.checklist-edit-form input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-family: inherit; }
 .checklist-edit-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .checklist-edit-actions .filter { min-height: 48px; padding: 0 20px; }
 .checklist-edit-actions .checklist-save { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -1154,7 +1154,7 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .map-card .map-card-content .popup-meta.is-one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map-card a.popup-title { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; text-decoration: none; }
 .map-card a.popup-title::after { content: "↗"; color: var(--accent-text); font-size: 1rem; }
-.map-card a.popup-title:focus-visible { outline: 3px solid var(--net); outline-offset: 2px; }
+.map-card a.popup-title:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
 /* «Reserva · 16:00 · …» line under the name of a booked place (map card and popup). */
 .popup-booked { margin-top: 2px; font-size: .8125rem; font-weight: 700; color: var(--accent-text, var(--accent)); }
@@ -1236,3 +1236,23 @@ body[data-view="mapa"] .version-indicator { display: none; }
 .currency-manual div { display: flex; gap: 8px; margin-top: 4px; }
 .currency-manual input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; }
 .currency-manual .filter { min-height: 48px; }
+
+/* ====== Foco: un solo anillo en rojo para toda la app (sustituye el azul por defecto de Safari/WebKit) ====== */
+/* :where() no suma especificidad: las reglas propias de cada control siguen mandando sobre separación y radio. */
+:root { --focus-ring: var(--accent); }
+:where(:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+/* Campos: el anillo va por dentro del borde, sigue su radio y ningún contenedor con overflow lo recorta */
+:where(input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* Buscador del mapa y conversor: el anillo lo dibuja la caja entera; el contorno transparente se ve con colores forzados */
+.map-search-field:focus-within, .currency-card:focus-within { outline: 2px solid transparent; }
+/* Fondos oscuros fijos o invertidos, donde el rojo no contrasta */
+.phrase-show, .dish-show, .taxi-show, .onb-tip, footer { --focus-ring: #f0d7a7; }
+.toast { --focus-ring: var(--bg); }
+/* Controles dentro de contenedores que recortan (overflow): el anillo va por dentro */
+summary:focus-visible, #city-view > nav a:focus-visible, .checklist-action:focus-visible, .afternoon-chip:focus-visible, .leaflet-control-zoom a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+/* Sobre relleno rojo el anillo es del color del texto del botón */
+.checklist-action.is-trash, .afternoon-chip[aria-pressed="true"] { --focus-ring: var(--accent-ink); }
+
+/* ====== Escribiendo con el teclado en pantalla (keyboard-sheet.js): la barra inferior y lo que cuelga de ella se apartan ====== */
+/* visibility y no display: no cambia el tamaño de nada, así la página no salta */
+body.is-typing .app-bar, body.is-typing .offline-banner, body.is-typing .update-banner { visibility: hidden; }
