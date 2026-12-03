@@ -27,8 +27,7 @@ export function keepAboveKeyboard(sheet, { win = window } = {}) {
     const block = (field.closest('[data-keep-visible]') ?? field).getBoundingClientRect();
     const box = sheet.getBoundingClientRect();
     const top = box.top + 8;
-    const stuck = sheet.querySelector('[data-sticky-bottom]'); // a button glued to the bottom would cover the field
-    const bottom = box.bottom - inset - 8 - (stuck && stuck !== field ? stuck.offsetHeight + 8 : 0);
+    const bottom = box.bottom - inset - 8;
     if (block.bottom > bottom) sheet.scrollTop += Math.min(block.bottom - bottom, block.top - top); // never push its top out
     else if (block.top < top) sheet.scrollTop -= top - block.top;
   }

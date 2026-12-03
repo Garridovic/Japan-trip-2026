@@ -31,7 +31,17 @@ const aboveKeyboard = (locator, keyboard) => locator.evaluate((el, kb) => {
   return box.top >= Math.max(0, sheet.top) && box.bottom <= window.innerHeight - kb && el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
 }, keyboard);
 
-for (const [width, height, keyboard] of [[390, 844, 336], [320, 640, 290]]) {
+/** Like aboveKeyboard, but for the whole element: no point of its edges or middle has anything else on top. */
+const uncovered = (locator, keyboard) => locator.evaluate((el, kb) => {
+  const box = el.getBoundingClientRect();
+  const sheet = el.closest('[role="dialog"]').getBoundingClientRect();
+  if (box.top < Math.max(0, sheet.top) || box.bottom > window.innerHeight - kb + 0.5) return false;
+  const xs = [box.left + box.width * 0.2, box.left + box.width / 2, box.right - box.width * 0.2];
+  const ys = [box.top + 2, box.top + box.height / 2, box.bottom - 2];
+  return xs.every((x) => ys.every((y) => el.contains(document.elementFromPoint(x, y))));
+}, keyboard);
+
+for (const [width, height, keyboard] of [[440, 956, 346], [390, 844, 336], [320, 640, 290]]) {
   for (const colorScheme of ['light', 'dark']) {
     test.describe(`keyboard at ${width}×${height}, ${colorScheme}`, () => {
       test.use({ viewport: { width, height }, isMobile: true, hasTouch: true, colorScheme });
@@ -84,7 +94,26 @@ for (const [width, height, keyboard] of [[390, 844, 336], [320, 640, 290]]) {
         await expect(sheet).toHaveClass(/is-keyboard/);
         expect(await holes(page, 'ai-sheet')).toEqual([]);
         await expect.poll(() => aboveKeyboard(page.locator('#ai-idea'), keyboard)).toBe(true);
-        expect(await aboveKeyboard(page.locator('#ai-copy'), keyboard)).toBe(true);
+
+        // nothing is glued over the content: at every scroll position, «Copiar», its label, both fields and «Copiar texto»
+        // are each entirely uncovered somewhere above the keyboard
+        for (const selector of ['#ai-idea', 'label[for="ai-prompt"]', '#ai-copy-top', '#ai-prompt', '#ai-copy']) {
+          const part = page.locator(selector);
+          await part.evaluate((el) => el.scrollIntoView({ block: 'nearest' }));
+          expect(await uncovered(part, keyboard), selector).toBe(true);
+        }
+        await sheet.evaluate((el) => { el.scrollTop = 0; });
+        await page.locator('#ai-idea').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        expect(await page.locator('#ai-copy').evaluate((el) => getComputedStyle(el).position)).toBe('static');
+        const copyBox = await page.locator('#ai-copy').boundingBox();
+        const areaBox = await page.locator('#ai-prompt').boundingBox();
+        expect(copyBox.y).toBeGreaterThanOrEqual(areaBox.y + areaBox.height); // after the text, never on top of it
+        for (const selector of ['#ai-idea', '#ai-copy-top', '#ai-copy', '#ai-close']) expect((await page.locator(selector).boundingBox()).height, selector).toBeGreaterThanOrEqual(48);
+        for (const selector of ['#ai-idea', '#ai-prompt']) expect(await page.locator(selector).evaluate((el) => parseFloat(getComputedStyle(el).fontSize)), selector).toBeGreaterThanOrEqual(16);
+
+        await page.evaluate(() => window.setKeyboard(0));
+        expect(await page.locator('#ai-copy').evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
+        await page.evaluate((kb) => window.setKeyboard(kb), keyboard);
         await page.locator('#ai-close').click();
         await expect(sheet).toBeHidden();
         await expect(sheet).not.toHaveClass(/is-keyboard/);
