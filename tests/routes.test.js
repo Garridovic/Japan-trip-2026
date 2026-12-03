@@ -39,15 +39,15 @@ test('17 dic: straight from Osaka to Nara at 9:00, with Kasuga Taisha and Nigats
   assert.equal(find(stops(nara, '18'), 'Salida hacia Tokio').time, '09:00');
 });
 
-test('12 and 13 dic: the busiest places go first (Kiyomizu, then the bamboo grove)', () => {
-  assert.match(stops(kyoto, '12')[1].title, /^Kiyomizu-dera/);
-  assert.ok(parseStartMinutes(find(stops(kyoto, '12'), 'Fushimi Inari').time) > parseStartMinutes(stops(kyoto, '12')[1].time));
+test('12 and 13 dic: the morning starts at Fushimi Inari (then Kiyomizu) and at the bamboo grove', () => {
+  assert.match(stops(kyoto, '12')[1].title, /^Fushimi Inari/);
+  assert.ok(stops(kyoto, '12').findIndex(({ title }) => title === 'Kiyomizu-dera') > 1);
   assert.equal(stops(kyoto, '13')[1].title, 'Bosque de bambú');
   assert.match(offered(kyoto, '13', 'Ryoan-ji').hours, /última entrada 16:00/);
 });
 
-test('crowd avoidance: 12 dic Fushimi Inari from 10:10; Kinkaku-ji before Ryoan-ji; Osaka 16 dic Kuromon before noon and before Namba Yasaka', () => {
-  assert.ok(parseStartMinutes(find(stops(kyoto, '12'), 'Fushimi Inari').time) <= 10 * 60 + 10);
+test('crowd avoidance: 12 dic Fushimi Inari before 8:30; Kinkaku-ji before Ryoan-ji; Osaka 16 dic Kuromon before noon and before Namba Yasaka', () => {
+  assert.ok(parseStartMinutes(find(stops(kyoto, '12'), 'Fushimi Inari Taisha').time) <= 8 * 60 + 30);
   const options = kyoto.days.find(({ key }) => key === '13').detail.stops.find((stop) => stop.afternoon).afternoon.themes.find((theme) => theme.recommended).options;
   assert.ok(options.findIndex(({ name }) => /Kinkaku/.test(name)) < options.findIndex(({ name }) => /Ryoan-ji/.test(name)));
   assert.match(kyoto.days.find(({ key }) => key === '12').detail.lead, /evitar multitudes/);

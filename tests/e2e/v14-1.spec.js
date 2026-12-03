@@ -74,7 +74,7 @@ test.describe('V14.1 header carousel and weather', () => {
     await page.goto('/');
     await expect(page.locator('#hero-status')).toHaveText('Día 2 de 4');
     await expect(page.locator('#today-card')).toBeVisible();
-    await expect(page.locator('#today-card')).toContainText('Fushimi Inari'); // Kiyomizu at 8:20, Fushimi Inari from 10:10
+    await expect(page.locator('#today-card')).toContainText('Kiyomizu-dera'); // Fushimi Inari at 8:20, then taxis and Kiyomizu from 10:50
     await expect(page.locator('#hero-dots i')).toHaveCount(4);
     await expect(page.locator('#weather-strip .wd.is-today')).toContainText('Sáb 12');
     await page.locator('#hero-viewport').focus();

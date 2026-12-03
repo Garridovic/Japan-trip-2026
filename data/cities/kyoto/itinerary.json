@@ -119,62 +119,62 @@
       "key": "12",
       "date": "2026-12-12",
       "label": "12 diciembre",
-      "route": "Kiyomizu → Fushimi Inari → tarde a elegir → Kōdai-ji",
+      "route": "Fushimi Inari → Kiyomizu → tarde a elegir → Kōdai-ji",
       "focus": "Santuarios, calles tradicionales e iluminación nocturna de Kōdai-ji",
       "quick": {
         "date": "Sáb · 12 dic",
         "zone": "Higashiyama + sur",
         "title": "El Kioto más tradicional",
         "route": [
-          "Kiyomizu-dera",
           "Fushimi Inari",
+          "Kiyomizu-dera",
           "Tarde a elegir",
           "Kōdai-ji"
         ],
-        "note": "Kiyomizu a primera hora · Fushimi 10:10 · iluminación de Kōdai-ji"
+        "note": "Fushimi a primera hora · Kiyomizu 10:50 · iluminación de Kōdai-ji"
       },
       "detail": {
         "dayOfWeek": "sáb",
-        "title": "Kiyomizu, Fushimi Inari, Tōfuku-ji y Kōdai-ji",
+        "title": "Fushimi Inari, Kiyomizu, Tōfuku-ji y Kōdai-ji",
         "summary": "El gran día de santuarios, calles tradicionales y jardines iluminados.",
-        "lead": "Mañana fija, ajustada para evitar multitudes: Kiyomizu-dera, que abre a las 6:00 y a las 8:20 aún está casi vacío, y Fushimi Inari a las 10:10, veinte minutos antes que antes (acortando Sannenzaka) para subir por delante de los grupos grandes. Por la tarde, a elegir, hasta las 17:00, cuando se enciende Kōdai-ji. Es sábado y último fin de semana de su iluminación. Calzado cómodo: hay cuestas, escalones y adoquines.",
+        "lead": "Mañana fija: Fushimi Inari a las 8:20, para evitar multitudes en los torii, y Kiyomizu-dera a las 10:50, cuando ya estará muy lleno. Por la tarde, a elegir, hasta las 17:00, cuando se enciende Kōdai-ji. Es sábado y último fin de semana de su iluminación. Calzado cómodo: hay cuestas, escalones y adoquines.",
         "stops": [
           {
             "time": "08:00–08:20",
-            "title": "Dos taxis a Kiyomizu-dera",
-            "text": "Seis personas no caben en un taxi. ≈20 min desde el hotel; os dejan arriba, en Gojōzaka."
+            "title": "Dos taxis a Fushimi Inari",
+            "text": "Seis personas no caben en un taxi. ≈20 min desde el hotel. También en tren: metro Karasuma hasta la estación de Kioto y JR Nara hasta Inari."
           },
           {
-            "time": "08:20–09:15",
-            "title": "Kiyomizu-dera",
-            "text": "Templo y terraza de madera con vistas sobre Kioto. Abre a las 6:00 (horario de invierno sin verificar): a esta hora está casi sin gente, y a las 11:00 de un sábado es lo más lleno del viaje. La iluminación nocturna de otoño termina antes de vuestras fechas."
-          },
-          {
-            "time": "09:15–09:45",
-            "title": "Sannenzaka + Ninenzaka + Yasaka Pagoda",
-            "text": "Calles de piedra y casas de madera casi vacías para las fotos. Las tiendas abren hacia las 9:00–10:00: las compras, por la tarde."
-          },
-          {
-            "time": "09:45–10:10",
-            "title": "Taxis a Fushimi Inari",
-            "text": "≈15–20 min. También Keihan desde Kiyomizu-Gojō hasta Fushimi-Inari, tras ≈20 min de bajada a pie."
-          },
-          {
-            "time": "10:10–12:15",
+            "time": "08:20–10:25",
             "title": "Fushimi Inari Taisha",
-            "text": "Los torii rojos hasta el mirador Yotsutsuji (≈45 min de subida). Abajo hay mucha gente según avanza la mañana; llegando a las 10:10 subís por delante de los grupos grandes y según subís hay mucha menos. No es necesario subir hasta la cima. El recinto no cierra (sin verificar)."
+            "text": "Los torii rojos hasta el mirador Yotsutsuji (≈45 min de subida). A primera hora casi no hay gente en los túneles. No es necesario subir hasta la cima. El recinto no cierra (sin verificar)."
+          },
+          {
+            "time": "10:25–10:50",
+            "title": "Taxis a Kiyomizu-dera",
+            "text": "≈15–20 min; os dejan arriba, en Gojōzaka. También Keihan desde Fushimi-Inari hasta Kiyomizu-Gojō, con ≈25 min de subida a pie."
+          },
+          {
+            "time": "10:50–11:45",
+            "title": "Kiyomizu-dera",
+            "text": "Templo y terraza de madera con vistas sobre Kioto. Un sábado a estas horas estará muy lleno: id con paciencia y fijad un punto de reunión. La iluminación nocturna de otoño termina antes de vuestras fechas."
+          },
+          {
+            "time": "11:45–12:15",
+            "title": "Sannenzaka + Ninenzaka + Yasaka Pagoda",
+            "text": "Calles de piedra y casas de madera, con las tiendas ya abiertas y bastante gente."
           },
           {
             "time": "12:15–13:00",
-            "title": "Comida en Inari",
-            "text": "Kitsune udon e inarizushi en las casas de la calle del santuario y junto a la estación."
+            "title": "Comida en Higashiyama",
+            "text": "Soba, udon o yudofu en las casas de Sannenzaka y Ninenzaka. Para 6 puede haber cola."
           },
           {
             "time": "13:00–17:00",
             "title": "Tarde a elegir",
             "text": "Elegid una temática y haced sus sitios en el orden que queráis: lo de fuera, antes de que anochezca. A las 17:00 os espera Kōdai-ji.",
             "afternoon": {
-              "area": "Fushimi Inari",
+              "area": "Sannenzaka (Higashiyama)",
               "themes": [
                 {
                   "name": "Tōfuku-ji y Gion",
@@ -182,7 +182,7 @@
                   "options": [
                     {
                       "name": "Tōfuku-ji",
-                      "text": "Puente Tsūten-kyō y jardines del Hōjō; una parada de JR Nara o Keihan desde Inari",
+                      "text": "Puente Tsūten-kyō y jardines del Hōjō; ≈15–20 min en taxi desde Higashiyama",
                       "hours": "cierra ~16:00 en invierno · comprobad"
                     },
                     {
@@ -192,7 +192,7 @@
                     },
                     {
                       "name": "Nene-no-michi y compras en Ninenzaka",
-                      "text": "Las tiendas que esta mañana estaban cerradas, de camino a Kōdai-ji",
+                      "text": "Con calma, de camino a Kōdai-ji",
                       "hours": "hasta ~17:00–18:00"
                     },
                     {
@@ -222,7 +222,7 @@
                     },
                     {
                       "name": "Tōfuku-ji",
-                      "text": "Puente Tsūten-kyō y jardines del Hōjō; una parada de tren desde Inari",
+                      "text": "Puente Tsūten-kyō y jardines del Hōjō; ≈15–20 min en taxi desde Higashiyama",
                       "hours": "cierra ~16:00 en invierno · comprobad"
                     }
                   ]
@@ -311,8 +311,8 @@
           "label": "Evento de temporada:",
           "text": "Kōdai-ji celebra su visita nocturna especial del 23 de octubre al 13 de diciembre de 2026. El sábado 12 es una buena fecha para verla."
         },
-        "transport": "hotel → Kiyomizu en dos taxis; Kiyomizu → Fushimi Inari en taxi o Keihan; Inari → Tōfuku-ji en JR Nara o Keihan; Tōfukuji → Gion-Shijō en Keihan; el resto, a pie.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Kodaiji+Temple%2C+Kyoto&waypoints=Kiyomizu-dera%2C+Kyoto%7CFushimi+Inari+Taisha%2C+Kyoto%7CTofukuji+Temple%2C+Kyoto%7CYasaka+Shrine%2C+Kyoto&travelmode=transit"
+        "transport": "hotel → Fushimi Inari en dos taxis o JR Nara; Fushimi Inari → Kiyomizu en taxi o Keihan; Higashiyama → Tōfuku-ji en taxi o Keihan; Tōfukuji → Gion-Shijō en Keihan; el resto, a pie.",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Kodaiji+Temple%2C+Kyoto&waypoints=Fushimi+Inari+Taisha%2C+Kyoto%7CKiyomizu-dera%2C+Kyoto%7CTofukuji+Temple%2C+Kyoto%7CYasaka+Shrine%2C+Kyoto&travelmode=transit"
       }
     },
     {
