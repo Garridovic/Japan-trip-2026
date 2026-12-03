@@ -71,14 +71,14 @@ for (const width of [390, 320]) {
       await expect(page.locator('#map-sheet')).toBeHidden();
     });
 
-    test('the appearance sheet closes by its handle', async ({ page }) => {
+    test('the converter sheet closes by its handle', async ({ page }) => {
       await page.goto('/');
-      await page.locator('#theme-button').click();
-      const sheet = page.locator('#theme-popover');
+      await page.locator('#currency-button').click();
+      const sheet = page.locator('#currency-sheet');
       await expect(sheet).toBeVisible();
       await page.waitForTimeout(400);
       const start = await center(sheet.locator('.sheet-grab'));
-      await touchDrag(page, start, start.y + 300);
+      await touchDrag(page, start, start.y + 320);
       await expect(sheet).toBeHidden();
     });
 
@@ -100,8 +100,8 @@ for (const width of [390, 320]) {
 test.describe('drag to close on desktop and with reduced motion', () => {
   test('a mouse drag on the handle closes the sheet', async ({ page }) => {
     await page.goto('/');
-    await page.locator('#theme-button').click();
-    const sheet = page.locator('#theme-popover');
+    await page.locator('#currency-button').click();
+    const sheet = page.locator('#currency-sheet');
     await expect(sheet).toBeVisible();
     await page.waitForTimeout(400);
     const start = await center(sheet.locator('.sheet-grab'));
@@ -116,8 +116,8 @@ test.describe('drag to close on desktop and with reduced motion', () => {
   test('with reduced motion the sheet follows and closes without animation', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await page.locator('#theme-button').click();
-    const sheet = page.locator('#theme-popover');
+    await page.locator('#currency-button').click();
+    const sheet = page.locator('#currency-sheet');
     const start = await center(sheet.locator('.sheet-grab'));
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();

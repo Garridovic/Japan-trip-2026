@@ -25,6 +25,7 @@ import { visitedStore } from './modules/visited.js';
 import { initDayLinks, openDay, setBeforeOpenDay } from './modules/anchors.js';
 import { initDishes } from './modules/dishes-ui.js';
 import { initTheme } from './modules/theme.js';
+import { initCurrency } from './modules/currency-ui.js';
 import { initMapView } from './modules/map-view.js';
 import { initMapSearch } from './modules/map-search-ui.js';
 import { initUpdates } from './modules/updates.js';
@@ -53,7 +54,8 @@ initCollapsibles();
 initFilterSheets();
 initDayLinks();
 initOffline();
-initTheme();
+const theme = initTheme();
+initCurrency();
 initUpdates();
 
 /** Optional account (Auth0). Loaded lazily so that a failure there can never stop the guide from starting. */
@@ -65,7 +67,7 @@ async function startAccount(proximity) {
     const sdk = import('../assets/vendor/auth0-spa-js.production.esm.js').catch(() => {}); // warms the cache; auth.js imports the same URL
     const { initAccount } = await import('./modules/account.js');
     await sdk;
-    return await initAccount({ config: AUTH_CONFIG, userData: userData(), proximity });
+    return await initAccount({ config: AUTH_CONFIG, userData: userData(), proximity, theme });
   } catch (error) { console.warn('[account] disabled:', error); return null; }
 }
 
@@ -79,6 +81,7 @@ async function start() {
   await userData().load(); // with a sync backend connected (see user-data.js) the stored values are in place before any store reads them
   const proximity = createProximity({ journey }); // optional "¿Estás en…?" card; off until the user accepts the consent sheet
   const account = await startAccount(proximity); // optional Google sign-in; null (and invisible) while disabled or unavailable
+  if (!account) theme?.showButton(); // without the account panel the appearance choice needs its own header button
   const visitedMarks = visitedStore();
   visitedMarks.subscribe(({ cityId, id, visited: now }) => {
     haptic(now ? 16 : 8);

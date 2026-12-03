@@ -1,6 +1,8 @@
 // Colour theme: "auto" follows the phone (prefers-color-scheme), "light" / "dark" force it.
 // The choice lives in localStorage ("theme"). An inline script in index.html applies it before the first paint (no flash);
-// this module only wires the header button and its popover. Colours themselves live in assets/theme.css.
+// The choice is made in «Cuenta y ajustes» (see setting()). Only when there is no account panel does the header show its own
+// button with a popover (see showButton()). Colours themselves live in assets/theme.css.
+import { h } from './dom.js';
 import { enableSheetDrag } from './sheet-drag.js';
 
 export const THEME_KEY = 'theme';
@@ -40,7 +42,10 @@ export function initTheme({ win = window, doc = document } = {}) {
   let storage = null;
   try { storage = win.localStorage; } catch { /* blocked */ }
 
+  let current = 'auto';
+  let settingNode = null;
   function show(theme) {
+    current = theme;
     applyTheme(root, theme);
     metas.forEach((meta, index) => meta.setAttribute('content', theme === 'auto' ? original[index] : THEME_COLORS[theme]));
     options.forEach((option) => option.setAttribute('aria-checked', String(option.dataset.themeChoice === theme)));
@@ -59,14 +64,26 @@ export function initTheme({ win = window, doc = document } = {}) {
   enableSheetDrag(popover, { close: () => setOpen(false), win });
   show(storage ? readTheme(storage) : normalizeTheme(root.dataset.theme));
   button.addEventListener('click', () => setOpen(popover.hidden));
-  options.forEach((option) => option.addEventListener('click', () => {
+  const wire = (option) => option.addEventListener('click', () => {
     const theme = normalizeTheme(option.dataset.themeChoice);
     if (storage) writeTheme(storage, theme);
     show(theme);
-  }));
+  });
+  options.forEach(wire);
+  /** The same three choices as one node for the account panel (always the same node, kept in step). */
+  function setting() {
+    if (settingNode) return settingNode;
+    const group = popover.querySelector('.theme-options').cloneNode(true);
+    const copies = [...group.querySelectorAll('[data-theme-choice]')];
+    copies.forEach(wire);
+    options.push(...copies);
+    settingNode = h('div', { class: 'theme-setting' }, group, popover.querySelector('p').cloneNode(true));
+    show(current);
+    return settingNode;
+  }
   doc.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !popover.hidden) setOpen(false); });
   doc.addEventListener('click', (event) => {
     if (!popover.hidden && !popover.contains(event.target) && !button.contains(event.target)) { popover.hidden = true; button.setAttribute('aria-expanded', 'false'); }
   });
-  return { show };
+  return { show, setting, showButton() { button.hidden = false; } };
 }

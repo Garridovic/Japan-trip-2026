@@ -32,7 +32,7 @@ test.describe('no uncaught JS errors or 404s', () => {
       const problems = watch(page);
       await mockWeather(page);
       await page.goto(`/?city=${city.id}`);
-      await expect(page.locator('#hero-title')).not.toBeEmpty();
+      await expect(page.locator('#hero-title')).not.toHaveText('…'); // the title starts as «…»: only then are the tabs wired
       await page.locator('[data-view-target="viaje"]').click();
       await expect(page.locator('#consejos')).toBeVisible();
       expect(problems.filter((problem) => !problem.includes('tile.openstreetmap')), problems.join('\n')).toEqual([]);

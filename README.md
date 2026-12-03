@@ -22,6 +22,7 @@ js/modules/
   phrases.js          pure phrasebook logic (validation, search, filters, favourites)
   phrases-ui.js       "Frases" section: search, chips, favourites, audio, full-screen show mode
   speech.js           Web Speech API wrapper (ja-JP voice, normal and slow rate)
+  currency.js         Yen <-> euro: parsing, saved rate (Frankfurter, no key, no user data) and manual rate; currency-ui.js is its sheet
   version.js          visible version, read from data/version.json
 data/
   version.json        source of truth for the visible version

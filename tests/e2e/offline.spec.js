@@ -274,7 +274,7 @@ test.describe('chip text and layout', () => {
     expect(tabs.x + tabs.width).toBeLessThanOrEqual(chip.x + 1); // side by side, no overlap
     expect(chip.x + chip.width).toBeLessThanOrEqual(320);
     await expect(citySelect(page)).toContainText('Kioto');
-    for (const id of ['#search-button', '#theme-button']) {
+    for (const id of ['#search-button', '#currency-button']) {
       const box = await page.locator(id).boundingBox();
       expect(box.x + box.width).toBeLessThanOrEqual(320);
       expect(box.width).toBe(44);

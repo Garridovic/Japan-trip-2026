@@ -32,6 +32,8 @@
   <link rel="modulepreload" href="js/modules/checklist.js">
   <link rel="modulepreload" href="js/modules/city-index.js">
   <link rel="modulepreload" href="js/modules/collapsible.js">
+  <link rel="modulepreload" href="js/modules/currency-ui.js">
+  <link rel="modulepreload" href="js/modules/currency.js">
   <link rel="modulepreload" href="js/modules/data.js">
   <link rel="modulepreload" href="js/modules/details.js">
   <link rel="modulepreload" href="js/modules/dishes-ui.js">
@@ -105,7 +107,8 @@
     <button type="button" class="offline-chip" id="offline-chip" data-state="none" aria-haspopup="dialog" aria-expanded="false" aria-controls="offline-popover" hidden><span class="offline-chip-icon" id="offline-chip-icon" aria-hidden="true">⬇</span><span class="offline-chip-label" id="offline-chip-label">Sin conexión</span><span class="offline-chip-short" id="offline-chip-short">Sin conexión</span></button>
     <button type="button" class="theme-button search-button" id="search-button" aria-label="Buscar en la guía"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
     <button type="button" class="account-button" id="account-button" data-state="anonymous" aria-haspopup="dialog" aria-expanded="false" aria-controls="account-popover" aria-label="Cuenta" hidden></button>
-    <button type="button" class="theme-button" id="theme-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-popover" aria-label="Apariencia: automática"><svg viewBox="0 0 24 24" aria-hidden="true" id="theme-button-icon"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor"/></svg></button>
+    <button type="button" class="theme-button" id="theme-button" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-popover" aria-label="Apariencia: automática"><svg viewBox="0 0 24 24" aria-hidden="true" id="theme-button-icon"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor"/></svg></button>
+    <button type="button" class="theme-button currency-button" id="currency-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-sheet" aria-label="Conversor de yenes y euros"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 7l3.5 5 3.5-5M12 12v5.5M9 12.5h6M9 15h6"/></svg></button>
   </header>
   <aside class="app-notice" id="app-notice" role="status" hidden></aside>
 
@@ -118,6 +121,34 @@
     </div>
     <p>«Automático» sigue el modo de tu móvil. Se guarda en este dispositivo.</p>
   </div>
+
+  <div class="weather-scrim" id="currency-scrim" hidden></div>
+  <section class="weather-sheet currency-sheet" id="currency-sheet" role="dialog" aria-modal="true" aria-labelledby="currency-title" hidden>
+    <div class="weather-grab" aria-hidden="true"></div>
+    <div class="weather-sheet-head">
+      <h2 id="currency-title">Yen y euro</h2>
+      <button type="button" class="weather-close" id="currency-close" aria-label="Cerrar el conversor">✕</button>
+    </div>
+    <form class="currency-card" id="currency-form" novalidate>
+      <label for="currency-input" id="currency-from">Yenes (¥)</label>
+      <div class="currency-field"><span id="currency-symbol" aria-hidden="true">¥</span><input id="currency-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="12" placeholder="0"></div>
+    </form>
+    <button type="button" class="currency-swap" id="currency-swap"><span aria-hidden="true">⇅</span> <span id="currency-swap-label">Invertir: € → ¥</span></button>
+    <div class="currency-card is-result"><span id="currency-to">Euros (€)</span><output id="currency-result" for="currency-input">—</output></div>
+    <div class="currency-quick" id="currency-quick" role="group" aria-label="Cantidades rápidas"></div>
+    <p class="currency-rate" id="currency-rate-line"></p>
+    <p class="muted small" id="currency-status" role="status"></p>
+    <form class="currency-manual" id="currency-manual" novalidate hidden>
+      <label for="currency-manual-rate">¿Cuántos yenes es 1 euro?</label>
+      <div><input id="currency-manual-rate" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" maxlength="8" placeholder="175"><button type="submit" class="filter">Guardar</button></div>
+    </form>
+    <div class="currency-actions">
+      <button type="button" class="filter" id="currency-refresh">Actualizar tasa</button>
+      <button type="button" class="filter" id="currency-manual-toggle" aria-controls="currency-manual" aria-expanded="false">Poner tasa a mano</button>
+      <button type="button" class="filter" id="currency-use-auto" hidden>Usar la descargada</button>
+    </div>
+    <p class="muted small">Tasa orientativa de Frankfurter; tu banco o la casa de cambio aplicarán la suya.</p>
+  </section>
 
   <div class="account-popover" id="account-popover" role="dialog" aria-label="Cuenta y ajustes" hidden></div>
 

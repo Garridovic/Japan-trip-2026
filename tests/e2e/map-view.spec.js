@@ -76,9 +76,9 @@ test.describe('full-screen map view', () => {
     await expect(sheet).toBeHidden();
   });
 
-  test('the offline chip, theme button and "Guardar mapa" are reachable from the full-screen map', async ({ page }) => {
+  test('the offline chip, converter button and "Guardar mapa" are reachable from the full-screen map', async ({ page }) => {
     await openMap(page);
-    await expect(page.locator('#theme-button')).toBeVisible();
+    await expect(page.locator('#currency-button')).toBeVisible();
     await expect(page.locator('#map-offline-button')).toHaveAccessibleName('Mapa sin guardar');
     await page.locator('#map-offline-button').click();
     await expect(page.locator('#map-sheet #save-offline-map')).toBeVisible();

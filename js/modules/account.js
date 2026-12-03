@@ -62,7 +62,7 @@ const personIcon = () => {
   return svg;
 };
 
-export async function initAccount({ config, userData, win = window, storage = null, proximity = null } = {}) {
+export async function initAccount({ config, userData, win = window, storage = null, proximity = null, theme = null } = {}) {
   const button = byId('account-button');
   const popover = byId('account-popover');
   if (!isConfigured(config) || !button || !popover) return null;
@@ -200,6 +200,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
             signInPromptButton(),
             !online() ? h('p', {}, 'Para entrar hace falta internet. La guía sigue funcionando sin él.') : null,
             !auth ? h('p', {}, 'No se ha podido cargar el inicio de sesión ahora mismo.') : null)),
+        appearance(),
         proximity ? section('Lugares cercanos', proximity.settingNode()) : null,
         section('Datos de este dispositivo', ...resetRows()),
         howSection(),
@@ -226,6 +227,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
         privacy(),
         h('div', { class: 'account-actions' },
           status.state === 'signed-out' ? signInButton() : h('button', { type: 'button', class: 'filter', onclick: () => sync.reconcile(), disabled: busy || !online() }, 'Sincronizar ahora'))),
+      appearance(),
       proximity ? section('Lugares cercanos', proximity.settingNode()) : null,
       section('Restablecer mis datos', ...resetRows()),
       howSection(),
@@ -234,6 +236,8 @@ export async function initAccount({ config, userData, win = window, storage = nu
       versionLine()
     );
   }
+
+  function appearance() { return theme ? section('Apariencia', theme.setting()) : null; }
 
   /** «Cómo funciona»: repeats the first-use tip of each feature (works without an account). */
   function howSection() {

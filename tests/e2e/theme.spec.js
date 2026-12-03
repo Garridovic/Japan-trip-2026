@@ -2,11 +2,15 @@ import { test, expect } from '@playwright/test';
 import { selectCity, citySelect } from './helpers.js';
 
 const html = (page) => page.locator('html');
-const themeButton = (page) => page.locator('#theme-button');
+const panel = (page) => page.locator('#account-popover');
+/** The appearance choice lives in «Cuenta y ajustes»: open it, choose, go back. */
 const choose = async (page, choice) => {
-  if (await page.locator('#theme-popover').isHidden()) await themeButton(page).click();
-  await page.locator(`[data-theme-choice="${choice}"]`).click();
+  await page.locator('#account-button').click();
+  await panel(page).locator(`[data-theme-choice="${choice}"]`).click();
+  await panel(page).locator('.account-back').click();
+  await expect(panel(page)).toBeHidden();
 };
+const noAccount = (page) => page.route('**/assets/auth-config.js', (route) => route.fulfill({ contentType: 'text/javascript', body: "export const AUTH_CONFIG = { enabled: false, domain: '', clientId: '' };" }));
 const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
 test.describe('light and dark theme', () => {
@@ -19,16 +23,16 @@ test.describe('light and dark theme', () => {
     expect(await background(page)).toBe('rgb(247, 245, 240)');
   });
 
-  test('the header button offers automatic, light and dark and remembers the choice', async ({ page }) => {
+  test('«Cuenta y ajustes» offers automatic, light and dark and remembers the choice', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/');
-    await themeButton(page).click();
-    await expect(page.locator('#theme-popover')).toBeVisible();
-    await expect(page.locator('[data-theme-choice]')).toHaveCount(3);
-    await page.locator('[data-theme-choice="dark"]').click();
+    await page.locator('#account-button').click();
+    await expect(panel(page).locator('[data-theme-choice]')).toHaveCount(3);
+    await expect(page.locator('#theme-button')).toBeHidden(); // the header has the converter instead
+    await panel(page).locator('[data-theme-choice="dark"]').click();
     await expect(html(page)).toHaveAttribute('data-theme', 'dark');
     expect(await background(page)).toBe('rgb(14, 26, 33)');
-    await expect(themeButton(page)).toHaveAttribute('aria-label', 'Apariencia: oscura');
+    await expect(panel(page).locator('[data-theme-choice="dark"]')).toHaveAttribute('aria-checked', 'true');
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
     await page.reload();
     await expect(html(page)).toHaveAttribute('data-theme', 'dark');
@@ -47,12 +51,17 @@ test.describe('light and dark theme', () => {
     expect(await background(page)).toBe('rgb(14, 26, 33)');
   });
 
-  test('Escape closes the popover and returns focus to the button', async ({ page }) => {
+  test('without the account panel the header keeps its own appearance button', async ({ page }) => {
+    await noAccount(page);
     await page.goto('/');
-    await themeButton(page).click();
+    const button = page.locator('#theme-button');
+    await button.click();
+    await page.locator('#theme-popover [data-theme-choice="dark"]').click();
+    await expect(html(page)).toHaveAttribute('data-theme', 'dark');
+    await expect(button).toHaveAttribute('aria-label', 'Apariencia: oscura');
     await page.keyboard.press('Escape');
     await expect(page.locator('#theme-popover')).toBeHidden();
-    await expect(themeButton(page)).toBeFocused();
+    await expect(button).toBeFocused();
   });
 
   for (const view of ['guia', 'viaje', 'frases', 'platos']) {
@@ -98,13 +107,13 @@ test.describe('bottom bar with the central map button', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 
-  test('on 320 px the city tabs, offline chip and theme button share the header without overlap', async ({ page }) => {
+  test('on 320 px the city tabs, offline chip and converter button share the header without overlap', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/');
     await expect(citySelect(page)).toContainText('Kioto');
     const chip = page.locator('#offline-chip');
     if (await chip.isVisible()) {
-      const [c, t] = await Promise.all([chip.boundingBox(), themeButton(page).boundingBox()]);
+      const [c, t] = await Promise.all([chip.boundingBox(), page.locator('#currency-button').boundingBox()]);
       expect(c.x + c.width).toBeLessThanOrEqual(t.x + 1);
       expect(t.x + t.width).toBeLessThanOrEqual(320);
     }
