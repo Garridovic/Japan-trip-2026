@@ -298,8 +298,8 @@ async function start() {
   }
   proximity.start();
   account?.markStarted();
-  Promise.all([import('./modules/analytics.js'), import('../assets/analytics-config.js')]) // usage counts; off until the config has a code
-    .then(([{ initAnalytics }, { ANALYTICS_CONFIG }]) => initAnalytics({ config: ANALYTICS_CONFIG }))
+  Promise.all([import('./modules/analytics.js'), import('../assets/analytics-config.js')]) // usage statistics, with consent; off until the config has a key
+    .then(([{ initAnalytics }, { ANALYTICS_CONFIG }]) => initAnalytics({ config: ANALYTICS_CONFIG, userId: account?.user?.sub ?? null, addSetting: account?.addSetting }))
     .catch((error) => console.warn('[analytics] disabled:', error)); // best effort: never blocks the guide
   checklist.then((ready) => ready?.openSharedFromUrl()); // a list someone shared (?lista=CODE)
   import('./modules/notices.js').then(({ initNotices }) => initNotices()).catch((error) => console.warn('[notices] disabled:', error)); // best effort: never blocks the guide

@@ -162,10 +162,12 @@ Despliegue, desde `worker-listas/` (Node 22 o superior): `npx wrangler deploy`. 
 
 ## Estadísticas de uso
 
-Para saber qué funciones se usan más y menos, `js/modules/analytics.js` envía un evento a [GoatCounter](https://www.goatcounter.com) (gratis para sitios personales) por cada uso: `vista/mapa`, `pestana/detalle`, `taxi/abrir`, `conversor/abrir`, `ia/copiar`… La lista completa está en las tablas de ese archivo.
+Con [PostHog Cloud EU](https://eu.posthog.com) (plan gratis), `js/modules/analytics.js` registra qué funciones se usan (`vista/mapa`, `taxi/abrir`, `ia/copiar`…; lista completa en las tablas del archivo), toques y mapas de calor, y grabaciones de sesión.
 
-- **Qué sale del móvil:** solo el nombre del evento. Nunca lo escrito, ni lugares, ni la dirección de la página, ni el tamaño de pantalla. No hay cookies ni se carga código de terceros.
-- **Activarlo:** poner el código del sitio en `assets/analytics-config.js`, ejecutar `npm run build:offline` y desplegar. Con el código vacío no se mide nada. Solo cuenta en `garridovic.github.io`.
-- **Sin conexión:** los eventos esperan en el móvil (máximo 200) y salen al recuperar la red; en el panel aparecen con la hora de envío, no la de uso.
-- **No contar un navegador:** abrir la guía una vez con `?analitica=no` (`?analitica=si` para volver a contar).
-- **En GoatCounter:** en `Settings → Data collection` conviene desactivar país, idioma, navegador y sistema. Un bloqueador de anuncios o un DNS que filtre rastreadores impide contar en ese dispositivo.
+- **Consentimiento:** la primera vez se pregunta. Sin «Aceptar» PostHog ni se descarga. Se cambia en la pantalla de cuenta («Estadísticas de uso»).
+- **Qué no sale del móvil:** lo escrito (campos enmascarados) y los textos de los elementos tocados. La dirección de cada evento solo conserva la vista (la ciudad va como propiedad); las grabaciones sí incluyen los enlaces públicos de la pantalla. Cuenta, listas, sellos, datos de alojamiento, avisos emergentes, resultados de búsqueda y tu posición aparecen como cajas vacías en las grabaciones. El mapa de fondo sí se ve, así que muestra qué zona se miraba.
+- **Quién:** anónimo; con sesión iniciada, el identificador opaco de la cuenta (sin nombre ni correo). No usa cookies (guarda en `localStorage`).
+- **Activarlo:** poner la clave `phc_…` en `assets/analytics-config.js`, `npm run build:offline` y desplegar. Solo en `garridovic.github.io`.
+- **Sin conexión:** los eventos con nombre esperan en el móvil (máximo 200) y se envían con su hora; toques y grabaciones sin red pueden perderse.
+- **No contar un navegador:** abrir una vez con `?analitica=no` (`?analitica=si` lo deshace).
+- **En PostHog:** activar «Record user sessions» y «Enable heatmaps for web»; en el plan gratis los mapas de calor son para 3 páginas (`/Japan-trip-2026/`, `…/?view=mapa`, `…/?view=viaje`).

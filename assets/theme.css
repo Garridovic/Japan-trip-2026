@@ -1304,3 +1304,13 @@ summary:focus-visible, #city-view > nav a:focus-visible, .checklist-action:focus
 /* ====== Escribiendo con el teclado en pantalla (keyboard-sheet.js): la barra inferior y lo que cuelga de ella se apartan ====== */
 /* visibility y no display: no cambia el tamaño de nada, así la página no salta */
 body.is-typing .app-bar, body.is-typing .offline-banner, body.is-typing .update-banner { visibility: hidden; }
+
+/* Usage statistics: the question the first time and its switch in «Apariencia» (js/modules/analytics.js). */
+.consent-banner { position: fixed; left: 0; right: 0; bottom: calc(var(--bar-height) + env(safe-area-inset-bottom) + 8px); z-index: 945; box-sizing: border-box; width: min(440px, calc(100vw - 24px)); margin: 0 auto; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: .875rem; line-height: 1.4; }
+.consent-banner p { margin: 0 0 10px; }
+.consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.consent-actions .filter { min-height: 44px; }
+.analytics-setting p { margin: 0 0 8px; }
+.analytics-setting .analytics-toggle { min-height: 44px; }
+@media (min-width: 900px) { .consent-banner { bottom: calc(var(--bar-height) + 34px); } }
+@media print { .consent-banner { display: none !important; } }

@@ -83,6 +83,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
   let adminBusy = false;
   let adminRead = false;
   let busy = false;
+  let extra = null; // { title, build }: a setting added later by another module (usage statistics)
   const online = () => win.navigator.onLine !== false;
 
   try {
@@ -202,6 +203,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
             !online() ? h('p', {}, 'Para entrar hace falta internet. La guía sigue funcionando sin él.') : null,
             !auth ? h('p', {}, 'No se ha podido cargar el inicio de sesión ahora mismo.') : null)),
         appearance(),
+        extraSettings(),
         proximity ? section('Lugares cercanos', proximity.settingNode()) : null,
         section('Datos de este dispositivo', ...resetRows()),
         howSection(),
@@ -229,6 +231,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
         h('div', { class: 'account-actions' },
           status.state === 'signed-out' ? signInButton() : h('button', { type: 'button', class: 'filter', onclick: () => sync.reconcile(), disabled: busy || !online() }, 'Sincronizar ahora'))),
       appearance(),
+      extraSettings(),
       proximity ? section('Lugares cercanos', proximity.settingNode()) : null,
       section('Restablecer mis datos', ...resetRows()),
       howSection(),
@@ -239,6 +242,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
   }
 
   function appearance() { return theme ? section('Apariencia', theme.setting()) : null; }
+  function extraSettings() { return extra ? section(extra.title, extra.build()) : null; }
 
   /** «Cómo funciona»: repeats the first-use tip of each feature (works without an account). */
   function howSection() {
@@ -356,6 +360,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
   try { const done = win.sessionStorage.getItem(RESET_DONE_KEY); if (done) { win.sessionStorage.removeItem(RESET_DONE_KEY); toast(done); } } catch { /* ignore */ }
   return {
     user, markStarted() { started = true; },
+    addSetting(title, build) { extra = { title, build }; if (!popover.hidden && view === 'main') renderPopover(); },
     /** For sharing a list: the signed ID token the Worker verifies, and the sign-in. */
     getIdToken: (options) => auth.getIdToken(options),
     signIn: () => signIn(false),
