@@ -15,7 +15,7 @@ async function fill(page, id = 'osaka') {
 
 test('the Osaka card shows the approximate check-in time', async ({ page }) => {
   await page.goto('/?view=viaje');
-  await expect(card(page, 'osaka')).toContainText('Check-in orientativo 12:00–14:00 (por confirmar)');
+  await expect(card(page, 'osaka')).toContainText('Check-in desde las 15:00; guardan el equipaje antes');
   await expect(card(page, 'kyoto')).not.toContainText('Check-in orientativo');
 });
 

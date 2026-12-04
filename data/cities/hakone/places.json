@@ -21,8 +21,8 @@
     "admission": {
       "kind": "paid",
       "label": "Entrada: 2.200 ¥",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -72,9 +72,9 @@
     "admission": {
       "kind": "paid",
       "label": "Barco: 1.700 ¥",
-      "note": "Solo ida de Togendai a Moto-Hakone. El embarcadero no cobra entrada.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "note": "Solo ida de Togendai a Moto-Hakone (tarifa de la web del grupo Odakyu). El embarcadero no cobra entrada.",
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -131,8 +131,8 @@
     "admission": {
       "kind": "free",
       "label": "Gratis",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -200,8 +200,8 @@
       "kind": "paid",
       "label": "Entrada: 650 ¥",
       "note": "Gratis con el Hakone Free Pass.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {

@@ -33,12 +33,12 @@
             "time": "10:00–10:30",
             "title": "Llegada desde Kioto, hotel y dejar equipaje",
             "text": "El hotel queda a unos 3–5 min de la estación Shinsaibashi. Dejad las maletas en recepción.",
-            "suggestion": "El check-in será posiblemente de 12:00 a 14:00 (por confirmar). Si no guardan maletas antes, probad las consignas de Shinsaibashi o Namba (disponibilidad sin verificar)."
+            "suggestion": "Check-in desde las 15:00 y salida a las 11:00; guardan el equipaje antes y después (web oficial del hotel, 4 dic 2026). Si vuestra reserva dice otra hora, manda la reserva."
           },
           {
             "time": "10:30–12:15",
             "title": "Sumiyoshi Taisha",
-            "text": "Midosuji a Namba (1 parada) y tren local Nankai hasta Sumiyoshitaisha (≈10 min; los rápidos no paran). Puente arqueado Sorihashi y cuatro santuarios principales, entrada gratuita. Abre de 6:30 a 17:00 en invierno según fuentes turísticas."
+            "text": "Midosuji a Namba (1 parada) y tren local Nankai hasta Sumiyoshitaisha (≈10 min; los rápidos no paran). Puente arqueado Sorihashi y cuatro santuarios principales, entrada gratuita. Abre de 6:30 a 17:00 en invierno (web oficial)."
           },
           {
             "time": "12:15–13:00",
@@ -99,7 +99,7 @@
                     {
                       "name": "Shitennō-ji",
                       "text": "Uno de los templos más antiguos de Japón",
-                      "hours": "cierra ~16:30 · comprobad"
+                      "hours": "8:30–16:00"
                     },
                     {
                       "name": "Abeno Harukas 300",
@@ -119,7 +119,7 @@
                     {
                       "name": "Museo de Arte de Nakanoshima",
                       "text": "Arte moderno y diseño, al oeste de la isla",
-                      "hours": "~10:00–17:00 · lunes cerrado · comprobad"
+                      "hours": "10:00–17:00 · lunes cerrado"
                     }
                   ]
                 }
@@ -235,7 +235,7 @@
                     {
                       "name": "Shinsekai y torre Tsutenkaku",
                       "text": "Barrio retro de kushikatsu; subid al mirador hacia las 16:00 para verlo con luz",
-                      "hours": "mirador hasta ~20:00 · comprobad"
+                      "hours": "mirador hasta 21:45 · 1.500 ¥"
                     },
                     {
                       "name": "Umeda Sky Building",
@@ -245,7 +245,7 @@
                     {
                       "name": "Nakanoshima · Hikari Renaissance",
                       "text": "Luces de invierno, de camino al hotel desde Umeda",
-                      "hours": "11–25 dic según fuentes"
+                      "hours": "11–25 dic · desde las 17:00"
                     }
                   ]
                 },
@@ -280,7 +280,7 @@
                     {
                       "name": "Torre Tsutenkaku",
                       "text": "Mirador clásico de Shinsekai",
-                      "hours": "hasta ~20:00 · comprobad"
+                      "hours": "hasta 21:45 · última entrada 21:15"
                     },
                     {
                       "name": "Umeda Sky Building",

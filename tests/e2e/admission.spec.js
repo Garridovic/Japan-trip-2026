@@ -17,7 +17,7 @@ for (const width of [390, 320]) {
       await page.locator('#map-card-body button.popup-title').click();
       const box = page.locator('#poi-admission');
       await expect(box).toContainText('Entrada: 500 ¥');
-      await expect(box).toContainText('Comprobado el 3 dic 2026 en guías, no en la web oficial');
+      await expect(box).toContainText('Comprobado el 4 dic 2026 en la web oficial');
       expect(await box.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     });
 

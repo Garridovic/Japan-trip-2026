@@ -57,7 +57,7 @@ test('the morning is fixed until 13:00 with lunch; booked days and arrivals are 
   }
   // Exceptions: the booked appointment (14, 21) and the arrival from Hakone (11) move the afternoon; the 9th has no afternoon to choose.
   assert.equal(afternoonStop(day('tokyo', '9')), null, 'the 9th follows the shared itinerary: a fixed afternoon');
-  assert.equal(parseStartMinutes(afternoonStop(day('tokyo', '21')).time), 17 * 60 + 30);
+  assert.equal(parseStartMinutes(afternoonStop(day('tokyo', '21')).time), 17 * 60);
   assert.equal(parseStartMinutes(afternoonStop(day('kyoto', '14')).time), 14 * 60);
   assert.equal(parseStartMinutes(afternoonStop(day('kyoto', '11')).time), 16 * 60 + 30);
 });
@@ -84,7 +84,7 @@ test('the AI text carries the day, the afternoon, the booking and the plan of ot
   assert.match(text, /^Actúa como guía local en Tokio\. Somos 6 adultos/);
   assert.match(text, /Hoy es lunes 21 de diciembre de 2026\./);
   assert.match(text, /Esta mañana: Meiji Jingu, Harajuku, Shibuya/);
-  assert.match(text, /Quedamos libres desde las 17:30, en Ginza/);
+  assert.match(text, /Quedamos libres desde las 17:00, en Ginza/);
   assert.match(text, /Dormimos en Asakusa\./);
   assert.match(text, /Cita fija que no podemos mover: Kabuki en el Kabukiza a las 14:30 \(en la puerta a las 14:00\)\./);
   assert.match(text, new RegExp(`Esta tarde queremos: ${theme.name.toLowerCase()}`));
