@@ -146,3 +146,16 @@ test('«Abrir recorrido»: a day with intermediate stops offers one link per leg
   }
   assert.ok(routeLegs(nara.days[0].detail).every(({ mode }) => mode === 'walking'));
 });
+
+test('11 dic: the lake cruise is optional everywhere it appears, and its leg says the link shows the bus', async () => {
+  const day = hakone.days.find(({ key }) => key === '11');
+  const leg = routeLegs(day.detail)[1];
+  assert.equal(leg.modeLabel, 'Crucero opcional (o autobús)');
+  assert.equal(leg.note, 'El enlace muestra el autobús.');
+  assert.equal(leg.mode, 'transit');
+  assert.ok(day.quick.route.includes('Crucero (opcional)'));
+  assert.match(find(day.detail.stops, 'lago Ashi').title, /^Crucero opcional/);
+  for (const text of [day.detail.summary, day.detail.transport]) assert.match(text, /opcional/);
+  const places = await read('cities/hakone/places');
+  for (const id of ['togendai', 'motohakone']) assert.match(places.find((place) => place.id === id).desc, /crucero opcional/i);
+});

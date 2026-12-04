@@ -72,10 +72,10 @@
       "quick": {
         "date": "Vie · 11 dic",
         "zone": "Lago Ashi",
-        "title": "Crucero, santuario y Kioto",
+        "title": "Lago, santuario y Kioto",
         "route": [
           "Togendai",
-          "Crucero",
+          "Crucero (opcional)",
           "Hakone Jinja",
           "Odawara",
           "Kioto"
@@ -89,7 +89,7 @@
         },
         "dayOfWeek": "vie",
         "title": "Lago Ashi, santuario Hakone y tren a Kioto",
-        "summary": "Barco por el lago y el torii en el agua a primera hora, y Kioto a media tarde.",
+        "summary": "El lago (en crucero opcional o en autobús) y el torii en el agua a primera hora, y Kioto a media tarde.",
         "lead": "El lago por la mañana y el tren a mediodía, para llegar a Kioto a las 14:15 con tiempo para el Castillo Nijō. Atención: el teleférico Sounzan–Owakudani está cerrado del 7 al 24 de diciembre, así que este plan no pasa por Owakudani.",
         "stops": [
           {
@@ -101,13 +101,14 @@
           {
             "time": "08:45–09:15",
             "title": "Autobús a Togendai",
-            "text": "Unos 5 minutos de autobús desde la parada Sengoku Kogen (390 ¥ según Japan Guide); no sé a cuánto queda la parada de vuestro ryokan."
+            "text": "Unos 5 minutos de autobús desde la parada Sengoku Kogen (390 ¥ según Japan Guide); no sé a cuánto queda la parada de vuestro ryokan.",
+            "suggestion": "Solo hace falta para el crucero opcional. Sin barco, id en autobús hacia Moto-Hakone (horarios sin comprobar)."
           },
           {
             "time": "09:30–10:00",
-            "title": "Crucero por el lago Ashi: Togendai → Moto-Hakone",
+            "title": "Crucero opcional por el lago Ashi: Togendai → Moto-Hakone",
             "text": "25–40 minutos, ≈ 1.700 ¥ solo ida. El Hakone Free Pass cubre los barcos Hakone Sightseeing Boats, no los Hakone Pleasure Cruises.",
-            "suggestion": "No he verificado el horario de invierno: mirad a qué hora sale el primer barco. Si sale más tarde, recortad el santuario, no el tren."
+            "suggestion": "Es opcional: se puede ir a Moto-Hakone en autobús. Si queréis el barco, no he verificado el horario de invierno: mirad a qué hora sale el primero y, si sale más tarde, recortad el santuario, no el tren."
           },
           {
             "time": "10:00–10:45",
@@ -126,11 +127,11 @@
             "suggestion": "Reservad seis asientos en un Hikari que pare en Odawara hacia las 12:00–12:30."
           }
         ],
-        "transport": "Autobús Hakone Tozan, barco por el lago, autobús a Odawara y Shinkansen Hikari a Kioto. El Hakone Free Pass puede compensar si hacéis bus + barco; sumad los precios antes.",
+        "transport": "Autobús Hakone Tozan hasta Moto-Hakone (o, si queréis, crucero por el lago desde Togendai: es opcional), autobús a Odawara y Shinkansen Hikari a Kioto. El Hakone Free Pass puede compensar si hacéis bus + barco; sumad los precios antes.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hakone+Onsen+Yuyado+Yamanoshou&destination=Odawara+Station&waypoints=Togendai+Port%7CMoto-Hakone+Port%7CHakone+Shrine&travelmode=transit",
         "legs": [
           { "to": "Embarcadero de Togendai", "mode": "transit" },
-          { "to": "Moto-Hakone", "mode": "transit" },
+          { "to": "Moto-Hakone", "mode": "transit", "modeLabel": "Crucero opcional (o autobús)", "note": "El enlace muestra el autobús." },
           { "to": "Santuario Hakone", "mode": "walking" },
           { "to": "Estación de Odawara", "mode": "transit" }
         ]

@@ -45,7 +45,7 @@
   },
   {
     "id": "togendai",
-    "description": "Embarcadero al norte del lago Ashi desde donde salen los barcos hacia Moto-Hakone y Hakone-machi (25–40 min, 1.700 ¥ solo ida según Japan Guide). Desde la zona de Sengokuhara se llega en autobús en pocos minutos (la parada Sengoku Kogen a Togendai son unos 5 minutos y 390 ¥ según Japan Guide). Importante: el teleférico entre Sounzan y Owakudani está cerrado del 7 al 24 de diciembre de 2026 y el tramo Owakudani–Togendai hasta el 26 de febrero de 2027, con autobuses sustitutos; así que este día se llega a Togendai en autobús.",
+    "description": "Embarcadero al norte del lago Ashi desde donde salen los barcos hacia Moto-Hakone y Hakone-machi (25–40 min, 1.700 ¥ solo ida según Japan Guide). El crucero es opcional: a Moto-Hakone también se llega en autobús. Desde la zona de Sengokuhara se llega en autobús en pocos minutos (la parada Sengoku Kogen a Togendai son unos 5 minutos y 390 ¥ según Japan Guide). Importante: el teleférico entre Sounzan y Owakudani está cerrado del 7 al 24 de diciembre de 2026 y el tramo Owakudani–Togendai hasta el 26 de febrero de 2027, con autobuses sustitutos; así que este día se llega a Togendai en autobús.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.23756,138.99457",
@@ -56,7 +56,7 @@
   },
   {
     "id": "motohakone",
-    "description": "Pueblecito en el extremo sur del lago Ashi, donde acaba el crucero. Japan Guide recomienda el entorno de Moto-Hakone como uno de los mejores puntos para ver el lago con el Fuji de fondo; la visibilidad suele ser mejor en las estaciones frías y a primera y última hora. Tampoco hay garantía: las nubes tapan el Fuji a menudo.",
+    "description": "Pueblecito en el extremo sur del lago Ashi, donde acaba el crucero opcional. Japan Guide recomienda el entorno de Moto-Hakone como uno de los mejores puntos para ver el lago con el Fuji de fondo; la visibilidad suele ser mejor en las estaciones frías y a primera y última hora. Tampoco hay garantía: las nubes tapan el Fuji a menudo.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.20283,139.0306",

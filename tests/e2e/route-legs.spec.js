@@ -37,3 +37,18 @@ test('«Solo recomendados» is not offered in Hakone, which has nothing recommen
   await page.getByRole('button', { name: 'Filtros', exact: true }).click();
   await expect(page.locator('#map-sheet [data-map-only="recomendados"]')).toBeVisible();
 });
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+  test(`day 11 in Hakone says the lake cruise is optional and that its link shows the bus, at ${viewport.width} px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/?city=hakone&tab=itinerario#dia11');
+    const day = page.locator('#dia11');
+    await expect(day).toBeVisible();
+    if ((await day.getAttribute('open')) === null) await day.locator(':scope > summary').click();
+    await day.getByRole('button', { name: 'Abrir recorrido · 4 tramos' }).click();
+    const leg = day.locator('.route-leg').nth(1);
+    await expect(leg).toContainText('Crucero opcional (o autobús)');
+    await expect(leg).toContainText('El enlace muestra el autobús.');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}

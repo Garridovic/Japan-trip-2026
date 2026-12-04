@@ -100,7 +100,8 @@ function renderRouteLink(key, detail) {
   const list = h('ol', { class: 'route-legs', id: `tramos${key}`, hidden: true }, legs.map((leg) =>
     h('li', {}, externalLink(leg.url, [
       h('span', { class: 'route-leg-name' }, `${leg.from} → ${leg.to}`),
-      h('span', { class: 'route-leg-mode' }, `${leg.modeLabel} ↗`)
+      h('span', { class: 'route-leg-mode' }, `${leg.modeLabel} ↗`),
+      leg.note && h('span', { class: 'route-leg-mode' }, leg.note)
     ], 'route-leg'))));
   const toggle = h('button', { type: 'button', class: 'map-link route-toggle', 'aria-expanded': 'false', 'aria-controls': list.id, onclick: () => {
     list.hidden = !list.hidden;

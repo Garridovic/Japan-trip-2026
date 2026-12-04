@@ -19,11 +19,12 @@ export function routeLegs({ mapUrl, legs }) {
   if (!legs?.length) return [];
   const params = new URL(mapUrl).searchParams;
   const stops = [params.get('origin'), ...(params.get('waypoints')?.split('|') ?? []), params.get('destination')];
-  return legs.map(({ to, mode }, index) => ({
+  return legs.map(({ to, mode, modeLabel, note }, index) => ({
     from: index ? legs[index - 1].to : 'Hotel',
     to,
     mode,
-    modeLabel: ROUTE_MODES[mode],
+    modeLabel: modeLabel ?? ROUTE_MODES[mode], // a leg can say more than its mode: the optional lake cruise
+    note,
     url: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(stops[index])}&destination=${encodeURIComponent(stops[index + 1])}&travelmode=${mode}`
   }));
 }

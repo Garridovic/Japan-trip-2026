@@ -67,11 +67,11 @@
     "lng": 138.99457,
     "day": "11",
     "type": "itinerary",
-    "desc": "Punto de salida del crucero por el lago Ashi (barcos tipo galeón pirata).",
+    "desc": "Punto de salida del crucero opcional por el lago Ashi (barcos tipo galeón pirata).",
     "query": "Togendai Port Lake Ashi Hakone",
     "admission": {
       "kind": "paid",
-      "label": "Barco: 1.700 ¥",
+      "label": "Barco opcional: 1.700 ¥",
       "note": "Solo ida de Togendai a Moto-Hakone (tarifa de la web del grupo Odakyu). El embarcadero no cobra entrada.",
       "source": "official",
       "checked": "2026-12-04"
@@ -84,7 +84,7 @@
     "lng": 139.0306,
     "day": "11",
     "type": "itinerary",
-    "desc": "Final del crucero: pueblo a orillas del lago, con vistas al lago y, si hay claridad, al Fuji.",
+    "desc": "Final del crucero opcional: pueblo a orillas del lago, con vistas al lago y, si hay claridad, al Fuji.",
     "query": "Moto-Hakone Port Hakone",
     "admission": {
       "kind": "free",
