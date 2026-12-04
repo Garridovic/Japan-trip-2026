@@ -363,8 +363,8 @@
       "kind": "free",
       "label": "Gratis",
       "note": "Mercado al aire libre.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -512,8 +512,8 @@
       "kind": "paid",
       "label": "De pago: entradas compradas",
       "note": "Diciembre 2026: de 4.500 a 17.000 ¥ según el asiento. Audioguía aparte: 1.000 ¥.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -604,8 +604,8 @@
       "kind": "paid",
       "label": "Entrada: 2.700–3.400 ¥",
       "note": "Online: 2.700 ¥ antes de las 15:00 y 3.400 ¥ después. En taquilla, 300 ¥ más.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -661,8 +661,8 @@
       "kind": "paid",
       "label": "Museo Hokusai: 400 ¥",
       "note": "Colección permanente. El jardín Kyu-Yasuda es gratis.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -697,10 +697,10 @@
     "altCategory": "extra",
     "admission": {
       "kind": "paid",
-      "label": "Entrada: desde 3.600 ¥",
+      "label": "Entrada: desde 3.800 ¥",
       "note": "Precio variable según fecha y hora: confirmad al reservar.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -772,7 +772,7 @@
       "kind": "unverified",
       "label": "Precio sin verificar",
       "note": "Templo pequeño de barrio; no he encontrado ninguna fuente sobre el precio.",
-      "checked": "2026-12-03"
+      "checked": "2026-12-04"
     }
   },
   {
@@ -845,8 +845,8 @@
     "admission": {
       "kind": "unverified",
       "label": "Precio sin verificar",
-      "note": "Santuario abierto, pero no he encontrado ninguna fuente que confirme que no se paga.",
-      "checked": "2026-12-03"
+      "note": "Su web solo cobra el museo y la sala de festivales (500 ¥); no dice si el recinto es gratis.",
+      "checked": "2026-12-04"
     }
   },
   {

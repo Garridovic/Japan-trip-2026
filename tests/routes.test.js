@@ -83,7 +83,7 @@ test('crowd avoidance: 12 dic Fushimi Inari before 8:30; Kinkaku-ji before Ryoan
 test('9 and 14 dic: lunch before the Pokémon Forest and the museum door at 15:50', () => {
   const day9 = stops(tokyo, '9'); // exactly the shared Tokyo itinerary of 29 Nov
   assert.deepEqual(day9.map(({ time, title }) => `${time} ${title}`), [
-    '7:30 Desayuno en Asakusa', '8:45 Salida hacia PokéPark Kanto (Yomiuriland)', '10:00–11:15 Sedge Town', '11:15–12:00 Comida temprana en el parque',
+    '7:30 Desayuno en Asakusa', '8:45 Salida hacia PokéPark Kanto (Yomiuriland)', '11:00–11:30 Sedge Town', '11:30–12:00 Comida temprana en el parque',
     '12:00–13:00 Pokémon Forest', '13:15–14:45 Vuelta a Nippori', '15:00–16:30 Yanaka → santuario Nezu', '16:30–17:30 Yanaka Ginza al anochecer',
     '18:00 Ameyoko y Akihabara', 'Opcional Si hay tiempo'
   ]);

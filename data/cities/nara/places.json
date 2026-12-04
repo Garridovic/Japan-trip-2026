@@ -67,8 +67,8 @@
       "kind": "paid",
       "label": "Entrada: 800 ¥",
       "note": "Sala del Gran Buda.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -101,8 +101,8 @@
       "kind": "free",
       "label": "Gratis · interior 700 ¥",
       "note": "La zona interior cuesta 700 ¥.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {

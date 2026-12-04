@@ -78,7 +78,7 @@
   },
   {
     "id": "pokepark",
-    "description": "Ancla del miér 9. Salida a las 8:45: Ginza hasta Kanda, JR Chuo hasta Shinjuku y Keio hasta Keio-Yomiuriland (≈1 h 15–1 h 30). Góndola Sky Shuttle hasta el parque (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase; con viento fuerte para: autobús Odakyu) y ≈10 min a pie. Sedge Town desde las 10:00; comida temprana (11:15) y Pokémon Forest 12:00–13:00. Instalad la app PokéPark Kanto y montad el grupo antes.",
+    "description": "Ancla del miér 9. Salida a las 8:45: Ginza hasta Kanda, JR Chuo hasta Shinjuku y Keio hasta Keio-Yomiuriland (≈1 h 15–1 h 30). Góndola Sky Shuttle hasta el parque (300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase; con viento fuerte para: autobús Odakyu) y ≈10 min a pie. El parque abre a las 11:00 el 9 dic (web oficial, 4 dic 2026): Sedge Town, comida temprana (11:30) y Pokémon Forest 12:00–13:00. Instalad la app PokéPark Kanto y montad el grupo antes.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.624,139.5172",
@@ -155,7 +155,7 @@
   },
   {
     "id": "zojoji",
-    "description": "13:30–14:45. Mita desde Jimbocho hasta Onarimon (≈10 min, directo). Sangedatsumon (1622), sala principal con la Tokyo Tower detrás y el jardín de Jizō con gorros rojos y molinillos. Opcional: mausoleo Tokugawa (de pago).",
+    "description": "Sangedatsumon (1622), sala principal con la Tokyo Tower detrás y el jardín de Jizō con gorros rojos y molinillos. Mausoleo Tokugawa (500 ¥): fines de semana de 10:00 a 16:00 (última entrada 15:45), laborables de 11:00 a 15:00, cierra los martes y del 22 al 31 dic (web oficial, 4 dic 2026).",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.6575,139.7486",
@@ -250,7 +250,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6764,139.6993&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6764,139.6993&travelmode=walking"
     },
-    "verificationNote": "Horario de noviembre en la web oficial; el de diciembre no se ha podido leer, comprobadlo. Coordenada orientativa."
+    "verificationNote": "En diciembre el santuario abre de 6:40 a 16:00 y el museo de 10:00 a 16:30 (cierra los jueves), según la web oficial (4 dic 2026); el horario del Jardín Interior no se ha podido confirmar. Coordenada orientativa."
   },
   {
     "id": "shibuya",
@@ -360,7 +360,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6585,139.7022&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6585,139.7022&travelmode=walking"
     },
-    "verificationNote": "Precios y horario de GO TOKYO; confirmad en la web oficial al comprar y mirad el estado de la azotea el mismo día. Coordenada orientativa."
+    "verificationNote": "Precios de la web oficial (4 dic 2026; en taquilla, 3.000 y 3.700 ¥); horario de GO TOKYO, sin confirmar en la web oficial. Mirad el estado de la azotea el mismo día. Coordenada orientativa."
   },
   {
     "id": "tsukiji",
@@ -375,14 +375,14 @@
   },
   {
     "id": "skytree",
-    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). La web muestra «10:00–22:00, última entrada 21:00» como horario del día, pero no el de diciembre: confirmadlo. Plan opcional para una noche libre, tras el paseo por el río (la Skytree queda a unos 15 min andando de Tokyo Mizumachi); última entrada hacia las 21:00.",
+    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). Del 7 al 25 dic abre de 10:00 a 22:00 de lunes a viernes y de 10:00 a 20:30 sábados y domingos; última entrada una hora antes (calendario oficial, 4 dic 2026). Plan opcional para una noche libre, tras el paseo por el río (la Skytree queda a unos 15 min andando de Tokyo Mizumachi); última entrada a las 21:00 entre semana y a las 19:30 en fin de semana.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.7101,139.8107",
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7101,139.8107&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7101,139.8107&travelmode=walking"
     },
-    "verificationNote": "Precios de la web oficial («desde»); el horario de la web depende del día y el de diciembre no está confirmado. Coordenada orientativa."
+    "verificationNote": "Horario y precios («desde») de la web oficial, 4 dic 2026; puede cambiar sin aviso. Coordenada orientativa."
   },
   {
     "id": "ryogoku",
@@ -393,7 +393,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6962,139.8014&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6962,139.8014&travelmode=walking"
     },
-    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+    "verificationNote": "Coordenada orientativa. Museo Hokusai: 9:30–17:30, cierra los lunes, 400 ¥ la colección permanente (web oficial, 4 dic 2026); el resto, del itinerario compartido el 29 nov 2026."
   },
   {
     "id": "tokyotower",
@@ -408,14 +408,14 @@
   },
   {
     "id": "teamlab",
-    "description": "Opcional, desde ≈3.600 ¥ (varía por fecha y hora; reservar). Yurikamome desde Shimbashi. Incompatible con el tour guiado de izakayas del mismo lunes: elegid uno.",
+    "description": "Opcional, desde ≈3.800 ¥ (varía por fecha y hora; reservar). Yurikamome desde Shimbashi. Incompatible con el tour guiado de izakayas del mismo lunes: elegid uno.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.649,139.7897",
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.649,139.7897&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.649,139.7897&travelmode=walking"
     },
-    "verificationNote": "Coordenada orientativa; horarios del itinerario compartido el 29 nov 2026 (fuentes de terceros): comprobadlos el día."
+    "verificationNote": "Coordenada orientativa. Precio «desde» de la tienda oficial (4 dic 2026); horario del itinerario compartido, sin confirmar."
   },
   {
     "id": "fukagawaedo",
@@ -430,14 +430,14 @@
   },
   {
     "id": "shinjukugyoen",
-    "description": "Jardín nacional de 58 hectáreas con un jardín japonés, uno paisajista inglés, uno formal francés y un invernadero. Entrada 500 ¥. En invierno abre de 9:00 a 16:00 (última entrada 15:30) y cierra los lunes.",
+    "description": "Jardín nacional de 58 hectáreas con un jardín japonés, uno paisajista inglés, uno formal francés y un invernadero. Entrada 500 ¥. En invierno abre de 9:00 a 16:30 (última entrada 16:00) y cierra los lunes.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.6852,139.7101",
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6852,139.7101&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6852,139.7101&travelmode=walking"
     },
-    "verificationNote": "Coordenada orientativa; horario de invierno de fuentes turísticas: comprobadlo."
+    "verificationNote": "Coordenada orientativa. Horario, cierre de los lunes y precio de la web oficial (4 dic 2026)."
   },
   {
     "id": "scai",

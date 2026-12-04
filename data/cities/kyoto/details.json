@@ -667,18 +667,18 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.8929,135.7842&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.8929,135.7842&travelmode=walking"
     },
-    "verificationNote": "Acceso y días de cierre de la web oficial (museum.nintendo.com): cierra los martes y del 30 dic al 3 ene. El horario de cierre varía según la fuente (el aviso oficial da 10:00–20:00): confirmadlo antes de ir. Coordenada orientativa."
+    "verificationNote": "Web oficial (museum.nintendo.com, 4 dic 2026): abre de 10:00 a 20:00, cierra los martes y del 30 dic al 3 ene. Coordenada orientativa."
   },
   {
     "id": "tofukuji",
-    "description": "Uno de los grandes templos zen de Kioto, entre Fushimi Inari y la estación de Kioto (estaciones Tōfukuji de JR Nara y Keihan). El puente cubierto Tsūten-kyō cruza un valle de arces y los jardines del Hōjō, de cuadrículas de musgo y piedra, son del siglo XX. Cada zona se paga aparte.",
+    "description": "Uno de los grandes templos zen de Kioto, entre Fushimi Inari y la estación de Kioto (estaciones Tōfukuji de JR Nara y Keihan). El puente cubierto Tsūten-kyō cruza un valle de arces y los jardines del Hōjō, de cuadrículas de musgo y piedra, son del siglo XX. Cada zona se paga aparte. Desde el 7 dic abre de 9:00 a 15:30 (última entrada) y cierra a las 16:00.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=34.9767,135.7739",
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.9767,135.7739&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.9767,135.7739&travelmode=walking"
     },
-    "verificationNote": "Coordenada orientativa; horario de invierno sin verificar."
+    "verificationNote": "Coordenada orientativa. Horario de invierno de la web oficial (4 dic 2026)."
   },
   {
     "id": "byodoin",
@@ -689,7 +689,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.8893,135.8077&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.8893,135.8077&travelmode=walking"
     },
-    "verificationNote": "Coordenada orientativa; horarios de la web oficial sin volver a comprobar."
+    "verificationNote": "Coordenada orientativa. Web oficial (4 dic 2026): jardín 8:45–17:30 (entrada hasta 17:15), museo Hōshōkan 9:00–17:00 (hasta 16:45) e interior de la sala del Fénix 9:30–16:10 por turnos."
   },
   {
     "id": "maiko-gion-maikoya",
@@ -706,7 +706,7 @@
         "url": "https://mai-ko.com/organizer/geisha-kyoto-show-experience-gion-maikoya"
       }
     ],
-    "verificationNote": "Confirmar antes de ir: horarios, precio y sede exacta de la reserva (no los he podido confirmar). El pin es aproximado: sale de la dirección Rokurocho 100 (Higashiyama), no de la puerta."
+    "verificationNote": "Confirmar antes de ir: horarios, precio y sede exacta de la reserva (su web no los publica, 4 dic 2026). Cancelación de experiencias con geisha: 95 % hasta 14 días antes y nada después. El pin es aproximado: sale de la dirección Rokurocho 100 (Higashiyama), no de la puerta."
   },
   {
     "id": "maiko-show-kamaza",
@@ -723,11 +723,11 @@
         "url": "https://www.kamanza.co.jp/en/maiko/"
       }
     ],
-    "verificationNote": "Confirmar antes de ir: horario del espectáculo, precio y condiciones de cancelación (en la web se cita cancelación gratuita hasta 10 días antes, sin contrastar). El local figura abierto de 11:00 a 16:30 (último pedido) y cerrado los martes. El pin sale de la dirección Masuyacho 363-12, no de la puerta."
+    "verificationNote": "Web oficial (4 dic 2026): curso con comida a las 12:30 y plan con té 16:30–17:30 (reserva hasta las 12:00 del día, mínimo 6 personas); sin función los domingos y, según la web en inglés, tampoco los martes. Confirmadlo al reservar. El pin sale de la dirección Masuyacho 363-12, no de la puerta."
   },
   {
     "id": "maiko-gion-corner",
-    "description": "Espectáculo de unos 60 minutos que reúne varias artes tradicionales (el PDF lo recomienda como representación de maikos). Está en el Yasaka Hall (Gion Kaikan), junto al teatro Gion Kobu Kaburenjo. Las entradas se compran online o en taquilla.",
+    "description": "Espectáculo de unos 60 minutos que reúne varias artes tradicionales (el PDF lo recomienda como representación de maikos). Está en el Yasaka Hall (Gion Kaikan), junto al teatro Gion Kobu Kaburenjo. Las entradas se compran online o en taquilla. Del 1 dic al 11 mar hay función de martes a viernes a las 18:00 y 19:00, sin festivos: en vuestros días, solo el viernes 11.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.003597,135.774017",
@@ -744,6 +744,6 @@
         "url": "https://kyoto.travel/en/other_attractions/gion_corner.html"
       }
     ],
-    "verificationNote": "Confirmar antes de ir: días, horarios, precio y si en diciembre actúa una maiko (no lo he podido confirmar). El pin sale de la dirección Gionmachi Minamigawa 570-2, no de la puerta."
+    "verificationNote": "Días, horas y precio (5.500 ¥) de la web oficial, 4 dic 2026. El pin sale de la dirección Gionmachi Minamigawa 570-2, no de la puerta."
   }
 ]

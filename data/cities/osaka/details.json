@@ -68,7 +68,7 @@
   },
   {
     "id": "osakajo",
-    "description": "Símbolo de la ciudad. La torre principal (tenshukaku) reúne un museo de historia del castillo y un mirador en el último piso. La entrada de adultos cuesta 1.200 yenes según las fuentes consultadas (los menores de secundaria entran gratis). Según el listado de Osaka Info abre de 9:00 a 18:00 con último acceso a las 17:30; algunas páginas antiguas aún dicen 17:00 y 16:30. La torre cierra del 28 de diciembre al 1 de enero, fuera de vuestras fechas. El parque que la rodea es de acceso libre.",
+    "description": "Símbolo de la ciudad. La torre principal (tenshukaku) reúne un museo de historia del castillo y un mirador en el último piso. La entrada de adultos cuesta 1.200 yenes según la web oficial (los menores de secundaria entran gratis). Abre de 9:00 a 18:00 con último acceso a las 17:30. La torre cierra del 28 de diciembre al 1 de enero, fuera de vuestras fechas. El parque que la rodea es de acceso libre.",
     "photos": [
       {
         "src": "assets/images/osaka/osakajo-1-1600.webp",
@@ -86,7 +86,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.68737,135.52586&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.68737,135.52586&travelmode=walking"
     },
-    "verificationNote": "Hora de último acceso con fuentes contradictorias (17:30 o 16:30). Con la entrada a las 9:00 no os afecta. Confirmad en osakacastle.net."
+    "verificationNote": "Horario, precio y cierres de la web oficial (osakacastle.net, 4 dic 2026)."
   },
   {
     "id": "nambayasaka",
@@ -135,7 +135,7 @@
   },
   {
     "id": "shinsekai",
-    "description": "Barrio de aire retro nacido para la Exposición de 1903, presidido por la torre Tsutenkaku, con carteles gigantes, calles de kushikatsu (brochetas fritas) y salas de juego. El mirador de la torre abre aproximadamente de las 9:00–10:00 a las 20:00–21:30 según la fuente, con último acceso 30 minutos antes. Los precios que se citan (800 o 1.200 yenes) no coinciden. Subir al mirador es opcional.",
+    "description": "Barrio de aire retro nacido para la Exposición de 1903, presidido por la torre Tsutenkaku, con carteles gigantes, calles de kushikatsu (brochetas fritas) y salas de juego. El mirador de la torre abre de 9:00 a 21:45 (última entrada 21:15) y cuesta 1.500 ¥; el 25 dic abre a las 9:30. Pide reservar hora de entrada. Subir es opcional.",
     "photos": [
       {
         "src": "assets/images/osaka/shinsekai-1-1600.webp",
@@ -153,11 +153,11 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.65254,135.50631&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.65254,135.50631&travelmode=walking"
     },
-    "verificationNote": "Horario y precio del mirador sin verificar: consultad la web oficial. En Shinsekai, en las tiendas de kushikatsu no se moja dos veces la brocheta en la salsa común."
+    "verificationNote": "Horario y precio del mirador de la web oficial (4 dic 2026). En Shinsekai, en las tiendas de kushikatsu no se moja dos veces la brocheta en la salsa común."
   },
   {
     "id": "umeda",
-    "description": "Dos torres de 40 plantas unidas por el Observatorio del Jardín Flotante, una plataforma circular al aire libre con vistas de 360°. Abre de 9:30 a 22:30 con último acceso a las 22:00, todos los días. La entrada de adultos son 2.000 yenes según la mayoría de fuentes (alguna antigua cita 1.500). En el sótano está el callejón gastronómico Takimi-koji, de ambientación retro. Con el sol poniéndose hacia las 16:50, a las 17:15 llegaréis ya con la ciudad iluminada.",
+    "description": "Dos torres de 40 plantas unidas por el Observatorio del Jardín Flotante, una plataforma circular al aire libre con vistas de 360°. Abre de 9:30 a 22:30 con último acceso a las 22:00, todos los días. La entrada de adultos son 2.000 yenes según la web oficial. En el sótano está el callejón gastronómico Takimi-koji, de ambientación retro. Con el sol poniéndose hacia las 16:50, a las 17:15 llegaréis ya con la ciudad iluminada.",
     "photos": [
       {
         "src": "assets/images/osaka/umeda-1-1600.webp",
@@ -170,7 +170,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.70529,135.49053&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.70529,135.49053&travelmode=walking"
     },
-    "verificationNote": "Precio de entrada con ligera discrepancia entre fuentes."
+    "verificationNote": "Horario y precio de la web oficial (4 dic 2026)."
   },
   {
     "id": "nakanoshima",
@@ -187,11 +187,11 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.69354,135.50401&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.69354,135.50401&travelmode=walking"
     },
-    "verificationNote": "Fechas y horas del Hikari-Renaissance de fuentes secundarias: confirmar en la web oficial."
+    "verificationNote": "Web oficial del Hikari-Renaissance (4 dic 2026): del 11 al 25 dic; iluminación desde las 17:00 y proyección 17:30–21:30 (último pase 21:20)."
   },
   {
     "id": "sumiyoshi",
-    "description": "Uno de los santuarios más antiguos de Japón, con el puente arqueado Sorihashi y cuatro santuarios principales. Abre de 6:30 a 17:00 de octubre a marzo y la entrada es gratuita. Se llega con la línea principal Nankai desde Namba en unos 10 minutos (solo paran los trenes locales) y de la estación al santuario hay unos 3 minutos andando.",
+    "description": "Uno de los santuarios más antiguos de Japón, con el puente arqueado Sorihashi y cuatro santuarios principales. De octubre a marzo abre a las 6:30; los santuarios interiores cierran a las 17:00 (el recinto exterior, a las 16:00) y la entrada es gratuita. Se llega con la línea principal Nankai desde Namba en unos 10 minutos (solo paran los trenes locales) y de la estación al santuario hay unos 3 minutos andando.",
     "photos": [
       {
         "src": "assets/images/osaka/sumiyoshi-1-1600.webp",
@@ -204,7 +204,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.613,135.4931&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.613,135.4931&travelmode=walking"
     },
-    "verificationNote": "Horarios y trayecto de fuentes turísticas; tarifa de Nankai con discrepancia (210–240 yenes)."
+    "verificationNote": "Horario de la web oficial (4 dic 2026: abre a las 6:30; el recinto exterior cierra a las 16:00 y los santuarios interiores a las 17:00); trayecto de fuentes turísticas; tarifa de Nankai con discrepancia (210–240 yenes)."
   },
   {
     "id": "kaiyukan",

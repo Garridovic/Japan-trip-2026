@@ -85,15 +85,15 @@
             "time": "8:45",
             "title": "Salida hacia PokéPark Kanto (Yomiuriland)",
             "text": "≈1 h 15–1 h 30: Ginza hasta Kanda, JR Chuo hasta Shinjuku (≈30 min), Keio hasta Keio-Yomiuriland (≈30 min; si hace falta, cambio en Chofu a un tren local) y góndola Sky Shuttle: un teleférico de 880 m que sube desde la estación hasta la puerta de Yomiuriland (5–10 min; 300 ¥ ida, 500 ¥ ida y vuelta; se paga en la estación y no entra en el pase). Funciona desde 30 min antes de que abra el parque. Con viento fuerte para: autobús Odakyu. Luego ≈10 min a pie hasta PokéPark.",
-            "suggestion": "Instalad la app PokéPark Kanto y montad el grupo antes del miér 9."
+            "suggestion": "Como el parque abre a las 11:00, saliendo a las 9:30 también llegáis a tiempo. Instalad la app PokéPark Kanto y montad el grupo antes del miér 9."
           },
           {
-            "time": "10:00–11:15",
+            "time": "11:00–11:30",
             "title": "Sedge Town",
-            "text": "Sedge Town desde las 10:00. La entrada de PokéPark incluye la de Yomiuriland; sus atracciones se pagan aparte."
+            "text": "El 9 dic PokéPark abre de 11:00 a 19:00 (web oficial, 4 dic 2026): Sedge Town desde las 11:00. La entrada de PokéPark incluye la de Yomiuriland; sus atracciones se pagan aparte."
           },
           {
-            "time": "11:15–12:00",
+            "time": "11:30–12:00",
             "title": "Comida temprana en el parque",
             "text": "Puestos de comida temáticos de PokéPark, o onigiri y sándwiches comprados en un konbini de la estación de Shinjuku de camino."
           },
@@ -297,7 +297,7 @@
           {
             "time": "8:30–9:30",
             "title": "Zōjō-ji",
-            "text": "Mita desde Jimbocho hasta Onarimon (≈10 min). Puerta Sangedatsumon de 1622, sala principal con la Tokyo Tower detrás y jardín de Jizō con gorros rojos y molinillos. Opcional: mausoleo Tokugawa (de pago)."
+            "text": "Mita desde Jimbocho hasta Onarimon (≈10 min). Puerta Sangedatsumon de 1622, sala principal con la Tokyo Tower detrás y jardín de Jizō con gorros rojos y molinillos. El mausoleo Tokugawa (500 ¥) no abre hasta las 10:00 los sábados (web oficial): queda fuera de esta visita."
           },
           {
             "time": "9:45",
@@ -728,7 +728,7 @@
           {
             "time": "14:30",
             "title": "Kabuki en el Kabukiza",
-            "text": "Entradas compradas. Salid de Shibuya a las 13:00: línea Ginza hasta Ginza (≈16 min) y 5–7 min a pie. Comprad el bento antes de entrar (sótano del teatro o Mitsukoshi) y la audioguía en inglés dentro (1.000 ¥, solo efectivo); el bento se come en la butaca durante el intermedio. La función acaba hacia las 17:30: miradlo en la entrada. Las visitas de la tarde empiezan entonces.",
+            "text": "Entradas compradas. Salid de Shibuya a las 13:00: línea Ginza hasta Ginza (≈16 min) y 5–7 min a pie. Comprad el bento antes de entrar (sótano del teatro o Mitsukoshi) y la audioguía en inglés dentro (1.000 ¥, solo efectivo); el bento se come en la butaca durante el intermedio. La función de las 14:30 acaba hacia las 16:55 (web oficial, 4 dic 2026). Las visitas de la tarde empiezan entonces.",
             "suggestion": "Comprobad que las entradas son del Kabukiza y de la función de diciembre; si no, Ticket Phone Shochiku (+81 3 6745 0888, inglés, 10:00–18:00).",
             "booked": {
               "label": "Cita fija",
@@ -736,9 +736,9 @@
             }
           },
           {
-            "time": "17:30–20:00",
+            "time": "17:00–20:00",
             "title": "Tarde a elegir",
-            "text": "Desde la salida del teatro, hacia las 17:30 (miradlo en la entrada). Elegid una temática y haced sus sitios en el orden que queráis.",
+            "text": "Desde la salida del teatro, hacia las 17:00 (miradlo en la entrada). Elegid una temática y haced sus sitios en el orden que queráis.",
             "afternoon": {
               "area": "Ginza (salida del Kabukiza)",
               "themes": [

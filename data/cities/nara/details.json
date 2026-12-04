@@ -34,14 +34,14 @@
   },
   {
     "id": "todaiji",
-    "description": "Templo fundado en el año 752. El Daibutsuden (sala del Gran Buda) alberga un Buda de bronce de 15 metros. Según Japan Guide, el Daibutsuden abre de 8:00 a 17:00 de noviembre a marzo, sin días de cierre, y cuesta 800 ¥. Junto a la gran puerta Nandaimon se encuentran los guardianes Nio. También hay un pilar con un agujero del tamaño de la nariz del Buda: quien lo atraviesa se dice que alcanza la iluminación. Desde Kintetsu Nara es un paseo de unos 30 minutos (Japan Guide). Sello (goshuin) comprobado en su web oficial.",
+    "description": "Templo fundado en el año 752. El Daibutsuden (sala del Gran Buda) alberga un Buda de bronce de 15 metros. Según su web oficial, el Daibutsuden abre de 8:00 a 17:00 de noviembre a marzo, sin días de cierre, y cuesta 800 ¥. Junto a la gran puerta Nandaimon se encuentran los guardianes Nio. También hay un pilar con un agujero del tamaño de la nariz del Buda: quien lo atraviesa se dice que alcanza la iluminación. Desde Kintetsu Nara es un paseo de unos 30 minutos (Japan Guide). Sello (goshuin) comprobado en su web oficial.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=34.68824,135.8397",
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.68824,135.8397&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.68824,135.8397&travelmode=walking"
     },
-    "verificationNote": "Horario de invierno y precio de Japan Guide. Coordenada contrastada con OpenStreetMap (centro del templo). Sello comprobado en la web oficial; comprobad el horario del mostrador."
+    "verificationNote": "Horario de invierno y precio de la web oficial (4 dic 2026). Coordenada contrastada con OpenStreetMap (centro del templo). Sello comprobado en la web oficial; comprobad el horario del mostrador."
   },
   {
     "id": "naramachi",
@@ -56,14 +56,14 @@
   },
   {
     "id": "kasuga",
-    "description": "Gran santuario al este del parque de Nara. Según Japan Guide: abre de 7:00 a 17:00 de noviembre a febrero, sin días de cierre; la zona interior abre de 9:00 a 16:00 (a veces cierra) y cuesta 700 ¥; el exterior es gratuito. Desde Kintetsu Nara son unos 30 minutos andando o autobús (≈ 250 ¥, parada Kasuga Taisha Honden). El museo (500 ¥) abre de 10:00 a 17:00.",
+    "description": "Gran santuario al este del parque de Nara. Según su web oficial abre de 7:00 a 17:00 de noviembre a febrero; la zona interior abre de 9:00 a 16:00 y cuesta 700 ¥ (cerrada el 16 por la tarde, el 17 por la mañana y del 20 dic al 7 ene); el exterior es gratuito. Desde Kintetsu Nara son unos 30 minutos andando o autobús (≈ 250 ¥, parada Kasuga Taisha Honden). El museo (700 ¥) abre de 10:00 a 17:00.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=34.68223,135.8459",
       "transit": "https://www.google.com/maps/dir/?api=1&destination=34.68223,135.8459&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=34.68223,135.8459&travelmode=walking"
     },
-    "verificationNote": "Horarios y precios de Japan Guide; otras páginas hablan de cierres del salón principal hacia el 20 de diciembre, fuera de vuestras fechas pero sin confirmar. Coordenada contrastada con OpenStreetMap (honden)."
+    "verificationNote": "Horarios, precios y cierres de la web oficial (4 dic 2026). Coordenada contrastada con OpenStreetMap (honden)."
   },
   {
     "id": "toshodaiji",

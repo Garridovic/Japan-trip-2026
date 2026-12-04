@@ -101,8 +101,8 @@
       "kind": "paid",
       "label": "Entrada: 1.200 ¥",
       "note": "Torre principal. El parque es gratis.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -176,8 +176,8 @@
       "kind": "free",
       "label": "Gratis · torre 1.500 ¥",
       "note": "El barrio es gratis. Subir a la torre Tsutenkaku: 1.500 ¥.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {

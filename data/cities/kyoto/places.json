@@ -243,8 +243,8 @@
     "admission": {
       "kind": "paid",
       "label": "Entrada: 500 ¥",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -393,8 +393,8 @@
       "kind": "paid",
       "label": "Templo: 1.000 ¥",
       "note": "Para entrar en las salas. No he confirmado si hace falta el día del desfile para ver la salida.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -409,8 +409,8 @@
     "admission": {
       "kind": "unverified",
       "label": "Precio sin verificar",
-      "note": "No he encontrado el precio de las actuaciones del festival.",
-      "checked": "2026-12-03"
+      "note": "La web oficial de turismo no dice el precio de las actuaciones. Una guía las dio gratis en 2025.",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -426,7 +426,7 @@
       "kind": "unverified",
       "label": "Precio sin verificar",
       "note": "Una fuente antigua dice que es gratis.",
-      "checked": "2026-12-03"
+      "checked": "2026-12-04"
     }
   },
   {
@@ -441,8 +441,8 @@
     "admission": {
       "kind": "unverified",
       "label": "Precio sin verificar",
-      "note": "Una fuente antigua habla de 400 ¥.",
-      "checked": "2026-12-03"
+      "note": "Fuentes de terceros dan 400–500 ¥; no hay fuente oficial.",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -493,8 +493,8 @@
       "kind": "paid",
       "label": "Entrada: 1.000 ¥",
       "note": "Precio nuevo desde abril de 2026.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -585,8 +585,8 @@
       "kind": "free",
       "label": "Gratis",
       "note": "Parque y visita al palacio.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -663,8 +663,8 @@
     "admission": {
       "kind": "paid",
       "label": "Entrada: 1.500 ¥",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -706,8 +706,8 @@
       "kind": "paid",
       "label": "De pago: entradas compradas",
       "note": "Precio de adulto: 3.300 ¥.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -744,8 +744,8 @@
     "admission": {
       "kind": "unverified",
       "label": "Precio sin verificar",
-      "note": "Hay que reservar online; confirmad el precio al hacerlo.",
-      "checked": "2026-12-03"
+      "note": "Su web no publica precio ni horarios del espectáculo: se ven al reservar.",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -761,10 +761,11 @@
     "recommended": true,
     "recommendedBy": "Recomendado en el PDF de un amigo (espectáculo de maikos)",
     "admission": {
-      "kind": "unverified",
-      "label": "Precio sin verificar",
-      "note": "Su web, sin actualizar hace tiempo, pide 5.500 ¥ más la comida.",
-      "checked": "2026-12-03"
+      "kind": "paid",
+      "label": "Entrada: 5.500 ¥ + comida",
+      "note": "Curso con comida (12:30, 90 min): 5.500 ¥ más la comida. Plan con té (16:30–17:30): 5.500 ¥. Sin función los domingos; la web en inglés dice que tampoco los martes.",
+      "checked": "2026-12-04",
+      "source": "official"
     }
   },
   {
@@ -782,9 +783,9 @@
     "admission": {
       "kind": "paid",
       "label": "Entrada: 5.500 ¥",
-      "note": "Confirmad que hay función ese día.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "note": "De diciembre a marzo solo hay función de martes a viernes, a las 18:00 y 19:00, y no en festivos: en vuestros días de Kioto, solo el viernes 11.",
+      "source": "official",
+      "checked": "2026-12-04"
     }
   }
 ]
