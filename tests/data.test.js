@@ -350,3 +350,16 @@ test('every place says whether it has an entrance fee, with the check date (the 
   assert.equal(checkedText({ kind: 'unverified', checked: '2026-12-03' }), 'Revisado el 3 dic 2026: sin confirmar');
   assert.equal(admissionBlock(undefined), undefined);
 });
+
+test('summaries and map cards agree with the checked figures: teamLab 3.800 ¥, the 8:46 train on the 15th, Meiji checked on the official site', async () => {
+  const json = async (path) => JSON.parse(await readFile(new URL(`../data/cities/${path}.json`, import.meta.url), 'utf8'));
+  const places = await json('tokyo/places');
+  const all = JSON.stringify([places, await json('tokyo/details'), await json('tokyo/extras'), await json('tokyo/itinerary')]);
+  assert.doesNotMatch(all, /3\.600 ¥/);
+  assert.match(places.find(({ id }) => id === 'teamlab').desc, /3\.800 ¥/);
+  const { summaryNote } = await json('kyoto/itinerary');
+  assert.match(summaryNote, /Mar 15: tren de las 8:46 a Osaka, para llegar a las 10:00/);
+  assert.doesNotMatch(summaryNote, /13:15/);
+  const meiji = places.find(({ id }) => id === 'meiji').admission;
+  assert.deepEqual([meiji.source, meiji.checked], ['official', '2026-12-04']);
+});
