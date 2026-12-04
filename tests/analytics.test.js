@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { CLICKS, INPUTS, SUBMITS, OPENINGS, BLOCKED, QUEUE_KEY, QUEUE_LIMIT, REPEAT_MS, API_HOST, SDK_URL, isEnabled, cleanUrl, scrub, posthogOptions, createQueue, initAnalytics } from '../js/modules/analytics.js';
+import { CLICKS, INPUTS, SUBMITS, OPENINGS, BLOCKED, QUEUE_KEY, QUEUE_LIMIT, REPEAT_MS, API_HOST, SDK_URL, isEnabled, appAddress, cleanUrl, scrub, posthogOptions, createQueue, initAnalytics } from '../js/modules/analytics.js';
 import { ANALYTICS_CONFIG } from '../assets/analytics-config.js';
 
 const ORIGIN = 'https://garridovic.github.io';
@@ -31,6 +31,12 @@ test('addresses of the app keep only their path and view, in strings and in keys
   assert.doesNotMatch(JSON.stringify(event), /SECRET|code=|kyoto/);
   assert.deepEqual(event.properties.$heatmap_data, { [`${ORIGIN}/Japan-trip-2026/?view=mapa`]: [1, 2] });
   assert.ok(event.timestamp instanceof Date);
+});
+
+test('the address bar keeps only what the guide uses, so nothing foreign reaches a recording', () => {
+  assert.equal(appAddress(`${ORIGIN}/Japan-trip-2026/?city=kyoto&fbclid=abc&view=mapa&tab=comer&utm_source=x#dia12`),
+    `${ORIGIN}/Japan-trip-2026/?city=kyoto&view=mapa&tab=comer#dia12`);
+  assert.equal(appAddress(`${ORIGIN}/Japan-trip-2026/?fbclid=abc`), `${ORIGIN}/Japan-trip-2026/`);
 });
 
 test('PostHog is set up for the EU, without cookies, typed text or element texts', () => {

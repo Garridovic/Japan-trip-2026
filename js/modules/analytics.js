@@ -100,6 +100,19 @@ export function cleanUrl(text, origin) {
   } catch { return origin; }
 }
 
+const APP_PARAMS = ['city', 'view', 'tab']; // the only things the guide itself keeps in the address
+
+/**
+ * The address without anything foreign to the app (tracking tags added by whoever shared the link, codes…). Recordings
+ * keep the page's links, which carry the address bar's query inside compressed data that `before_send` cannot reach,
+ * so the address bar itself is cleaned before PostHog reads it.
+ */
+export function appAddress(href) {
+  const url = new URL(href);
+  for (const key of [...url.searchParams.keys()]) if (!APP_PARAMS.includes(key)) url.searchParams.delete(key);
+  return url.href;
+}
+
 /** cleanUrl on every string and key of an event (heatmap data is grouped by address, so keys matter). */
 export function scrub(value, origin) {
   if (typeof value === 'string') return cleanUrl(value, origin);
@@ -265,9 +278,15 @@ function start({ config, userId, win, storage }) {
   };
   let loading = false;
   let posthog = null;
+  const cleanAddress = () => {
+    const clean = appAddress(win.location.href);
+    if (clean !== win.location.href) win.history.replaceState(win.history.state, '', clean);
+  };
+  win.addEventListener('popstate', cleanAddress); // an older history entry may still carry them
   const load = () => {
     if (posthog || loading || win.navigator.onLine === false) return;
     loading = true;
+    cleanAddress();
     loadPosthog(win, config.key, posthogOptions(win.location.origin)).then((client) => {
       posthog = client;
       if (read(storage, CONSENT_KEY) !== 'yes') return; // withdrawn while it was downloading
@@ -326,7 +345,10 @@ function consentUi({ win, storage, accept, withdraw, addSetting }) {
   }
   if (addSetting) addSetting('Estadísticas de uso', setting);
   else doc.getElementById('theme-popover')?.append(h('h2', {}, 'Estadísticas de uso'), setting());
-  if (read(storage, CONSENT_KEY) === null) doc.body.append(banner);
+  if (read(storage, CONSENT_KEY) !== null) return;
+  doc.body.append(banner);
+  // Room at the end of every screen, so the last links can be scrolled above the question (theme.css).
+  if (win.ResizeObserver) new win.ResizeObserver(() => doc.body.style.setProperty('--consent-height', `${banner.offsetHeight}px`)).observe(banner);
 }
 
 export function initAnalytics({ config, userId = null, addSetting = null, win = window } = {}) {

@@ -1312,5 +1312,14 @@ body.is-typing .app-bar, body.is-typing .offline-banner, body.is-typing .update-
 .consent-actions .filter { min-height: 44px; }
 .analytics-setting p { margin: 0 0 8px; }
 .analytics-setting .analytics-toggle { min-height: 44px; }
-@media (min-width: 900px) { .consent-banner { bottom: calc(var(--bar-height) + 34px); } }
+/* The question never covers what is being used: not on the full-screen map (its card and buttons live at the bottom), the account
+   screen or the «new version» notice; above the «Sin conexión» notice; and every screen can scroll past it. */
+body[data-view="mapa"] .consent-banner, body.account-open .consent-banner, body:has(#update-banner:not([hidden])) .consent-banner { display: none; }
+body:has(#offline-banner:not([hidden])) .consent-banner { bottom: calc(var(--bar-height) + env(safe-area-inset-bottom) + 46px); }
+body:has(#consent-banner) .app-view:not(.map-view) { padding-bottom: calc(var(--consent-height, 220px) + 32px); }
+body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-view) { padding-bottom: calc(var(--consent-height, 220px) + 70px); }
+@media (min-width: 900px) {
+  .consent-banner { bottom: calc(var(--bar-height) + 34px); }
+  body:has(#offline-banner:not([hidden])) .consent-banner { bottom: calc(var(--bar-height) + 72px); }
+}
 @media print { .consent-banner { display: none !important; } }

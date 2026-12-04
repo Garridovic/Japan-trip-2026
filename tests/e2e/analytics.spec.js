@@ -106,6 +106,55 @@ for (const [width, height] of [[390, 844], [320, 640]]) {
   });
 }
 
+for (const [width, height] of [[390, 844], [320, 640]]) {
+  test(`unanswered, the question covers nothing in use at ${width}×${height}`, async ({ page, context }) => {
+    await page.setViewportSize({ width, height });
+    await enable(page);
+    await ready(page, '/?city=kyoto');
+    const banner = page.locator('#consent-banner');
+    await expect(banner).toBeVisible();
+    // The end of every screen can be scrolled above it.
+    for (const view of ['guia', 'viaje', 'frases', 'platos']) {
+      await page.locator(`[data-view-target="${view}"]`).click();
+      await expect(banner).toBeVisible();
+      await expect.poll(() => page.evaluate((name) => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        const panel = document.querySelector(`.app-view[data-view="${name}"]`);
+        const last = [...panel.querySelectorAll('a, button, summary, input, p, li')].filter((node) => node.getClientRects().length && node.checkVisibility()); // not what a closed section hides
+        const bottom = Math.max(...last.map((node) => node.getBoundingClientRect().bottom));
+        return bottom <= document.getElementById('consent-banner').getBoundingClientRect().top;
+      }, view)).toBe(true);
+    }
+    // Not on the full-screen map, nor on the account screen.
+    await page.locator('[data-view-target="mapa"]').click();
+    await expect(banner).toBeHidden();
+    await page.locator('[data-view-target="guia"]').click();
+    await page.locator('#account-button').click();
+    await expect(banner).toBeHidden();
+    await page.locator('.account-back').click();
+    // Without a connection it sits above that notice.
+    await context.setOffline(true);
+    await expect(page.locator('#offline-banner')).toBeVisible();
+    await expect(banner).toBeVisible();
+    const box = await banner.boundingBox();
+    const notice = await page.locator('#offline-banner').boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(notice.y);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    await page.locator('#consent-no').click();
+    await expect(banner).toHaveCount(0);
+  });
+}
+
+test('before PostHog loads, the address keeps only what the guide uses', async ({ page }) => {
+  await enable(page);
+  await ready(page, '/?city=kyoto&fbclid=XYZ123');
+  expect(page.url()).toContain('fbclid'); // nothing is touched without consent
+  await page.locator('#consent-yes').click();
+  await expect.poll(() => names(page)).toContain('app/abrir');
+  expect(page.url()).not.toContain('XYZ123');
+  expect(page.url()).toContain('city=kyoto');
+});
+
 test('with the real configuration there is no question and nothing leaves a test or local copy', async ({ page }) => {
   const outside = [];
   page.on('request', (request) => { if (request.url().includes('posthog')) outside.push(request.url()); });
