@@ -113,6 +113,18 @@ test('alternative places can be filtered by category', async ({ page }) => {
   await expect(page.locator('.extra-card:visible')).toHaveCount(kyoto.extras.items.filter((item) => item.category === 'templos').length);
 });
 
+for (const city of ['kyoto', 'tokyo', 'osaka']) {
+  test(`«Otros lugares» in ${city}: no «Recomendados» filter, and no filter leaves the list empty`, async ({ page }) => {
+    await page.goto(`/?city=${city}&tab=alternativas`);
+    await expect(page.locator('.extra-card').first()).toBeVisible();
+    await expect(page.locator('#extras-toolbar .filter', { hasText: 'Recomendados' })).toHaveCount(0);
+    for (const button of await page.locator('#extras-toolbar .filter').all()) {
+      await button.click();
+      await expect(page.locator('.extra-card:visible').first()).toBeVisible();
+    }
+  });
+}
+
 test('GPS shows the nearest places and opens an event sheet with its route', async ({ browser }) => {
   const bishamondo = kyoto.places.find(({ id }) => id === 'bishamondo');
   const context = await browser.newContext({
