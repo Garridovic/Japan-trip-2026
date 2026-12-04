@@ -127,7 +127,13 @@
           }
         ],
         "transport": "Autobús Hakone Tozan, barco por el lago, autobús a Odawara y Shinkansen Hikari a Kioto. El Hakone Free Pass puede compensar si hacéis bus + barco; sumad los precios antes.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hakone+Onsen+Yuyado+Yamanoshou&destination=Odawara+Station&waypoints=Togendai+Port%7CMoto-Hakone+Port%7CHakone+Shrine&travelmode=transit"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Hakone+Onsen+Yuyado+Yamanoshou&destination=Odawara+Station&waypoints=Togendai+Port%7CMoto-Hakone+Port%7CHakone+Shrine&travelmode=transit",
+        "legs": [
+          { "to": "Embarcadero de Togendai", "mode": "transit" },
+          { "to": "Moto-Hakone", "mode": "transit" },
+          { "to": "Santuario Hakone", "mode": "walking" },
+          { "to": "Estación de Odawara", "mode": "transit" }
+        ]
       }
     }
   ]

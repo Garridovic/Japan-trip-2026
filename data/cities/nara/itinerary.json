@@ -168,7 +168,15 @@
           }
         ],
         "transport": "Todo a pie. El 17 habrá cortes de tráfico y autobuses desviados por el desfile (en 2025, desde las 11:00 y como máximo hasta las 18:00; los de 2026 no están publicados).",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=34.68208%2C135.8355&waypoints=Kofukuji+Temple%7CTodaiji+Temple%7CNara+Prefectural+Office%7CKasuga+Taisha%7CNigatsudo+Hall%2C+Nara&travelmode=walking"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Yuzan+apartment+Sanjo+Nara&destination=34.68208%2C135.8355&waypoints=Kofukuji+Temple%7CTodaiji+Temple%7CNara+Prefectural+Office%7CKasuga+Taisha%7CNigatsudo+Hall%2C+Nara&travelmode=walking",
+        "legs": [
+          { "to": "Kofuku-ji", "mode": "walking" },
+          { "to": "Tōdai-ji", "mode": "walking" },
+          { "to": "Salida del desfile", "mode": "walking" },
+          { "to": "Kasuga Taisha", "mode": "walking" },
+          { "to": "Nigatsu-dō", "mode": "walking" },
+          { "to": "Ichi-no-torii y Otabisho", "mode": "walking" }
+        ]
       }
     },
     {

@@ -8,6 +8,26 @@ const filterButton = (className, dataKey, { value, label }, pressed) =>
 /** Google Maps directions to a place; the city is added so a short name resolves to the right one. */
 export const directionsUrl = (name, context) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(context ? `${name}, ${context}` : name)}&travelmode=transit`;
 
+const ROUTE_MODES = { transit: 'Transporte público', walking: 'A pie' };
+
+/**
+ * The day's route one leg at a time. Google Maps cannot route public transport through intermediate stops (and a mobile
+ * browser takes only three), so each leg is its own origin → destination link. Stops come from the day's `mapUrl`;
+ * `legs` names each destination and says how to get there. Empty when the day has a single leg.
+ */
+export function routeLegs({ mapUrl, legs }) {
+  if (!legs?.length) return [];
+  const params = new URL(mapUrl).searchParams;
+  const stops = [params.get('origin'), ...(params.get('waypoints')?.split('|') ?? []), params.get('destination')];
+  return legs.map(({ to, mode }, index) => ({
+    from: index ? legs[index - 1].to : 'Hotel',
+    to,
+    mode,
+    modeLabel: ROUTE_MODES[mode],
+    url: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(stops[index])}&destination=${encodeURIComponent(stops[index + 1])}&travelmode=${mode}`
+  }));
+}
+
 const FOOD_CONTAINERS = ['food-highlights', 'food-day-filters', 'food-type-filters', 'food-grid', 'food-note', 'food-count'];
 
 export function renderFood(food, restaurants, queryContext = '') {

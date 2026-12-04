@@ -2,7 +2,7 @@
 import { taxiButton } from './taxi-ui.js';
 import { byId, h, externalLink } from './dom.js';
 import { connectionsFrom } from './journey.js';
-import { renderFood, renderExtras } from './filters.js';
+import { renderFood, renderExtras, routeLegs } from './filters.js';
 import { tripStatus, nightsLabel, dateRange } from './trip-status.js';
 import { nearestPlaces, stayLodging } from './hotel-card.js';
 import { renderAfternoon } from './afternoon-ui.js';
@@ -93,6 +93,22 @@ function renderStop(stop, context) {
       stop.suggestion && h('p', { class: 'stop-suggestion' }, h('strong', {}, 'Sugerencia: '), stop.suggestion)));
 }
 
+/** «Abrir recorrido»: a single link, or a button that unfolds one link per leg (see routeLegs). */
+function renderRouteLink(key, detail) {
+  const legs = routeLegs(detail);
+  if (!legs.length) return externalLink(detail.mapUrl, 'Abrir recorrido ↗', 'map-link');
+  const list = h('ol', { class: 'route-legs', id: `tramos${key}`, hidden: true }, legs.map((leg) =>
+    h('li', {}, externalLink(leg.url, [
+      h('span', { class: 'route-leg-name' }, `${leg.from} → ${leg.to}`),
+      h('span', { class: 'route-leg-mode' }, `${leg.modeLabel} ↗`)
+    ], 'route-leg'))));
+  const toggle = h('button', { type: 'button', class: 'map-link route-toggle', 'aria-expanded': 'false', 'aria-controls': list.id, onclick: () => {
+    list.hidden = !list.hidden;
+    toggle.setAttribute('aria-expanded', String(!list.hidden));
+  } }, `Abrir recorrido · ${legs.length} tramos`);
+  return [toggle, list];
+}
+
 function renderItinerary(itinerary) {
   const days = itinerary.days.filter((day) => day.quick && day.detail);
   byId('quick-grid').replaceChildren(...days.map(({ key, quick }) =>
@@ -120,7 +136,7 @@ function renderItinerary(itinerary) {
         detail.highlight && h('div', { class: 'highlight' }, h('strong', {}, detail.highlight.label), ` ${detail.highlight.text}`),
         h('div', { class: 'detail-bottom' },
           h('span', { class: 'transport' }, h('strong', {}, 'Desplazamientos:'), ` ${detail.transport}`),
-          externalLink(detail.mapUrl, 'Abrir recorrido ↗', 'map-link')
+          renderRouteLink(key, detail)
         )
       )
     )

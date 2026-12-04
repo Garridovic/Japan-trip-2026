@@ -112,7 +112,12 @@
           }
         ],
         "transport": "Odawara → Kioto en Hikari; estación de Kioto → hotel en metro Karasuma; hotel → Nijō en metro (Karasuma y Tozai) o taxi; Nijō → Nishiki en metro o taxi; Nishiki → Pontocho a pie (≈10 min); regreso al hotel a pie o en taxi.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Pontocho%2C+Kyoto&waypoints=Nijo+Castle%2C+Kyoto%7CNishiki+Market%2C+Kyoto&travelmode=transit"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Pontocho%2C+Kyoto&waypoints=Nijo+Castle%2C+Kyoto%7CNishiki+Market%2C+Kyoto&travelmode=transit",
+        "legs": [
+          { "to": "Castillo Nijō", "mode": "transit" },
+          { "to": "Mercado Nishiki", "mode": "transit" },
+          { "to": "Pontocho", "mode": "walking" }
+        ]
       }
     },
     {
@@ -317,7 +322,16 @@
           "text": "Kōdai-ji celebra su visita nocturna especial del 23 de octubre al 13 de diciembre de 2026. El sábado 12 es una buena fecha para verla."
         },
         "transport": "hotel → Fushimi Inari en dos taxis o JR Nara; Fushimi Inari → Kiyomizu en taxi o Keihan; Higashiyama → Tōfuku-ji en taxi o Keihan; Tōfukuji → Gion-Shijō en Keihan; el resto, a pie.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Kodaiji+Temple%2C+Kyoto&waypoints=Fushimi+Inari+Taisha%2C+Kyoto%7CKiyomizu-dera%2C+Kyoto%7CSannenzaka+Ninenzaka%2C+Kyoto%7CTofukuji+Temple%2C+Kyoto%7CSanjusangendo+Temple%2C+Kyoto%7CYasaka+Shrine%2C+Kyoto&travelmode=transit"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Kodaiji+Temple%2C+Kyoto&waypoints=Fushimi+Inari+Taisha%2C+Kyoto%7CKiyomizu-dera%2C+Kyoto%7CSannenzaka+Ninenzaka%2C+Kyoto%7CTofukuji+Temple%2C+Kyoto%7CSanjusangendo+Temple%2C+Kyoto%7CYasaka+Shrine%2C+Kyoto&travelmode=transit",
+        "legs": [
+          { "to": "Fushimi Inari", "mode": "transit" },
+          { "to": "Kiyomizu-dera", "mode": "transit" },
+          { "to": "Sannenzaka y Ninenzaka", "mode": "walking" },
+          { "to": "Tōfuku-ji", "mode": "transit" },
+          { "to": "Sanjūsangen-dō", "mode": "transit" },
+          { "to": "Santuario Yasaka", "mode": "transit" },
+          { "to": "Kōdai-ji", "mode": "walking" }
+        ]
       }
     },
     {
@@ -497,7 +511,15 @@
           "text": "mantened el bosque de bambú, Tenryū-ji y Tō-ji. Okochi Sanso es opcional."
         },
         "transport": "hotel → bosque de bambú en dos taxis (o Hankyu vía Katsura); Arashiyama → Kinkaku-ji en taxi (o Randen y a pie); Kinkaku-ji → Ryoan-ji a pie o en taxi; Ryoan-ji → hotel en taxi o autobús. Para Tō-ji, taxi o transporte público vía Kyoto Station.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Toji+Temple%2C+Kyoto&waypoints=Arashiyama+Bamboo+Grove%2C+Kyoto%7CTenryu-ji%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto%7CKinkaku-ji%2C+Kyoto%7CRyoan-ji%2C+Kyoto&travelmode=transit"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Toji+Temple%2C+Kyoto&waypoints=Arashiyama+Bamboo+Grove%2C+Kyoto%7CTenryu-ji%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto%7CKinkaku-ji%2C+Kyoto%7CRyoan-ji%2C+Kyoto&travelmode=transit",
+        "legs": [
+          { "to": "Bosque de bambú", "mode": "transit" },
+          { "to": "Tenryū-ji", "mode": "walking" },
+          { "to": "Puente Togetsukyō", "mode": "walking" },
+          { "to": "Kinkaku-ji", "mode": "transit" },
+          { "to": "Ryoan-ji", "mode": "walking" },
+          { "to": "Tō-ji", "mode": "transit" }
+        ]
       }
     },
     {
@@ -640,7 +662,13 @@
           "text": "La asociación oficial confirma la fecha y el lugar, pero advierte que el área de la caligrafía queda restringida a personas relacionadas con el acto. No planifiquéis desplazaros allí para presenciar la ceremonia: podéis seguir el anuncio en la web oficial. La visita turística a Kiyomizu-dera la mantenemos el sábado 12."
         },
         "transport": "hotel → Yamashina en metro Tozai; Yamashina → Bishamondō a pie (≈20 min); Nagitsuji → Rokujizō en metro Tozai y JR Nara hasta Uji; Uji → Ogura, una parada de JR; vuelta en Kintetsu desde Ogura con enlace a la línea Karasuma. Tiempos orientativos: confirmad en Google Maps.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Nintendo+Museum%2C+Uji&waypoints=Bishamondo%2C+Kyoto%7CKyoto+City+Tobu+Culture+Hall%2C+Kyoto%7CByodoin%2C+Uji&travelmode=transit"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=Agora+Kyoto+Karasuma&destination=Nintendo+Museum%2C+Uji&waypoints=Bishamondo%2C+Kyoto%7CKyoto+City+Tobu+Culture+Hall%2C+Kyoto%7CByodoin%2C+Uji&travelmode=transit",
+        "legs": [
+          { "to": "Bishamondō", "mode": "transit" },
+          { "to": "Tōbu Culture Hall", "mode": "transit" },
+          { "to": "Byōdō-in", "mode": "transit" },
+          { "to": "Museo Nintendo", "mode": "transit" }
+        ]
       }
     },
     {

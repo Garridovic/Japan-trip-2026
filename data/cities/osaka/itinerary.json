@@ -154,7 +154,13 @@
           }
         ],
         "transport": "Desde Kioto: Hankyu y metro Midosuji. Sumiyoshi: Midosuji a Namba y Nankai local. El resto, metro y a pie; Dotonbori queda a unos 7–9 min del hotel.",
-        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Shinsaibashi-suji,+Osaka&waypoints=Sumiyoshi+Taisha,+Osaka%7CDotonbori,+Osaka%7CHozenji+Yokocho,+Osaka&travelmode=transit"
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Shinsaibashi-suji,+Osaka&waypoints=Sumiyoshi+Taisha,+Osaka%7CDotonbori,+Osaka%7CHozenji+Yokocho,+Osaka&travelmode=transit",
+        "legs": [
+          { "to": "Sumiyoshi Taisha", "mode": "transit" },
+          { "to": "Dotonbori", "mode": "transit" },
+          { "to": "Hozenji Yokocho", "mode": "walking" },
+          { "to": "Shinsaibashi-suji", "mode": "walking" }
+        ]
       }
     },
     {
@@ -362,6 +368,14 @@
         ],
         "transport": "Mucho metro (Midosuji, Chuo, Sakaisuji) y algo de paseo. Una tarjeta IC (ICOCA, Suica…) evita comprar billetes sueltos.",
         "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=The+Bridge+Hotel+Shinsaibashi&destination=Umeda+Sky+Building&waypoints=Osaka+Castle%7CKuromon+Market%7CNamba+Yasaka+Shrine%7CNipponbashi+Den+Den+Town%7CTsutenkaku&travelmode=transit",
+        "legs": [
+          { "to": "Castillo de Osaka", "mode": "transit" },
+          { "to": "Mercado Kuromon", "mode": "transit" },
+          { "to": "Namba Yasaka", "mode": "walking" },
+          { "to": "Den Den Town", "mode": "walking" },
+          { "to": "Torre Tsutenkaku", "mode": "walking" },
+          { "to": "Umeda Sky Building", "mode": "transit" }
+        ],
         "highlight": {
           "label": "Visita extra · Nakanoshima:",
           "text": "cabe la noche del 16 (Hikari-Renaissance, de paso hacia el hotel)."

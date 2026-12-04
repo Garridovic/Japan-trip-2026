@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { parseStartMinutes, parseEndMinutes } from '../js/modules/today.js';
+import { routeLegs } from '../js/modules/filters.js';
 
 const read = async (file) => JSON.parse(await readFile(new URL(`../data/${file}.json`, import.meta.url), 'utf8'));
 const [tokyo, hakone, kyoto, osaka, nara, tips] = await Promise.all(
@@ -122,4 +123,26 @@ test('12 dic: lunch options are in Higashiyama and the map route follows the ord
   const food = (await read('restaurants')).filter(({ day }) => day === '12');
   assert.ok(food.every(({ lat }) => lat > 34.99), 'nothing for the day is down by Inari');
   assert.equal(food.filter(({ dayLabel }) => dayLabel === '12 dic · Higashiyama').length, 2);
+});
+
+test('«Abrir recorrido»: a day with intermediate stops offers one link per leg, public transport or walking, never waypoints', () => {
+  const days = Object.entries({ tokyo, hakone, kyoto, osaka, nara }).flatMap(([city, itinerary]) => itinerary.days.filter((day) => day.detail).map((day) => ({ city, ...day })));
+  const withStops = days.filter(({ detail }) => new URL(detail.mapUrl).searchParams.has('waypoints'));
+  assert.deepEqual(withStops.map(({ city, key }) => `${city} ${key}`), ['hakone 11', 'kyoto 11', 'kyoto 12', 'kyoto 13', 'kyoto 14', 'osaka 15', 'osaka 16', 'nara 17']);
+  for (const { city, key, detail } of days) {
+    const params = new URL(detail.mapUrl).searchParams;
+    const waypoints = params.get('waypoints')?.split('|') ?? [];
+    const legs = routeLegs(detail);
+    assert.equal(legs.length, waypoints.length ? waypoints.length + 1 : 0, `${city} ${key}: one name and mode per leg`);
+    const stops = [params.get('origin'), ...waypoints, params.get('destination')];
+    legs.forEach((leg, index) => {
+      const url = new URL(leg.url);
+      assert.equal(url.searchParams.get('origin'), stops[index]);
+      assert.equal(url.searchParams.get('destination'), stops[index + 1]);
+      assert.equal(url.searchParams.get('travelmode'), leg.mode);
+      assert.ok(!url.searchParams.has('waypoints'));
+      assert.ok(leg.to && ['transit', 'walking'].includes(leg.mode), `${city} ${key} leg ${index + 1}`);
+    });
+  }
+  assert.ok(routeLegs(nara.days[0].detail).every(({ mode }) => mode === 'walking'));
 });

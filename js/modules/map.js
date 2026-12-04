@@ -522,6 +522,8 @@ export function initMap({ openDetail }) {
       routeOn = false;
       routeLayer.clearLayers();
       renderDayFilters();
+      // A city with nothing recommended (Hakone) does not offer the switch: it could only answer «Ver 0 lugares».
+      onlyButtons.find((button) => button.dataset.mapOnly === 'recomendados').hidden = !points.some((point) => point.recommended);
       paintFilterButtons();
       renderLegend();
       if (!flyNext) map.setView(config.center, config.zoom); // flying: the view stays where it is and refreshMapPoints() flies to the new city
