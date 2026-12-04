@@ -150,7 +150,7 @@
     "admission": {
       "kind": "paid",
       "label": "De pago: entradas compradas",
-      "note": "Trainer’s Pass desde 7.900 ¥, según el día. Góndola aparte: 500 ¥ ida y vuelta.",
+      "note": "Trainer’s Pass desde 7.900 ¥, según el día (precio de guías: la web oficial no deja ver el de diciembre; el horario sí es oficial). Góndola aparte: 500 ¥ ida y vuelta.",
       "source": "guides",
       "checked": "2026-12-03"
     }
@@ -416,9 +416,9 @@
     "admission": {
       "kind": "free",
       "label": "Gratis · jardín 500 ¥",
-      "note": "El jardín interior pide 500 ¥ y el museo 1.000 ¥.",
-      "source": "guides",
-      "checked": "2026-12-03"
+      "note": "El jardín interior pide 500 ¥ y el museo 1.000 ¥ (web oficial, que no pone tarifa para entrar al santuario).",
+      "source": "official",
+      "checked": "2026-12-04"
     }
   },
   {
@@ -691,7 +691,7 @@
     "lng": 139.7897,
     "day": "extra",
     "type": "alternative",
-    "desc": "Opcional el lun 21 desde Shimbashi (Yurikamome): desde ≈3.600 ¥ según fecha y hora. Choca con el tour de izakayas: elegid uno.",
+    "desc": "Opcional el lun 21 desde Shimbashi (Yurikamome): desde ≈3.800 ¥ según fecha y hora. Choca con el tour de izakayas: elegid uno.",
     "query": "teamLab Planets Tokyo",
     "pinApproximate": true,
     "altCategory": "extra",
