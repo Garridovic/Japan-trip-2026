@@ -72,6 +72,9 @@ export function renderFood(food, restaurants, queryContext = '') {
   bind(typeContainer, 'foodType', (value) => { selectedType = value; });
 }
 
+/** Only the categories with something in this list: map-only ones («Recomendados») would filter down to an empty screen. */
+export const usedCategories = (categories, items) => categories.filter(({ id }) => items.some((item) => item.category === id));
+
 export function renderExtras(extras, categories, queryContext = '') {
   const toolbar = byId('extras-toolbar');
   const grid = byId('extras-grid');
@@ -87,7 +90,7 @@ export function renderExtras(extras, categories, queryContext = '') {
       h('div', { class: 'food-actions' }, externalLink(directionsUrl(item.name, queryContext), 'Cómo llegar', 'primary-action')))
   );
   grid.replaceChildren(...cards);
-  const filters = [{ value: 'todos', label: 'Todos' }, ...categories.map(({ id, label }) => ({ value: id, label }))];
+  const filters = [{ value: 'todos', label: 'Todos' }, ...usedCategories(categories, extras.items).map(({ id, label }) => ({ value: id, label }))];
   const buttons = filters.map((filter, index) => filterButton('', 'filter', filter, index === 0));
   toolbar.replaceChildren(...buttons);
   buttons.forEach((button) => button.addEventListener('click', () => {

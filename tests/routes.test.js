@@ -114,6 +114,11 @@ test('12 dic: lunch options are in Higashiyama and the map route follows the ord
   const read = async (name) => JSON.parse(await readFile(new URL(`../data/cities/kyoto/${name}.json`, import.meta.url), 'utf8'));
   const stopIds = (await read('places')).filter(({ day }) => day === '12').map(({ id }) => id);
   assert.deepEqual(stopIds, ['fushimi', 'kiyomizu', 'sannenzaka', 'tofukuji', 'sanjusangen', 'yasaka', 'kodaiji']);
+  // «Abrir recorrido»: every stop in the same order, from the hotel, within the 9 waypoints Google Maps accepts.
+  const route = new URL((await read('itinerary')).days.find(({ key }) => key === '12').detail.mapUrl);
+  const names = [...route.searchParams.get('waypoints').split('|'), route.searchParams.get('destination')];
+  assert.deepEqual(names.map((name) => name.split(/[ ,-]/)[0]), ['Fushimi', 'Kiyomizu', 'Sannenzaka', 'Tofukuji', 'Sanjusangendo', 'Yasaka', 'Kodaiji']);
+  assert.ok(names.length - 1 <= 9);
   const food = (await read('restaurants')).filter(({ day }) => day === '12');
   assert.ok(food.every(({ lat }) => lat > 34.99), 'nothing for the day is down by Inari');
   assert.equal(food.filter(({ dayLabel }) => dayLabel === '12 dic · Higashiyama').length, 2);
