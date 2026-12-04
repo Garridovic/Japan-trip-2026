@@ -763,7 +763,7 @@
     "admission": {
       "kind": "paid",
       "label": "Entrada: 5.500 ¥ + comida",
-      "note": "Curso con comida (12:30, 90 min): 5.500 ¥ más la comida. Plan con té (16:30–17:30): 5.500 ¥. Sin función los domingos; la web en inglés dice que tampoco los martes.",
+      "note": "Curso con comida (empieza entre las 12:30 y las 14:30, 90 min, reservar con una semana): 5.500 ¥ más la comida. Plan con té (16:30–17:30): 5.500 ¥. Sin función los domingos; la web en inglés dice que tampoco los martes.",
       "checked": "2026-12-04",
       "source": "official"
     }

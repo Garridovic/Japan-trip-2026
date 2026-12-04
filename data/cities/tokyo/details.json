@@ -250,7 +250,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.6764,139.6993&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.6764,139.6993&travelmode=walking"
     },
-    "verificationNote": "En diciembre el santuario abre de 6:40 a 16:00 y el museo de 10:00 a 16:30 (cierra los jueves), según la web oficial (4 dic 2026); el horario del Jardín Interior no se ha podido confirmar. Coordenada orientativa."
+    "verificationNote": "En diciembre el santuario abre de 6:40 a 16:00 y el museo de 10:00 a 16:30 (cierra los jueves), según la web oficial (4 dic 2026); el Jardín Interior (Gyoen) abre de 9:00 a 16:00 de noviembre a febrero y pide 500 ¥. Coordenada orientativa."
   },
   {
     "id": "shibuya",
@@ -375,7 +375,7 @@
   },
   {
     "id": "skytree",
-    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). Del 7 al 25 dic abre de 10:00 a 22:00 de lunes a viernes y de 10:00 a 20:30 sábados y domingos; última entrada una hora antes (calendario oficial, 4 dic 2026). Plan opcional para una noche libre, tras el paseo por el río (la Skytree queda a unos 15 min andando de Tokyo Mizumachi); última entrada a las 21:00 entre semana y a las 19:30 en fin de semana.",
+    "description": "La torre más alta de Japón, a unos 1,6–2 km al este del hotel en línea recta (calculado con las coordenadas), con el centro comercial Tokyo Solamachi a sus pies. Según su web oficial, la entrada al Tembo Deck (350 m) cuesta desde 1.800 ¥ y la combinada con la Galería (450 m), desde 3.000 ¥ (adulto, comprando online; en taquilla hay un recargo de 500 ¥). En diciembre abre de 10:00 a 22:00 de lunes a viernes y de 9:00 a 22:00 sábados y domingos; última entrada una hora antes (calendario oficial, 4 dic 2026). Plan opcional para una noche libre, tras el paseo por el río (la Skytree queda a unos 15 min andando de Tokyo Mizumachi); última entrada a las 21:00 todos los días.",
     "photos": [],
     "directions": {
       "search": "https://www.google.com/maps/search/?api=1&query=35.7101,139.8107",
