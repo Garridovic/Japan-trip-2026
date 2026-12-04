@@ -382,7 +382,7 @@
       "transit": "https://www.google.com/maps/dir/?api=1&destination=35.7101,139.8107&travelmode=transit",
       "walking": "https://www.google.com/maps/dir/?api=1&destination=35.7101,139.8107&travelmode=walking"
     },
-    "verificationNote": "Horario y precios («desde») de la web oficial, 4 dic 2026; puede cambiar sin aviso. Coordenada orientativa."
+    "verificationNote": "Horario de la página de cada día y precios («desde») de la web oficial, 4 dic 2026; su calendario mensual muestra 10:00–20:30 los fines de semana, así que ese día confirmadlo antes de ir de noche. Coordenada orientativa."
   },
   {
     "id": "ryogoku",
