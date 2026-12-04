@@ -159,3 +159,13 @@ En la checklist, «⋯» → «Compartir enlace» crea y copia un enlace corto d
 
 Despliegue, desde `worker-listas/` (Node 22 o superior): `npx wrangler deploy`. Ya está publicado en `https://japon-listas.garridovic.workers.dev`.
 
+
+## Estadísticas de uso
+
+Para saber qué funciones se usan más y menos, `js/modules/analytics.js` envía un evento a [GoatCounter](https://www.goatcounter.com) (gratis para sitios personales) por cada uso: `vista/mapa`, `pestana/detalle`, `taxi/abrir`, `conversor/abrir`, `ia/copiar`… La lista completa está en las tablas de ese archivo.
+
+- **Qué sale del móvil:** solo el nombre del evento. Nunca lo escrito, ni lugares, ni la dirección de la página, ni el tamaño de pantalla. No hay cookies ni se carga código de terceros.
+- **Activarlo:** poner el código del sitio en `assets/analytics-config.js`, ejecutar `npm run build:offline` y desplegar. Con el código vacío no se mide nada. Solo cuenta en `garridovic.github.io`.
+- **Sin conexión:** los eventos esperan en el móvil (máximo 200) y salen al recuperar la red; en el panel aparecen con la hora de envío, no la de uso.
+- **No contar un navegador:** abrir la guía una vez con `?analitica=no` (`?analitica=si` para volver a contar).
+- **En GoatCounter:** en `Settings → Data collection` conviene desactivar país, idioma, navegador y sistema. Un bloqueador de anuncios o un DNS que filtre rastreadores impide contar en ese dispositivo.

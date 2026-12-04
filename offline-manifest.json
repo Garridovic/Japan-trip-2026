@@ -1,11 +1,12 @@
 {
-  "version": "24153ddded",
+  "version": "48c86f54d0",
   "sizes": {
-    "required": 1591196,
+    "required": 1601187,
     "optional": 3612410,
     "warm": 12657692
   },
   "required": [
+    "assets/analytics-config.js",
     "assets/auth-config.js",
     "assets/icons/apple-touch-icon.png",
     "assets/icons/icon-192.png",
@@ -85,6 +86,7 @@
     "js/modules/afternoon-ui.js",
     "js/modules/afternoon.js",
     "js/modules/allergen-icons.js",
+    "js/modules/analytics.js",
     "js/modules/anchors.js",
     "js/modules/auth.js",
     "js/modules/checklist-gestures.js",
