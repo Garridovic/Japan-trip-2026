@@ -29,7 +29,13 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
     const box = await toggle.boundingBox();
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
     const close = await page.locator('#map-card-close').boundingBox();
-    expect(box.x + box.width).toBeLessThanOrEqual(close.x + 1); // the pin never sits under the ✕
+    const apart = box.x + box.width <= close.x + 1 || box.y >= close.y + close.height; // beside the ✕, or below it on narrow phones
+    expect(apart).toBe(true);
+    for (const action of await card(page).locator('.map-card-action').all()) { // and never on top of an action
+      const other = await action.boundingBox();
+      expect(other.x + other.width <= box.x || box.x + box.width <= other.x || other.y + other.height <= box.y || box.y + box.height <= other.y).toBe(true);
+      expect(await action.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+    }
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(pins(page)).toHaveCount(1);
