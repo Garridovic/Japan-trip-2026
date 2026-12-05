@@ -9,6 +9,10 @@ import { createFavoritesStore } from '../js/modules/phrases.js';
 import { createStampStore } from '../js/modules/stamps.js';
 import { createOwnStore } from '../js/modules/own-places.js';
 import { HIGHLIGHT_KEY } from '../js/modules/highlights.js';
+import { createChecklistStore } from '../js/modules/checklist.js';
+import { readFileSync } from 'node:fs';
+
+const seed = JSON.parse(readFileSync(new URL('../data/global/checklist.json', import.meta.url)));
 
 const memory = () => { const map = new Map(); return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k) }; };
 
@@ -100,4 +104,29 @@ test('a key this version does not know is left in the account, not deleted', asy
   await web.sync.reconcile();
   assert.equal(cloud.meta[META_KEY].data['something-new-v1'], '["x"]');
   assert.equal(web.storage.getItem('something-new-v1'), null);
+});
+
+test('a screen that is behind sends what the person asked for, never the opposite', async () => {
+  const cloud = account();
+  const phone = device(cloud);
+  createFavoritesStore(phone.userData.storage, 'japan-trip:dish-favorites').toggle('ramen');
+  createChecklistStore(seed, phone.userData.storage).toggle('pasaporte');
+  await phone.sync.reconcile();
+
+  const web = device(cloud);
+  const dishes = createFavoritesStore(web.userData.storage, 'japan-trip:dish-favorites');
+  const lists = createChecklistStore(seed, web.userData.storage);
+  await web.sync.reconcile();
+  dishes.set('ramen', true); // the star on screen was still empty
+  lists.setDone('pasaporte', true); // so was the box
+  await web.sync.reconcile();
+  assert.deepEqual(cloud.data('japan-trip:dish-favorites'), ['ramen']);
+  assert.deepEqual(cloud.data('checklists-v2').done, ['pasaporte']);
+  assert.equal(lists.groups().flatMap((list) => list.items).find((item) => item.id === 'pasaporte').checked, true);
+});
+
+test('opening a screen writes nothing when there is nothing to tidy up', () => {
+  const { userData } = device(account());
+  createFavoritesStore(userData.storage, 'japan-trip:dish-favorites').prune(new Set(['ramen']));
+  assert.deepEqual(userData.snapshot().data, {});
 });

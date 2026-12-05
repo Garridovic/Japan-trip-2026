@@ -26,7 +26,7 @@ export function initDetails() {
     visitedButton.setAttribute('aria-pressed', String(done));
     visitedButton.textContent = done ? '✓ Visitado' : 'Marcar como visitado';
   }
-  visitedButton.addEventListener('click', () => { if (openId && cityIndex) visited.toggle(cityIndex.cityId, openId); });
+  visitedButton.addEventListener('click', () => { if (openId && cityIndex) visited.set(cityIndex.cityId, openId, visitedButton.getAttribute('aria-pressed') !== 'true'); });
   visited.subscribe(paintVisited);
   const highlights = highlightStore();
   const pinButton = byId('poi-highlight');
@@ -35,7 +35,7 @@ export function initDetails() {
     pinButton.hidden = !point;
     if (!pinButton.hidden) paintPinButton(pinButton, highlights.has(cityIndex.cityId, openId));
   }
-  pinButton.addEventListener('click', () => { if (openId && cityIndex) highlights.toggle(cityIndex.cityId, openId); });
+  pinButton.addEventListener('click', () => { if (openId && cityIndex) highlights.set(cityIndex.cityId, openId, pinButton.getAttribute('aria-pressed') !== 'true'); });
   highlights.subscribe(paintHighlight);
   userData().onIncoming(() => { paintVisited(); paintHighlight(); });
   const taxiTrigger = byId('poi-taxi');

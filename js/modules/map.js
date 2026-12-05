@@ -138,14 +138,14 @@ export function initMap({ openDetail }) {
     button.textContent = done ? '✓ Visitado · quitar marca' : 'Marcar como visitado';
   }
   function buildVisitButton(point) {
-    const button = h('button', { type: 'button', class: 'popup-visit-button', onclick: () => visited.toggle(cityId, point.id) });
+    const button = h('button', { type: 'button', class: 'popup-visit-button', onclick: () => visited.set(cityId, point.id, button.getAttribute('aria-pressed') !== 'true') });
     visitButtons.set(point.id, button);
     paintVisitButton(button, point);
     return button;
   }
 
   function buildPinButton(point, place) {
-    const button = h('button', { type: 'button', class: 'highlight-toggle', onclick: () => highlights.toggle(cityId, point.id) });
+    const button = h('button', { type: 'button', class: 'highlight-toggle', onclick: () => highlights.set(cityId, point.id, button.getAttribute('aria-pressed') !== 'true') });
     paintPinButton(button, isHighlighted(point));
     pinButtons.set(point.id, { ...pinButtons.get(point.id), [place]: button });
     return button;
@@ -188,7 +188,7 @@ export function initMap({ openDetail }) {
       : h('button', { type: 'button', class: 'popup-title popup-detail-button', 'aria-label': `${point.name}: ver ficha del lugar`, onclick: () => openDetail(point.id) }, point.name);
     let middle = null;
     if (isVisitable(point)) {
-      middle = cardAction('button', { type: 'button', class: 'popup-visit-button', dataset: { variant: 'card' }, onclick: () => visited.toggle(cityId, point.id) }, 'done', 'Visitado');
+      middle = cardAction('button', { type: 'button', class: 'popup-visit-button', dataset: { variant: 'card' }, onclick: (event) => visited.set(cityId, point.id, event.currentTarget.getAttribute('aria-pressed') !== 'true') }, 'done', 'Visitado');
       visitButtons.set(point.id, middle);
       paintVisitButton(middle, point);
     } else if (point.type === 'hotel') {

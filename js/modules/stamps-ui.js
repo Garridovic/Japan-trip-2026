@@ -4,7 +4,7 @@
 import { byId, h } from './dom.js';
 import { fetchJson, cityDataPath } from './data.js';
 import { toast, haptic } from './feedback.js';
-import { userStorage } from './user-data.js';
+import { userData, userStorage } from './user-data.js';
 import { createStampStore, countStamps, stampLook, stampPlaces, STAMP_KINDS } from './stamps.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -94,6 +94,7 @@ export function initStamps(cities, { storage = userStorage(), load = fetchJson, 
   }
 
   store.subscribe(render);
+  userData().onIncoming(render);
   byId('stamp-form').addEventListener('submit', (event) => {
     event.preventDefault();
     const place = select.value || null;

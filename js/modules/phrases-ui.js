@@ -1,7 +1,7 @@
 // "Frases" section: search, category chips, favourites, audio and the full-screen show mode.
 import { setFilterSummary, setSheetFooter } from './collapsible.js';
 import { haptic } from './feedback.js';
-import { userStorage } from './user-data.js';
+import { userData, userStorage } from './user-data.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { byId, h, setPressed } from './dom.js';
 import {
@@ -113,7 +113,7 @@ export function initPhrases(data, { storage = safeStorage(), speech = createSpee
   const favoriteButton = (phrase) => {
     const button = h('button', { type: 'button', class: 'phrase-fav', 'aria-pressed': String(favorites.has(phrase.id)), 'aria-label': `Favorita: ${phrase.es}` }, '★');
     button.addEventListener('click', () => {
-      favorites.toggle(phrase.id);
+      favorites.set(phrase.id, button.getAttribute('aria-pressed') !== 'true');
       haptic(10);
       // In the favourites view an un-starred phrase must disappear, so re-render; otherwise just flip the star.
       if (state.category === FAVORITES_CATEGORY) render(); else { button.setAttribute('aria-pressed', String(favorites.has(phrase.id))); renderChips(); }
@@ -195,6 +195,12 @@ export function initPhrases(data, { storage = safeStorage(), speech = createSpee
 
   byId('phrases-search').addEventListener('input', (event) => { state.query = event.target.value; render(); });
   render();
+  // The account arrived after the cards were drawn: the stars follow (in place, so an open «Ejemplos» stays open).
+  userData().onIncoming(() => {
+    if (state.category === FAVORITES_CATEGORY) { render(); return; }
+    grid.querySelectorAll('.phrase-card').forEach((card) => card.querySelector('.phrase-fav').setAttribute('aria-pressed', String(favorites.has(card.dataset.phraseId))));
+    renderChips();
+  });
   return { render };
 }
 

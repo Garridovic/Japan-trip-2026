@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 const DOMAIN = 'test.eu.auth0.com';
 const CONFIG = `export const AUTH_CONFIG = { enabled: true, domain: '${DOMAIN}', clientId: 'test-client' };`;
@@ -345,5 +346,71 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
     await expect.poll(() => JSON.parse(api.cloud?.data['highlights-v1'] ?? '{}').kyoto?.length, { timeout: 30_000 }).toBe(2);
     expect(JSON.parse(api.cloud.data['highlights-v1']).kyoto).toContain('ryoanji');
     await expect(pins).toHaveCount(2);
+  });
+}
+
+// The same slow connection on the screens that are not the map: what they show must follow the account, and a tap on
+// them must never take something away from it.
+const dataOf = (file) => JSON.parse(readFileSync(new URL(`../../data/global/${file}`, import.meta.url)));
+const [phraseA, phraseB] = dataOf('phrases.json').phrases;
+const [dishA, dishB] = dataOf('dishes.json').dishes;
+const CLOUD = {
+  'japan-trip:phrase-favorites': JSON.stringify([phraseA.id]),
+  'japan-trip:dish-favorites': JSON.stringify([dishA.id]),
+  'japan-trip:dish-tried': JSON.stringify([dishA.id]),
+  'stamps-v1': JSON.stringify({ entries: [{ id: 'one', label: 'Sello de la cuenta', date: '2026-12-01', updatedAt: 1 }] }),
+  'checklists-v2': JSON.stringify({ lists: {}, items: {}, done: ['pasaporte'] })
+};
+const slowAccount = async (page, viewport, view) => {
+  await page.setViewportSize(viewport);
+  const api = await enableAuth(page, { cloud: { ...CLOUD }, seed: { 'fake-session': JSON.stringify({ sub: 'google-oauth2|123', name: 'Alex García', given_name: 'Alex' }) }, delayMs: 5000 });
+  await page.goto(`/?view=${view}`);
+  return api;
+};
+const arrived = (page) => expect(page.locator('.toast').filter({ hasText: 'Se han traído cambios' })).toBeVisible({ timeout: 20_000 });
+const saved = (api, key) => JSON.parse(api.cloud?.data[key] ?? 'null');
+const patched = (api, check) => expect.poll(() => check(), { timeout: 30_000 }).toBeTruthy();
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+  test(`phrase favourites arriving late are painted and kept, at ${viewport.width} px`, async ({ page }) => {
+    const api = await slowAccount(page, viewport, 'frases');
+    const star = (phrase) => page.locator(`.phrase-card[data-phrase-id="${phrase.id}"] .phrase-fav`);
+    await expect(star(phraseA)).toHaveAttribute('aria-pressed', 'false'); // the guide did not wait
+    await arrived(page);
+    await expect(star(phraseA)).toHaveAttribute('aria-pressed', 'true'); // no reload
+    await expect(page.locator('#phrases-fav')).toHaveText('★ Favoritas (1)');
+    await star(phraseB).click();
+    await patched(api, () => saved(api, 'japan-trip:phrase-favorites')?.length === 2);
+    expect(saved(api, 'japan-trip:phrase-favorites')).toContain(phraseA.id);
+  });
+
+  test(`dish favourites and «Probado» arriving late are painted and kept, at ${viewport.width} px`, async ({ page }) => {
+    const api = await slowAccount(page, viewport, 'platos');
+    const card = (dish) => page.locator(`.dish-card[data-dish-id="${dish.id}"]`);
+    await expect(card(dishA).locator('.dish-fav')).toHaveAttribute('aria-pressed', 'false');
+    await arrived(page);
+    await expect(card(dishA).locator('.dish-fav')).toHaveAttribute('aria-pressed', 'true');
+    await expect(card(dishA).locator('.dish-tried')).toHaveAttribute('aria-pressed', 'true');
+    await card(dishB).locator('.dish-fav').click();
+    await card(dishB).locator('.dish-tried').click();
+    await patched(api, () => saved(api, 'japan-trip:dish-favorites')?.length === 2 && saved(api, 'japan-trip:dish-tried')?.length === 2);
+    expect(saved(api, 'japan-trip:dish-favorites')).toContain(dishA.id);
+    expect(saved(api, 'japan-trip:dish-tried')).toContain(dishA.id);
+  });
+
+  test(`stamps and checklist ticks arriving late are painted and kept, at ${viewport.width} px`, async ({ page }) => {
+    const api = await slowAccount(page, viewport, 'viaje');
+    await page.locator('#checklist-groups details[data-group="documentos"]').evaluate((el) => { el.open = true; });
+    const passport = page.getByRole('checkbox', { name: 'Pasaporte en vigor' });
+    await expect(passport).not.toBeChecked();
+    await expect(page.locator('.stamp')).toHaveCount(0);
+    await arrived(page);
+    await expect(passport).toBeChecked();
+    await expect(page.locator('.stamp')).toContainText('Sello de la cuenta');
+    await page.locator('#checklist-groups details[data-group="documentos"] input[type="checkbox"]').nth(1).check();
+    await page.locator('#stamp-label').fill('Otro sello');
+    await page.locator('#stamp-form button[type="submit"]').click();
+    await patched(api, () => saved(api, 'checklists-v2')?.done.length === 2 && saved(api, 'stamps-v1')?.entries.length === 2);
+    expect(saved(api, 'checklists-v2').done).toContain('pasaporte');
   });
 }

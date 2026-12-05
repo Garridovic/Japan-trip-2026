@@ -212,10 +212,12 @@ export function createChecklistStore(data, storage, { key = STORE_KEY, makeId = 
   };
 
   return {
-    state: () => state,
-    groups,
-    deleted: () => deletedThings(data, state),
+    state: () => { refresh(); return state; },
+    groups: () => { refresh(); return groups(); },
+    deleted: () => { refresh(); return deletedThings(data, state); },
     toggle(id) { refresh(); if (state.done.has(id)) state.done.delete(id); else state.done.add(id); save(); return state.done.has(id); },
+    /** The tick the person asked for: a box that is behind can never undo what the account has. */
+    setDone(id, done) { refresh(); if (state.done.has(id) === done) return done; if (done) state.done.add(id); else state.done.delete(id); save(); return done; },
     /** Returns the new item, or { error: 'empty' | 'duplicate' | 'full' }. */
     add(text, listId = 'mis') {
       refresh();

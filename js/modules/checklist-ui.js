@@ -1,7 +1,7 @@
 // Checklist section in the Viaje view. State lives in the shared user-data storage.
 import { byId, h } from './dom.js';
 import { createChecklistStore, progress, validateChecklist, MAX_TEXT, MAX_NAME } from './checklist.js';
-import { userStorage } from './user-data.js';
+import { userData, userStorage } from './user-data.js';
 import { toast } from './feedback.js';
 import { enableRowGestures } from './checklist-gestures.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
@@ -250,7 +250,7 @@ export async function initChecklist(data, { storage = userStorage(), account = n
     const key = `item:${item.id}`;
     const box = h('input', { type: 'checkbox', id, checked: item.checked, 'aria-keyshortcuts': 'Alt+ArrowUp Alt+ArrowDown' });
     box.checked = item.checked;
-    box.addEventListener('change', () => { store.toggle(item.id); if (navigator.vibrate) navigator.vibrate(10); });
+    box.addEventListener('change', () => { store.setDone(item.id, box.checked); if (navigator.vibrate) navigator.vibrate(10); });
     const actions = h('div', { class: 'checklist-actions' },
       action('edit', `Editar «${item.text}»`, 'Editar', () => startEdit({ kind: 'item', id: item.id, draft: item.text, list: item.list })),
       action('trash', `Borrar «${item.text}»`, 'Borrar', () => removeItem(item)));
@@ -379,6 +379,11 @@ export async function initChecklist(data, { storage = userStorage(), account = n
     renderFooter();
   }
   store.subscribe(render);
+  // The account arrived after the lists were drawn. While something is being typed the repaint waits: it would close the keyboard.
+  const typing = () => list.contains(document.activeElement) && document.activeElement.matches('input[type="text"], select');
+  let waiting = false;
+  userData().onIncoming(() => { if (typing()) waiting = true; else render(); });
+  list.addEventListener('focusout', () => { if (waiting) setTimeout(() => { if (waiting && !typing()) { waiting = false; render(); } }, 300); });
   document.addEventListener('pointerdown', (event) => {
     if (openKey && !event.target.closest?.(`[data-swipe="${CSS.escape(openKey)}"]`)) setOpen(null);
   });

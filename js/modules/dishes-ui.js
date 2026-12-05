@@ -2,7 +2,7 @@
 import { setFilterSummary, setSheetFooter } from './collapsible.js';
 import { haptic, toast } from './feedback.js';
 import { allergenTag, allergenRow } from './allergen-icons.js';
-import { userStorage } from './user-data.js';
+import { userData, userStorage } from './user-data.js';
 import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { byId, h, externalLink } from './dom.js';
 import { createFavoritesStore } from './phrases.js';
@@ -99,7 +99,7 @@ export function initDishes(data, credits = [], { storage = safeStorage(), speech
   const favoriteButton = (dish) => {
     const button = h('button', { type: 'button', class: 'phrase-fav dish-fav', 'aria-pressed': String(favorites.has(dish.id)), 'aria-label': `Favorito: ${dish.es}` }, '★');
     button.addEventListener('click', () => {
-      favorites.toggle(dish.id);
+      favorites.set(dish.id, button.getAttribute('aria-pressed') !== 'true');
       haptic(10);
       if (state.category === FAVORITES) render(); else { button.setAttribute('aria-pressed', String(favorites.has(dish.id))); renderChips(); }
     });
@@ -111,22 +111,20 @@ export function initDishes(data, credits = [], { storage = safeStorage(), speech
     button.textContent = on ? '✓ Probado' : '🍴 Lo probé';
   };
   const setTried = (dish, on) => {
-    if (tried.has(dish.id) === on) return;
-    tried.toggle(dish.id);
+    tried.set(dish.id, on);
     haptic(on ? 16 : 8);
     render();
     const open = !modal.hidden && showButtonDish === dish.id;
     if (open) syncShowTried();
   };
-  const toggleTried = (dish) => {
-    const on = !tried.has(dish.id);
+  const toggleTried = (dish, on) => {
     setTried(dish, on);
     toast(on ? `✓ ${dish.es} probado · ${tried.all().size} de ${data.dishes.length}` : `${dish.es}: marca quitada`, { actionLabel: 'Deshacer', onAction: () => setTried(dish, !on) });
   };
   const triedButton = (dish, className = 'dish-tried') => {
     const button = h('button', { type: 'button', class: `filter ${className}`, 'aria-label': `Lo probé: ${dish.es}` });
     syncTriedButton(button, dish);
-    button.addEventListener('click', () => toggleTried(dish));
+    button.addEventListener('click', () => toggleTried(dish, button.getAttribute('aria-pressed') !== 'true'));
     return button;
   };
   const renderCard = (dish) => h('article', { class: 'dish-card', dataset: { dishId: dish.id, category: dish.category } },
@@ -206,6 +204,8 @@ export function initDishes(data, credits = [], { storage = safeStorage(), speech
   byId('dishes-credits').hidden = credits.length === 0;
 
   render();
+  // The account arrived after the cards were drawn: stars, «Probado» and their counts follow.
+  userData().onIncoming(() => { render(); if (!modal.hidden) syncShowTried(); });
   return { render };
 }
 

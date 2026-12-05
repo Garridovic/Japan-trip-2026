@@ -86,7 +86,17 @@ export function createFavoritesStore(storage, key = FAVORITES_STORAGE_KEY) {
       save();
       return ids.has(id);
     },
+    /** Sets the mark the person asked for. Unlike `toggle`, a screen that is behind can never turn it the other way. */
+    set(id, on) {
+      refresh();
+      if (ids.has(id) !== on) { if (on) ids.add(id); else ids.delete(id); save(); }
+      return on;
+    },
     /** Drops saved ids that no longer exist in the data. */
-    prune(validIds) { refresh(); ids = new Set([...ids].filter((id) => validIds.has(id))); save(); }
+    prune(validIds) {
+      refresh();
+      const kept = [...ids].filter((id) => validIds.has(id));
+      if (kept.length !== ids.size) { ids = new Set(kept); save(); } // nothing to drop, nothing written
+    }
   };
 }
