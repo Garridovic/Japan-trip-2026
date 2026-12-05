@@ -123,19 +123,30 @@ test('a highlighted recommended place or restaurant keeps the pin shape, also wh
   }
 });
 
-for (const font of ['', 'Verdana']) {
-  test(`at 320 px a selected highlighted place shows its whole pin below the chips${font ? ' with a wider font' : ''}`, async ({ page }) => {
+// With a wider font the search pill drops to a second row, so the room above the card is at its smallest (as on Linux).
+for (const [name, css] of [['', ''], [' with a wider font', '* { font-family: Verdana !important; }'], [' with the pill on a second row', '#map-search-count { margin-top: 56px !important; }']]) {
+  test(`at 320 px a selected highlighted place shows its whole pin below the chips${name}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await seed(page, { kyoto: ['ryoanji'] });
     await openMap(page);
-    if (font) await page.addStyleTag({ content: `* { font-family: ${font} !important; }` });
+    if (css) await page.addStyleTag({ content: css });
     await openPlace(page, 'ryouanji', 'Ryoan-ji');
     const head = page.locator('.poi-marker.is-highlighted.is-search-hit div > span');
+    // Wait until the map stops moving: a pin passing through the right spot is not enough.
+    let before = null;
     await expect.poll(async () => {
-      const pin = await head.boundingBox();
-      const card = await page.locator('#map-card').boundingBox();
-      const chips = await Promise.all(['#map-city-button', '#map-shown-pill'].map((id) => page.locator(id).boundingBox()));
-      return pin.y >= Math.max(...chips.filter(Boolean).map((box) => box.y + box.height)) && pin.y + pin.height <= card.y;
-    }).toBe(true);
+      const now = JSON.stringify(await head.boundingBox());
+      const still = now === before;
+      before = now;
+      return still;
+    }, { intervals: [400] }).toBe(true);
+    const pin = await head.boundingBox();
+    const card = await page.locator('#map-card').boundingBox();
+    const chips = await Promise.all(['#map-city-button', '#map-search-count'].map((id) => page.locator(id).boundingBox()));
+    expect(chips.every(Boolean)).toBe(true);
+    const top = Math.max(...chips.map((box) => box.y + box.height));
+    // px of the pin that are covered, above and below
+    expect({ underChips: Math.max(0, Math.round(top - pin.y)), underCard: Math.max(0, Math.round(pin.y + pin.height - card.y)) })
+      .toEqual({ underChips: 0, underCard: 0 });
   });
 }

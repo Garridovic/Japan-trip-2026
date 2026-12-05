@@ -294,11 +294,11 @@ export function initMap({ openDetail }) {
       icon: L.divIcon({ className: 'route-number', html: `<span style="--marker-color:${color}">${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] })
     })));
   }
-  const PIN_HEAD = 36; // px from the point to the top of its pin, with a little air
+  const PIN_HEAD = 44; // px from the point to the top of its pin (40 when a search enlarges it), with a little air
   /** Lowest edge of what floats over the top of the full-screen map, in map pixels. */
   const topControlsBottom = () => {
     const top = mapElement.getBoundingClientRect().top;
-    return Math.max(0, ...['map-search-field', 'map-city-button', 'map-shown-pill']
+    return Math.max(0, ...['map-search-field', 'map-city-button', 'map-shown-pill', 'map-search-count']
       .map((id) => document.getElementById(id)?.getBoundingClientRect())
       .filter((box) => box?.height)
       .map((box) => box.bottom - top));
