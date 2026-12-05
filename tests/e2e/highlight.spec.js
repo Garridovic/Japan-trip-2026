@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { kyoto } from './helpers.js';
 
 // «Destacar»: a red pin with its name, never inside a group, kept after a reload, with its own filter.
@@ -123,30 +124,57 @@ test('a highlighted recommended place or restaurant keeps the pin shape, also wh
   }
 });
 
-// With a wider font (as on Linux) the search pill drops to a second row, so the room above the card is at its smallest.
-for (const [name, css] of [['', ''], [' with a wider font', '* { font-family: Verdana !important; }']]) {
-  test(`at 320 px a selected highlighted place shows its whole pin below the chips${name}`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
-    await seed(page, { kyoto: ['ryoanji'] });
+// The pin and its name sit whole between the chips and the card, once the map has stopped moving.
+const settled = async (locator) => {
+  let before = null;
+  await expect.poll(async () => {
+    const now = JSON.stringify(await locator.boundingBox());
+    const still = now === before;
+    before = now;
+    return still;
+  }, { intervals: [400] }).toBe(true);
+};
+const covered = async (page) => {
+  const pin = page.locator('.poi-marker.is-highlighted.is-search-hit');
+  await settled(pin.locator('div > span'));
+  const head = await pin.locator('div > span').boundingBox();
+  const name = await pin.locator('.poi-pin-name').boundingBox();
+  const card = await page.locator('#map-card').boundingBox();
+  const chips = await Promise.all(['#map-city-button', '#map-search-count'].map((id) => page.locator(id).boundingBox()));
+  expect(chips.every(Boolean)).toBe(true);
+  const top = Math.max(...chips.map((box) => box.y + box.height));
+  // px that are hidden, above and below (the numbers show up in the failure)
+  return { underChips: Math.max(0, Math.round(top - head.y)), underCard: Math.max(0, Math.round(name.y + name.height - card.y)) };
+};
+const ids = (city) => ['places', 'restaurants'].flatMap((file) => {
+  const data = JSON.parse(readFileSync(`data/cities/${city}/${file}.json`, 'utf8'));
+  return (Array.isArray(data) ? data : data.places ?? data.restaurants).map((item) => item.id);
+});
+
+// With a wider font (as on Linux) the search pill drops to a second row. In Hakone a long name makes the card tallest.
+for (const [city, query, name] of [['kyoto', 'ryouanji', 'Ryoan-ji'], ['hakone', 'Sekisho', 'Hakone Sekisho'], ['hakone', 'Togendai', 'Togendai']]) {
+  for (const font of ['', 'Verdana']) {
+    test(`at 320 px the selected pin of ${name} shows whole, with its name${font ? ', with a wider font' : ''}`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await seed(page, { [city]: ids(city) });
+      await page.goto(`/?city=${city}&view=mapa`);
+      await expect(page.locator('.poi-marker').first()).toBeVisible({ timeout: 20_000 });
+      if (font) await page.addStyleTag({ content: `* { font-family: ${font} !important; }` });
+      await openPlace(page, query, name);
+      expect(await covered(page)).toEqual({ underChips: 0, underCard: 0 });
+    });
+  }
+}
+
+// A real tap on the ✕ (Playwright refuses to click what something else covers).
+for (const width of [320, 359, 390]) {
+  test(`the ✕ closes the map card at ${width} px, for a place and for a hotel`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 });
     await openMap(page);
-    if (css) await page.addStyleTag({ content: css });
-    await openPlace(page, 'ryouanji', 'Ryoan-ji');
-    const head = page.locator('.poi-marker.is-highlighted.is-search-hit div > span');
-    // Wait until the map stops moving: a pin passing through the right spot is not enough.
-    let before = null;
-    await expect.poll(async () => {
-      const now = JSON.stringify(await head.boundingBox());
-      const still = now === before;
-      before = now;
-      return still;
-    }, { intervals: [400] }).toBe(true);
-    const pin = await head.boundingBox();
-    const card = await page.locator('#map-card').boundingBox();
-    const chips = await Promise.all(['#map-city-button', '#map-search-count'].map((id) => page.locator(id).boundingBox()));
-    expect(chips.every(Boolean)).toBe(true);
-    const top = Math.max(...chips.map((box) => box.y + box.height));
-    // px of the pin that are covered, above and below
-    expect({ underChips: Math.max(0, Math.round(top - pin.y)), underCard: Math.max(0, Math.round(pin.y + pin.height - card.y)) })
-      .toEqual({ underChips: 0, underCard: 0 });
+    for (const [query, name] of [['ryouanji', 'Ryoan-ji'], ['agora kyoto', 'Agora Kyoto']]) {
+      await openPlace(page, query, name);
+      await page.locator('#map-card-close').click({ timeout: 5000 });
+      await expect(page.locator('#map-card')).toBeHidden();
+    }
   });
 }

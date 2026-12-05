@@ -295,6 +295,7 @@ export function initMap({ openDetail }) {
     })));
   }
   const PIN_HEAD = 44; // px from the point to the top of its pin (40 when a search enlarges it), with a little air
+  const PIN_FOOT = 28; // px from the point to the bottom of its name
   /** Lowest edge of what floats over the top of the full-screen map, in map pixels. */
   const topControlsBottom = () => {
     const top = mapElement.getBoundingClientRect().top;
@@ -304,22 +305,36 @@ export function initMap({ openDetail }) {
       .map((box) => box.bottom - top));
   };
   /**
+   * Where a pin's point may sit, in map pixels: below the chips and above the card, name included. The card does not end
+   * at the bottom of the map, so its real top is measured. With no room for both (narrow phone, three rows of chips),
+   * the card gets shorter and scrolls.
+   */
+  function roomForPin(card) {
+    const mapTop = mapElement.getBoundingClientRect().top;
+    const cardTop = () => card.offsetParent.getBoundingClientRect().top + card.offsetTop - mapTop; // not moved by its entry animation
+    const from = topControlsBottom() + PIN_HEAD;
+    const missing = from + PIN_FOOT - cardTop();
+    if (missing > 0) card.style.maxHeight = `${Math.ceil(card.offsetHeight - missing)}px`;
+    return { from, to: Math.max(from, cardTop() - PIN_FOOT) };
+  }
+  /**
    * Moves the map so the chosen point sits in the free space above the bottom card (it used to end up under it).
    * zoom: the zoom to show it at (default: the current one). onlyIfCovered: leave the map alone when the point is already clear.
    */
   function revealAboveCard(point, { zoom = map.getZoom(), onlyIfCovered = false } = {}) {
     const card = document.getElementById('map-card');
+    if (card) card.style.maxHeight = ''; // a previous pin may have shortened it
     const covered = card && !card.hidden ? card.offsetHeight + 16 : 0;
-    // A pin stands taller than a dot: its head must also clear the search field and the chips above the map.
-    const pinned = inMapView() && isHighlighted(point);
-    const lowest = pinned ? topControlsBottom() + PIN_HEAD : 0;
     const latlng = L.latLng(point.lat, point.lng);
+    const size = map.getSize().y;
+    let wanted = (size - covered) / 2; // where on screen the point should end up
+    let clear = null; // the band a pin must stay in, when it is a highlighted place
+    if (covered && inMapView() && isHighlighted(point)) clear = roomForPin(card);
+    if (clear) wanted = Math.min(Math.max(wanted, clear.from), clear.to);
     if (onlyIfCovered) {
       const y = map.latLngToContainerPoint(latlng).y;
-      if (y < map.getSize().y - covered - 24 && y > Math.max(120, lowest)) return;
+      if (clear ? y >= clear.from && y <= clear.to : y < size - covered - 24 && y > 120) return;
     }
-    const size = map.getSize().y;
-    const wanted = Math.max((size - covered) / 2, lowest); // where on screen the point should end up
     const centre = map.unproject(map.project(latlng, zoom).add([0, size / 2 - wanted]), zoom);
     map.setView(centre, zoom, { animate: !reducedMotionNow() });
   }

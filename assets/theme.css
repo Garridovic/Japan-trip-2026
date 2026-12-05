@@ -1355,6 +1355,8 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 .poi-detail-header .highlight-toggle { margin-left: auto; }
 .legend i.highlight-shape { border: 2px solid #fff; box-shadow: 0 0 0 1px #aab4b8; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #b3312c; }
 /* Narrow phones: next to the name the pin added title lines and cut the nearby places, so it ends the actions row instead. */
+/* The ✕ stays above the card's content, whatever the content positions. */
+.map-card .map-card-close { z-index: 1; }
 @media (max-width: 359px) {
   .map-card .map-card-content { position: relative; }
   .map-card .map-card-content:has(.highlight-toggle) .map-card-actions { gap: 4px; padding-right: 48px; }
