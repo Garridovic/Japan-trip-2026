@@ -104,7 +104,7 @@ test('every event name is a short fixed label and every fixed id or class still 
 });
 
 test('every blocked area still exists in the app', async () => {
-  const files = ['index.html', ...['checklist-ui', 'feedback', 'proximity-ui', 'map'].map((name) => `js/modules/${name}.js`)];
+  const files = ['index.html', ...['checklist-ui', 'feedback', 'proximity-ui', 'map', 'map-view', 'own-places-ui'].map((name) => `js/modules/${name}.js`)];
   const source = (await Promise.all(files.map((file) => readFile(file, 'utf8')))).join('\n') + await readFile('assets/vendor/leaflet/leaflet.js', 'utf8');
   for (const selector of BLOCKED.split(', ')) assert.ok(source.includes(selector.slice(1).replace(/^leaflet-overlay-pane$/, 'overlay')), `«${selector}» is no longer in the app`);
 });

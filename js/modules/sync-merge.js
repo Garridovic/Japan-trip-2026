@@ -91,7 +91,8 @@ const CODECS = {
   'japan-trip:dish-favorites': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },
   'japan-trip:dish-tried': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },
   'checklists-v2': { merge: mergeChecklist },
-  'stamps-v1': { merge: mergeStamps }
+  'stamps-v1': { merge: mergeStamps },
+  'own-places-v1': { merge: mergeStamps } // same shape: entries with id and updatedAt
 };
 
 /** Merges one key. Returns the raw string to store, or `undefined` to leave the key out. */

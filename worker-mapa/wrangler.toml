@@ -1,0 +1,13 @@
+name = "japon-mapa"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Todo lo de aquí es público (sin secretos). Despliegue: `npx wrangler deploy` desde esta carpeta (Node 22 o superior).
+[vars]
+ALLOWED_ORIGIN = "https://garridovic.github.io"
+
+# Freno por dirección IP: 30 enlaces por minuto.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }

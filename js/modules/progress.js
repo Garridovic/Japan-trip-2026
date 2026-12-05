@@ -2,6 +2,7 @@
 // (visited places, stamps, tried dishes, checklist, favourites) plus the phone's date into numbers and colour tiers.
 // No streaks, no rankings, no steps: only things the traveller did, against goals the guide itself defines.
 import { daysBetween, localISO } from './trip-status.js';
+import { isOwnId } from './own-places.js';
 import { isVisitable } from './visited.js';
 import { stampPlaces } from './stamps.js';
 
@@ -56,7 +57,7 @@ export function computeProgress({ now = new Date(), cities, cityId, totals = {},
 
   const visitable = (id) => (placesByCity.get(id) ?? []).filter(isVisitable);
   // The open city is counted exactly against its places; the others by what is stored (hotels can never be marked).
-  const doneIn = (id) => (placesByCity.has(id) ? visitable(id).filter((place) => visited.get(id)?.has(place.id)).length : visited.get(id)?.size ?? 0);
+  const doneIn = (id) => (placesByCity.has(id) ? visitable(id).filter((place) => visited.get(id)?.has(place.id)).length : [...(visited.get(id) ?? [])].filter((placeId) => !isOwnId(placeId)).length);
   const totalIn = (id) => (placesByCity.has(id) ? visitable(id).length : totals[id]?.visitable ?? 0);
   const cityPlaces = { done: city ? doneIn(city.id) : 0, total: city ? totalIn(city.id) : 0 };
   const tripPlaces = cities.reduce((sum, { id }) => ({ done: sum.done + doneIn(id), total: sum.total + totalIn(id) }), { done: 0, total: 0 });

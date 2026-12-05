@@ -22,7 +22,8 @@ const LOAD_DELAY_MS = 1500; // the download waits until the guide has drawn
 export const BLOCKED = [
   '#account-button', '#account-popover', '#account-greeting', '#account-invite',
   '#viaje', '#checklist-groups', '#checklist-footer', '#sellos', '#list-sheet', '.toast-region',
-  '#search-results', '#map-search-drop', '#nearby-list', '.proximity-card', '.user-location-marker', '.leaflet-overlay-pane'
+  '#search-results', '#map-search-drop', '#nearby-list', '.proximity-card', '.user-location-marker', '.leaflet-overlay-pane',
+  '#own-sheet', '.own-card', '.own-chip', '.own-marker', '.leaflet-tooltip'
 ].join(', ');
 
 // [selector, event]: a tap or click by the person (never one made by the code).
@@ -31,6 +32,7 @@ export const CLICKS = [
   ['.search-result', 'buscador/resultado'],
   ['#map-filters-button', 'mapa/abrir-filtros'],
   ['#map-nearby-button', 'mapa/cerca-de-mi'],
+  ['#map-add-button', 'mapa/anadir-punto'],
   ['#map-offline-button', 'mapa/abrir-sin-conexion'],
   ['#save-offline-map', 'mapa/guardar'],
   ['#locate-me, #follow-me', 'mapa/ubicacion'],

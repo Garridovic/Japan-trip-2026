@@ -25,6 +25,8 @@ js/modules/
   currency.js         Yen <-> euro: parsing, saved rate (Frankfurter, no key, no user data) and manual rate; currency-ui.js is its sheet
   currency-fallback.js Reserve rate used when nothing was downloaded yet; refresh it with `npm run update:rate` + `npm run build:offline`
   version.js          visible version, read from data/version.json
+  own-places.js       places the traveller adds from a Google Maps share link (synced); own-places-ui.js is the «+» sheet.
+                      Short links are followed by the japon-mapa Worker (worker-mapa/, `npx wrangler deploy`)
 data/
   version.json        source of truth for the visible version
   journey.json        trip manifest: ordered cities, enabled flag, dates, inter-city connections

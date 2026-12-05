@@ -6,6 +6,7 @@ import { cityKey } from './ids.js';
 import { TILE_URL, planCityTiles } from './tiles.js';
 import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
+import { ownStore, toPoint } from './own-places.js';
 import { highlightStore, pinLabel, paintPinButton, LABEL_FROM_ZOOM } from './highlights.js';
 import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } from './geo.js';
 import { buildMapIndex, searchPoints, isSearchable } from './map-search.js';
@@ -14,6 +15,7 @@ import { clusteringEnabled, clusterOptions, clusterLabel, clusterName, HIT_SIZE,
 import { visitOrder, mergeClose, groupInfo, stepAside, ORDER_KEY, SPLIT_ZOOM } from './visit-order.js';
 
 const HOTEL_COLOR = '#273d70';
+const OWN_COLOR = '#6a3fa0';
 const FALLBACK_COLOR = '#64748b';
 const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 
@@ -74,7 +76,10 @@ export function initMap({ openDetail }) {
   // Active city state
   let cityId = null;
   let config = null;
-  let points = [];
+  let points = []; // the guide's places followed by the user's own ones
+  let basePoints = []; // the guide's places alone: counters and the offline map
+  const own = ownStore();
+  const ownPoints = () => own.forCity(cityId).map(toPoint);
   let markerByKey = new Map();
   // Map search: matches stay bright, the rest of the visible points fade (see map-search.js)
   // The query is kept, so the matches are worked out again whenever the filters change what is shown.
@@ -103,6 +108,7 @@ export function initMap({ openDetail }) {
   const dayLabel = (value) => (value === 'extra' ? 'Alternativas' : config?.dayFilters.find((item) => item.value === value)?.label ?? value);
 
   function markerColorForPoint(point) {
+    if (point.own) return OWN_COLOR;
     if (point.type === 'hotel') return HOTEL_COLOR;
     if (point.day === 'extra') {
       const categories = config.alternativeCategories;
@@ -112,8 +118,14 @@ export function initMap({ openDetail }) {
     return config.dayFilters.find((item) => item.value === primaryDay)?.color ?? FALLBACK_COLOR;
   }
 
-  const googleSearchUrl = (point) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.query}, ${config.queryContext}`)}`;
-  const googleDirectionsUrl = (point) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${point.query}, ${config.queryContext}`)}&travelmode=transit`;
+  // A place of the user's own is reached by its position; when the pin is only approximate, by name and address.
+  const ownTarget = (point) => (point.approx && point.address ? encodeURIComponent(point.address) : `${point.lat},${point.lng}`);
+  const googleSearchUrl = (point) => point.own
+    ? point.mapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${ownTarget(point)}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${point.query}, ${config.queryContext}`)}`;
+  const googleDirectionsUrl = (point) => point.own
+    ? `https://www.google.com/maps/dir/?api=1&destination=${ownTarget(point)}&travelmode=transit`
+    : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${point.query}, ${config.queryContext}`)}&travelmode=transit`;
 
   function paintVisitButton(button, point) {
     const done = visited.has(cityId, point.id);
@@ -143,12 +155,21 @@ export function initMap({ openDetail }) {
     go: '<path d="M3 11l18-8-8 18-2-8-8-2z"/>',
     done: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     google: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-    taxi: '<path d="M5 16v-5l2-5h10l2 5v5M5 16h14M7 19v-3M17 19v-3M9 3h6"/>'
+    taxi: '<path d="M5 16v-5l2-5h10l2 5v5M5 16h14M7 19v-3M17 19v-3M9 3h6"/>',
+    rename: '<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',
+    remove: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'
   };
   function cardAction(tag, props, icon, label) {
     const element = h(tag, { ...props, class: `map-card-action ${props.class ?? ''}`.trim() }, h('span', { class: 'map-card-icon', 'aria-hidden': 'true' }), h('span', { class: 'map-card-label' }, label));
     element.querySelector('.map-card-icon').innerHTML = `<svg viewBox="0 0 24 24">${ICONS[icon]}</svg>`;
     return element;
+  }
+
+  /** The small «rename» and «delete» buttons of a place of the user's own (own-places-ui.js does the work). */
+  function ownButton(point, icon, event, label) {
+    const button = h('button', { type: 'button', class: `own-tool is-${icon}`, 'aria-label': label, title: label, onclick: () => document.dispatchEvent(new CustomEvent(event, { detail: { id: point.id } })) });
+    button.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg>`;
+    return button;
   }
 
   /** «Reserva · 16:00 · Entradas compradas» under the name of a booked place (the time once, even if the label has it). */
@@ -159,7 +180,9 @@ export function initMap({ openDetail }) {
   function buildCard(point) {
     const isRestaurant = point.type === 'restaurant';
     // A restaurant has no sheet of its own in the guide: its name opens its Google Maps page, which is its real «ficha».
-    const title = isRestaurant
+    const title = point.own
+      ? h('strong', { class: 'popup-title' }, point.name)
+      : isRestaurant
       ? h('a', { class: 'popup-title popup-detail-link', href: point.mapsUrl ?? googleSearchUrl(point), target: '_blank', rel: 'noopener', 'aria-label': `${point.name}: ver ficha en Google Maps` }, point.name)
       : h('button', { type: 'button', class: 'popup-title popup-detail-button', 'aria-label': `${point.name}: ver ficha del lugar`, onclick: () => openDetail(point.id) }, point.name);
     let middle = null;
@@ -172,14 +195,17 @@ export function initMap({ openDetail }) {
       middle.append(h('span', { class: 'map-card-icon', 'aria-hidden': 'true' }), h('span', { class: 'map-card-label' }, 'Taxi'));
       middle.querySelector('.map-card-icon').innerHTML = `<svg viewBox="0 0 24 24">${ICONS.taxi}</svg>`;
     }
-    return h('div', { class: 'map-card-content' },
+    return h('div', { class: `map-card-content${point.own ? ' own-card' : ''}` },
       h('div', { class: 'map-card-heading' }, title, buildPinButton(point, 'card')),
       revealed.has(point.id) && h('p', { class: 'map-card-outside', dataset: { point: point.id } }, `Fuera de tus filtros (${reasonsFor(point).join(' · ')}). Solo se ve mientras buscas.`),
       bookedLine(point),
       // A booked place already says «Entradas compradas»; its price stays in the sheet.
       point.admission && !point.booked && h('div', { class: 'popup-admission', dataset: { kind: point.admission.kind } }, point.admission.label),
       point.recommended && !isRestaurant && h('div', { class: 'popup-booked popup-recommended' }, `★ ${point.recommendedBy}`),
-      isRestaurant
+      point.own
+        ? h('div', { class: 'own-meta' }, h('span', { class: 'popup-meta' }, point.desc),
+          ownButton(point, 'rename', 'own:rename', 'Cambiar nombre'), ownButton(point, 'remove', 'own:delete', 'Borrar punto'))
+        : isRestaurant
         ? h('div', { class: 'popup-meta is-one-line' }, point.recommended ? `Recomendado · ${point.foodTypeLabel ?? point.desc}` : point.foodTypeLabel ?? point.desc)
         : point.desc && h('div', { class: 'popup-meta' }, point.desc),
       h('div', { class: 'map-card-actions' },
@@ -202,7 +228,7 @@ export function initMap({ openDetail }) {
       buildPinButton(point, 'popup'),
       point.type === 'hotel' && taxiButton({ name: point.name, city: config.queryContext?.split(',')[0], className: 'popup-visit-button taxi-button' }),
       h('div', { class: 'popup-links' },
-        !isRestaurant && h('button', { type: 'button', class: 'popup-detail-button', onclick: () => openDetail(point.id) }, 'Ver ficha del lugar'),
+        !isRestaurant && !point.own && h('button', { type: 'button', class: 'popup-detail-button', onclick: () => openDetail(point.id) }, 'Ver ficha del lugar'),
         externalLink(googleSearchUrl(point), 'Ver ficha en Google Maps ↗'),
         externalLink(googleDirectionsUrl(point), 'Cómo llegar ↗')
       )
@@ -213,8 +239,9 @@ export function initMap({ openDetail }) {
   function pointIcon(point) {
     const done = point.type !== 'hotel' && visited.has(cityId, point.id);
     const state = searchState(point);
-    const classes = ['poi-marker', `is-${point.type === 'restaurant' ? 'restaurant' : point.type === 'hotel' ? 'hotel' : point.type === 'event' ? 'event' : 'visit'}`,
+    const classes = ['poi-marker', `is-${point.own ? 'own' : point.type === 'restaurant' ? 'restaurant' : point.type === 'hotel' ? 'hotel' : point.type === 'event' ? 'event' : 'visit'}`,
       point.type === 'restaurant' ? 'restaurant-map-marker' : 'visit-map-marker'];
+    if (point.own) classes.push('own-marker');
     if (point.booked) classes.push('is-booked');
     if (point.recommended) classes.push('is-recommended');
     if (done) classes.push('is-visited');
@@ -477,7 +504,7 @@ export function initMap({ openDetail }) {
   const visitedSummary = byId('visited-summary');
   /** Tells the rest of the page (full-screen map chips, counters) what the map is showing. */
   function announce() {
-    const count = cityId ? countVisited(visited, cityId, points) : { done: 0, total: 0 };
+    const count = cityId ? countVisited(visited, cityId, basePoints) : { done: 0, total: 0 };
     if (visitedSummary) {
       visitedSummary.textContent = count.total ? `${count.done} de ${count.total} lugares visitados` : '';
       visitedSummary.dataset.done = String(count.done);
@@ -500,6 +527,9 @@ export function initMap({ openDetail }) {
   });
 
   /** «Solo destacados» is only offered when the city has some (or while it is on). */
+  const paintOwnSwitch = () => {
+    onlyButtons.find((button) => button.dataset.mapOnly === 'mios').hidden = !filters.only.includes('mios') && !points.some((point) => point.own);
+  };
   const paintHighlightSwitch = () => {
     onlyButtons.find((button) => button.dataset.mapOnly === 'destacados').hidden = !filters.only.includes('destacados') && !points.some(isHighlighted);
   };
@@ -528,6 +558,7 @@ export function initMap({ openDetail }) {
     paintFilterButtons();
     refreshMapPoints();
     paintHighlightSwitch();
+    paintOwnSwitch();
   }
   const toggleDay = (value) => applyFilters({ ...filters, days: value === 'todos' ? [] : toggleValue(filters.days, value) });
   kindButtons.forEach((button) => button.addEventListener('click', () => {
@@ -572,6 +603,7 @@ export function initMap({ openDetail }) {
       item(swatch({ class: 'visit-shape', style: 'background:#8a9699' }), 'Círculo · visitas y puntos de interés'),
       item(swatch({ class: 'hotel-shape', style: `background:${HOTEL_COLOR}` }), 'Hotel · alojamiento del grupo'),
       ...(hasAlternatives() ? config.alternativeCategories.map((category) => item(swatch({ style: `background:${category.color}` }), category.legend)) : []),
+      item(swatch({ class: 'own-shape' }), 'Marcapáginas morado · puntos que has añadido tú'),
       item(swatch({ class: 'highlight-shape' }), 'Alfiler rojo · lugar que has destacado'),
       item(swatch({ class: 'visited-shape' }), '✓ Atenuado · ya visitado'),
       item(swatch({ class: 'route-shape' }), 'Número · orden de visita de las paradas fijas (con un solo día, unidas por una línea)'),
@@ -681,6 +713,25 @@ export function initMap({ openDetail }) {
   });
   window.addEventListener('pagehide', () => { if (watchId !== null) navigator.geolocation.clearWatch(watchId); });
 
+  // A place of the user's own was added, renamed or deleted: its marker and the search follow, the map stays where it is.
+  own.subscribe(() => {
+    if (!cityId) return;
+    points.filter((point) => point.own).forEach((point) => {
+      const key = cityKey(cityId, point.id);
+      markerLayer.removeLayer(markerByKey.get(key));
+      looseLayer.removeLayer(markerByKey.get(key));
+      markerByKey.delete(key);
+    });
+    points = [...basePoints, ...ownPoints()];
+    points.filter((point) => point.own).forEach((point) => { markerByKey.set(cityKey(cityId, point.id), buildMarker(point)); });
+    searchIndex = buildMapIndex(points);
+    searchHits = null;
+    refreshMapPoints({ fit: false });
+    points.filter((point) => point.own).forEach(paintMarker);
+    paintHighlightSwitch();
+    paintOwnSwitch();
+  });
+
   // "Guardar mapa": see map-offline.js (shared by every view that shows the control).
   const mapOffline = initMapOffline({ button: byId('save-offline-map'), status: byId('save-offline-status'), progress: byId('save-offline-progress') });
 
@@ -693,7 +744,8 @@ export function initMap({ openDetail }) {
       flyNext = fly && !reducedMotion();
       cityId = index.cityId;
       config = cityConfig;
-      points = index.points;
+      basePoints = index.points;
+      points = [...basePoints, ...ownPoints()];
       mapElement.dataset.city = cityId;
       markerLayer.clearLayers();
       looseLayer.clearLayers();
@@ -717,8 +769,9 @@ export function initMap({ openDetail }) {
       flyNext = false;
       paintAllMarkers();
       paintHighlightSwitch();
+      paintOwnSwitch();
       paintPinNames();
-      mapOffline.setPlan(planCityTiles({ center: config.center, points }), document.querySelector('[data-city-name]')?.textContent);
+      mapOffline.setPlan(planCityTiles({ center: config.center, points: basePoints }), document.querySelector('[data-city-name]')?.textContent);
       document.dispatchEvent(new CustomEvent('map:city')); // the search field starts empty in every city
     },
     /** Call when the guide view becomes visible again: Leaflet cannot measure a hidden container. */
@@ -733,6 +786,10 @@ export function initMap({ openDetail }) {
       // Street level (every group is split there) with the point above the card, never under it.
       revealAboveCard(point, { zoom: Math.min(map.getMaxZoom(), Math.max(map.getZoom(), LOOSE_FROM_ZOOM)) });
     },
+    /** Is this place among the ones the filters show? */
+    isShown(id) { return filteredPoints().some((point) => point.id === id); },
+    /** Repaints the card of a place without moving the map. */
+    reopen(id) { const point = points.find((item) => item.id === id); if (point) selectPoint(point); },
     /** Removes one active filter: key 'day' | 'kind' | 'only' and its value (without a value, the whole group). */
     clearFilter(key, value) {
       const group = { day: 'days', kind: 'kinds', only: 'only' }[key];

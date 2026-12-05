@@ -65,6 +65,8 @@
   <link rel="modulepreload" href="js/modules/offline-texts.js">
   <link rel="modulepreload" href="js/modules/offline.js">
   <link rel="modulepreload" href="js/modules/overlay-history.js">
+  <link rel="modulepreload" href="js/modules/own-places-ui.js">
+  <link rel="modulepreload" href="js/modules/own-places.js">
   <link rel="modulepreload" href="js/modules/phrases-ui.js">
   <link rel="modulepreload" href="js/modules/phrases.js">
   <link rel="modulepreload" href="js/modules/placeholder-art.js">
@@ -294,6 +296,7 @@
             <button class="filter map-only-filter" data-map-only="sellos" aria-pressed="false">Solo con sello</button>
             <button class="filter map-only-filter" data-map-only="recomendados" aria-pressed="false">Solo recomendados</button>
             <button class="filter map-only-filter" data-map-only="destacados" aria-pressed="false" hidden>Solo destacados</button>
+            <button class="filter map-only-filter" data-map-only="mios" aria-pressed="false" hidden>Solo mis puntos</button>
           </div>
         </details>
         </details>
@@ -498,6 +501,7 @@
     </div>
     <div class="map-view-tools">
       <button type="button" class="map-fab map-offline-fab" data-map-sheet="offline" aria-expanded="false" id="map-offline-button" data-state="none" aria-label="Mapa sin guardar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18Z"/><path class="map-offline-check" d="m9.5 13.5 2 2 3.5-3.5"/><path class="map-offline-down" d="M12 10.5v5m-2.2-2.2L12 15.5l2.2-2.2"/></svg></button>
+      <button type="button" class="map-fab map-add-fab" id="map-add-button" aria-haspopup="dialog" aria-label="Añadir un punto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4zM12 7v6M9 10h6"/></svg></button>
       <button type="button" class="map-fab" data-map-sheet="nearby" aria-expanded="false" id="map-nearby-button" aria-label="Cerca de mí"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
     <section class="map-card" id="map-card" aria-label="Lugar seleccionado" hidden>

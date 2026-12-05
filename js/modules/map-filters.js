@@ -2,10 +2,10 @@
 // Pure functions (no DOM, no Leaflet) so the rules can be tested on their own.
 //   days:  day values ('8', '9', 'extra'…). Empty = every day.
 //   kinds: 'visitas' (everything that is not a restaurant) and/or 'restaurantes'. Empty = both.
-//   only:  'pendientes' (visitable places not yet visited), 'sellos' (places with a stamp), 'recomendados' (food recommended by friends, not in the plan) and/or 'destacados' (highlighted by the traveller). Each one narrows the result.
+//   only:  'pendientes' (visitable places not yet visited), 'sellos' (places with a stamp), 'recomendados' (food recommended by friends, not in the plan) and/or 'destacados' (highlighted by the traveller), 'mios' (added by the traveller). Each one narrows the result.
 
 export const KIND_LABELS = { visitas: 'Visitas', restaurantes: 'Comida' };
-export const ONLY_LABELS = { pendientes: 'Pendientes', sellos: 'Con sello', recomendados: 'Recomendados', destacados: 'Destacados' };
+export const ONLY_LABELS = { pendientes: 'Pendientes', sellos: 'Con sello', recomendados: 'Recomendados', destacados: 'Destacados', mios: 'Mis puntos' };
 
 export function emptyFilters() {
   return { days: [], kinds: [], only: [] };
@@ -24,6 +24,7 @@ export function matchesDay(point, days) {
 
 export function matchesKind(point, kinds) {
   if (!kinds.length) return true;
+  if (point.own) return false; // the user's own places have no kind (nor day)
   const isRestaurant = point.type === 'restaurant';
   return (kinds.includes('restaurantes') && isRestaurant) || (kinds.includes('visitas') && !isRestaurant);
 }
@@ -34,6 +35,7 @@ export function matchesOnly(point, only, isPending, isHighlighted = () => false)
   if (only.includes('sellos') && !point.stamp) return false;
   if (only.includes('recomendados') && !point.recommended) return false;
   if (only.includes('destacados') && !isHighlighted(point)) return false;
+  if (only.includes('mios') && !point.own) return false;
   return true;
 }
 
@@ -48,11 +50,12 @@ export function exclusionReasons(point, filters, { dayLabel = (value) => value, 
     const [day] = filters.days;
     reasons.push(filters.days.length > 1 ? 'No es de tus días' : `No es ${day === 'extra' ? 'de' : 'del'} ${dayLabel(day)}`);
   }
-  if (!matchesKind(point, filters.kinds)) reasons.push(point.type === 'restaurant' ? 'Es comida' : 'No es comida');
+  if (!matchesKind(point, filters.kinds)) reasons.push(point.own ? 'Es un punto tuyo' : point.type === 'restaurant' ? 'Es comida' : 'No es comida');
   if (filters.only.includes('pendientes') && !isPending(point)) reasons.push(point.type === 'hotel' ? 'No es una visita' : 'Ya visitado');
   if (filters.only.includes('sellos') && !point.stamp) reasons.push('Sin sello');
   if (filters.only.includes('recomendados') && !point.recommended) reasons.push('No es recomendado');
   if (filters.only.includes('destacados') && !isHighlighted(point)) reasons.push('Sin destacar');
+  if (filters.only.includes('mios') && !point.own) reasons.push('No es tuyo');
   return reasons;
 }
 

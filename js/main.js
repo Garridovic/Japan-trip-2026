@@ -29,6 +29,7 @@ import { initCurrency } from './modules/currency-ui.js';
 import { hideBarWhileTyping } from './modules/keyboard-sheet.js';
 import { initMapView } from './modules/map-view.js';
 import { initMapSearch } from './modules/map-search-ui.js';
+import { initOwnPlaces } from './modules/own-places-ui.js';
 import { initUpdates } from './modules/updates.js';
 import { initToday } from './modules/today.js';
 import { initHero } from './modules/hero-ui.js';
@@ -103,6 +104,13 @@ async function start() {
   let navigateCityRef = () => {};
   const mapView = initMapView({ map, cities, onCity: (cityId) => navigateCityRef(cityId, { keepView: true }) });
   initMapSearch({ map });
+  initOwnPlaces({ // the «+» of the full-screen map: places added from a Google Maps link
+    map, mapView,
+    activeCity: () => activeCityId,
+    goToCity: (cityId) => navigateCityRef(cityId, { keepView: true }),
+    loadCities: () => Promise.all(cities.map(async (entry) => ({ id: entry.id, name: entry.name, center: (await loadCity(entry.id, entry)).city.map.center }))),
+    guidePoints: async (cityId) => indexCity(cityId, await loadCity(cityId, cities.find((city) => city.id === cityId))).points
+  });
   let navigateViewRef = async () => {};
   const jumpToSearch = async (view, inputId, text) => {
     await navigateViewRef(view);

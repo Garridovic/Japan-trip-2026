@@ -194,7 +194,7 @@ export function initMapView({ map, doc = document, cities = [], onCity = () => {
     const { point, content, nearby } = event.detail;
     if (openSheet) closeSheet();
     cardBody.replaceChildren(content);
-    cardNearby.replaceChildren(...nearby.map((item) => h('button', { type: 'button', class: 'map-near-chip', onclick: () => map.select(item.point.id) },
+    cardNearby.replaceChildren(...nearby.map((item) => h('button', { type: 'button', class: `map-near-chip${item.point.own ? ' own-chip' : ''}`, onclick: () => map.select(item.point.id) },
       h('strong', {}, item.point.name), h('span', {}, item.label))));
     card.hidden = false;
     card.scrollTop = 0;

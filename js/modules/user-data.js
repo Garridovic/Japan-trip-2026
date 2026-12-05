@@ -15,7 +15,7 @@
 import { STORE_KEY, LEGACY_KEY, migrateChecklist, upgradeData } from './checklist.js';
 
 export const CHECKLIST_KEY = STORE_KEY;
-export const SYNCED_KEYS = Object.freeze(['visited-v1', 'japan-trip:phrase-favorites', 'japan-trip:dish-favorites', 'japan-trip:dish-tried', CHECKLIST_KEY, 'stamps-v1', 'highlights-v1']);
+export const SYNCED_KEYS = Object.freeze(['visited-v1', 'japan-trip:phrase-favorites', 'japan-trip:dish-favorites', 'japan-trip:dish-tried', CHECKLIST_KEY, 'stamps-v1', 'highlights-v1', 'own-places-v1']);
 const UPDATED_KEY = 'user-data-updated-at';
 const BASE_KEY = 'user-data-synced-base';
 const SCHEMA_KEY = 'user-data-synced-schema';
