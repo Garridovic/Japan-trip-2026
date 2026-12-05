@@ -157,14 +157,7 @@ export function initMapView({ map, doc = document, cities = [], onCity = () => {
   };
   if (saveButton && typeof MutationObserver === 'function') new MutationObserver(paintOffline).observe(saveButton, { attributes: true, attributeFilter: ['data-state'] });
   paintOffline();
-  const routeButton = byId('map-route-button');
-  const paintRouteButton = () => {
-    const { route } = lastState;
-    routeButton.hidden = !route?.available;
-    routeButton.setAttribute('aria-pressed', String(Boolean(route?.on)));
-  };
-  routeButton.addEventListener('click', () => map.setRoute(routeButton.getAttribute('aria-pressed') !== 'true'));
-  doc.addEventListener('map:state', (event) => { lastState = event.detail; paintState(); paintRouteButton(); });
+  doc.addEventListener('map:state', (event) => { lastState = event.detail; paintState(); });
 
   // City switcher: a red chip with the active city opens the «Ciudad» sheet (one card per city). Choosing one changes the
   // active city of the whole app (guide included) without leaving the map; the map flies to it (see main.js).

@@ -1,7 +1,7 @@
 {
-  "version": "1c991c62a4",
+  "version": "1c81c0e3cf",
   "sizes": {
-    "required": 1630831,
+    "required": 1643325,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -160,6 +160,7 @@
     "js/modules/user-data.js",
     "js/modules/version.js",
     "js/modules/views.js",
+    "js/modules/visit-order.js",
     "js/modules/visited.js",
     "js/modules/weather-ui.js",
     "js/modules/weather.js",

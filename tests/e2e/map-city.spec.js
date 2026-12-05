@@ -66,7 +66,6 @@ test.describe('city switcher in the full-screen map', () => {
     await expect(page.locator('#map-search-input')).toHaveValue('');
     await expect(page.locator('#map-filters-count')).toBeHidden();
     await expect(page.locator('#map-card')).toBeHidden();
-    await expect(page.locator('#map-route-button')).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('picking the current city only closes the sheet', async ({ page }) => {

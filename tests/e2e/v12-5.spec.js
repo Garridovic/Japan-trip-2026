@@ -316,23 +316,4 @@ test.describe('map card and day route (V12.6)', () => {
     await page.locator(SVG_MARKERS).nth(1).dispatchEvent('click');
     await expect(page.locator('.leaflet-popup')).toBeVisible();
   });
-
-  test('the day route button appears only with a single day filtered and draws numbered stops', async ({ page }) => {
-    await page.goto('/?view=mapa');
-    await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
-    const button = page.locator('#map-route-button');
-    await expect(button).toBeHidden();
-    await page.locator('#map-filters-button').click();
-    await page.locator('.map-filter[data-map-filter="12"]').click();
-    await expect(button).toBeVisible();
-    await button.click();
-    await expect(button).toHaveAttribute('aria-pressed', 'true');
-    const stops = kyoto.places.filter((p) => String(p.day) === '12' && p.type !== 'restaurant' && p.type !== 'hotel').length;
-    await expect(page.locator('.route-number')).toHaveCount(stops);
-    await expect(page.locator('.route-number').first()).toHaveText('1');
-    await button.click();
-    await expect(page.locator('.route-number')).toHaveCount(0);
-    await page.locator('.map-filter[data-map-filter="todos"]').click();
-    await expect(button).toBeHidden();
-  });
 });

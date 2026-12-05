@@ -35,7 +35,7 @@ export const CLICKS = [
   ['#save-offline-map', 'mapa/guardar'],
   ['#locate-me, #follow-me', 'mapa/ubicacion'],
   ['.map-filter, .map-kind-filter, .map-only-filter', 'mapa/filtrar'],
-  ['#map-route-button', 'mapa/ruta-del-dia'],
+  ['#map-order-toggle', 'mapa/orden-de-visita'],
   ['.map-city-card, .city-tabs [data-city]', 'ciudad/elegir'],
   ['a.map-card-action.is-primary', 'mapa/como-llegar'],
   ['[data-taxi]', 'taxi/abrir'],

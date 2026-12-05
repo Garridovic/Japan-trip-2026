@@ -7,6 +7,7 @@
   "days": [
     {
       "key": "15",
+      "mapOrder": [["sumiyoshi"], ["dotonbori", "hozenji", "shinsaibashisuji"]],
       "date": "2026-12-15",
       "label": "15 diciembre",
       "route": "Kioto → Osaka · Sumiyoshi · Dotonbori",
@@ -165,6 +166,7 @@
     },
     {
       "key": "16",
+      "mapOrder": [["osakajo", "kuromon", "nambayasaka"]],
       "date": "2026-12-16",
       "label": "16 diciembre",
       "route": "Castillo → Kuromon → Namba Yasaka → Den Den → Shinsekai → Umeda",

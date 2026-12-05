@@ -11,6 +11,7 @@ import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } 
 import { buildMapIndex, searchPoints } from './map-search.js';
 import { emptyFilters, toggleValue, matchesFilters, singleRouteDay, activeFilterList, describeFilters } from './map-filters.js';
 import { clusteringEnabled, clusterOptions, clusterLabel, clusterName, HIT_SIZE, LOOSE_FROM_ZOOM } from './map-cluster.js';
+import { visitOrder, mergeClose, groupInfo, stepAside, ORDER_KEY, SPLIT_ZOOM } from './visit-order.js';
 
 const HOTEL_COLOR = '#273d70';
 const FALLBACK_COLOR = '#64748b';
@@ -37,7 +38,8 @@ export function initMap({ openDetail }) {
   const looseLayer = L.featureGroup().addTo(map);
   const highlights = highlightStore();
   const isHighlighted = (point) => highlights.has(cityId, point.id);
-  const layerFor = (point) => (point.booked || isHighlighted(point) ? looseLayer : markerLayer);
+  // Numbered stops never hide in a group either: a group counts places, a number says when you go.
+  const layerFor = (point) => (point.booked || isHighlighted(point) || numberOf(point) ? looseLayer : markerLayer);
   const paintPinNames = () => mapElement.classList.toggle('show-pin-names', map.getZoom() >= LABEL_FROM_ZOOM);
   map.on('zoomend', paintPinNames);
   const isOnMap = (point) => layerFor(point).hasLayer(markerByKey.get(cityKey(cityId, point.id)));
@@ -60,7 +62,12 @@ export function initMap({ openDetail }) {
   const visited = visitedStore();
   const inMapView = () => document.body.dataset.view === 'mapa';
   const routeLayer = L.layerGroup().addTo(map);
-  let routeOn = false;
+  const orderGroupLayer = L.layerGroup().addTo(map);
+  const orderToggle = byId('map-order-toggle');
+  let orderOn = true;
+  try { orderOn = localStorage.getItem(ORDER_KEY) !== 'off'; } catch { /* blocked storage: on */ }
+  let order = visitOrder();
+  let merged = new Set(); // ids of the numbered stops drawn inside a merged marker
   const visitButtons = new Map(); // point id -> popup button, repainted when the mark changes
   const pinButtons = new Map(); // point id -> {popup, card} «Destacar» buttons
 
@@ -210,19 +217,40 @@ export function initMap({ openDetail }) {
     if (pinned) classes.push('is-highlighted');
     if (state === 'hit') classes.push('is-search-hit');
     if (state === 'dim') classes.push('is-search-dim');
+    const stop = numberOf(point);
+    const dayTag = stop && !singleRouteDay(filters) ? `día ${stop.day}` : '';
+    // The classes carry the whole look: the icon is only rebuilt when they change.
+    if (stop) classes.push('is-numbered', `stop-${stop.day}-${stop.number}`);
+    if (dayTag) classes.push('has-day-tag');
+    if (merged.has(point.id)) classes.push('is-merged');
+    if (isOffPlan(point)) classes.push('is-off-plan');
     return L.divIcon({
       className: classes.join(' '),
       // The name is data: it goes in as an element's text, never as markup.
-      html: pinned
-        ? h('div', { 'aria-hidden': 'true' }, h('span', { style: `--marker-color:${markerColorForPoint(point)}` }), h('b', { class: 'poi-pin-name' }, pinLabel(point.name)))
-        : `<span style="--marker-color:${markerColorForPoint(point)}" aria-hidden="true"></span>`,
+      html: iconContent(point, { pinned, stop, dayTag }),
       iconSize: [HIT_SIZE, HIT_SIZE],
       iconAnchor: [HIT_SIZE / 2, HIT_SIZE / 2]
     });
   }
-  const baseZ = (point) => (isHighlighted(point) ? 600 : point.booked ? 400 : point.type === 'hotel' ? 300 : point.type === 'restaurant' ? 250 : 200);
+  function iconContent(point, { pinned, stop, dayTag }) {
+    const style = `--marker-color:${markerColorForPoint(point)}`;
+    const tag = dayTag && h('em', { class: 'poi-day-tag', style }, dayTag);
+    if (pinned) {
+      return h('div', { 'aria-hidden': 'true' }, h('span', { style }, stop && h('i', { class: 'poi-pin-number' }, String(stop.number))),
+        h('b', { class: 'poi-pin-name' }, pinLabel(point.name)), tag);
+    }
+    if (!stop) return `<span style="--marker-color:${markerColorForPoint(point)}" aria-hidden="true"></span>`;
+    // With one day on screen a booked stop also says its time.
+    const time = !dayTag && point.booked?.time;
+    return h('div', { 'aria-hidden': 'true' }, h('span', { class: 'poi-number', style }, String(stop.number)), tag,
+      time && h('em', { class: 'poi-day-tag is-time' }, `Reserva ${time}`));
+  }
+  const baseZ = (point) => (isHighlighted(point) ? 600 : point.type === 'hotel' ? 580 : numberOf(point) ? (point.booked ? 560 : 500) : point.booked ? 400 : point.type === 'restaurant' ? 250 : 200);
 
-  const markerTitle = (point) => (isHighlighted(point) ? `${point.name}, destacado` : point.name);
+  const markerTitle = (point) => {
+    const stop = numberOf(point);
+    return [point.name, stop && `día ${stop.day}, parada ${stop.number}`, isHighlighted(point) && 'destacado'].filter(Boolean).join(', ');
+  };
 
   function buildMarker(point) {
     const marker = L.marker([point.lat, point.lng], { icon: pointIcon(point), zIndexOffset: baseZ(point), title: markerTitle(point), alt: markerTitle(point) });
@@ -254,7 +282,7 @@ export function initMap({ openDetail }) {
     // Visited and search state live in the icon's classes, so a point inside a group keeps them when it comes out.
     // Only a changed look replaces the icon: rebuilding 60 icons on every refresh would slow the map's own animations.
     const icon = pointIcon(point);
-    if (marker.options.icon?.options.className !== icon.options.className) {
+    if (marker.options.icon?.options.className !== icon.options.className || marker.options.title !== markerTitle(point)) {
       marker.options.title = marker.options.alt = markerTitle(point);
       marker.setIcon(icon);
       // Leaflet reuses the element on the map and only writes the title on a new one.
@@ -278,22 +306,72 @@ export function initMap({ openDetail }) {
   const isShown = (point) => matchesFilters(point, filters, isPending, isHighlighted);
   const filteredPoints = () => points.filter(isShown);
 
-  /** Day route: the day's stops joined in order (only when exactly one day is filtered). */
-  const routeStops = () => {
-    const day = singleRouteDay(filters);
-    return day ? points.filter((point) => String(point.day).split(',').includes(day) && point.type !== 'restaurant' && point.type !== 'hotel') : [];
-  };
+  /** The number a point shows now: { day, number }, or null (switch off, searching, or its day is filtered out). */
+  function numberOf(point) {
+    const stop = orderOn && !searchHits ? order.stops.get(point.id) : null;
+    return stop && (!filters.days.length || filters.days.includes(stop.day)) ? stop : null;
+  }
+  /** With numbers on the map, what is not part of any day's plan steps back, unless a filter asks for it. */
+  const isOffPlan = (point) => (point.type === 'restaurant' || point.day === 'extra')
+    && orderOn && !searchHits && !filters.kinds.length && !filters.only.length && !isHighlighted(point)
+    && points.some((other) => numberOf(other) && isShown(other));
+
+  /** Line of the day (only with exactly one day filtered and all its stops on screen); a run never crosses the free afternoon. */
   function paintRoute() {
     routeLayer.clearLayers();
-    const stops = routeStops();
-    if (!routeOn || stops.length < 2) return;
+    const day = singleRouteDay(filters);
+    const runs = day && orderOn && !searchHits ? order.runs.get(day) : null;
+    if (!runs) return;
+    const byPointId = new Map(points.map((point) => [point.id, point]));
+    const stops = runs.flat().map((id) => byPointId.get(id));
+    if (!stops.every((point) => point && isShown(point))) return;
     const color = markerColorForPoint(stops[0]);
-    routeLayer.addLayer(L.polyline(stops.map((stop) => [stop.lat, stop.lng]), { color, weight: 4, opacity: 0.75, dashArray: '2 8', lineCap: 'round' }));
-    stops.forEach((stop, i) => routeLayer.addLayer(L.marker([stop.lat, stop.lng], {
-      interactive: false, zIndexOffset: 500,
-      icon: L.divIcon({ className: 'route-number', html: `<span style="--marker-color:${color}">${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] })
-    })));
+    for (const run of runs) {
+      if (run.length < 2) continue;
+      const line = run.map((id) => [byPointId.get(id).lat, byPointId.get(id).lng]);
+      routeLayer.addLayer(L.polyline(line, { color: '#fff', weight: 7, opacity: 0.9, interactive: false }));
+      routeLayer.addLayer(L.polyline(line, { color, weight: 3.5, interactive: false, className: 'route-line' }));
+    }
   }
+
+  /** Numbers that would cover each other join in one marker until the map is close enough. */
+  function paintOrderGroups() {
+    orderGroupLayer.clearLayers();
+    const zoom = map.getZoom();
+    // Booked and highlighted places keep their own marker, as they do with the cluster groups.
+    const alone = (point) => point.booked || isHighlighted(point);
+    // The hotel (its card has the taxi screen) must stay tappable too.
+    const obstacles = points.filter((point) => isShown(point) && (point.type === 'hotel' || (numberOf(point) && alone(point)))).map((point) => map.project([point.lat, point.lng], zoom));
+    const items = zoom >= SPLIT_ZOOM ? [] : points
+      .filter((point) => numberOf(point) && isShown(point) && !alone(point))
+      .map((point) => ({ point, ...numberOf(point) }))
+      .sort((a, b) => Number(a.day) - Number(b.day) || a.number - b.number)
+      .map((item) => { const { x, y } = map.project([item.point.lat, item.point.lng], zoom); return { ...item, x, y }; });
+    const groups = mergeClose(items).filter((group) => group.length > 1);
+    const next = new Set(groups.flat().map((item) => item.point.id));
+    const changed = [...new Set([...merged, ...next])].filter((id) => merged.has(id) !== next.has(id));
+    merged = next;
+    points.filter((point) => changed.includes(point.id)).forEach(paintSearchMarker);
+    for (const group of groups) {
+      const info = groupInfo(group);
+      const color = info.day ? markerColorForPoint(group[0].point) : '#22303c';
+      const tag = !info.day ? 'días' : singleRouteDay(filters) ? '' : `día ${info.day}`;
+      const spot = stepAside(group[0], obstacles, HIT_SIZE);
+      const marker = L.marker(map.unproject([spot.x, spot.y], zoom), {
+        zIndexOffset: 650,
+        title: info.name,
+        icon: L.divIcon({
+          className: 'order-group',
+          html: `<b style="--marker-color:${color}" aria-hidden="true">${info.label}</b>${tag ? `<em style="--marker-color:${color}" aria-hidden="true">${tag}</em>` : ''}`,
+          iconSize: [HIT_SIZE, HIT_SIZE],
+          iconAnchor: [HIT_SIZE / 2, HIT_SIZE / 2]
+        })
+      });
+      marker.on('click', () => map.fitBounds(L.latLngBounds(group.map((item) => [item.point.lat, item.point.lng])), { padding: [80, 80], maxZoom: SPLIT_ZOOM, animate: !reducedMotionNow() }));
+      orderGroupLayer.addLayer(marker);
+    }
+  }
+  map.on('zoomend', () => { if (points.length) paintOrderGroups(); });
   const PIN_HEAD = 44; // px from the point to the top of its pin (40 when a search enlarges it), with a little air
   const PIN_FOOT = 28; // px from the point to the bottom of its name
   /** Lowest edge of what floats over the top of the full-screen map, in map pixels. */
@@ -352,7 +430,8 @@ export function initMap({ openDetail }) {
   let flyNext = false; // set by setCity({ fly }) for the one refresh that moves the map to the new city
   const reducedMotion = reducedMotionNow;
 
-  function refreshMapPoints() {
+  function refreshMapPoints({ fit = true } = {}) {
+    merged = new Set();
     const visiblePoints = filteredPoints();
     markerLayer.clearLayers();
     looseLayer.clearLayers();
@@ -362,9 +441,9 @@ export function initMap({ openDetail }) {
       const hit = visiblePoints.filter((point) => searchHits.has(point.id));
       if (!hit.length) searchHits = null; // the filters left no match: back to the normal look
     }
-    paintSearch();
     const fitPoints = searchHits ? visiblePoints.filter((point) => searchHits.has(point.id)) : visiblePoints;
-    if (visiblePoints.length) {
+    paintSearch();
+    if (fit && visiblePoints.length) {
       const bounds = L.latLngBounds(fitPoints.map((point) => [point.lat, point.lng]));
       if (userLatLng) {
         const nearest = Math.min(...fitPoints.map((point) => distanceKm(userLatLng, point)));
@@ -374,7 +453,9 @@ export function initMap({ openDetail }) {
       else map.fitBounds(bounds.pad(0.12), searchHits ? { maxZoom: 16 } : {});
     }
     if (userLatLng) renderNearby();
+    mapElement.classList.toggle('has-visit-order', points.some((point) => numberOf(point) && isShown(point)));
     paintRoute();
+    paintOrderGroups();
     announce();
   }
 
@@ -391,8 +472,7 @@ export function initMap({ openDetail }) {
       filters: activeFilterList(filters, dayLabel),
       shown: filteredPoints().length,
       total: points.length,
-      search: searchHits ? filteredPoints().filter((point) => searchHits.has(point.id)).length : null,
-      route: { available: routeStops().length >= 2, on: routeOn }
+      search: searchHits ? filteredPoints().filter((point) => searchHits.has(point.id)).length : null
     } }));
   }
   visited.subscribe(({ id }) => {
@@ -441,6 +521,15 @@ export function initMap({ openDetail }) {
   }));
   onlyButtons.forEach((button) => button.addEventListener('click', () => applyFilters({ ...filters, only: toggleValue(filters.only, button.dataset.mapOnly) })));
 
+  const paintOrderToggle = () => orderToggle.setAttribute('aria-checked', String(orderOn));
+  paintOrderToggle();
+  orderToggle.addEventListener('click', () => {
+    orderOn = !orderOn;
+    try { localStorage.setItem(ORDER_KEY, orderOn ? 'on' : 'off'); } catch { /* private mode: for this visit only */ }
+    paintOrderToggle();
+    refreshMapPoints({ fit: false });
+  });
+
   function renderDayFilters() {
     const days = [
       { value: 'todos', label: 'Todos los días' },
@@ -470,7 +559,7 @@ export function initMap({ openDetail }) {
       ...(hasAlternatives() ? config.alternativeCategories.map((category) => item(swatch({ style: `background:${category.color}` }), category.legend)) : []),
       item(swatch({ class: 'highlight-shape' }), 'Alfiler rojo · lugar que has destacado'),
       item(swatch({ class: 'visited-shape' }), '✓ Atenuado · ya visitado'),
-      item(swatch({ class: 'route-shape' }), 'Número · orden de la ruta del día'),
+      item(swatch({ class: 'route-shape' }), 'Número · orden de visita de las paradas fijas (con un solo día, unidas por una línea)'),
       item(swatch({ class: 'location' }), 'Azul intenso · tu ubicación GPS'),
       item(swatch({ class: 'accuracy' }), 'Azul claro · precisión estimada del GPS')
     ];
@@ -582,7 +671,10 @@ export function initMap({ openDetail }) {
 
   return {
     /** Replaces markers, filters and legend with the data of the given city. */
-    setCity(index, cityConfig, { fly = false } = {}) {
+    setCity(index, cityConfig, { fly = false, days = [] } = {}) {
+      order = visitOrder(days);
+      merged = new Set();
+      orderGroupLayer.clearLayers();
       flyNext = fly && !reducedMotion();
       cityId = index.cityId;
       config = cityConfig;
@@ -596,7 +688,6 @@ export function initMap({ openDetail }) {
       filters = emptyFilters();
       searchHits = null;
       searchIndex = buildMapIndex(points);
-      routeOn = false;
       routeLayer.clearLayers();
       renderDayFilters();
       // A city with nothing recommended (Hakone) does not offer the switch: it could only answer «Ver 0 lugares».
@@ -617,8 +708,6 @@ export function initMap({ openDetail }) {
     refresh() { map.invalidateSize(); },
     /** After the map moves into the full-screen view: re-measure and fit the visible points again. */
     refit() { map.invalidateSize(); refreshMapPoints(); },
-    /** Shows or hides the day route; returns whether it is on. */
-    setRoute(on) { routeOn = Boolean(on); paintRoute(); announce(); return routeOn; },
     /** Opens the card of a place (used by the carousel). */
     select(id) {
       const point = points.find((item) => item.id === id);

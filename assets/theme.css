@@ -189,7 +189,7 @@ body[data-view="mapa"] { overflow: hidden; }
 .map-view-canvas { position: absolute; inset: 0; }
 .map-view #city-map { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Controles: botón de filtros + una sola píldora arriba a la izquierda; nube, «Cerca de mí» y zoom abajo a la derecha. */
-.map-view-controls { position: absolute; z-index: 1000; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; } /* «Ruta del día» drops to a second row when the pill leaves no room */
+.map-view-controls { position: absolute; z-index: 1000; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; }
 .map-view-controls > * { pointer-events: auto; }
 .map-view-tools { position: absolute; z-index: 1000; right: 10px; bottom: 110px; display: flex; flex-direction: column; gap: 10px; }
 .map-view.has-sheet .map-view-tools, .map-view.has-sheet .leaflet-bottom { visibility: hidden; }
@@ -580,8 +580,6 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .map-near-chip { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; max-width: 170px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); color: var(--ink); font: inherit; text-align: left; scroll-snap-align: start; cursor: pointer; }
 .map-near-chip strong { font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .map-near-chip span { color: var(--muted); font-size: .875rem; }
-.route-number span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--marker-color, var(--accent)); color: #fff; border: 2px solid #fff; font-size: .75rem; font-weight: 850; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
-#map-route-button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 @media print { .map-card { display: none; } }
 .map-card-body > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .map-card-body .popup-title, .map-card-body .popup-meta, .map-card-body .popup-booked { flex-basis: 100%; }
@@ -1362,3 +1360,32 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
   .map-card .map-card-content:has(.highlight-toggle) .map-card-actions { gap: 4px; padding-right: 48px; }
   .map-card .map-card-heading .highlight-toggle { position: absolute; right: 0; bottom: 4px; }
 }
+
+/* ====== «Orden de visita»: numbered stops, merged numbers and the switch ====== */
+/* The number sits on a darker shade of the day colour so white stays readable on every day. */
+.poi-marker.is-numbered.is-recommended span.poi-number { width: auto; height: 28px; border: 2.5px solid #fff; border-radius: 14px; clip-path: none; filter: none; transform: none; background: color-mix(in srgb, var(--marker-color) 78%, #000); }
+/* With numbers on the map, the groups of everything else step back so two kinds of figures do not compete. */
+.has-visit-order .poi-cluster span { opacity: .6; }
+.poi-marker.is-numbered > div { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.poi-marker.is-numbered span.poi-number, .order-group b { display: grid; place-items: center; box-sizing: border-box; width: auto; min-width: 28px; height: 28px; padding: 0 6px; border: 2.5px solid #fff; border-radius: 14px; background: var(--marker-color); background: color-mix(in srgb, var(--marker-color) 78%, #000); color: #fff; font-size: .85rem; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.poi-marker.is-numbered.is-booked span.poi-number { box-shadow: 0 0 0 3px var(--marker-color), 0 2px 8px rgba(0,0,0,.45); }
+.poi-day-tag, .order-group em { position: absolute; top: 35px; left: 50%; transform: translateX(-50%); padding: 2px 4px; border: 1.5px solid #fff; border-radius: 6px; background: var(--marker-color); background: color-mix(in srgb, var(--marker-color) 78%, #000); color: #fff; font-size: .65rem; font-style: normal; font-weight: 800; line-height: 1.1; white-space: nowrap; pointer-events: none; }
+.poi-day-tag.is-time { background: #fff; color: #22303c; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+/* A highlighted stop keeps its red pin; the number takes the place of the dot. */
+.poi-marker.is-highlighted.is-numbered > div { display: block; }
+.poi-marker.is-highlighted.is-numbered > div > span::after { content: none; }
+.poi-pin-number { display: grid; place-items: center; width: 100%; height: 100%; transform: rotate(45deg); color: #fff; font-size: .8rem; font-style: normal; font-weight: 850; line-height: 1; }
+.poi-marker.is-highlighted .poi-day-tag { top: -26px; }
+.poi-marker.is-numbered.is-visited span.poi-number { opacity: .45; }
+.poi-marker.is-merged { visibility: hidden; }
+.poi-marker.is-off-plan > span { opacity: .55; }
+.order-group { display: grid; place-items: center; background: transparent; border: 0; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.order-group:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -2px; }
+.map-order-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: calc(100% - 28px); min-height: 56px; margin: 0 14px 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.map-order-toggle strong { display: block; font-size: .9rem; }
+.map-order-toggle small { display: block; color: var(--muted); font-size: .8rem; }
+.map-order-toggle i { position: relative; flex: none; width: 48px; height: 28px; border-radius: 14px; background: var(--muted); }
+.map-order-toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); }
+.map-order-toggle[aria-checked="true"] i { background: var(--accent); }
+.map-order-toggle[aria-checked="true"] i::after { left: 23px; background: var(--accent-ink); }
+.map-order-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }

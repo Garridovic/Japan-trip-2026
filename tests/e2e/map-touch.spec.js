@@ -6,7 +6,8 @@ import { kyoto, SVG_MARKERS, RESTAURANT_MARKERS } from './helpers.js';
 const POINTS = '#city-map .poi-marker';
 const GROUPS = '#city-map .poi-cluster';
 const phone = (width) => ({ viewport: { width, height: width === 320 ? 640 : 844 }, isMobile: true, hasTouch: true });
-const withGroups = (page) => page.addInitScript(() => localStorage.setItem('map-cluster-enabled', '1'));
+// These tests are about the groups: «Orden de visita» keeps its numbered stops out of them (see visit-order.spec.js).
+const withGroups = (page) => page.addInitScript(() => { localStorage.setItem('map-cluster-enabled', '1'); localStorage.setItem('map-visit-order', 'off'); });
 
 /** Boxes of the points and groups that are on screen. */
 const onScreen = (page) => page.evaluate(() => [...document.querySelectorAll('#city-map .poi-marker, #city-map .poi-cluster')]

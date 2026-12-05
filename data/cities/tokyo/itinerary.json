@@ -52,6 +52,7 @@
     },
     {
       "key": "9",
+      "mapOrder": [["pokepark", "yanaka", "scai", "daienji", "nezu", "yanakaginza", "ameyoko", "akihabara"]],
       "date": "2026-12-09",
       "label": "9 diciembre",
       "route": "PokéPark → Yanaka → Nezu → Ameyoko → Akihabara",
@@ -147,6 +148,7 @@
     },
     {
       "key": "10",
+      "mapOrder": [["shinjukugyoen"]],
       "date": "2026-12-10",
       "label": "10 diciembre",
       "route": "Tokio → Hakone",
@@ -192,6 +194,7 @@
     },
     {
       "key": "18",
+      "mapOrder": [["kaminarimon", "sensoji", "okta"]],
       "date": "2026-12-18",
       "label": "18 diciembre",
       "route": "Nara → Tokio · cita en Okta 17:00 · Yakitori Tsukada",
@@ -268,6 +271,7 @@
     },
     {
       "key": "19",
+      "mapOrder": [["zojoji", "jimbocho"]],
       "date": "2026-12-19",
       "label": "19 diciembre",
       "route": "Zōjō-ji → Jimbocho → tarde a elegir",
@@ -484,6 +488,7 @@
     },
     {
       "key": "20",
+      "mapOrder": [["marunouchi", "oedo"]],
       "date": "2026-12-20",
       "label": "20 diciembre",
       "route": "Mercado Oedo → Marunouchi → tarde a elegir",
@@ -676,6 +681,7 @@
     },
     {
       "key": "21",
+      "mapOrder": [["meiji", "harajuku", "shibuya", "kabukiza"], ["shimbashi"]],
       "date": "2026-12-21",
       "label": "21 diciembre",
       "route": "Meiji Jingu → Harajuku → Shibuya → kabuki → Ginza → Shimbashi",
@@ -829,6 +835,7 @@
     },
     {
       "key": "22",
+      "mapOrder": [["kappabashi"]],
       "date": "2026-12-22",
       "label": "22 diciembre",
       "route": "Sensō-ji → Kappabashi → tarde a elegir → Narita",

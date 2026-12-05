@@ -111,7 +111,7 @@ test.describe('full-screen map view', () => {
     await sheet.locator('#map-legend-summary').click();
     const entries = sheet.locator('#map-legend > span');
     for (const day of kyoto.city.map.dayFilters) await expect(entries.filter({ hasText: day.legend })).toHaveCount(1);
-    for (const text of ['Diamante', 'Círculo', 'Hotel', 'ya visitado', 'ruta del día', 'ubicación GPS']) {
+    for (const text of ['Diamante', 'Círculo', 'Hotel', 'ya visitado', 'orden de visita', 'ubicación GPS']) {
       await expect(entries.filter({ hasText: text })).toHaveCount(1);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

@@ -214,7 +214,7 @@ async function start() {
       renderCity({ journey, cityEntry: entry, bundle, global, stay: stays[stayIndex], stays, stayIndex, onStay });
       details.setCity({ ...index, events: bundle.events });
       guideTabs.resetCity();
-      map.setCity(index, bundle.city.map, { fly });
+      map.setCity(index, bundle.city.map, { fly, days: bundle.itinerary.days });
       mapNeedsFit = guideTabs.active() !== 'mapa';
       search.setCity({ places: bundle.places, restaurants: bundle.restaurants, extras: bundle.extras?.items ?? [] });
       weather.show(whereOf(), stays[stayIndex]);

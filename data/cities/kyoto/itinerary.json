@@ -6,6 +6,7 @@
   "days": [
     {
       "key": "11",
+      "mapOrder": [["nijo"], ["pontocho"]],
       "date": "2026-12-11",
       "label": "11 diciembre",
       "route": "Hakone → Kioto",
@@ -122,6 +123,7 @@
     },
     {
       "key": "12",
+      "mapOrder": [["fushimi", "kiyomizu", "sannenzaka"], ["kodaiji"]],
       "date": "2026-12-12",
       "label": "12 diciembre",
       "route": "Fushimi Inari → Kiyomizu → tarde a elegir → Kōdai-ji",
@@ -336,6 +338,7 @@
     },
     {
       "key": "13",
+      "mapOrder": [["bamboo", "tenryuji", "togetsu"], ["toji"]],
       "date": "2026-12-13",
       "label": "13 diciembre",
       "route": "Arashiyama → tarde a elegir → Tō-ji",
@@ -524,6 +527,7 @@
     },
     {
       "key": "14",
+      "mapOrder": [["bishamondo", "tobu"], ["nintendo"]],
       "date": "2026-12-14",
       "label": "14 diciembre",
       "route": "Yamashina → Uji",
