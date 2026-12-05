@@ -23,13 +23,14 @@ export class Auth0Client {
 `;
 
 /** Turns the feature on and fakes both the SDK and the Management API. `cloud` is the user_metadata japan_trip.data held "in the cloud". */
-async function enableAuth(page, { cloud = null, apiStatus = 200, seed = null } = {}) {
+async function enableAuth(page, { cloud = null, apiStatus = 200, seed = null, delayMs = 0 } = {}) {
   const api = { requests: [], cloud: cloud ? { v: 1, updatedAt: 1, data: cloud } : null };
   await page.route('**/assets/auth-config.js', (route) => route.fulfill({ contentType: 'text/javascript', body: CONFIG }));
   await page.route('**/assets/vendor/auth0-spa-js.production.esm.js', (route) => route.fulfill({ contentType: 'text/javascript', body: FAKE_SDK }));
   await page.route(`https://${DOMAIN}/api/v2/**`, async (route) => {
     const request = route.request();
     api.requests.push({ method: request.method(), body: request.postData() ? JSON.parse(request.postData()) : null, auth: request.headers().authorization });
+    if (delayMs && request.method() === 'GET') await new Promise((resolve) => setTimeout(resolve, delayMs)); // a slow connection
     if (apiStatus !== 200) return route.fulfill({ status: apiStatus, contentType: 'application/json', body: '{}' });
     if (request.method() === 'PATCH') { api.cloud = JSON.parse(request.postData()).user_metadata.japan_trip; return route.fulfill({ contentType: 'application/json', body: '{}' }); }
     return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ user_metadata: api.cloud ? { japan_trip: api.cloud } : {} }) });
@@ -319,3 +320,30 @@ test.describe('optional account (Auth0, Google)', () => {
     await expect(screen).toBeHidden();
   });
 });
+
+// Another device, already signed in, on a connection slower than what the guide waits at startup.
+for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+  test(`highlights that arrive after the map is drawn appear on it, and highlighting there keeps them, at ${viewport.width} px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    const api = await enableAuth(page, {
+      cloud: { 'highlights-v1': JSON.stringify({ kyoto: ['ryoanji'] }) },
+      seed: { 'fake-session': JSON.stringify({ sub: 'google-oauth2|123', name: 'Alex García', given_name: 'Alex' }) },
+      delayMs: 5000
+    });
+    await page.goto('/?view=mapa');
+    const pins = page.locator('.poi-marker.is-highlighted');
+    await expect(page.locator('.poi-marker:not(.is-merged), .poi-cluster').first()).toBeVisible({ timeout: 20_000 });
+    await expect(pins).toHaveCount(0); // the guide did not wait for the account
+    await expect(pins).toHaveCount(1, { timeout: 20_000 }); // no reload
+    await expect(pins).toHaveAttribute('title', /Ryoan-ji.*, destacado/);
+    await expect(page.locator('.toast')).toContainText('Se han traído cambios de tu cuenta');
+
+    await page.locator('#map-search-input').fill('kinkaku');
+    await page.locator('#map-search-input').press('Enter');
+    await expect(page.locator('#map-card-body')).toContainText('Kinkaku');
+    await page.locator('#map-card-body .highlight-toggle').click();
+    await expect.poll(() => JSON.parse(api.cloud?.data['highlights-v1'] ?? '{}').kyoto?.length, { timeout: 30_000 }).toBe(2);
+    expect(JSON.parse(api.cloud.data['highlights-v1']).kyoto).toContain('ryoanji');
+    await expect(pins).toHaveCount(2);
+  });
+}

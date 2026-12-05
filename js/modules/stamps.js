@@ -64,15 +64,23 @@ export const stampPlaces = (places) => places.filter((place) => place.stamp && S
 const localDate = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
 export function createStampStore(storage, { now = () => new Date(), makeId = () => `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}` } = {}) {
-  let entries;
-  try { entries = parseStamps(storage?.getItem(STAMPS_KEY)); } catch { entries = []; }
+  let entries = [];
+  let raw;
+  // The account sync writes the storage behind this store's back: every read and every change starts from what is stored now.
+  const refresh = () => {
+    let stored;
+    try { stored = storage?.getItem(STAMPS_KEY) ?? null; } catch { return; }
+    if (stored !== raw) { raw = stored; entries = parseStamps(stored); }
+  };
+  refresh();
   const listeners = new Set();
-  const persist = () => { try { storage?.setItem(STAMPS_KEY, serializeStamps(entries)); } catch { /* private mode */ } };
+  const persist = () => { try { storage?.setItem(STAMPS_KEY, serializeStamps(entries)); raw = storage?.getItem(STAMPS_KEY) ?? null; } catch { /* private mode */ } };
   const changed = (change) => { persist(); listeners.forEach((listener) => listener(change)); };
   return {
-    entries: () => sortedEntries(entries),
+    entries() { refresh(); return sortedEntries(entries); },
     /** Adds a stamp. The label falls back to the place name, then to "Sello". Returns the entry, or null when full. */
     add({ label = '', place = null, placeName = '' } = {}) {
+      refresh();
       if (entries.length >= MAX_ENTRIES) return null;
       const moment = now();
       const entry = { id: makeId(), label: cleanLabel(label) || cleanLabel(placeName) || 'Sello', ...(isPlaceKey(place) ? { place } : {}), date: localDate(moment), updatedAt: moment.getTime() };
@@ -81,6 +89,7 @@ export function createStampStore(storage, { now = () => new Date(), makeId = () 
       return entry;
     },
     remove(id) {
+      refresh();
       const entry = entries.find((item) => item.id === id);
       if (!entry) return null;
       entries = entries.filter((item) => item.id !== id);
@@ -89,6 +98,7 @@ export function createStampStore(storage, { now = () => new Date(), makeId = () 
     },
     /** Puts back a removed entry exactly as it was (undo). */
     restore(entry) {
+      refresh();
       if (!entry || entries.some((item) => item.id === entry.id) || entries.length >= MAX_ENTRIES) return;
       entries = [...entries, entry];
       changed({ type: 'add', entry });

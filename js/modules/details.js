@@ -6,6 +6,7 @@ import { visitedStore, isVisitable } from './visited.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { admissionBlock } from './admission.js';
 import { highlightStore, paintPinButton } from './highlights.js';
+import { userData } from './user-data.js';
 
 export function initDetails() {
   const modal = byId('poi-modal');
@@ -36,6 +37,7 @@ export function initDetails() {
   }
   pinButton.addEventListener('click', () => { if (openId && cityIndex) highlights.toggle(cityIndex.cityId, openId); });
   highlights.subscribe(paintHighlight);
+  userData().onIncoming(() => { paintVisited(); paintHighlight(); });
   const taxiTrigger = byId('poi-taxi');
   function paintTaxi(point, cityName) {
     taxiTrigger.hidden = point.type !== 'hotel';

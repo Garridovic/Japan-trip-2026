@@ -305,7 +305,6 @@ async function start() {
     if (target) openDay(target, { smooth: false });
   }
   proximity.start();
-  account?.markStarted();
   Promise.all([import('./modules/analytics.js'), import('../assets/analytics-config.js')]) // usage statistics, with consent; off until the config has a key
     .then(([{ initAnalytics }, { ANALYTICS_CONFIG }]) => initAnalytics({ config: ANALYTICS_CONFIG, userId: account?.user?.sub ?? null, addSetting: account?.addSetting }))
     .catch((error) => console.warn('[analytics] disabled:', error)); // best effort: never blocks the guide

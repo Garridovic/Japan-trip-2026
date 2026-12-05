@@ -26,6 +26,7 @@ export function createUserData(storage, { now = () => Date.now(), setTimer = set
   let delayMs = SAVE_DELAY_MS;
   let timer = null;
   const listeners = new Set();
+  const incomingListeners = new Set();
 
   const read = (key) => { try { return storage?.getItem(key) ?? null; } catch { return null; } };
   const write = (key, value) => { try { storage?.setItem(key, value); } catch { /* private mode: kept for this visit only */ } };
@@ -71,11 +72,15 @@ export function createUserData(storage, { now = () => Date.now(), setTimer = set
     apply(incoming) {
       if (!incoming || typeof incoming.data !== 'object') return false;
       const data = upgradeData(incoming.data);
-      for (const key of SYNCED_KEYS) if (typeof data[key] === 'string') write(key, data[key]);
+      let changed = false;
+      for (const key of SYNCED_KEYS) if (typeof data[key] === 'string' && data[key] !== read(key)) { write(key, data[key]); changed = true; }
       if (incoming.updatedAt) write(UPDATED_KEY, String(incoming.updatedAt));
+      if (changed) incomingListeners.forEach((listener) => listener());
       return true;
     },
     subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
+    /** Told when `apply` brings something different (from the account), so what is already on screen can be repainted. */
+    onIncoming(listener) { incomingListeners.add(listener); return () => incomingListeners.delete(listener); },
     connect(newBackend, options = {}) { backend = newBackend; delayMs = options.delayMs ?? SAVE_DELAY_MS; },
     disconnect() { backend = null; if (timer) clearTimer(timer); timer = null; },
     /** True while a debounced save is waiting. */

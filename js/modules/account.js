@@ -76,7 +76,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
   let view = 'main'; // 'main' | 'logout' | 'reset'
   let resetItem = null;
   let versionNode = null; // the "Versión de la app" block, created once
-  let started = false;
+  let late = false; // true once the guide stopped waiting for the first sync, so screens may already be drawn
   // administrator form state (declared up here: render() can run before the code below is reached)
   const adminDraft = { titulo: '', texto: '', dias: '7' };
   let adminCurrent = null; // the notice now published (null = none)
@@ -99,7 +99,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
     sync = createCloudSync({
       domain: config.domain, userId: user.sub, userData, storage, getToken: () => auth.getToken(),
       onStatus: (next) => { status = next; render(); },
-      onRemoteChanges: () => { if (started) toast('Se han traído cambios de tu cuenta.', { actionLabel: 'Actualizar', onAction: () => win.location.reload(), duration: 15000 }); else render(); }
+      onRemoteChanges: () => { if (late) toast('Se han traído cambios de tu cuenta.', { actionLabel: 'Actualizar', onAction: () => win.location.reload(), duration: 15000 }); else render(); }
     });
     userData.connect(sync.backend, { delayMs: SAVE_DELAY_MS });
     win.addEventListener('online', () => sync.resume());
@@ -110,6 +110,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
     // Local first: wait only briefly so a good connection gets merged data before the stores read it; a slow one finishes later.
     const first = sync.reconcile();
     await Promise.race([first, new Promise((resolve) => setTimeout(resolve, STARTUP_WAIT_MS))]);
+    late = true;
   }
 
   // ---------- view ----------
@@ -360,7 +361,7 @@ export async function initAccount({ config, userData, win = window, storage = nu
   render();
   try { const done = win.sessionStorage.getItem(RESET_DONE_KEY); if (done) { win.sessionStorage.removeItem(RESET_DONE_KEY); toast(done); } } catch { /* ignore */ }
   return {
-    user, markStarted() { started = true; },
+    user,
     addSetting(title, build) { extra = { title, build }; if (!popover.hidden && view === 'main') renderPopover(); },
     /** For sharing a list: the signed ID token the Worker verifies, and the sign-in. */
     getIdToken: (options) => auth.getIdToken(options),

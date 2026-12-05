@@ -30,14 +30,22 @@ export function countVisited(store, cityId, points) {
 }
 
 export function createVisitedStore(storage, key = VISITED_KEY) {
-  let data;
-  try { data = parseVisited(storage?.getItem(key)); } catch { data = new Map(); }
+  let data = new Map();
+  let raw;
+  // The account sync writes the storage behind this store's back: every read and every change starts from what is stored now.
+  const refresh = () => {
+    let stored;
+    try { stored = storage?.getItem(key) ?? null; } catch { return; }
+    if (stored !== raw) { raw = stored; data = parseVisited(stored); }
+  };
+  refresh();
   const listeners = new Set();
-  const persist = () => { try { storage?.setItem(key, serializeVisited(data)); } catch { /* private mode: kept for this visit only */ } };
+  const persist = () => { try { storage?.setItem(key, serializeVisited(data)); raw = storage?.getItem(key) ?? null; } catch { /* private mode: kept for this visit only */ } };
   const notify = (change) => listeners.forEach((listener) => listener(change));
   return {
-    has: (cityId, id) => data.get(cityId)?.has(id) ?? false,
+    has(cityId, id) { refresh(); return data.get(cityId)?.has(id) ?? false; },
     set(cityId, id, visited) {
+      refresh();
       const ids = data.get(cityId) ?? new Set();
       if (ids.has(id) === visited) return;
       if (visited) ids.add(id); else ids.delete(id);
