@@ -5,7 +5,7 @@ import { toast } from './feedback.js';
 import { openOverlay, releaseOverlay, whenOverlaySettled } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { keepAboveKeyboard } from './keyboard-sheet.js';
-import { ownStore, readSharedPlace, findMapsLink, nearestCity, readClipboardText, samePlace, findRepeated, cleanName, LINK_ERRORS, MAX_NAME, MAX_PLACES } from './own-places.js';
+import { ownStore, readSharedPlace, findMapsLink, nearestCity, samePlace, findRepeated, cleanName, LINK_ERRORS, MAX_NAME, MAX_PLACES } from './own-places.js';
 
 const FAR_KM = 40; // further than this from the city's centre, say so
 const UNDO_MS = 7000;
@@ -59,67 +59,38 @@ export function initOwnPlaces({ map, mapView, loadCities, goToCity, guidePoints,
     map.select(entry.id);
   }
 
-  /** Two steps and one button: copy in Google Maps, then «Pegar y añadir». The text field is only the fallback. */
+  /** Two steps: copy in Google Maps, paste in the field and tap «Añadir». Nothing is read until that tap. */
   function showAdd() {
     const status = h('p', { class: 'own-status', role: 'status' });
-    const field = h('input', { type: 'text', inputmode: 'url', id: 'own-link', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'go', placeholder: 'https://maps.app.goo.gl/…', 'aria-label': 'Enlace de Google Maps' });
-    const manual = h('form', { class: 'own-manual', hidden: true, onsubmit: (event) => { event.preventDefault(); read(field.value); } }, field);
+    const field = h('input', { type: 'text', inputmode: 'url', id: 'own-link', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'go', placeholder: 'Pega aquí el enlace', 'aria-label': 'Enlace de Google Maps' });
+    const submit = h('button', { type: 'submit', class: 'filter list-sheet-button is-confirm' }, 'Añadir');
     let busy = false;
     const fail = (text) => { status.textContent = text; status.classList.add('is-error'); };
     async function read(text) {
       if (busy) return;
       if (!findMapsLink(text)) { fail(LINK_ERRORS.nolink); return; }
       busy = true;
+      submit.disabled = true;
       const mine = turn;
       status.classList.remove('is-error');
       status.textContent = 'Leyendo el enlace…';
       const outcome = await readSharedPlace(text, { online: () => nav.onLine !== false });
       const cities = outcome.ok ? await loadCities().catch(() => null) : null;
       busy = false;
+      submit.disabled = false;
       if (mine !== turn || sheet.hidden) return;
       if (!outcome.ok || !cities?.length) { fail(LINK_ERRORS[outcome.ok ? 'unavailable' : outcome.reason]); return; }
       await showConfirm(outcome, nearestCity(outcome, cities));
     }
-    const showManual = (message = '') => {
-      manual.hidden = false;
-      toggle.hidden = true;
-      if (message) fail(message);
-      field.focus({ preventScroll: true });
-    };
-    const canPaste = Boolean(nav.clipboard?.read || nav.clipboard?.readText);
-    const pasteButton = canPaste ? button('confirm', 'Pegar y añadir', {
-      onclick: async () => {
-        status.textContent = '';
-        status.classList.remove('is-error');
-        let text = '';
-        try { text = await readClipboardText(nav.clipboard); } catch { showManual('No se ha podido leer lo copiado. Mantén el dedo en el campo y toca «Pegar»:'); return; }
-        if (!findMapsLink(text)) { fail(LINK_ERRORS.nolink); return; }
-        read(text);
-      }
-    }) : null;
-    const toggle = h('button', { type: 'button', class: 'own-manual-toggle', onclick: () => showManual() }, 'Pegarlo a mano');
-    // iOS can paste a copied URL without a text «paste» event: whatever was pasted is read as soon as it holds a link.
-    field.addEventListener('input', (event) => { if (event.inputType === 'insertFromPaste' && findMapsLink(field.value)) { field.blur(); read(field.value); } });
-    field.addEventListener('paste', (event) => {
-      const text = event.clipboardData?.getData('text') ?? '';
-      if (!findMapsLink(text)) return;
-      event.preventDefault();
-      field.value = findMapsLink(text).url;
-      field.blur();
-      read(text);
-    });
+    field.addEventListener('input', () => { if (status.classList.contains('is-error')) { status.textContent = ''; status.classList.remove('is-error'); } });
     view('Añadir un punto', [
       h('ol', { class: 'own-steps' },
         h('li', {}, h('span', {}, 'En Google Maps abre el sitio y toca ', h('b', {}, 'Compartir → Copiar'), '.'),
           h('a', { class: 'own-open-maps', href: 'https://maps.google.com/', target: '_blank', rel: 'noopener' }, 'Abrir Google Maps ↗')),
-        h('li', {}, canPaste ? 'Vuelve aquí y toca:' : 'Vuelve aquí y pega el enlace:')),
-      pasteButton,
-      canPaste ? toggle : null,
-      manual,
+        h('li', {}, h('span', {}, 'Pega el enlace aquí y toca ', h('b', {}, 'Añadir'), '.'))),
+      h('form', { class: 'list-sheet-body own-form', onsubmit: (event) => { event.preventDefault(); field.blur(); read(field.value); } }, field, submit),
       status
     ]);
-    if (!canPaste) showManual();
-    else pasteButton.focus({ preventScroll: true });
   }
 
   const nameField = (value) => h('input', { type: 'text', id: 'own-name', maxlength: String(MAX_NAME), autocomplete: 'off', enterkeyhint: 'done', value, required: true });

@@ -15,9 +15,8 @@ const openMap = async (page, city = 'osaka') => {
 };
 const add = async (page, text = SHORT) => {
   await page.locator('#map-add-button').click();
-  await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).click();
   await sheet(page).locator('#own-link').fill(text);
-  await sheet(page).locator('#own-link').press('Enter');
+  await sheet(page).getByRole('button', { name: 'Añadir', exact: true }).click();
 };
 
 for (const size of [{ width: 440, height: 956 }, { width: 320, height: 640 }]) {
@@ -83,37 +82,12 @@ test('says why when the text has no link or there is no connection', async ({ pa
   await add(page, 'hola');
   await expect(sheet(page).getByRole('status')).toContainText('no hay un enlace de Google Maps');
   await sheet(page).locator('#own-link').fill(SHORT);
-  await sheet(page).locator('#own-link').press('Enter');
+  await sheet(page).getByRole('button', { name: 'Añadir', exact: true }).click();
   await expect(sheet(page).getByRole('status')).toContainText('No se ha podido leer');
   expect(await stored(page)).toHaveLength(0);
 });
 
-test('one sheet, one button: «Pegar y añadir» reads the clipboard in one tap', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await mockLink(page);
-  await openMap(page);
-  await page.evaluate((text) => navigator.clipboard.writeText(text), SHORT);
-  await page.locator('#map-add-button').click();
-  await expect(sheet(page).getByRole('button')).toHaveText(['Cerrar', 'Pegar y añadir', 'Pegarlo a mano'].map((t) => t === 'Cerrar' ? '' : t));
-  await expect(sheet(page).locator('#own-link')).toBeHidden();
-  await expect(sheet(page).getByRole('link', { name: 'Abrir Google Maps ↗' })).toHaveAttribute('href', 'https://maps.google.com/');
-  await sheet(page).getByRole('button', { name: 'Pegar y añadir' }).click();
-  await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
-  await expect(sheet(page).getByRole('button', { name: /Cancelar|Leer enlace/ })).toHaveCount(0);
-});
 
-test('when the clipboard cannot be read, the text field opens with a hint', async ({ page }) => {
-  await mockLink(page);
-  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { read: () => Promise.reject(new Error('denied')), readText: () => Promise.reject(new Error('denied')) } }); });
-  await openMap(page);
-  await page.locator('#map-add-button').click();
-  await sheet(page).getByRole('button', { name: 'Pegar y añadir' }).click();
-  await expect(sheet(page).getByRole('status')).toContainText('No se ha podido leer lo copiado');
-  await expect(sheet(page).locator('#own-link')).toBeFocused();
-  await sheet(page).locator('#own-link').fill(SHORT);
-  await sheet(page).locator('#own-link').press('Enter');
-  await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
-});
 
 test('without an exact position the pin is approximate, says so and gives directions by address', async ({ page }) => {
   const iphone = 'https://maps.google.com?q=Cafe+Matcha+Prueba,+1-2-3+Namba,+Osaka+542-0076,+Japan&ftid=0x1:0x2';
@@ -155,23 +129,19 @@ for (const [label, pick] of [['a day', '.map-filter[data-map-filter="16"]'], ['f
   await expect(marker(page)).toBeVisible();
 });
 
-test('a link pasted into the field without a text clipboard event (iOS URL paste) is read by itself', async ({ page }) => {
-  await mockLink(page);
-  await openMap(page);
-  await page.locator('#map-add-button').click();
-  await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).click();
-  await sheet(page).locator('#own-link').evaluate((field, url) => { field.value = url; field.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' })); }, SHORT);
-  await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
-});
 
-test('«Pegar y añadir» reads a place Google Maps copied as a URL only (no plain text)', async ({ page }) => {
+
+test('the sheet is two steps, a field and «Añadir»: nothing is read until the tap, no red warning on opening', async ({ page }) => {
   await mockLink(page);
-  await page.addInitScript((url) => {
-    const item = { types: ['text/uri-list'], getType: async () => new Blob([url], { type: 'text/uri-list' }) };
-    Object.defineProperty(navigator, 'clipboard', { value: { read: async () => [item], readText: () => Promise.reject(new Error('no text')) } });
-  }, SHORT);
   await openMap(page);
   await page.locator('#map-add-button').click();
-  await sheet(page).getByRole('button', { name: 'Pegar y añadir' }).click();
+  await expect(sheet(page).locator('#own-link')).toBeVisible();
+  await expect(sheet(page).getByRole('button')).toHaveText(['', 'Añadir']);
+  await expect(sheet(page).locator('.own-status')).toBeEmpty();
+  await expect(sheet(page).getByRole('link', { name: 'Abrir Google Maps ↗' })).toHaveAttribute('href', 'https://maps.google.com/');
+  expect(await sheet(page).locator('#own-link').evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
+  await sheet(page).locator('#own-link').fill(`Mira esto ${SHORT}`);
+  await expect(sheet(page).locator('h2')).toHaveText('Añadir un punto');
+  await sheet(page).getByRole('button', { name: 'Añadir', exact: true }).click();
   await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
 });

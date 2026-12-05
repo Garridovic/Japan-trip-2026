@@ -1421,5 +1421,3 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 .own-steps li::before { content: counter(own-step); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-weight: 850; }
 .own-steps li > * { grid-column: 2; }
 .own-open-maps { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-weight: 800; text-decoration: none; }
-.own-manual-toggle { justify-self: center; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
-.own-manual-toggle[hidden], .own-manual[hidden] { display: none; }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readClipboardText, findMapsLink, parseMapsUrl, blockNumbers, addressPosition, expandLink, readSharedPlace, nearestCity, samePlace, createOwnStore, toPoint, isOwnId, OWN_KEY, MAX_PLACES, LINK_API } from '../js/modules/own-places.js';
+import { findMapsLink, parseMapsUrl, blockNumbers, addressPosition, expandLink, readSharedPlace, nearestCity, samePlace, createOwnStore, toPoint, isOwnId, OWN_KEY, MAX_PLACES, LINK_API } from '../js/modules/own-places.js';
 import { mergeData } from '../js/modules/sync-merge.js';
 import { SYNCED_KEYS } from '../js/modules/user-data.js';
 import { matchesFilters, emptyFilters, exclusionReasons } from '../js/modules/map-filters.js';
@@ -157,11 +157,3 @@ test('exact from the address first; otherwise an approximate pin from postcode a
   assert.equal(toPoint(entry).address, named.address);
 });
 
-test('the clipboard is read whole: a URL item counts, plain text too, readText only without read()', async () => {
-  const item = (types) => ({ types: Object.keys(types), getType: async (type) => new Blob([types[type]]) });
-  assert.equal(await readClipboardText({ read: async () => [item({ 'text/uri-list': SHORT })] }), SHORT);
-  assert.equal(await readClipboardText({ read: async () => [item({ 'text/plain': 'hola' }), item({ 'text/plain': `Mira ${SHORT}` })] }), `Mira ${SHORT}`);
-  assert.equal(await readClipboardText({ read: async () => [item({ 'image/png': 'x' })] }), '');
-  assert.equal(await readClipboardText({ readText: async () => 'solo texto' }), 'solo texto');
-  await assert.rejects(readClipboardText({ read: async () => { throw new Error('NotAllowedError'); }, readText: async () => assert.fail('no second bubble') }));
-});
