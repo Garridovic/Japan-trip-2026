@@ -9,7 +9,7 @@ import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
 import { ownStore, toPoint } from './own-places.js';
 import { userData } from './user-data.js';
-import { highlightStore, pinLabel, paintPinButton, LABEL_FROM_ZOOM } from './highlights.js';
+import { highlightStore, paintPinButton, STAR_PATH } from './highlights.js';
 import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } from './geo.js';
 import { buildMapIndex, searchPoints, isSearchable } from './map-search.js';
 import { emptyFilters, toggleValue, matchesFilters, exclusionReasons, singleRouteDay, activeFilterList, describeFilters } from './map-filters.js';
@@ -17,7 +17,9 @@ import { clusteringEnabled, clusterOptions, clusterLabel, clusterName, HIT_SIZE,
 import { visitOrder, mergeClose, groupInfo, groupTag, stepAside, markerBox, mergeBoxes, clearOf, ORDER_KEY, SPLIT_ZOOM } from './visit-order.js';
 
 const HOTEL_COLOR = '#273d70';
-const OWN_COLOR = '#6a3fa0';
+const OWN_COLOR = '#ea4335'; // Google Maps red: a place brought from there
+const OWN_PIN = { width: 27, height: 43 };
+const OWN_PIN_SVG = '<svg viewBox="0 0 27 43"><path d="M13.5 1C6.6 1 1 6.5 1 13.3c0 9.2 12.5 28.2 12.5 28.2S26 22.5 26 13.3C26 6.5 20.4 1 13.5 1z" fill="#ea4335" stroke="#c5221f" stroke-width="1.2"/><circle cx="13.5" cy="13.4" r="4.6" fill="#b31412"/></svg>';
 const FALLBACK_COLOR = '#64748b';
 
 export function initMap({ openDetail }) {
@@ -43,8 +45,6 @@ export function initMap({ openDetail }) {
   const isHighlighted = (point) => highlights.has(cityId, point.id);
   // Numbered stops never hide in a group either: a group counts places, a number says when you go.
   const layerFor = (point) => (point.booked || isHighlighted(point) || numberOf(point) ? looseLayer : markerLayer);
-  const paintPinNames = () => mapElement.classList.toggle('show-pin-names', map.getZoom() >= LABEL_FROM_ZOOM);
-  map.on('zoomend', paintPinNames);
   const isOnMap = (point) => layerFor(point).hasLayer(markerByKey.get(cityKey(cityId, point.id)));
   if (clustered) {
     mapElement.dataset.clustered = 'true';
@@ -262,21 +262,32 @@ export function initMap({ openDetail }) {
       // The name is data: it goes in as an element's text, never as markup.
       html: iconContent(point, { pinned, stop, dayTag }),
       iconSize: [HIT_SIZE, HIT_SIZE],
-      iconAnchor: [HIT_SIZE / 2, HIT_SIZE / 2]
+      // A pin marks the spot with its tip; every other shape with its middle.
+      iconAnchor: [HIT_SIZE / 2, point.own ? OWN_PIN.height : HIT_SIZE / 2]
     });
   }
+  /** «Destacar»: a yellow star on the corner of the marker (static markup). */
+  const starBadge = () => {
+    const badge = h('i', { class: 'poi-star' });
+    badge.innerHTML = `<svg viewBox="0 0 24 24"><path d="${STAR_PATH}"/></svg>`;
+    return badge;
+  };
   function iconContent(point, { pinned, stop, dayTag }) {
     const style = `--marker-color:${markerColorForPoint(point)}`;
     const tag = dayTag && h('em', { class: 'poi-day-tag', style }, dayTag);
-    if (pinned) {
-      return h('div', { 'aria-hidden': 'true' }, h('span', { style }, stop && h('i', { class: 'poi-pin-number' }, String(stop.number))),
-        h('b', { class: 'poi-pin-name' }, pinLabel(point.name)), tag);
+    if (point.own) {
+      const pin = h('div', { class: 'poi-gpin', 'aria-hidden': 'true' });
+      pin.innerHTML = OWN_PIN_SVG;
+      return h('div', { 'aria-hidden': 'true' }, pin, pinned && starBadge());
     }
-    if (!stop) return `<span style="--marker-color:${markerColorForPoint(point)}" aria-hidden="true"></span>`;
+    if (!stop) {
+      const dot = `<span style="${style}" aria-hidden="true"></span>`;
+      return pinned ? dot + starBadge().outerHTML : dot;
+    }
     // With one day on screen a booked stop also says its time.
     const time = !dayTag && point.booked?.time;
     return h('div', { 'aria-hidden': 'true' }, h('span', { class: 'poi-number', style }, String(stop.number)), tag,
-      time && h('em', { class: 'poi-day-tag is-time' }, `Reserva ${time}`));
+      time && h('em', { class: 'poi-day-tag is-time' }, `Reserva ${time}`), pinned && starBadge());
   }
   const baseZ = (point) => (isHighlighted(point) ? 600 : point.type === 'hotel' ? 580 : numberOf(point) ? (point.booked ? 560 : 500) : point.booked ? 400 : point.type === 'restaurant' ? 250 : 200);
 
@@ -291,7 +302,7 @@ export function initMap({ openDetail }) {
     marker.bindPopup(buildPopup(point), { maxWidth: 200, autoPanPaddingTopLeft: [72, 24], autoPanPaddingBottomRight: [24, 24] });
     // In the full-screen map the place goes to the bottom card instead of a popup.
     marker.on('popupopen', () => { if (inMapView()) { marker.closePopup(); selectPoint(point); revealAboveCard(point, { onlyIfCovered: true }); } });
-    marker.bindTooltip(markerLabel(point), { direction: 'top', offset: [0, -12] });
+    marker.bindTooltip(markerLabel(point), { direction: 'top', offset: [0, point.own ? -OWN_PIN.height : -12] });
     return marker;
   }
 
@@ -428,8 +439,8 @@ export function initMap({ openDetail }) {
     }
   }
   map.on('zoomend', () => { if (points.length) paintOrderGroups(); });
-  const PIN_HEAD = 44; // px from the point to the top of its pin (40 when a search enlarges it), with a little air
-  const PIN_FOOT = 28; // px from the point to the bottom of its name
+  const PIN_HEAD = 56; // px from the point to the top of its marker (a pin enlarged by a search), with a little air
+  const PIN_FOOT = 28; // px from the point to the bottom of its marker and day label
   /** Lowest edge of what floats over the top of the full-screen map, in map pixels. */
   const topControlsBottom = () => {
     const top = mapElement.getBoundingClientRect().top;
@@ -462,8 +473,8 @@ export function initMap({ openDetail }) {
     const latlng = L.latLng(point.lat, point.lng);
     const size = map.getSize().y;
     let wanted = (size - covered) / 2; // where on screen the point should end up
-    let clear = null; // the band a pin must stay in: a highlighted place, or one the search brought back
-    if (covered && inMapView() && (isHighlighted(point) || revealed.has(point.id))) clear = roomForPin(card);
+    let clear = null; // the band a marker must stay in: a highlighted place, one of the user's pins, or one the search brought back
+    if (covered && inMapView() && (isHighlighted(point) || point.own || revealed.has(point.id))) clear = roomForPin(card);
     if (clear) wanted = Math.min(Math.max(wanted, clear.from), clear.to);
     if (onlyIfCovered) {
       const y = map.latLngToContainerPoint(latlng).y;
@@ -618,8 +629,8 @@ export function initMap({ openDetail }) {
       item(swatch({ class: 'visit-shape', style: 'background:#8a9699' }), 'Círculo · visitas y puntos de interés'),
       item(swatch({ class: 'hotel-shape', style: `background:${HOTEL_COLOR}` }), 'Hotel · alojamiento del grupo'),
       ...(hasAlternatives() ? config.alternativeCategories.map((category) => item(swatch({ style: `background:${category.color}` }), category.legend)) : []),
-      item(swatch({ class: 'own-shape' }), 'Marcapáginas morado · puntos que has añadido tú'),
-      item(swatch({ class: 'highlight-shape' }), 'Alfiler rojo · lugar que has destacado'),
+      item(swatch({ class: 'own-shape' }), 'Alfiler rojo · puntos que has añadido tú'),
+      item(swatch({ class: 'highlight-shape' }), 'Estrella amarilla · lugar que has destacado'),
       item(swatch({ class: 'visited-shape' }), '✓ Atenuado · ya visitado'),
       item(swatch({ class: 'route-shape' }), 'Número · orden de visita de las paradas fijas (con un solo día, unidas por una línea)'),
       item(swatch({ class: 'location' }), 'Azul intenso · tu ubicación GPS'),
@@ -799,7 +810,6 @@ export function initMap({ openDetail }) {
       paintAllMarkers();
       paintHighlightSwitch();
       paintOwnSwitch();
-      paintPinNames();
       mapOffline.setPlan(planCityTiles({ center: config.center, points: basePoints }), document.querySelector('[data-city-name]')?.textContent, CITY_MEGABYTES[cityId]);
       document.dispatchEvent(new CustomEvent('map:city')); // the search field starts empty in every city
     },

@@ -145,3 +145,23 @@ test('the sheet is two steps, a field and «Añadir»: nothing is read until the
   await sheet(page).getByRole('button', { name: 'Añadir', exact: true }).click();
   await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
 });
+
+test('the user\'s place is a Google-style red pin with no text, its tip on the spot; the add button has no text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockLink(page);
+  await openMap(page);
+  await expect(page.locator('#map-add-button')).toHaveText('');
+  await expect(page.locator('#map-add-button svg')).toHaveCSS('fill', 'rgb(234, 67, 53)');
+  await add(page);
+  await sheet(page).getByRole('button', { name: 'Guardar' }).click();
+  await expect(marker(page).locator('.poi-gpin')).toBeVisible();
+  await expect(marker(page)).toHaveText('');
+  // Both boxes are read in one go, so a moving map cannot separate them. Unscaled, the tip is 43 px down the tap area.
+  const tip = await marker(page).evaluate((node) => {
+    const pin = node.querySelector('.poi-gpin');
+    return { top: pin.offsetTop, height: pin.offsetHeight, anchor: -parseFloat(node.style.marginTop) };
+  });
+  expect(tip).toEqual({ top: 0, height: 43, anchor: 43 });
+  await card(page).locator('.highlight-toggle').click();
+  await expect(marker(page).locator('.poi-star')).toBeVisible();
+});

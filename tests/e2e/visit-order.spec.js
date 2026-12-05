@@ -77,9 +77,10 @@ test('with groups on, numbered stops stay out of them and no two numbers cover e
   }
 });
 
-test('a highlighted stop keeps its red pin with the number inside', async ({ page }) => {
+test('a highlighted stop keeps its number and gets the star', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('highlights-v1', JSON.stringify({ kyoto: ['fushimi'] })));
   await open(page);
   await filterDay(page, '12');
-  await expect(page.locator('.poi-marker.is-highlighted.is-numbered .poi-pin-number')).toHaveText('1');
+  await expect(page.locator('.poi-marker.is-highlighted.is-numbered .poi-number')).toHaveText('1');
+  await expect(page.locator('.poi-marker.is-highlighted.is-numbered .poi-star')).toBeVisible();
 });

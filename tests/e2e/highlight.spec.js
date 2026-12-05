@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { kyoto } from './helpers.js';
 
-// «Destacar»: a red pin with its name, never inside a group, kept after a reload, with its own filter.
+// «Destacar»: a yellow star on the marker, never inside a group, kept after a reload, with its own filter.
 const stored = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('highlights-v1') ?? '{}'));
 const card = (page) => page.locator('#map-card-body');
 const pins = (page) => page.locator('.poi-marker.is-highlighted');
@@ -18,7 +18,7 @@ const openMap = async (page) => {
 const openFilters = (page) => page.getByRole('button', { name: /^Filtros/ }).click();
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
-  test(`a place highlighted from its card gets a pin that survives a reload and zooming out, at ${viewport.width} px`, async ({ page }) => {
+  test(`a place highlighted from its card gets a star that survives a reload and zooming out, at ${viewport.width} px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.addInitScript(() => localStorage.setItem('map-cluster-enabled', '1'));
     await openMap(page);
@@ -42,7 +42,8 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(pins(page)).toHaveCount(1);
     await expect(pins(page)).toHaveAttribute('title', /Ryoan-ji.*, destacado/);
-    await expect(pins(page).locator('.poi-pin-name')).toBeVisible(); // street zoom: the name shows
+    await expect(pins(page).locator('.poi-star')).toBeVisible();
+    await expect(pins(page)).not.toContainText('Ryoan'); // no text on the map
     expect((await stored(page)).kyoto).toHaveLength(1);
 
     await page.reload();
@@ -56,24 +57,20 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
   });
 }
 
-test('names are hidden at city zoom, and removing the highlight removes the pin and the filter', async ({ page }) => {
+test('removing the highlight removes the star and the filter', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openMap(page);
   await openPlace(page, 'ryouanji', 'Ryoan-ji');
   await card(page).locator('.highlight-toggle').click();
-  await page.locator('#map-card-close').click();
-  await expect(async () => { // each click zooms one step, once the previous animation ends
-    await page.locator('.map-view .leaflet-control-zoom-out').click();
-    await expect(pins(page).locator('.poi-pin-name')).toBeHidden({ timeout: 500 });
-  }).toPass({ timeout: 20_000 });
-  await openPlace(page, 'ryouanji', 'Ryoan-ji');
+  await expect(pins(page).locator('.poi-star')).toHaveCount(1);
   await card(page).locator('.highlight-toggle').click();
   await expect(pins(page)).toHaveCount(0);
+  await expect(page.locator('.poi-star')).toHaveCount(0);
   await openFilters(page);
   await expect(page.locator('#map-sheet [data-map-only="destacados"]')).toBeHidden();
 });
 
-test('the place sheet has the same pin button and both stay in step', async ({ page }) => {
+test('the place sheet has the same star button and both stay in step', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openMap(page);
   await openPlace(page, 'ryouanji', 'Ryoan-ji');
@@ -103,28 +100,21 @@ for (const width of [390, 320]) {
 }
 
 const seed = (page, value) => page.addInitScript((data) => localStorage.setItem('highlights-v1', data), JSON.stringify(value));
-const shape = (locator) => locator.locator('div > span').evaluate((node) => {
-  const style = getComputedStyle(node);
-  return { clip: style.clipPath, filter: style.filter, width: node.offsetWidth, opacity: style.opacity, turned: style.transform.startsWith('matrix(0.707107, -0.707107') };
-});
 
-test('a highlighted recommended place or restaurant keeps the pin shape, also while a search dims it', async ({ page }) => {
+test('a highlighted recommended place or restaurant keeps its own shape and gets the star, also while a search dims it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await seed(page, { kyoto: ['fushimi', ...kyoto.restaurants.map((item) => item.id)] });
   await openMap(page);
-  const recommended = page.locator('.poi-marker.is-highlighted.is-recommended');
-  await expect(recommended.first()).toBeVisible();
-  for (const pin of await recommended.all()) expect(await shape(pin)).toEqual({ clip: 'none', filter: 'none', width: 26, opacity: '1', turned: true });
+  const highlighted = page.locator('.poi-marker.is-highlighted.is-restaurant');
+  await expect(highlighted.first().locator('.poi-star')).toBeAttached();
+  expect(await highlighted.first().locator(':scope > span').count()).toBe(1);
   await page.locator('#map-search-input').fill('ryouanji');
   await page.locator('#map-search-input').press('Enter');
-  for (const kind of ['is-recommended', 'is-restaurant']) {
-    const dimmed = page.locator(`.poi-marker.is-highlighted.is-search-dim.${kind}`).first();
-    await expect(dimmed).toBeAttached();
-    await expect.poll(() => shape(dimmed)).toEqual({ clip: 'none', filter: 'none', width: 26, opacity: '1', turned: true });
-  }
+  const dimmed = page.locator('.poi-marker.is-highlighted.is-search-dim.is-restaurant').first();
+  await expect(dimmed.locator('.poi-star')).toHaveCSS('opacity', '0.25');
 });
 
-// The pin and its name sit whole between the chips and the card, once the map has stopped moving.
+// The marker and its star sit whole between the chips and the card, once the map has stopped moving.
 const settled = async (locator) => {
   let before = null;
   await expect.poll(async () => {
@@ -136,9 +126,9 @@ const settled = async (locator) => {
 };
 const covered = async (page) => {
   const pin = page.locator('.poi-marker.is-highlighted.is-search-hit');
-  await settled(pin.locator('div > span'));
-  const head = await pin.locator('div > span').boundingBox();
-  const name = await pin.locator('.poi-pin-name').boundingBox();
+  await settled(pin.locator('.poi-star'));
+  const head = await pin.locator('.poi-star').boundingBox();
+  const name = await pin.locator(':scope > span, :scope > div > span').first().boundingBox();
   const card = await page.locator('#map-card').boundingBox();
   const chips = await Promise.all(['#map-city-button', '#map-search-count'].map((id) => page.locator(id).boundingBox()));
   expect(chips.every(Boolean)).toBe(true);
@@ -154,7 +144,7 @@ const ids = (city) => ['places', 'restaurants'].flatMap((file) => {
 // With a wider font (as on Linux) the search pill drops to a second row. In Hakone a long name makes the card tallest.
 for (const [city, query, name] of [['kyoto', 'ryouanji', 'Ryoan-ji'], ['hakone', 'Sekisho', 'Hakone Sekisho'], ['hakone', 'Togendai', 'Togendai']]) {
   for (const font of ['', 'Verdana']) {
-    test(`at 320 px the selected pin of ${name} shows whole, with its name${font ? ', with a wider font' : ''}`, async ({ page }) => {
+    test(`at 320 px the selected pin of ${name} shows whole, with its star${font ? ', with a wider font' : ''}`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 });
       await seed(page, { [city]: ids(city) });
       await page.goto(`/?city=${city}&view=mapa`);
