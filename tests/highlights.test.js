@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HIGHLIGHT_KEY, pinLabel, highlightLabel } from '../js/modules/highlights.js';
+import { HIGHLIGHT_KEY, highlightLabel } from '../js/modules/highlights.js';
 import { createVisitedStore, VISITED_KEY } from '../js/modules/visited.js';
 import { emptyFilters, matchesFilters, activeFilterList } from '../js/modules/map-filters.js';
 import { mergeData } from '../js/modules/sync-merge.js';
@@ -16,14 +16,6 @@ test('highlighted places are stored apart from the visited ones', () => {
   assert.equal(createVisitedStore(storage, HIGHLIGHT_KEY).has('kyoto', 'nishiki'), true);
 });
 
-test('the name on the pin drops the details', () => {
-  assert.equal(pinLabel('Teatro Kabukiza · kabuki 14:30'), 'Teatro Kabukiza');
-  assert.equal(pinLabel('Isetatsu (papel chiyogami)'), 'Isetatsu');
-  assert.equal(pinLabel('Yanaka: Tennō-ji y cementerio'), 'Yanaka');
-  assert.equal(pinLabel('MEGA Don Quijote Shibuya («Donki»)'), 'MEGA Don Quijote Shibuya');
-  assert.equal(pinLabel('Daienji'), 'Daienji');
-  assert.notEqual(highlightLabel(true), highlightLabel(false));
-});
 
 test('«Solo destacados» keeps only the highlighted places', () => {
   const points = [{ id: 'a' }, { id: 'b' }];

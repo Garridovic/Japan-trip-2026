@@ -1355,28 +1355,18 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 @media print { .consent-banner { display: none !important; } }
 
 /* ====== «Destacar»: a red pin with its name that never hides in a group ====== */
-.poi-marker.is-highlighted > div { position: relative; width: 44px; height: 44px; }
-.poi-marker.is-highlighted > div > span { position: absolute; left: 9px; top: -9px; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #b3312c; box-shadow: 0 2px 6px rgba(0,0,0,.4); clip-path: none; filter: none; }
 /* The pin is one shape for every kind of point: the star of a recommended place and the search looks of the others must not reach it. */
-.poi-marker.is-highlighted.is-search-dim.is-search-dim > div > span { opacity: 1; transform: rotate(-45deg); }
 /* The centre keeps the day's colour. */
-.poi-marker.is-highlighted > div > span::after { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; background: var(--marker-color); }
-.poi-pin-name { display: none; position: absolute; top: 25px; left: 50%; transform: translateX(-50%); max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 7px; border: 1.5px solid #fff; border-radius: 7px; background: #b3312c; color: #fff; font-size: .75rem; font-weight: 750; line-height: 1.1; box-shadow: 0 1px 4px rgba(0,0,0,.35); pointer-events: none; }
-.show-pin-names .poi-pin-name { display: block; }
-.poi-marker.is-highlighted.is-visited > div > span { opacity: .45; }
-.poi-marker.is-highlighted.is-search-dim > div { opacity: .25; }
-.poi-marker.is-highlighted.is-search-dim .poi-pin-name { display: none; }
-.poi-marker.is-highlighted.is-search-hit > div > span { opacity: 1; transform: rotate(-45deg) scale(1.2); }
 .highlight-toggle { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
 .highlight-toggle[hidden] { display: none; }
 .highlight-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-.highlight-toggle[aria-pressed="true"] { border-color: #b3312c; background: #b3312c; color: #fff; }
+.highlight-toggle[aria-pressed="true"] { border-color: #f29900; background: #fbbc04; color: #202124; }
+.highlight-toggle[aria-pressed="true"] svg { fill: currentColor; }
 .highlight-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .map-card-body .map-card-heading { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-right: 48px; }
 .map-card-body .map-card-heading .popup-title { flex: 0 1 auto; min-width: 0; margin: 0; }
 .map-card .map-card-heading .highlight-toggle { margin: 0; }
 .poi-detail-header .highlight-toggle { margin-left: auto; }
-.legend i.highlight-shape { border: 2px solid #fff; box-shadow: 0 0 0 1px #aab4b8; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #b3312c; }
 /* Narrow phones: next to the name the pin added title lines and cut the nearby places, so it ends the actions row instead. */
 /* The ✕ stays above the card's content, whatever the content positions. */
 .map-card .map-card-close { z-index: 1; }
@@ -1396,11 +1386,6 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 .poi-marker.is-numbered.is-booked span.poi-number { box-shadow: 0 0 0 3px var(--marker-color), 0 2px 8px rgba(0,0,0,.45); }
 .poi-day-tag, .order-group em { position: absolute; top: 35px; left: 50%; transform: translateX(-50%); padding: 2px 4px; border: 1.5px solid #fff; border-radius: 6px; background: var(--marker-color); background: color-mix(in srgb, var(--marker-color) 78%, #000); color: #fff; font-size: .65rem; font-style: normal; font-weight: 800; line-height: 1.1; white-space: nowrap; pointer-events: none; }
 .poi-day-tag.is-time { background: #fff; color: #22303c; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
-/* A highlighted stop keeps its red pin; the number takes the place of the dot. */
-.poi-marker.is-highlighted.is-numbered > div { display: block; }
-.poi-marker.is-highlighted.is-numbered > div > span::after { content: none; }
-.poi-pin-number { display: grid; place-items: center; width: 100%; height: 100%; transform: rotate(45deg); color: #fff; font-size: .8rem; font-style: normal; font-weight: 850; line-height: 1; }
-.poi-marker.is-highlighted .poi-day-tag { top: -26px; }
 .poi-marker.is-numbered.is-visited span.poi-number { opacity: .45; }
 .poi-marker.is-merged { visibility: hidden; }
 .poi-marker.is-off-plan > span { opacity: .55; }
@@ -1417,11 +1402,6 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 
 /* ====== Puntos propios (añadidos con un enlace de Google Maps) ====== */
 .map-add-fab { display: none; }
-.map-view .map-add-fab { display: inline-flex; background: #6a3fa0; border-color: #fff; color: #fff; } /* the colour of the user's places; unlike the zoom «+» */
-.poi-marker.is-own span { width: 18px; height: 24px; border: 0; border-radius: 0; background: var(--marker-color); box-shadow: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
-.poi-marker.is-own.is-search-dim span { transform: scale(.6); }
-.poi-marker.is-own.is-search-hit span { transform: scale(1.35); }
-.legend i.own-shape { width: 10px; height: 14px; border-radius: 0; background: #6a3fa0; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
 .map-card-heading strong.popup-title { overflow-wrap: anywhere; }
 .map-card-body .own-meta { display: flex; flex-basis: 100%; align-items: center; margin: -6px 0; }
 .map-card-body .own-meta .popup-meta { flex: 1; min-width: 0; }
@@ -1439,3 +1419,20 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 .own-steps li::before { content: counter(own-step); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-weight: 850; }
 .own-steps li > * { grid-column: 2; }
 .own-open-maps { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-weight: 800; text-decoration: none; }
+
+/* ====== Google Maps look: the user's places (red pin), «Destacar» (yellow star) and the button that adds a place ====== */
+.map-view .map-add-fab { display: inline-flex; border-color: transparent; box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); }
+.map-view .map-add-fab svg { width: 26px; height: 26px; fill: #ea4335; stroke: none; }
+.poi-marker.own-marker > div { position: relative; width: 44px; height: 44px; }
+.poi-gpin { position: absolute; left: 8.5px; top: 0; width: 27px; height: 43px; transform-origin: 50% 100%; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); transition: opacity .15s, transform .15s; }
+.poi-gpin svg { display: block; width: 27px; height: 43px; }
+.poi-marker.is-visited .poi-gpin { opacity: .45; }
+.poi-marker.is-search-dim .poi-gpin { opacity: .25; transform: scale(.7); }
+.poi-marker.is-search-hit .poi-gpin { opacity: 1; transform: scale(1.2); }
+.poi-star { position: absolute; z-index: 1; left: 25px; top: 3px; display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid #fff; border-radius: 50%; background: #fbbc04; box-shadow: 0 1px 3px rgba(0,0,0,.4); box-sizing: border-box; pointer-events: none; }
+.poi-star svg { width: 11px; height: 11px; fill: #fff; }
+.poi-marker.is-numbered .poi-star { left: 28px; top: 0; }
+.poi-marker.own-marker .poi-star { left: 27px; top: -4px; }
+.poi-marker.is-search-dim .poi-star { opacity: .25; }
+.legend i.own-shape { width: 10px; height: 15px; border: 0; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: #ea4335; clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%); }
+.legend i.highlight-shape { width: 13px; height: 13px; border: 0; border-radius: 0; background: #fbbc04; clip-path: polygon(50% 0, 63% 35%, 100% 36%, 71% 59%, 81% 95%, 50% 74%, 19% 95%, 29% 59%, 0 36%, 37% 35%); }

@@ -1,22 +1,18 @@
-// Places the traveller highlights («Destacar») to find them on the map: a red pin that never hides inside a group and
-// shows its name from neighbourhood zoom. Stored like the visited marks ({ "kyoto": ["nishiki"] }) and synced with the account.
+// Places the traveller highlights («Destacar») to find them on the map: a small yellow star on their marker, which never
+// hides inside a group. Stored like the visited marks ({ "kyoto": ["nishiki"] }) and synced with the account.
 import { createVisitedStore } from './visited.js';
 import { userStorage } from './user-data.js';
 
 export const HIGHLIGHT_KEY = 'highlights-v1';
-export const LABEL_FROM_ZOOM = 14; // further out the names would pile on top of each other
-
-/** The name on the map, without what follows « · », «:», « (» or « «» (CSS cuts what is still too long). */
-export const pinLabel = (name) => String(name ?? '').split(/ · |: | \(| «/)[0].trim();
-
 /** Accessible name of every «Destacar» button. */
 export const highlightLabel = (on) => (on ? 'Quitar destacado del mapa' : 'Destacar en el mapa');
 
-const PIN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+export const STAR_PATH = 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8-5.3-2.8-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z';
+const STAR_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}"/></svg>`;
 
-/** Draws the small round pin button in its current state. */
+/** Draws the small round star button in its current state. */
 export function paintPinButton(button, on) {
-  if (!button.firstElementChild) button.innerHTML = PIN_ICON;
+  if (!button.firstElementChild) button.innerHTML = STAR_ICON;
   button.setAttribute('aria-pressed', String(on));
   button.setAttribute('aria-label', highlightLabel(on));
   button.title = highlightLabel(on);

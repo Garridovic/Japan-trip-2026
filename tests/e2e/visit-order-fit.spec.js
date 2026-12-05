@@ -8,7 +8,7 @@ const DAYS = ['tokyo', 'hakone', 'kyoto', 'osaka', 'nara'].flatMap((city) => rea
 /** Numbers whose centre is under something that is not a map marker. */
 const covered = (page) => page.evaluate(() => [...document.querySelectorAll('#city-map .poi-marker.is-numbered:not(.is-merged), #city-map .order-group')]
   .map((element) => {
-    const box = (element.querySelector('.poi-number, .poi-pin-number, b') ?? element).getBoundingClientRect();
+    const box = (element.querySelector('.poi-number, b') ?? element).getBoundingClientRect();
     const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
     return top?.closest('.leaflet-marker-icon') ? null : `${element.title} bajo ${top?.closest('button, [id]')?.id || top?.tagName}`;
   })
