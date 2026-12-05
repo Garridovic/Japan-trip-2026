@@ -16,6 +16,7 @@ export const SHEETS = {
   filters: 'Filtros',
   nearby: 'Cerca de mí',
   offline: 'Mapa sin conexión',
+  layers: 'Capas del mapa',
   city: 'Ciudad'
 };
 
@@ -38,6 +39,13 @@ export const OFFLINE_LABELS = {
   error: 'El mapa no se guardó entero',
   complete: 'Mapa guardado sin conexión'
 };
+
+/** The line under the backgrounds: why another one is showing, or what works without a connection. */
+export function baseNoteText({ chosen, shown, failed }) {
+  if (failed && chosen === 'facil') return '«Fácil de leer» no se puede mostrar ahora: ves el «Clásico».';
+  if (shown && shown !== chosen) return 'Sin conexión: ves «Fácil de leer», que está guardado.';
+  return 'Para usar sin conexión se guarda «Fácil de leer».';
+}
 
 /** Accessible name of the round Filtros button. */
 export const filtersButtonLabel = (count) => (count ? `Filtros, ${count} ${count === 1 ? 'activo' : 'activos'}` : 'Filtros');
@@ -158,6 +166,18 @@ export function initMapView({ map, doc = document, cities = [], onCity = () => {
   if (saveButton && typeof MutationObserver === 'function') new MutationObserver(paintOffline).observe(saveButton, { attributes: true, attributeFilter: ['data-state'] });
   paintOffline();
   doc.addEventListener('map:state', (event) => { lastState = event.detail; paintState(); });
+
+  // «Capas»: which background is under the places, and the relief on top.
+  const baseButtons = [...doc.querySelectorAll('[data-map-base]')];
+  const reliefButton = byId('map-relief');
+  const baseNote = byId('map-base-note');
+  baseButtons.forEach((button) => button.addEventListener('click', () => map.base?.choose(button.dataset.mapBase)));
+  reliefButton?.addEventListener('click', () => map.base?.setRelief(reliefButton.getAttribute('aria-pressed') !== 'true'));
+  map.base?.onChange(({ chosen, shown, relief, failed }) => {
+    baseButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mapBase === chosen)));
+    reliefButton?.setAttribute('aria-pressed', String(relief));
+    if (baseNote) baseNote.textContent = baseNoteText({ chosen, shown, failed });
+  });
 
   // City switcher: a red chip with the active city opens the «Ciudad» sheet (one card per city). Choosing one changes the
   // active city of the whole app (guide included) without leaving the map; the map flies to it (see main.js).

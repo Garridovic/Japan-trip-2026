@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { kyoto, SVG_MARKERS, selectCity, citySelect } from './helpers.js';
+import { vectorServer, GL_ARGS } from './vector-mock.js';
 
 // This is the only spec that lets the service worker run (see playwright.config.js).
-test.use({ serviceWorkers: 'allow' });
+test.use({ serviceWorkers: 'allow', launchOptions: { args: GL_ARGS } });
 
 // 1x1 transparent PNG used instead of real OpenStreetMap tiles.
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -305,18 +306,11 @@ test.describe('"Guardar mapa" control', () => {
   test.beforeEach(() => { test.setTimeout(90_000); }); // saving ~100 tiles one by one, politely, takes a while
   const save = (page) => page.locator('#save-offline-map');
   const statusText = (page) => page.locator('#save-offline-status');
-  const loadedTiles = (page) => page.evaluate(() => [...document.querySelectorAll('#city-map img.leaflet-tile')].filter((img) => img.complete && img.naturalWidth > 0).length);
-
-  /** Tile server stand-in: refuses everything until `state.up`, can fail some tiles, and can be slow. */
-  async function tileServer(context, { up = false, delay = 0, failing = () => false } = {}) {
-    const state = { up, delay, failing, requests: 0 };
-    await context.route('**/tile.openstreetmap.org/**', async (route) => {
-      state.requests += 1;
-      if (state.delay) await new Promise((resolve) => setTimeout(resolve, state.delay));
-      if (!state.up || state.failing(route.request().url())) return route.fulfill({ status: 503, body: 'down' });
-      return route.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } });
-    });
-    return state;
+  const savedFiles = (page) => page.evaluate(async () => (await (await caches.open('japan-map-saved-v1')).keys()).length);
+  /** Image tiles of «Clásico» and the vector provider «Guardar mapa» downloads from. */
+  async function tileServer(context, options) {
+    await mockTiles(context);
+    return vectorServer(context, options);
   }
   async function ready(page) {
     // Tests-only hook (see pauseScale in map-offline.js): no polite 120 ms pause between tiles, the tile server stand-in has its own delay.
@@ -333,13 +327,7 @@ test.describe('"Guardar mapa" control', () => {
   test('before saving it says how big the map is; saving shows progress and ends with what was stored', async ({ page, context }) => {
     const server = await tileServer(context, { up: true, delay: 40 });
     await ready(page);
-    // The tiles the map happens to show are cached while browsing (and, on a slow CI machine, before the first check),
-    // which would turn "sin guardar" into "a medias". Start from a really empty tile cache.
-    // Tiles still in flight can land in the cache right after it is emptied, so empty it again until the status settles.
-    await expect.poll(async () => {
-      await page.evaluate(async () => { await caches.delete('japan-tiles-v1'); window.dispatchEvent(new Event('online')); });
-      return (await statusText(page).textContent()) || '';
-    }, { timeout: 15_000 }).toContain('Mapa sin guardar');
+    await expect(statusText(page)).toContainText('Mapa sin guardar');
     await expect(statusText(page)).toContainText(/Guárdalo \(≈ \d+ MB\) para ver Kioto sin conexión/);
     await expect(save(page)).toHaveText(/⬇ Guardar mapa \(≈ \d+ MB\)/);
     await save(page).click();
@@ -354,23 +342,26 @@ test.describe('"Guardar mapa" control', () => {
     expect(server.requests).toBeGreaterThan(20);
   });
 
-  test('the saved map really shows offline at the default view, even though those tiles were never seen online', async ({ page, context }) => {
-    const server = await tileServer(context, { up: false }); // the map first opens while the tile server refuses everything
+  test('the saved map shows offline with «Fácil de leer», even if you were looking at another one', async ({ page, context }) => {
+    const server = await tileServer(context);
     await ready(page);
-    expect(await loadedTiles(page)).toBe(0);
-    server.up = true;
+    expect(server.requests).toBe(0); // «Clásico» is on screen: nothing of the vector map has been seen
     await save(page).click();
     await expect(statusText(page)).toContainText(/^✓ Mapa de .+ guardado/, { timeout: 60_000 });
+    expect(await savedFiles(page)).toBeGreaterThan(50);
+    server.up = false;
     await context.setOffline(true);
     await page.goto('/?city=kyoto&tab=mapa');
     await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
-    await expect.poll(() => loadedTiles(page), { timeout: 10_000 }).toBeGreaterThan(2);
+    await page.locator('#city-map').scrollIntoViewIfNeeded();
+    await expect(page.locator('#city-map')).toHaveAttribute('data-base', 'facil', { timeout: 20_000 });
+    await expect(page.locator('#city-map')).toHaveAttribute('data-drawn', 'true', { timeout: 20_000 });
     // The saved state is remembered after a reload and shown again.
     await expect(statusText(page)).toContainText(/^✓ Mapa de .+ guardado/);
   });
 
   test('failed tiles are reported, the rest is kept, and pressing again completes the map', async ({ page, context }) => {
-    const server = await tileServer(context, { up: true, failing: (url) => /\/13\//.test(url) });
+    const server = await tileServer(context, { up: true, failing: (url) => /\/13\/\d+\/\d+\.pbf$/.test(url) });
     await ready(page);
     await save(page).click();
     await expect(statusText(page)).toContainText(/No se pudo guardar todo el mapa \(\d+ % guardado\)/, { timeout: 60_000 });

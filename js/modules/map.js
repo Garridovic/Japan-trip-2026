@@ -3,7 +3,8 @@
 import { taxiButton } from './taxi-ui.js';
 import { byId, h, externalLink, setPressed } from './dom.js';
 import { cityKey } from './ids.js';
-import { TILE_URL, planCityTiles } from './tiles.js';
+import { planCityTiles, CITY_MEGABYTES } from './tiles.js';
+import { initMapBase, MAX_ZOOM } from './map-base.js';
 import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
 import { ownStore, toPoint } from './own-places.js';
@@ -18,13 +19,12 @@ import { visitOrder, mergeClose, groupInfo, groupTag, stepAside, markerBox, merg
 const HOTEL_COLOR = '#273d70';
 const OWN_COLOR = '#6a3fa0';
 const FALLBACK_COLOR = '#64748b';
-const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 
 export function initMap({ openDetail }) {
   const mapElement = byId('city-map');
-  const map = L.map(mapElement, { scrollWheelZoom: false });
-  // crossOrigin lets the service worker keep the tiles you have seen, so the map still has a background offline.
-  L.tileLayer(TILE_URL, { maxZoom: 19, attribution: OSM_ATTRIBUTION, crossOrigin: 'anonymous' }).addTo(map);
+  // maxZoom is set on the map itself: the vector background has no tile layer to give it, and the groups need one.
+  const map = L.map(mapElement, { scrollWheelZoom: false, maxZoom: MAX_ZOOM });
+  const base = initMapBase({ map, element: mapElement });
   const reducedMotionNow = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Nearby points join into a numbered group that splits as the map zooms in (Leaflet.markercluster, vendored for offline use).
   const clustered = clusteringEnabled() && typeof L.markerClusterGroup === 'function';
@@ -764,6 +764,7 @@ export function initMap({ openDetail }) {
   const mapOffline = initMapOffline({ button: byId('save-offline-map'), status: byId('save-offline-status'), progress: byId('save-offline-progress') });
 
   return {
+    base,
     /** Replaces markers, filters and legend with the data of the given city. */
     setCity(index, cityConfig, { fly = false, days = [] } = {}) {
       order = visitOrder(days);
@@ -799,7 +800,7 @@ export function initMap({ openDetail }) {
       paintHighlightSwitch();
       paintOwnSwitch();
       paintPinNames();
-      mapOffline.setPlan(planCityTiles({ center: config.center, points: basePoints }), document.querySelector('[data-city-name]')?.textContent);
+      mapOffline.setPlan(planCityTiles({ center: config.center, points: basePoints }), document.querySelector('[data-city-name]')?.textContent, CITY_MEGABYTES[cityId]);
       document.dispatchEvent(new CustomEvent('map:city')); // the search field starts empty in every city
     },
     /** Call when the guide view becomes visible again: Leaflet cannot measure a hidden container. */
