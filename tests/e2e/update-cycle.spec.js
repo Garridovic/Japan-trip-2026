@@ -23,42 +23,103 @@ async function installed(page, context) {
 const deploy = (context, delay = 1500, flag = '') => context.addCookies([{ name: 'fake-deploy', value: `${NEW_VERSION}~${delay}${flag ? `~${flag}` : ''}`, url: `http://127.0.0.1:${process.env.E2E_PORT ?? 4173}` }]);
 const checkNow = (page) => page.evaluate(() => window.dispatchEvent(new Event('online')));
 
-test('a new version is applied by itself when the app is opened and nothing is half-done, even with slow photos', async ({ page, context }) => {
-  test.setTimeout(90_000);
-  await installed(page, context);
-  await deploy(context);
-  await checkNow(page);
-  // Photos take 1.5 s each, so installing everything would take far longer than this: the app alone has to be enough.
-  await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
-  await expect(page.locator('#update-banner')).toBeHidden();
-  await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('japan-guide-')).length)).toBe(1);
-  await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
-});
+/** Counts the page loads from here on: the whole point is that nothing reloads unless the person asks. */
+function countLoads(page) {
+  const counter = { loads: 0 };
+  page.on('load', () => { counter.loads += 1; });
+  return counter;
+}
+const hasWaitingWorker = (page) => page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting));
+const guideCaches = (page) => page.evaluate(async () => (await caches.keys()).filter((k) => k.startsWith('japan-guide-')).length);
+const waitingReady = (page) => expect.poll(() => hasWaitingWorker(page), { timeout: 30_000 }).toBe(true);
 
-test('after the person has touched the app a banner appears, and "Actualizar" loads the new version', async ({ page, context }) => {
+test('a new version only shows the banner; "Actualizar" reloads exactly once, even with slow photos', async ({ page, context }) => {
   test.setTimeout(90_000);
   await installed(page, context);
-  await page.locator('body').click({ position: { x: 5, y: 5 } }); // the person is using the app
+  const counter = countLoads(page);
   await deploy(context);
   await checkNow(page);
   await expect(page.locator('#update-banner')).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('#update-banner-text')).toContainText(NEW_VERSION);
+  // Photos take 1.5 s each: the app alone has to be enough for the new worker to be ready.
+  await waitingReady(page);
+  await page.waitForTimeout(3000);
+  expect(counter.loads).toBe(0); // nothing touched, and still no reload
+  await expect(page.locator('#update-version')).toHaveText(version.version);
+  expect(await guideCaches(page)).toBe(2); // the page in use keeps its own files
   await page.locator('#update-reload').click();
   await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
+  await page.waitForTimeout(3000);
+  expect(counter.loads).toBe(1);
   await expect(page.locator('#update-banner')).toBeHidden();
+  await expect.poll(() => guideCaches(page)).toBe(1);
+  await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
 });
 
-test('a field being edited blocks the automatic update, and the banner still works', async ({ page, context }) => {
+test('reloading the page after a deployment loads it once: no second reload by itself', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await installed(page, context);
+  await deploy(context, 0);
+  const counter = countLoads(page);
+  await page.reload();
+  await expect(page.locator('#update-banner')).toBeVisible({ timeout: 20_000 });
+  await waitingReady(page);
+  await page.waitForTimeout(4000);
+  expect(counter.loads).toBe(1); // the person's own reload
+});
+
+test('what is being typed stays until "Actualizar" is pressed', async ({ page, context }) => {
   test.setTimeout(90_000);
   await installed(page, context);
   await page.locator('[data-view-target="frases"]').click({ noWaitAfter: true });
   await page.locator('#phrases-search').fill('gra');
+  const counter = countLoads(page);
   await deploy(context);
   await checkNow(page);
   await expect(page.locator('#update-banner')).toBeVisible({ timeout: 15_000 });
-  await expect(page.locator('#phrases-search')).toHaveValue('gra'); // nothing was reloaded under the person's hands
+  await waitingReady(page);
+  await expect(page.locator('#phrases-search')).toHaveValue('gra');
+  expect(counter.loads).toBe(0);
   await page.locator('#update-reload').click();
   await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
+});
+
+test('closing the app and opening it again shows the new version without any reload', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await installed(page, context);
+  await deploy(context, 0);
+  await checkNow(page);
+  await waitingReady(page);
+  await page.close();
+  const reopened = await context.newPage();
+  const counter = countLoads(reopened);
+  await reopened.goto('/');
+  await expect(reopened.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
+  await reopened.waitForTimeout(4000);
+  expect(counter.loads).toBe(1);
+  await expect(reopened.locator('#update-banner')).toBeHidden();
+});
+
+test('updating in one tab does not reload the other one, which offers it instead', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await installed(page, context);
+  const other = await context.newPage();
+  await other.goto('/');
+  await expect(other.locator('#update-version')).toHaveText(version.version);
+  await other.locator('[data-view-target="frases"]').click({ noWaitAfter: true });
+  await other.locator('#phrases-search').fill('gra');
+  const counter = countLoads(other);
+  await deploy(context, 0);
+  await page.bringToFront();
+  await checkNow(page);
+  await waitingReady(page);
+  await page.locator('#update-reload').click();
+  await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
+  await expect(other.locator('#update-banner')).toBeVisible({ timeout: 15_000 });
+  await expect(other.locator('#phrases-search')).toHaveValue('gra');
+  expect(counter.loads).toBe(0);
+  await other.locator('#update-reload').click();
+  await expect(other.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
 });
 
 test('the small photos of the new version are downloaded in the background after the switch', async ({ page, context }) => {
@@ -66,6 +127,7 @@ test('the small photos of the new version are downloaded in the background after
   await installed(page, context);
   await deploy(context, 0);
   await checkNow(page);
+  await page.locator('#update-reload').click();
   await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
   await expect.poll(() => page.evaluate(async () => { const n = (await caches.keys()).find((k) => k.startsWith('japan-guide-')); return n ? (await (await caches.open(n)).keys()).length : 0; }), { timeout: 60_000 }).toBeGreaterThan(250);
 });
@@ -110,15 +172,4 @@ test('the settings block shows installed and published versions and can force th
   await expect(page.locator('#settings-version-published')).toHaveText(NEW_VERSION);
   await page.locator('#settings-update-force').click();
   await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 60_000 });
-});
-
-test('a page that cannot answer the worker (an older, possibly stuck version) is reloaded by the new worker itself', async ({ page, context }) => {
-  test.setTimeout(120_000);
-  await context.addCookies([{ name: 'fake-legacy', value: '1', url: `http://127.0.0.1:${process.env.E2E_PORT ?? 4173}` }]);
-  await installed(page, context);
-  await page.locator('body').click({ position: { x: 5, y: 5 } }); // touched: this page would only show the banner
-  await deploy(context, 0);
-  await checkNow(page);
-  // Nobody presses anything: the worker takes over and reloads the page that never answered.
-  await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 30_000 });
 });

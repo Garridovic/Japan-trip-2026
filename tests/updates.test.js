@@ -14,7 +14,7 @@ test('the fresh check uses a URL the service worker never answers from its saved
 });
 
 test('every outcome has a plain-language message', () => {
-  for (const result of ['new', 'current', 'offline', 'checking', 'error']) assert.ok(describeCheck(result).length > 10, result);
+  for (const result of ['new', 'current', 'offline', 'checking', 'installing', 'error']) assert.ok(describeCheck(result).length > 10, result);
   assert.match(describeCheck('offline'), /sigue funcionando/);
 });
 
@@ -73,10 +73,19 @@ test('forceFreshStart unregisters every worker and deletes only the guide caches
   assert.ok(fetched.every(([, cache]) => cache === 'reload'));
 });
 
-test('the worker takes over once the app is saved and fetches the small photos only afterwards', () => {
+test('a worker that is still downloading is not treated as broken, and does not take over later by itself', async () => {
+  const worker = fakeWorker();
+  const result = await waitForTakeover({ win: fakeWin().win, registration: fakeRegistration(worker), timeoutMs: 10, extraMs: 10 });
+  assert.equal(result, 'installing');
+  worker.set('installed');
+  assert.deepEqual(worker.messages, [], 'after giving up, the installed worker keeps waiting');
+});
+
+test('a new worker waits for the person, and fetches the small photos only once active', () => {
   const worker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   const install = worker.slice(worker.indexOf("addEventListener('install'"), worker.indexOf("addEventListener('activate'"));
-  assert.match(install, /skipWaiting/);
+  assert.doesNotMatch(install, /self\.skipWaiting\(\)/, 'a new version never takes over by itself');
+  assert.doesNotMatch(worker, /\.navigate\(/, 'the worker never reloads a page');
   assert.doesNotMatch(install, /manifest\.optional/, 'photos must not delay the install');
   assert.match(worker, /type === 'skip-waiting'/);
   assert.match(worker, /fillInBackground\(\)/);

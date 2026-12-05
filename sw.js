@@ -1,6 +1,6 @@
 // Service worker: makes the guide work without a connection after the first visit.
 // VERSION is stamped by scripts/build-offline.js; a new version installs a fresh cache and removes the old one.
-const VERSION = '8f167690f6';
+const VERSION = 'a8d4fbdc42';
 const APP_CACHE = `japan-guide-${VERSION}`;
 const TILE_CACHE = 'japan-tiles-v1';
 const MAX_TILES = 700;
@@ -29,28 +29,7 @@ async function inBatches(items, size, task) {
   for (let i = 0; i < items.length; i += size) await Promise.allSettled(items.slice(i, i + size).map(task));
 }
 
-let replacedAnother = false; // this worker is taking over from an older one (not a first visit)
-
-/**
- * Pages of this version answer 'sw-activated' on the channel they receive. A page that does not (an older version whose
- * update button may be stuck) is reloaded by the worker itself, so it ends up on the files that are now in the cache.
- */
-function answered(client) {
-  return new Promise((resolve) => {
-    const channel = new MessageChannel();
-    const timer = setTimeout(() => resolve(false), 2500);
-    channel.port1.onmessage = () => { clearTimeout(timer); resolve(true); };
-    try { client.postMessage({ type: 'sw-activated' }, [channel.port2]); } catch { clearTimeout(timer); resolve(true); }
-  });
-}
-async function reloadPagesThatCannotUpdate() {
-  for (const client of await self.clients.matchAll({ type: 'window' })) {
-    if (!(await answered(client))) await client.navigate?.(client.url).catch(() => {});
-  }
-}
-
 self.addEventListener('install', (event) => {
-  replacedAnother = Boolean(self.registration.active);
   event.waitUntil((async () => {
     const manifest = await loadManifest();
     const cache = await caches.open(APP_CACHE);
@@ -60,10 +39,10 @@ self.addEventListener('install', (event) => {
     if (missing.length) throw new Error(`Offline install incomplete: ${missing.join(', ')}`);
     await cache.put(abs(INSTALLED_KEY), new Response(JSON.stringify({ at: Date.now(), version: VERSION }), { headers: { 'content-type': 'application/json' } }));
     await cache.put(abs('offline-manifest.json'), new Response(JSON.stringify(manifest), { headers: { 'content-type': 'application/json' } }));
-    // The new version takes over as soon as the app itself is saved. The small photos (optional) are NOT downloaded
-    // here: an install that waits for them can take longer than the page waits, and the update then looks like it did nothing.
-    // They are fetched in the background once the worker is active (see `fillInBackground`).
-    await self.skipWaiting();
+    // No skipWaiting here: a new version waits until the person presses «Actualizar» (the page sends 'skip-waiting') or
+    // closes the app, so a page is never reloaded, nor its files replaced, while it is being used. A first install has
+    // nothing to wait for and activates by itself. The small photos (optional) are NOT downloaded here: the install only
+    // saves the app so the new version is ready in seconds; they are fetched once the worker is active (`fillInBackground`).
   })());
 });
 
@@ -78,7 +57,6 @@ self.addEventListener('activate', (event) => {
     // The page asks again with a message (which keeps the worker alive until the photos are in): activation itself must finish quickly,
     // so a download started here alone can be cut short when the browser stops the idle worker.
     broadcast({ type: 'offline-resume' });
-    if (replacedAnother) reloadPagesThatCannotUpdate();
   })());
 });
 

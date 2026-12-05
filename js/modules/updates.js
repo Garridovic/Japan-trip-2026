@@ -2,15 +2,16 @@
 // The service worker keeps the guide working offline, which also means an old copy can stay in use for days (an iPhone
 // home-screen app is rarely closed). So: ask for the newest version.json (the worker never answers `?fresh` from the
 // saved copy), nudge the worker to look for a new build, and offer a reload. Never blocks anything and never needs internet to work.
+// The page never reloads by itself: the new worker waits, and the person decides («Actualizar», one reload). Closing the app
+// and opening it again also brings the new version.
 export const FRESH_PARAM = 'fresh';
 export const CHECK_EVERY_MS = 5 * 60 * 1000; // coming back to the app does not re-check more often than this
 export const TAKEOVER_TIMEOUT_MS = 40 * 1000; // the new worker only has to save the app itself (a few hundred KB of files), so this is generous
-export const AUTO_RETRY_AFTER_MS = 2 * 60 * 1000; // an automatic update that did not work is not retried by itself for this long
 export const ATTEMPT_KEY = 'japan-trip:update-attempt'; // sessionStorage: "I reloaded to update at this time, towards this version"
-export const AUTO_KEY = 'japan-trip:update-auto-at';
 
 export const HARD_PARAM = '_u'; // added to the address by a "start over" reload so the page itself never comes from a stale HTTP cache
 export const TAKEOVER_FIRST_MS = 15 * 1000; // how long the normal route (new worker takes over) gets before the sure route starts
+export const INSTALL_EXTRA_MS = 45 * 1000; // extra time while the new worker is still downloading (slow network)
 export const WATCHDOG_MS = 75 * 1000; // whatever hangs, the page reloads after this long
 
 /** Resolves with the promise's value, or with `fallback` after `ms` (or if it throws): one hanging browser call never blocks the rest. */
@@ -63,12 +64,14 @@ export function reloadFresh(win = window, at = Date.now()) {
 
 /**
  * Asks the browser for the newest worker and waits until it controls this page.
- * Resolves 'took-over' (reload now serves the new files), 'failed' (the new worker could not install) or 'timeout'.
+ * Resolves 'took-over' (reload now serves the new files), 'failed' (the new worker could not install), 'installing'
+ * (still downloading after the extra time: nothing is broken, try again later) or 'timeout'.
  */
-export function waitForTakeover({ win = window, registration, timeoutMs = TAKEOVER_TIMEOUT_MS } = {}) {
+export function waitForTakeover({ win = window, registration, timeoutMs = TAKEOVER_TIMEOUT_MS, extraMs = 0 } = {}) {
   const container = win.navigator.serviceWorker;
   return new Promise((resolve) => {
     let finished = false;
+    let timer = null;
     const finish = (result) => {
       if (finished) return;
       finished = true;
@@ -77,13 +80,18 @@ export function waitForTakeover({ win = window, registration, timeoutMs = TAKEOV
       resolve(result);
     };
     const onChange = () => finish('took-over');
-    const timer = win.setTimeout(() => finish('timeout'), timeoutMs);
+    const downloading = () => registration?.installing?.state === 'installing';
+    timer = win.setTimeout(() => {
+      if (!extraMs || !downloading()) { finish('timeout'); return; }
+      timer = win.setTimeout(() => finish(downloading() ? 'installing' : 'timeout'), extraMs);
+    }, timeoutMs);
     container?.addEventListener('controllerchange', onChange);
     const watch = (worker) => {
       if (!worker) return;
       const look = () => {
+        if (finished) return; // given up: the worker keeps waiting until the person asks again
         if (worker.state === 'redundant') finish('failed');
-        else if (worker.state === 'installed') worker.postMessage?.({ type: 'skip-waiting' }); // normally it activates by itself; this just makes sure
+        else if (worker.state === 'installed') worker.postMessage?.({ type: 'skip-waiting' }); // it was waiting for this: the person asked
       };
       worker.addEventListener('statechange', look);
       look();
@@ -111,6 +119,7 @@ export function describeCheck(result) {
     case 'current': return 'Tienes la última versión.';
     case 'offline': return 'Sin conexión: no se puede comprobar ahora. La guía guardada sigue funcionando.';
     case 'checking': return 'Comprobando…';
+    case 'installing': return 'La versión nueva aún se está descargando. Prueba en un momento.';
     default: return 'No se ha podido comprobar la versión. Inténtalo de nuevo con conexión.';
   }
 }
@@ -132,17 +141,9 @@ export function initUpdates({ win = window, doc = document, fetchFn = (...args) 
   let lastResult = 'unknown';
   let checkedAt = 0;
   let hadController = Boolean(win.navigator.serviceWorker?.controller);
-  let touched = false; // the person already did something on this screen since it opened or came back
   let applying = false;
   let workerChanged = false; // a new worker already took control of this page, so the next reload serves the new files
   const store = (() => { try { return win.sessionStorage; } catch { return null; } })();
-  const hasEditingFocus = () => {
-    const el = doc.activeElement;
-    return Boolean(el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)));
-  };
-  /** Nothing half-done on screen: no field being edited, no touch since the screen opened. Only then the update applies by itself. */
-  const isIdle = () => !touched && !hasEditingFocus() && ![...doc.querySelectorAll('dialog[open], [aria-modal="true"]')].some((el) => !el.closest('[hidden]'));
-
   const readVersion = async (url, options) => {
     const response = await fetchFn(url, options);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -176,7 +177,7 @@ export function initUpdates({ win = window, doc = document, fetchFn = (...args) 
       latest = newest;
       lastResult = result;
       checkedAt = now();
-      if (result === 'new') offerOrApply();
+      if (result === 'new') showBanner(newest);
       if (manual) setStatus(result);
       emit();
       return result;
@@ -189,43 +190,44 @@ export function initUpdates({ win = window, doc = document, fetchFn = (...args) 
   }
 
   /**
-   * Loads the new version. The new worker takes over (skipWaiting + claim) and the page reloads on its own files.
+   * Loads the new version; only ever called because the person asked. The waiting worker takes over (skipWaiting + claim)
+   * and the page reloads once, on its own files.
    * If the worker cannot take over in time, the saved copy is wiped and the guide reloads from the network: the update
    * never ends with the old version still on screen. Wiping needs the network, so offline it only reports.
    */
-  async function applyUpdate({ auto = false, tookOver = false } = {}) {
+  async function applyUpdate() {
     if (applying) return 'busy';
     applying = true;
-    tookOver = tookOver || workerChanged;
     if (reloadButton) { reloadButton.disabled = true; reloadButton.textContent = 'Actualizando…'; }
     emit({ applying: true });
     store?.setItem(ATTEMPT_KEY, JSON.stringify({ at: now(), from: running, to: latest, hard: false }));
-    if (auto) store?.setItem(AUTO_KEY, String(now()));
     const watchdog = win.setTimeout(() => reloadFresh(win, now()), WATCHDOG_MS); // nothing may leave the button stuck on "Actualizando…"
-    let outcome = tookOver ? 'took-over' : 'timeout';
-    if (!tookOver) outcome = await settle(waitForTakeover({ win, registration: await settle(registration(), 3000, null, win), timeoutMs: TAKEOVER_FIRST_MS }), TAKEOVER_FIRST_MS + 5000, 'timeout', win);
+    let outcome = workerChanged ? 'took-over' : 'timeout';
+    if (!workerChanged) {
+      const waiting = waitForTakeover({ win, registration: await settle(registration(), 3000, null, win), timeoutMs: TAKEOVER_FIRST_MS, extraMs: INSTALL_EXTRA_MS });
+      outcome = await settle(waiting, TAKEOVER_FIRST_MS + INSTALL_EXTRA_MS + 2000, 'timeout', win);
+    }
     if (outcome === 'took-over') { win.clearTimeout(watchdog); win.location.reload(); return 'reloading'; }
-    if (win.navigator.onLine === false) {
+    // Nothing is reloaded or wiped: either there is no network, or the new version is simply not downloaded yet.
+    const giveUp = (result) => {
       win.clearTimeout(watchdog);
+      store?.removeItem(ATTEMPT_KEY);
       applying = false;
       if (reloadButton) { reloadButton.disabled = false; reloadButton.textContent = 'Actualizar'; }
-      setStatus('offline');
-      emit({ applying: false, result: 'offline' });
-      return 'offline';
+      setStatus(result);
+      emit({ applying: false, result });
+      return result;
+    };
+    if (win.navigator.onLine === false) return giveUp('offline');
+    if (outcome === 'installing') {
+      if (bannerText) bannerText.textContent = describeCheck('installing');
+      return giveUp('installing');
     }
     store?.setItem(ATTEMPT_KEY, JSON.stringify({ at: now(), from: running, to: latest, hard: true }));
     await forceFreshStart(win);
     win.clearTimeout(watchdog);
     reloadFresh(win, now());
     return 'fresh-start';
-  }
-
-  /** Called when something says a new version exists: applies it by itself if nothing is half-done, otherwise shows the banner. */
-  function offerOrApply({ tookOver = false } = {}) {
-    const lastAuto = Number(store?.getItem(AUTO_KEY) ?? 0);
-    if (isIdle() && now() - lastAuto > AUTO_RETRY_AFTER_MS) { applyUpdate({ auto: true, tookOver }); return 'auto'; }
-    showBanner(latest);
-    return 'banner';
   }
 
   // We reloaded to update and the screen still shows the old version: start over once (never twice), and keep checking either way.
@@ -241,24 +243,20 @@ export function initUpdates({ win = window, doc = document, fetchFn = (...args) 
   }
 
   reloadButton?.addEventListener('click', () => applyUpdate());
-  for (const type of ['pointerdown', 'keydown', 'touchstart']) doc.addEventListener(type, () => { touched = true; }, { capture: true, passive: true });
   laterButton?.addEventListener('click', () => { dismissed = true; if (banner) banner.hidden = true; });
   checkButton?.addEventListener('click', () => { dismissed = false; checkNow({ manual: true }); });
 
-  // The worker asks every open page "can you handle the update yourself?"; answering keeps it from reloading this one.
-  win.navigator.serviceWorker?.addEventListener('message', (event) => { if (event.data?.type === 'sw-activated') event.ports?.[0]?.postMessage('ok'); });
-
-  // A new worker took control while this page was open: the files behind it changed.
+  // A new worker took control while this page was open (the person updated from another tab): the files behind it changed.
+  // No reload here either: whatever is being typed stays, and the banner offers it.
   win.navigator.serviceWorker?.addEventListener('controllerchange', () => {
     const replaced = hadController; // the first claim of a first visit is not an update
     hadController = true;
     if (!replaced) return;
     workerChanged = true;
-    if (!applying) offerOrApply({ tookOver: true });
+    if (!applying) showBanner(latest);
   });
   doc.addEventListener('visibilitychange', () => {
     if (doc.visibilityState !== 'visible') return;
-    touched = false; // coming back to the app: a fresh screen, so a pending update may apply by itself
     if (now() - lastCheck > CHECK_EVERY_MS) checkNow();
   });
   win.addEventListener('online', () => checkNow());
@@ -299,5 +297,5 @@ export function initUpdates({ win = window, doc = document, fetchFn = (...args) 
     return 'fresh-start';
   }
 
-  return { checkNow, applyUpdate, forceUpdate, isIdle, getVersions: () => ({ running, latest }) };
+  return { checkNow, applyUpdate, forceUpdate, getVersions: () => ({ running, latest }) };
 }
