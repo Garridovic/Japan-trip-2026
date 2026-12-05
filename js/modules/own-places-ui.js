@@ -5,7 +5,7 @@ import { toast } from './feedback.js';
 import { openOverlay, releaseOverlay, whenOverlaySettled } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { keepAboveKeyboard } from './keyboard-sheet.js';
-import { ownStore, readSharedPlace, findMapsLink, nearestCity, samePlace, findRepeated, cleanName, LINK_ERRORS, MAX_NAME, MAX_PLACES } from './own-places.js';
+import { ownStore, readSharedPlace, findMapsLink, nearestCity, readClipboardText, samePlace, findRepeated, cleanName, LINK_ERRORS, MAX_NAME, MAX_PLACES } from './own-places.js';
 
 const FAR_KM = 40; // further than this from the city's centre, say so
 const UNDO_MS = 7000;
@@ -86,15 +86,20 @@ export function initOwnPlaces({ map, mapView, loadCities, goToCity, guidePoints,
       if (message) fail(message);
       field.focus({ preventScroll: true });
     };
-    const canPaste = Boolean(nav.clipboard?.readText);
+    const canPaste = Boolean(nav.clipboard?.read || nav.clipboard?.readText);
     const pasteButton = canPaste ? button('confirm', 'Pegar y añadir', {
       onclick: async () => {
+        status.textContent = '';
+        status.classList.remove('is-error');
         let text = '';
-        try { text = await nav.clipboard.readText(); } catch { showManual('No se ha podido pegar solo. Pega el enlace aquí:'); return; }
+        try { text = await readClipboardText(nav.clipboard); } catch { showManual('No se ha podido leer lo copiado. Mantén el dedo en el campo y toca «Pegar»:'); return; }
+        if (!findMapsLink(text)) { fail(LINK_ERRORS.nolink); return; }
         read(text);
       }
     }) : null;
     const toggle = h('button', { type: 'button', class: 'own-manual-toggle', onclick: () => showManual() }, 'Pegarlo a mano');
+    // iOS can paste a copied URL without a text «paste» event: whatever was pasted is read as soon as it holds a link.
+    field.addEventListener('input', (event) => { if (event.inputType === 'insertFromPaste' && findMapsLink(field.value)) { field.blur(); read(field.value); } });
     field.addEventListener('paste', (event) => {
       const text = event.clipboardData?.getData('text') ?? '';
       if (!findMapsLink(text)) return;

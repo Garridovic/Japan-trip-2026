@@ -151,6 +151,25 @@ export async function approximatePosition({ name, address }, { fetchFn = (...arg
   return named.length === 1 ? named[0] : null;
 }
 
+/**
+ * What was copied, as text. Google Maps on the iPhone copies the place as a URL, not as plain text, and Safari's readText()
+ * then fails, so the clipboard is read whole (read()) and a URL or plain text item is taken. readText() only where read() does
+ * not exist. Each call shows Safari's «Pegar» bubble once; the promise waits for that tap.
+ */
+export async function readClipboardText(clipboard) {
+  if (typeof clipboard?.read === 'function') {
+    const texts = [];
+    for (const item of await clipboard.read()) {
+      for (const type of ['text/uri-list', 'text/plain']) {
+        if (!item.types?.includes(type)) continue;
+        try { texts.push(await (await item.getType(type)).text()); } catch { /* that type could not be read: try the next */ }
+      }
+    }
+    return texts.find((text) => findMapsLink(text)) ?? texts[0] ?? '';
+  }
+  return clipboard.readText();
+}
+
 /** Pasted text → { ok, name, lat, lng, url, approx?, address? } with the place, or { ok: false, reason }. */
 export async function readSharedPlace(text, options = {}) {
   const link = findMapsLink(text);

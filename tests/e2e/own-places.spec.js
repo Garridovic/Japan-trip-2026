@@ -15,7 +15,7 @@ const openMap = async (page, city = 'osaka') => {
 };
 const add = async (page, text = SHORT) => {
   await page.locator('#map-add-button').click();
-  if (await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).isVisible()) await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).click();
+  await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).click();
   await sheet(page).locator('#own-link').fill(text);
   await sheet(page).locator('#own-link').press('Enter');
 };
@@ -104,11 +104,11 @@ test('one sheet, one button: «Pegar y añadir» reads the clipboard in one tap'
 
 test('when the clipboard cannot be read, the text field opens with a hint', async ({ page }) => {
   await mockLink(page);
-  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { readText: () => Promise.reject(new Error('denied')) } }); });
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { read: () => Promise.reject(new Error('denied')), readText: () => Promise.reject(new Error('denied')) } }); });
   await openMap(page);
   await page.locator('#map-add-button').click();
   await sheet(page).getByRole('button', { name: 'Pegar y añadir' }).click();
-  await expect(sheet(page).getByRole('status')).toContainText('No se ha podido pegar solo');
+  await expect(sheet(page).getByRole('status')).toContainText('No se ha podido leer lo copiado');
   await expect(sheet(page).locator('#own-link')).toBeFocused();
   await sheet(page).locator('#own-link').fill(SHORT);
   await sheet(page).locator('#own-link').press('Enter');
@@ -141,4 +141,37 @@ test('an iPhone link without coordinates lands on its building from the address,
   await sheet(page).getByRole('button', { name: 'Guardar' }).click();
   await expect(card(page)).not.toContainText('aproximada');
   await expect(card(page).getByRole('link', { name: 'Cómo llegar con Google Maps' })).toHaveAttribute('href', /destination=34\.66845,135\.50307/);
+});
+
+for (const [label, pick] of [['a day', '.map-filter[data-map-filter="16"]'], ['food only', '.map-kind-filter[data-map-kind="restaurantes"]'], ['only pending', '.map-only-filter[data-map-only="pendientes"]']]) test(`a new place shows up even when the map is filtered (${label})`, async ({ page }) => {
+  await mockLink(page);
+  await openMap(page);
+  await page.locator('#map-filters-button').click();
+  await page.locator(pick).click();
+  await page.locator('#map-sheet-close').click();
+  await add(page);
+  await sheet(page).getByRole('button', { name: 'Guardar' }).click();
+  await expect(card(page)).toContainText('Cafe Matcha Prueba');
+  await expect(marker(page)).toBeVisible();
+});
+
+test('a link pasted into the field without a text clipboard event (iOS URL paste) is read by itself', async ({ page }) => {
+  await mockLink(page);
+  await openMap(page);
+  await page.locator('#map-add-button').click();
+  await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).click();
+  await sheet(page).locator('#own-link').evaluate((field, url) => { field.value = url; field.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' })); }, SHORT);
+  await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
+});
+
+test('«Pegar y añadir» reads a place Google Maps copied as a URL only (no plain text)', async ({ page }) => {
+  await mockLink(page);
+  await page.addInitScript((url) => {
+    const item = { types: ['text/uri-list'], getType: async () => new Blob([url], { type: 'text/uri-list' }) };
+    Object.defineProperty(navigator, 'clipboard', { value: { read: async () => [item], readText: () => Promise.reject(new Error('no text')) } });
+  }, SHORT);
+  await openMap(page);
+  await page.locator('#map-add-button').click();
+  await sheet(page).getByRole('button', { name: 'Pegar y añadir' }).click();
+  await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
 });
