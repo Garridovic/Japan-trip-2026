@@ -9,12 +9,16 @@ test.describe.configure({ mode: 'serial' });
 const NEW_VERSION = 'V99.0.0';
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 
+/** The small photos are saved by the worker right after installing, in their own cache. */
+const smallPhotosSaved = (page, timeout) => expect.poll(() => page.evaluate(async () => (await (await caches.open('japan-photos-v1')).keys()).length), { timeout }).toBeGreaterThanOrEqual(121);
+
 async function installed(page, context) {
   await context.route('**/tile.openstreetmap.org/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
   await page.goto('/');
   await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(async () => { const n = (await caches.keys()).find((k) => k.startsWith('japan-guide-')); return n ? (await (await caches.open(n)).keys()).length : 0; }), { timeout: 30_000 }).toBeGreaterThan(150);
+  await smallPhotosSaved(page, 30_000); // a worker still downloading takes longer to hand over
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await expect(page.locator('#update-version')).toHaveText(version.version);
@@ -166,14 +170,14 @@ test('updating in one tab does not reload the other one, which offers it instead
   await expect(other.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
 });
 
-test('the small photos of the new version are downloaded in the background after the switch', async ({ page, context }) => {
+test('the small photos are all there after the switch', async ({ page, context }) => {
   test.setTimeout(120_000);
   await installed(page, context);
   await deploy(context, 0);
   await checkNow(page);
   await page.locator('#update-reload').click();
   await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
-  await expect.poll(() => page.evaluate(async () => { const n = (await caches.keys()).find((k) => k.startsWith('japan-guide-')); return n ? (await (await caches.open(n)).keys()).length : 0; }), { timeout: 60_000 }).toBeGreaterThan(150);
+  await smallPhotosSaved(page, 60_000);
 });
 
 test('even when the new worker can never install, "Actualizar" ends on the new version (start-over route)', async ({ page, context }) => {
