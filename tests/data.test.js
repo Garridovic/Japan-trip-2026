@@ -111,7 +111,7 @@ for (const { id: cityId } of cities) {
     data.places.filter(({ booked }) => booked).forEach(({ id, booked, day, keywords }) => {
       assert.match(booked.time, /^([01]\d|2[0-3]):[0-5]\d$/, `${id}: booked.time must be HH:MM`);
       assert.ok(!booked.label || typeof booked.label === 'string', `${id}: booked.label must be text`);
-      assert.ok(day !== 'extra' && day !== 'base', `${id}: a booking belongs to a day of the plan`);
+      assert.ok(day !== 'extra' && !day.startsWith('base'), `${id}: a booking belongs to a day of the plan`);
       assert.ok(typeof keywords === 'string' && keywords.trim(), `${id}: a booking needs search keywords`);
     });
   });
@@ -120,9 +120,9 @@ for (const { id: cityId } of cities) {
     const dayValues = new Set(data.city.map.dayFilters.map(({ value }) => value));
     const categoryIds = new Set(data.city.map.alternativeCategories.map(({ id }) => id));
     [...data.places, ...data.restaurants].forEach(({ id, day, altCategory }) => {
-      if (day === 'base') return;
       if (day === 'extra') return assert.ok(categoryIds.has(altCategory), `${id}: unknown alternative category ${altCategory}`);
-      day.split(',').forEach((value) => assert.ok(dayValues.has(value), `${id}: no map filter for day ${value}`));
+      // «base» is the hotel; it may also name the days it is a stop of («base,8»).
+      day.split(',').filter((value) => value !== 'base').forEach((value) => assert.ok(dayValues.has(value), `${id}: no map filter for day ${value}`));
     });
   });
 
@@ -362,4 +362,13 @@ test('summaries and map cards agree with the checked figures: teamLab 3.800 ¥, 
   assert.doesNotMatch(summaryNote, /13:15/);
   const meiji = places.find(({ id }) => id === 'meiji').admission;
   assert.deepEqual([meiji.source, meiji.checked], ['official', '2026-12-04']);
+});
+
+test('8 dic is only arrival: its map filter shows the hotel and nothing else', async () => {
+  const [places, restaurants, city] = await Promise.all(['places', 'restaurants', 'city']
+    .map(async (name) => JSON.parse(await readFile(new URL(`../data/cities/tokyo/${name}.json`, import.meta.url), 'utf8'))));
+  const ofDay = (value) => [...places, ...restaurants].filter(({ day }) => day.split(',').includes(value)).map(({ id }) => id);
+  assert.deepEqual(ofDay('8'), ['hotel']);
+  ['kaminarimon', 'sensoji', 'asakusajinja'].forEach((id) => assert.equal(places.find((place) => place.id === id).day, '18'));
+  assert.equal(city.map.dayFilters.find(({ value }) => value === '8').legend, '8 dic · llegada y hotel');
 });
