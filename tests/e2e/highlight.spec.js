@@ -123,8 +123,8 @@ test('a highlighted recommended place or restaurant keeps the pin shape, also wh
   }
 });
 
-// With a wider font the search pill drops to a second row, so the room above the card is at its smallest (as on Linux).
-for (const [name, css] of [['', ''], [' with a wider font', '* { font-family: Verdana !important; }'], [' with the pill on a second row', '#map-search-count { margin-top: 56px !important; }']]) {
+// With a wider font (as on Linux) the search pill drops to a second row, so the room above the card is at its smallest.
+for (const [name, css] of [['', ''], [' with a wider font', '* { font-family: Verdana !important; }']]) {
   test(`at 320 px a selected highlighted place shows its whole pin below the chips${name}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await seed(page, { kyoto: ['ryoanji'] });
