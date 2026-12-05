@@ -55,11 +55,13 @@
   <link rel="modulepreload" href="js/modules/list-share.js">
   <link rel="modulepreload" href="js/modules/lodging-ui.js">
   <link rel="modulepreload" href="js/modules/lodging.js">
+  <link rel="modulepreload" href="js/modules/map-base.js">
   <link rel="modulepreload" href="js/modules/map-cluster.js">
   <link rel="modulepreload" href="js/modules/map-filters.js">
   <link rel="modulepreload" href="js/modules/map-offline.js">
   <link rel="modulepreload" href="js/modules/map-search-ui.js">
   <link rel="modulepreload" href="js/modules/map-search.js">
+  <link rel="modulepreload" href="js/modules/map-style.js">
   <link rel="modulepreload" href="js/modules/map-view.js">
   <link rel="modulepreload" href="js/modules/map.js">
   <link rel="modulepreload" href="js/modules/offline-texts.js">
@@ -94,6 +96,7 @@
   <link rel="modulepreload" href="js/modules/trip-status.js">
   <link rel="modulepreload" href="js/modules/updates.js">
   <link rel="modulepreload" href="js/modules/user-data.js">
+  <link rel="modulepreload" href="js/modules/vector-store.js">
   <link rel="modulepreload" href="js/modules/version.js">
   <link rel="modulepreload" href="js/modules/views.js">
   <link rel="modulepreload" href="js/modules/visit-order.js">
@@ -309,7 +312,7 @@
         <div class="map-layout">
           <div class="map-panel">
             <div id="city-map" role="application" aria-label="Mapa interactivo con hoteles, visitas y lugares de interés"></div>
-            <div class="map-panel-foot">Mapa © OpenStreetMap</div>
+            <div class="map-panel-foot">Datos del mapa © OpenStreetMap</div>
             <div class="map-offline">
               <button type="button" class="filter" id="save-offline-map">⬇ Guardar mapa</button>
               <progress id="save-offline-progress" max="1" value="0" hidden aria-label="Progreso del guardado del mapa"></progress>
@@ -500,6 +503,7 @@
       <button type="button" class="map-view-pill" data-map-sheet="filters" aria-expanded="false" id="map-shown-pill" hidden></button>
     </div>
     <div class="map-view-tools">
+      <button type="button" class="map-fab" data-map-sheet="layers" aria-expanded="false" id="map-layers-button" aria-label="Capas del mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 9l9 5 9-5zM4 13.5l8 4.5 8-4.5M4 17l8 4.5 8-4.5"/></svg></button>
       <button type="button" class="map-fab map-offline-fab" data-map-sheet="offline" aria-expanded="false" id="map-offline-button" data-state="none" aria-label="Mapa sin guardar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18Z"/><path class="map-offline-check" d="m9.5 13.5 2 2 3.5-3.5"/><path class="map-offline-down" d="M12 10.5v5m-2.2-2.2L12 15.5l2.2-2.2"/></svg></button>
       <button type="button" class="map-fab map-add-fab" id="map-add-button" aria-haspopup="dialog" aria-label="Añadir un punto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4zM12 7v6M9 10h6"/></svg></button>
       <button type="button" class="map-fab" data-map-sheet="nearby" aria-expanded="false" id="map-nearby-button" aria-label="Cerca de mí"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
@@ -521,6 +525,11 @@
         <div data-sheet-section="nearby" hidden></div>
         <div data-sheet-section="offline" hidden></div>
         <div data-sheet-section="city" hidden></div>
+        <div data-sheet-section="layers" hidden>
+          <div class="map-base-options" role="group" aria-label="Fondo del mapa"><button type="button" class="map-base-option" data-map-base="facil" aria-pressed="false"><img src="assets/map-layers/facil.jpg" alt="" width="160" height="160" loading="lazy"><span>Fácil de leer</span></button><button type="button" class="map-base-option" data-map-base="clasico" aria-pressed="false"><img src="assets/map-layers/clasico.jpg" alt="" width="160" height="160" loading="lazy"><span>Clásico</span></button><button type="button" class="map-base-option" data-map-base="foto" aria-pressed="false"><img src="assets/map-layers/foto.jpg" alt="" width="160" height="160" loading="lazy"><span>Foto aérea</span></button></div>
+          <button type="button" class="map-relief" id="map-relief" aria-pressed="false"><span>Relieve<small>Sombrea las montañas. Solo con conexión.</small></span></button>
+          <p class="muted small" id="map-base-note" aria-live="polite"></p>
+        </div>
       </div>
       <div class="map-sheet-footer" id="map-sheet-footer" hidden><button type="button" class="map-sheet-apply" id="map-sheet-apply">Ver lugares</button></div>
     </section>

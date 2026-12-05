@@ -151,6 +151,24 @@ a:hover { color: var(--accent); }
 
 /* Mapa en oscuro: filtro sobre las teselas; marcadores, popups y controles con el tema */
 .leaflet-tile-pane { filter: var(--tile-filter); }
+/* Only the «Clásico» tiles are colour-inverted in the dark theme: a photo stays a photo, and the vector map has its own dark colours. */
+#city-map[data-base="foto"] .leaflet-tile-pane { filter: none; }
+.leaflet-relief-pane { mix-blend-mode: multiply; opacity: .55; }
+/* Full-screen map: the credits wrap before reaching the round «Mapa» button of the bottom bar. */
+.map-view .leaflet-control-attribution { max-width: calc(50vw - 48px); line-height: 1.3; }
+/* What MapLibre needs from its stylesheet when it only draws a background (no controls). */
+.leaflet-gl-layer.maplibregl-map { position: absolute; overflow: hidden; }
+.leaflet-gl-layer .maplibregl-canvas { position: absolute; top: 0; left: 0; }
+.map-base-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.map-base-option { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0 0 4px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: .84rem; font-weight: 750; line-height: 1.25; text-align: center; cursor: pointer; }
+.map-base-option img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; box-sizing: border-box; border: 2px solid var(--line); border-radius: 14px; }
+.map-base-option[aria-pressed="true"] { color: var(--accent-text); }
+.map-base-option[aria-pressed="true"] img { border: 3px solid var(--accent); }
+.map-relief { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; margin-top: 12px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: .92rem; font-weight: 750; text-align: left; cursor: pointer; }
+.map-relief small { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.map-relief::after { content: ""; flex: none; width: 46px; height: 28px; border-radius: 14px; background: var(--surface-2) radial-gradient(circle at 14px 50%, #fff 10px, transparent 11px); box-shadow: inset 0 0 0 1px var(--line); transition: background-position .15s; }
+.map-relief[aria-pressed="true"]::after { background: var(--accent) radial-gradient(circle at 32px 50%, #fff 10px, transparent 11px); box-shadow: none; }
+.map-base-option:focus-visible, .map-relief:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--ink); }
 .leaflet-control-attribution { background: color-mix(in srgb, var(--surface) 82%, transparent) !important; color: var(--muted); }
 .leaflet-control-attribution a { color: var(--link); }

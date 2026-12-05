@@ -1,6 +1,6 @@
 // Service worker: makes the guide work without a connection after the first visit.
 // VERSION is stamped by scripts/build-offline.js; a new version installs a fresh cache and removes the old one.
-const VERSION = 'dad532c4ce';
+const VERSION = '05ed508c3a';
 const APP_CACHE = `japan-guide-${VERSION}`;
 const TILE_CACHE = 'japan-tiles-v1';
 const MAX_TILES = 700;
@@ -184,7 +184,8 @@ async function buildReport() {
     await cache.put(abs(INSTALLED_KEY), new Response(JSON.stringify({ at: Date.now(), version: VERSION }), { headers: { 'content-type': 'application/json' } }));
   }
   const installed = await cache.match(abs(INSTALLED_KEY));
-  const tiles = (await (await caches.open(TILE_CACHE)).keys()).length;
+  // The map saved with «Guardar mapa» (written by the page, see vector-store.js).
+  const tiles = (await (await caches.open('japan-map-saved-v1')).keys()).length;
   return {
     type: 'offline-report',
     version: VERSION,

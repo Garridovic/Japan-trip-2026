@@ -1,8 +1,13 @@
-// Map tiles for offline use. OpenStreetMap's tile policy discourages bulk downloads, so this stays deliberately small:
-// only when the user taps "Guardar mapa", a handful of tiles around the city, fetched one by one with a pause.
+// Map addresses and the plan of «Guardar mapa». Only «Fácil de leer» (OpenFreeMap) is saved: its terms allow offline
+// downloads of up to 3,000 tiles and 50 MB each, started by the person (https://openfreemap.org/tos/). OpenStreetMap's
+// own tile servers («Clásico») forbid saving them in advance, so they are only cached as you look at them.
 export const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-export const MAX_SAVED_TILES = 120;
-export const TILE_CACHE_NAME = 'japan-tiles-v1';
+export const PHOTO_URL = 'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg';
+export const RELIEF_URL = 'https://cyberjapandata.gsi.go.jp/xyz/hillshademap/{z}/{x}/{y}.png';
+export const VECTOR_HOST = 'tiles.openfreemap.org';
+export const STYLE_URL = `https://${VECTOR_HOST}/styles/bright`;
+export const TILEJSON_URL = `https://${VECTOR_HOST}/planet`;
+export const MAX_SAVED_TILES = 250;
 
 export const tileX = (lng, zoom) => Math.floor(((lng + 180) / 360) * 2 ** zoom);
 export function tileY(lat, zoom) {
@@ -10,7 +15,8 @@ export function tileY(lat, zoom) {
   return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** zoom);
 }
 
-export const tileUrl = (z, x, y) => TILE_URL.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+/** The name a saved tile is stored under (see cacheKey in vector-store.js). */
+export const tileUrl = (z, x, y) => `${TILEJSON_URL}/${z}/${x}/${y}.pbf`;
 
 /** Tiles covering a lat/lng box at one zoom level. */
 export function tilesForBox({ north, south, west, east }, zoom) {
@@ -36,49 +42,40 @@ export function boxOfPoints(points, paddingKm = 1) {
   return { north: Math.max(...lats) + dLat, south: Math.min(...lats) - dLat, west: Math.min(...lngs) - dLng, east: Math.max(...lngs) + dLng };
 }
 
-export const AVERAGE_TILE_BYTES = 18 * 1024;
-export const MIN_ZOOM = 11;
+export const AVERAGE_TILE_BYTES = 160 * 1024;
+export const MIN_ZOOM = 10;
+export const STREET_ZOOM = 14; // the most detailed level these tiles have; closer zooms are drawn from it
 
 /**
- * The tiles worth keeping for a city. The map opens at an overview zoom (about 11–12, it fits all the points), so
- * the overview levels (11–14) cover the whole area of the points (zoom 14 only around each point when the area is too
- * big) and zoom 15 adds the centre in detail.
- * Capped at MAX_SAVED_TILES: the most detailed tiles are dropped first, never the overview ones.
+ * The tiles worth keeping for a city. The vector map asks for one level less than Leaflet's zoom, and the city opens at
+ * Leaflet 11–12: levels 10–13 cover the whole area of the points, and level 14 (street names at any closer zoom) is
+ * kept around every point and around the centre. Capped: the most detailed tiles are dropped first.
  */
 export function planCityTiles({ center, points }) {
   const area = points.length ? boxOfPoints(points, 1) : boxAround(center, 4);
-  const overview = [11, 12, 13].flatMap((zoom) => tilesForBox(area, zoom));
-  const detail = tilesForBox(boxAround(center, 1.6), 15);
-  // Zoom 14 covers the whole box when it fits; when a far visit (Uji from Kioto) makes the box too big, only the
-  // streets around each point, so the empty tiles in between do not push zoom 15 out of the cap.
-  let streets = tilesForBox(area, 14);
-  if (points.length && overview.length + streets.length + detail.length > MAX_SAVED_TILES) {
-    streets = points.flatMap((point) => tilesForBox(boxAround([point.lat, point.lng], 0.8), 14));
-  }
-  const plans = [overview, streets, detail];
+  const overview = [10, 11, 12, 13].flatMap((zoom) => tilesForBox(area, zoom));
+  const centre = tilesForBox(boxAround(center, 1.2), STREET_ZOOM);
+  const streets = points.flatMap((point) => tilesForBox(boxAround([point.lat, point.lng], 0.5), STREET_ZOOM));
   const unique = new Map();
-  for (const tile of plans.flat()) unique.set(`${tile.z}/${tile.x}/${tile.y}`, tile);
+  for (const tile of [overview, centre, streets].flat()) unique.set(`${tile.z}/${tile.x}/${tile.y}`, tile);
   return [...unique.values()].sort((a, b) => a.z - b.z).slice(0, MAX_SAVED_TILES);
 }
 
+// Space each city takes once saved, measured against OpenFreeMap (MB, December 2026); others are estimated from the tiles.
+export const CITY_MEGABYTES = { kyoto: 20, tokyo: 24, osaka: 12, nara: 3, hakone: 1 };
 export const estimateMegabytes = (count) => Math.max(1, Math.round((count * AVERAGE_TILE_BYTES) / 1024 / 1024));
-
-export function zoomRange(plan) {
-  const zooms = plan.map(({ z }) => z);
-  return zooms.length ? [Math.min(...zooms), Math.max(...zooms)] : [0, 0];
-}
 
 /**
  * Text and button for the "Guardar mapa" control.
  * state: { kind: 'none' | 'saving' | 'partial' | 'complete' | 'error', total, saved?, done?, failed? }
  */
-export function describeSaveState(state, { online = true, city = 'la ciudad', range = [MIN_ZOOM, 15] } = {}) {
-  const mb = estimateMegabytes(state.total);
+export function describeSaveState(state, { online = true, city = 'la ciudad', megabytes } = {}) {
+  const mb = megabytes ?? estimateMegabytes(state.total);
   const percent = (saved) => Math.floor((100 * saved) / Math.max(1, state.total)); // people understand «80 %», not «teselas»
   switch (state.kind) {
     case 'saving': return { text: `Guardando el mapa… ${state.done}/${state.total}`, button: 'Guardando…', disabled: true, tone: 'busy' };
     case 'complete': return {
-      text: `✓ Mapa de ${city} guardado (≈ ${mb} MB): se ve sin conexión. Fuera de la ciudad el fondo saldrá en blanco.`,
+      text: `✓ Mapa de ${city} guardado (≈ ${mb} MB): sin conexión se ve con «Fácil de leer». Fuera de las zonas del viaje, con menos detalle o en blanco.`,
       button: '✓ Mapa guardado · comprobar', disabled: !online, tone: 'ok'
     };
     case 'partial': return {

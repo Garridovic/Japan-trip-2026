@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, buildOffline } from '../scripts/build-offline.js';
 import { canAutoDownloadAll, describe, stateFromReport, chipView, facts, formatDate, formatMegabytes } from '../js/modules/offline.js';
-import { tileX, tileY, tilesForBox, boxAround, planCityTiles, tileUrl, MAX_SAVED_TILES, TILE_URL } from '../js/modules/tiles.js';
+import { tileX, tileY, tilesForBox, boxAround, planCityTiles, tileUrl, MAX_SAVED_TILES } from '../js/modules/tiles.js';
 import { enabledCities } from '../js/modules/journey.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -28,6 +28,7 @@ test('the committed offline manifest lists the whole app and every listed file e
   assert.match(manifest.version, /^[0-9a-f]{10}$/);
   for (const needed of ['index.html', 'js/main.js', 'assets/styles.css', 'assets/vendor/leaflet/leaflet.js', 'assets/vendor/leaflet/leaflet.css',
     'assets/vendor/leaflet-markercluster/leaflet.markercluster.js', 'assets/vendor/leaflet-markercluster/MarkerCluster.css',
+    'assets/vendor/maplibre/maplibre-gl.js', 'assets/vendor/maplibre/leaflet-maplibre-gl.js', 'assets/map-layers/facil.jpg',
     'data/journey.json', 'data/version.json', 'data/global/phrases.json', 'data/global/dishes.json', 'manifest.webmanifest']) {
     assert.ok(manifest.required.includes(needed), `${needed} must be cached for offline use`);
   }
@@ -85,17 +86,17 @@ test('the page no longer depends on a CDN for Leaflet', async () => {
   assert.match(html, /assets\/vendor\/leaflet\/leaflet\.js/);
 });
 
-test('tile maths and the small, capped tile plan', () => {
+test('tile maths and the capped tile plan', () => {
   assert.equal(tileX(0, 1), 1);
   assert.equal(tileX(-180, 3), 0);
   assert.equal(tileY(0, 1), 1);
   assert.ok(tileX(135.7681, 13) > 7000 && tileX(135.7681, 13) < 7300);
-  assert.equal(tileUrl(14, 3, 4), TILE_URL.replace('{z}', 14).replace('{x}', 3).replace('{y}', 4));
+  assert.equal(tileUrl(14, 3, 4), 'https://tiles.openfreemap.org/planet/14/3/4.pbf');
   assert.ok(tilesForBox(boxAround([35.0116, 135.7681], 1), 15).length >= 4);
   const kyoto = { center: [35.0116, 135.7681], points: [{ lat: 35.0, lng: 135.67 }, { lat: 35.04, lng: 135.80 }, { lat: 34.96, lng: 135.77 }] };
   const plan = planCityTiles(kyoto);
   assert.ok(plan.length > 10 && plan.length <= MAX_SAVED_TILES, `${plan.length} tiles`);
-  assert.deepEqual([...new Set(plan.map(({ z }) => z))].sort((a, b) => a - b), [11, 12, 13, 14, 15]);
+  assert.deepEqual([...new Set(plan.map(({ z }) => z))].sort((a, b) => a - b), [10, 11, 12, 13, 14]);
   assert.equal(new Set(plan.map(({ z, x, y }) => `${z}/${x}/${y}`)).size, plan.length, 'no duplicates');
   const huge = planCityTiles({ center: [35, 135.7], points: [{ lat: 30, lng: 130 }, { lat: 40, lng: 141 }] });
   assert.equal(huge.length, MAX_SAVED_TILES, 'a huge area is capped, never a bulk download');
@@ -106,7 +107,8 @@ test('the manifest records how many bytes each download step weighs', async () =
   const { stat } = await import('node:fs/promises');
   const sum = async (list) => (await Promise.all(list.map(async (file) => (await stat(path.join(root, file))).size))).reduce((a, b) => a + b, 0);
   assert.deepEqual(manifest.sizes, { required: await sum(manifest.required), optional: await sum(manifest.optional), warm: await sum(manifest.warm) });
-  assert.ok(manifest.sizes.required < 2 * 1024 * 1024, 'the app itself stays small');
+  // About 1 MB of it is MapLibre, which draws the «Fácil de leer» map (some 300 KB over the network).
+  assert.ok(manifest.sizes.required < 3.2 * 1024 * 1024, 'the app itself stays small');
 });
 
 test('big photos are only downloaded by themselves on wifi or ethernet, never on data saver', () => {
