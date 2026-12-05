@@ -53,6 +53,7 @@ export const CLICKS = [
   ['.ai-button', 'ia/abrir'],
   ['#ai-copy, #ai-copy-top', 'ia/copiar'],
   ['#poi-visited, .popup-visit-button', 'visitado/marcar'],
+  ['.highlight-toggle', 'mapa/destacar'],
   ['#weather-strip button', 'tiempo/por-horas'],
   ['.progress-open', 'diario/abrir'],
   ['.checklist-paste', 'checklist/pegar-lista'],

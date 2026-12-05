@@ -29,11 +29,11 @@ export function countVisited(store, cityId, points) {
   return { done: visitable.filter((point) => store.has(cityId, point.id)).length, total: visitable.length };
 }
 
-export function createVisitedStore(storage) {
+export function createVisitedStore(storage, key = VISITED_KEY) {
   let data;
-  try { data = parseVisited(storage?.getItem(VISITED_KEY)); } catch { data = new Map(); }
+  try { data = parseVisited(storage?.getItem(key)); } catch { data = new Map(); }
   const listeners = new Set();
-  const persist = () => { try { storage?.setItem(VISITED_KEY, serializeVisited(data)); } catch { /* private mode: kept for this visit only */ } };
+  const persist = () => { try { storage?.setItem(key, serializeVisited(data)); } catch { /* private mode: kept for this visit only */ } };
   const notify = (change) => listeners.forEach((listener) => listener(change));
   return {
     has: (cityId, id) => data.get(cityId)?.has(id) ?? false,

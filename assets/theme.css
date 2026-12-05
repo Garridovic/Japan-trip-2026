@@ -1330,3 +1330,25 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
   body:has(#offline-banner:not([hidden])) .consent-banner { bottom: calc(var(--bar-height) + 72px); }
 }
 @media print { .consent-banner { display: none !important; } }
+
+/* ====== «Destacar»: a red pin with its name that never hides in a group ====== */
+.poi-marker.is-highlighted > div { position: relative; width: 44px; height: 44px; }
+.poi-marker.is-highlighted > div > span { position: absolute; left: 9px; top: -9px; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #b3312c; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+/* The centre keeps the day's colour. */
+.poi-marker.is-highlighted > div > span::after { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; background: var(--marker-color); }
+.poi-pin-name { display: none; position: absolute; top: 25px; left: 50%; transform: translateX(-50%); max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 7px; border: 1.5px solid #fff; border-radius: 7px; background: #b3312c; color: #fff; font-size: .75rem; font-weight: 750; line-height: 1.1; box-shadow: 0 1px 4px rgba(0,0,0,.35); pointer-events: none; }
+.show-pin-names .poi-pin-name { display: block; }
+.poi-marker.is-highlighted.is-visited > div > span { opacity: .45; }
+.poi-marker.is-highlighted.is-search-dim > div { opacity: .25; }
+.poi-marker.is-highlighted.is-search-dim .poi-pin-name { display: none; }
+.poi-marker.is-highlighted.is-search-hit > div > span { opacity: 1; transform: rotate(-45deg) scale(1.2); }
+.highlight-toggle { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.highlight-toggle[hidden] { display: none; }
+.highlight-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.highlight-toggle[aria-pressed="true"] { border-color: #b3312c; background: #b3312c; color: #fff; }
+.highlight-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.map-card-body .map-card-heading { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin-right: 48px; }
+.map-card-body .map-card-heading .popup-title { flex: 0 1 auto; min-width: 0; margin: 0; }
+.map-card .map-card-heading .highlight-toggle { margin: 0; }
+.poi-detail-header .highlight-toggle { margin-left: auto; }
+.legend i.highlight-shape { border: 2px solid #fff; box-shadow: 0 0 0 1px #aab4b8; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #b3312c; }

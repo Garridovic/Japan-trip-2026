@@ -5,6 +5,7 @@ import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { visitedStore, isVisitable } from './visited.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { admissionBlock } from './admission.js';
+import { highlightStore, isHighlightable, paintPinButton } from './highlights.js';
 
 export function initDetails() {
   const modal = byId('poi-modal');
@@ -26,6 +27,15 @@ export function initDetails() {
   }
   visitedButton.addEventListener('click', () => { if (openId && cityIndex) visited.toggle(cityIndex.cityId, openId); });
   visited.subscribe(paintVisited);
+  const highlights = highlightStore();
+  const pinButton = byId('poi-highlight');
+  function paintHighlight() {
+    const point = openId && cityIndex ? findPoint(cityIndex, openId) : null;
+    pinButton.hidden = !point || !isHighlightable(point);
+    if (!pinButton.hidden) paintPinButton(pinButton, highlights.has(cityIndex.cityId, openId));
+  }
+  pinButton.addEventListener('click', () => { if (openId && cityIndex) highlights.toggle(cityIndex.cityId, openId); });
+  highlights.subscribe(paintHighlight);
   const taxiTrigger = byId('poi-taxi');
   function paintTaxi(point, cityName) {
     taxiTrigger.hidden = point.type !== 'hotel';
@@ -124,6 +134,7 @@ export function initDetails() {
     renderEvent(point, cityIndex.events);
     openId = localId;
     paintVisited();
+    paintHighlight();
     paintTaxi(point, byId('hero-title')?.textContent);
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');

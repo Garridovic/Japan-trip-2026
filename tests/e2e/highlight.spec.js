@@ -1,0 +1,80 @@
+import { test, expect } from '@playwright/test';
+
+// «Destacar»: a red pin with its name, never inside a group, kept after a reload, with its own filter.
+const stored = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('highlights-v1') ?? '{}'));
+const card = (page) => page.locator('#map-card-body');
+const pins = (page) => page.locator('.poi-marker.is-highlighted');
+const openPlace = async (page, query, name) => {
+  await page.locator('#map-search-input').fill(query);
+  await page.locator('#map-search-input').press('Enter');
+  await expect(card(page)).toContainText(name);
+};
+const openMap = async (page) => {
+  await page.goto('/?view=mapa');
+  await expect(page.locator('.poi-marker, .poi-cluster').first()).toBeVisible({ timeout: 20_000 });
+};
+const openFilters = (page) => page.getByRole('button', { name: /^Filtros/ }).click();
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+  test(`a place highlighted from its card gets a pin that survives a reload and zooming out, at ${viewport.width} px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => localStorage.setItem('map-cluster-enabled', '1'));
+    await openMap(page);
+    await openFilters(page);
+    await expect(page.locator('#map-sheet [data-map-only="destacados"]')).toBeHidden(); // nothing highlighted yet
+    await page.keyboard.press('Escape');
+    await openPlace(page, 'ryouanji', 'Ryoan-ji');
+    const toggle = card(page).locator('.highlight-toggle');
+    await expect(toggle).toHaveAccessibleName('Destacar en el mapa');
+    const box = await toggle.boundingBox();
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+    const close = await page.locator('#map-card-close').boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual(close.x + 1); // the pin never sits under the ✕
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(pins(page)).toHaveCount(1);
+    await expect(pins(page)).toHaveAttribute('title', /Ryoan-ji.*, destacado/);
+    await expect(pins(page).locator('.poi-pin-name')).toBeVisible(); // street zoom: the name shows
+    expect((await stored(page)).kyoto).toHaveLength(1);
+
+    await page.reload();
+    await expect(pins(page)).toHaveCount(1, { timeout: 20_000 }); // city zoom: loose, not inside a group
+    await openFilters(page);
+    await page.locator('#map-sheet [data-map-only="destacados"]').click();
+    await page.locator('#map-sheet-apply').click();
+    await expect(page.locator('.poi-marker')).toHaveCount(1);
+    await expect(page.locator('.poi-cluster')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
+
+test('names are hidden at city zoom, and removing the highlight removes the pin and the filter', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openMap(page);
+  await openPlace(page, 'ryouanji', 'Ryoan-ji');
+  await card(page).locator('.highlight-toggle').click();
+  await page.locator('#map-card-close').click();
+  await expect(async () => { // each click zooms one step, once the previous animation ends
+    await page.locator('.map-view .leaflet-control-zoom-out').click();
+    await expect(pins(page).locator('.poi-pin-name')).toBeHidden({ timeout: 500 });
+  }).toPass({ timeout: 20_000 });
+  await openPlace(page, 'ryouanji', 'Ryoan-ji');
+  await card(page).locator('.highlight-toggle').click();
+  await expect(pins(page)).toHaveCount(0);
+  await openFilters(page);
+  await expect(page.locator('#map-sheet [data-map-only="destacados"]')).toBeHidden();
+});
+
+test('the place sheet has the same pin button and both stay in step', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openMap(page);
+  await openPlace(page, 'ryouanji', 'Ryoan-ji');
+  await card(page).locator('.popup-detail-button').click();
+  const button = page.locator('#poi-highlight');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect(pins(page)).toHaveCount(1);
+  await page.locator('.poi-back').click();
+  await expect(card(page).locator('.highlight-toggle')).toHaveAttribute('aria-pressed', 'true');
+});

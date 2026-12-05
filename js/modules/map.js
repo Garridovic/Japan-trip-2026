@@ -6,6 +6,7 @@ import { cityKey } from './ids.js';
 import { TILE_URL, planCityTiles } from './tiles.js';
 import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
+import { highlightStore, isHighlightable, pinLabel, paintPinButton, LABEL_FROM_ZOOM } from './highlights.js';
 import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } from './geo.js';
 import { buildMapIndex, searchPoints } from './map-search.js';
 import { emptyFilters, toggleValue, matchesFilters, singleRouteDay, activeFilterList, describeFilters } from './map-filters.js';
@@ -32,9 +33,13 @@ export function initMap({ openDetail }) {
       }
     })
     : L.featureGroup()).addTo(map);
-  // Booked appointments (tickets already bought) never hide inside a group: they live in a plain layer of their own.
-  const bookedLayer = L.featureGroup().addTo(map);
-  const layerFor = (point) => (point.booked ? bookedLayer : markerLayer);
+  // Booked appointments (tickets already bought) and highlighted places never hide inside a group: they live in a plain layer of their own.
+  const looseLayer = L.featureGroup().addTo(map);
+  const highlights = highlightStore();
+  const isHighlighted = (point) => isHighlightable(point) && highlights.has(cityId, point.id);
+  const layerFor = (point) => (point.booked || isHighlighted(point) ? looseLayer : markerLayer);
+  const paintPinNames = () => mapElement.classList.toggle('show-pin-names', map.getZoom() >= LABEL_FROM_ZOOM);
+  map.on('zoomend', paintPinNames);
   const isOnMap = (point) => layerFor(point).hasLayer(markerByKey.get(cityKey(cityId, point.id)));
   if (clustered) {
     mapElement.dataset.clustered = 'true';
@@ -57,6 +62,7 @@ export function initMap({ openDetail }) {
   const routeLayer = L.layerGroup().addTo(map);
   let routeOn = false;
   const visitButtons = new Map(); // point id -> popup button, repainted when the mark changes
+  const pinButtons = new Map(); // point id -> {popup, card} «Destacar» buttons
 
   // Active city state
   let cityId = null;
@@ -114,6 +120,13 @@ export function initMap({ openDetail }) {
     return button;
   }
 
+  function buildPinButton(point, place) {
+    const button = h('button', { type: 'button', class: 'highlight-toggle', onclick: () => highlights.toggle(cityId, point.id) });
+    paintPinButton(button, isHighlighted(point));
+    pinButtons.set(point.id, { ...pinButtons.get(point.id), [place]: button });
+    return button;
+  }
+
   // Icons of the map card actions (static markup, no data inside).
   const ICONS = {
     go: '<path d="M3 11l18-8-8 18-2-8-8-2z"/>',
@@ -149,7 +162,7 @@ export function initMap({ openDetail }) {
       middle.querySelector('.map-card-icon').innerHTML = `<svg viewBox="0 0 24 24">${ICONS.taxi}</svg>`;
     }
     return h('div', { class: 'map-card-content' },
-      title,
+      h('div', { class: 'map-card-heading' }, title, isHighlightable(point) && buildPinButton(point, 'card')),
       bookedLine(point),
       // A booked place already says «Entradas compradas»; its price stays in the sheet.
       point.admission && !point.booked && h('div', { class: 'popup-admission', dataset: { kind: point.admission.kind } }, point.admission.label),
@@ -174,6 +187,7 @@ export function initMap({ openDetail }) {
       h('div', { class: 'popup-meta' }, point.desc),
       isRestaurant && h('div', { class: 'popup-meta' }, 'Marcador orientativo. Abre Google Maps para confirmar la entrada exacta y navegar.'),
       isVisitable(point) && buildVisitButton(point),
+      isHighlightable(point) && buildPinButton(point, 'popup'),
       point.type === 'hotel' && taxiButton({ name: point.name, city: config.queryContext?.split(',')[0], className: 'popup-visit-button taxi-button' }),
       h('div', { class: 'popup-links' },
         !isRestaurant && h('button', { type: 'button', class: 'popup-detail-button', onclick: () => openDetail(point.id) }, 'Ver ficha del lugar'),
@@ -192,19 +206,26 @@ export function initMap({ openDetail }) {
     if (point.booked) classes.push('is-booked');
     if (point.recommended) classes.push('is-recommended');
     if (done) classes.push('is-visited');
+    const pinned = isHighlighted(point);
+    if (pinned) classes.push('is-highlighted');
     if (state === 'hit') classes.push('is-search-hit');
     if (state === 'dim') classes.push('is-search-dim');
     return L.divIcon({
       className: classes.join(' '),
-      html: `<span style="--marker-color:${markerColorForPoint(point)}" aria-hidden="true"></span>`,
+      // The name is data: it goes in as an element's text, never as markup.
+      html: pinned
+        ? h('div', { 'aria-hidden': 'true' }, h('span', { style: `--marker-color:${markerColorForPoint(point)}` }), h('b', { class: 'poi-pin-name' }, pinLabel(point.name)))
+        : `<span style="--marker-color:${markerColorForPoint(point)}" aria-hidden="true"></span>`,
       iconSize: [HIT_SIZE, HIT_SIZE],
       iconAnchor: [HIT_SIZE / 2, HIT_SIZE / 2]
     });
   }
-  const baseZ = (point) => (point.booked ? 400 : point.type === 'hotel' ? 300 : point.type === 'restaurant' ? 250 : 200);
+  const baseZ = (point) => (isHighlighted(point) ? 600 : point.booked ? 400 : point.type === 'hotel' ? 300 : point.type === 'restaurant' ? 250 : 200);
+
+  const markerTitle = (point) => (isHighlighted(point) ? `${point.name}, destacado` : point.name);
 
   function buildMarker(point) {
-    const marker = L.marker([point.lat, point.lng], { icon: pointIcon(point), zIndexOffset: baseZ(point), title: point.name, alt: point.name });
+    const marker = L.marker([point.lat, point.lng], { icon: pointIcon(point), zIndexOffset: baseZ(point), title: markerTitle(point), alt: markerTitle(point) });
     // Keep popups clear of the zoom buttons (top left): they used to cover the popup text.
     marker.bindPopup(buildPopup(point), { maxWidth: 200, autoPanPaddingTopLeft: [72, 24], autoPanPaddingBottomRight: [24, 24] });
     // In the full-screen map the place goes to the bottom card instead of a popup.
@@ -233,7 +254,13 @@ export function initMap({ openDetail }) {
     // Visited and search state live in the icon's classes, so a point inside a group keeps them when it comes out.
     // Only a changed look replaces the icon: rebuilding 60 icons on every refresh would slow the map's own animations.
     const icon = pointIcon(point);
-    if (marker.options.icon?.options.className !== icon.options.className) marker.setIcon(icon);
+    if (marker.options.icon?.options.className !== icon.options.className) {
+      marker.options.title = marker.options.alt = markerTitle(point);
+      marker.setIcon(icon);
+      // Leaflet reuses the element on the map and only writes the title on a new one.
+      const element = marker.getElement();
+      if (element) element.title = markerTitle(point);
+    }
     marker.setZIndexOffset(searchState(point) === 'hit' ? 900 : baseZ(point));
   }
   const paintSearch = () => points.forEach(paintSearchMarker);
@@ -248,7 +275,7 @@ export function initMap({ openDetail }) {
   const paintAllMarkers = () => points.forEach(paintMarker);
 
   const isPending = (point) => isVisitable(point) && !visited.has(cityId, point.id);
-  const isShown = (point) => matchesFilters(point, filters, isPending);
+  const isShown = (point) => matchesFilters(point, filters, isPending, isHighlighted);
   const filteredPoints = () => points.filter(isShown);
 
   /** Day route: the day's stops joined in order (only when exactly one day is filtered). */
@@ -299,7 +326,7 @@ export function initMap({ openDetail }) {
   function refreshMapPoints() {
     const visiblePoints = filteredPoints();
     markerLayer.clearLayers();
-    bookedLayer.clearLayers();
+    looseLayer.clearLayers();
     visiblePoints.forEach((point) => layerFor(point).addLayer(markerByKey.get(cityKey(cityId, point.id))));
     mapFilterStatus.textContent = describeFilters(filters, visiblePoints.length, points.length, dayLabel);
     if (searchHits) {
@@ -348,6 +375,24 @@ export function initMap({ openDetail }) {
     if (filters.only.includes('pendientes')) refreshMapPoints(); else announce();
   });
 
+  /** «Solo destacados» is only offered when the city has some (or while it is on). */
+  const paintHighlightSwitch = () => {
+    onlyButtons.find((button) => button.dataset.mapOnly === 'destacados').hidden = !filters.only.includes('destacados') && !points.some(isHighlighted);
+  };
+  highlights.subscribe(({ id }) => {
+    const point = points.find((item) => item.id === id);
+    if (!point) return paintHighlightSwitch();
+    Object.values(pinButtons.get(id) ?? {}).forEach((button) => paintPinButton(button, isHighlighted(point)));
+    const marker = markerByKey.get(cityKey(cityId, id));
+    const shown = markerLayer.hasLayer(marker) || looseLayer.hasLayer(marker);
+    markerLayer.removeLayer(marker);
+    looseLayer.removeLayer(marker);
+    if (shown) layerFor(point).addLayer(marker);
+    paintMarker(point);
+    if (filters.only.includes('destacados')) refreshMapPoints(); else announce();
+    paintHighlightSwitch();
+  });
+
   /** Every filter button shows its own state; "Todos los días" / "Todos los puntos" are on when nothing of theirs is chosen. */
   function paintFilterButtons() {
     setPressed([...document.querySelectorAll('.map-filter')], (button) => (button.dataset.mapFilter === 'todos' ? !filters.days.length : filters.days.includes(button.dataset.mapFilter)));
@@ -358,6 +403,7 @@ export function initMap({ openDetail }) {
     filters = { days: [...next.days], kinds: [...next.kinds], only: [...next.only] };
     paintFilterButtons();
     refreshMapPoints();
+    paintHighlightSwitch();
   }
   const toggleDay = (value) => applyFilters({ ...filters, days: value === 'todos' ? [] : toggleValue(filters.days, value) });
   kindButtons.forEach((button) => button.addEventListener('click', () => {
@@ -393,6 +439,7 @@ export function initMap({ openDetail }) {
       item(swatch({ class: 'visit-shape', style: 'background:#8a9699' }), 'Círculo · visitas y puntos de interés'),
       item(swatch({ class: 'hotel-shape', style: `background:${HOTEL_COLOR}` }), 'Hotel · alojamiento del grupo'),
       ...(hasAlternatives() ? config.alternativeCategories.map((category) => item(swatch({ style: `background:${category.color}` }), category.legend)) : []),
+      item(swatch({ class: 'highlight-shape' }), 'Alfiler rojo · lugar que has destacado'),
       item(swatch({ class: 'visited-shape' }), '✓ Atenuado · ya visitado'),
       item(swatch({ class: 'route-shape' }), 'Número · orden de la ruta del día'),
       item(swatch({ class: 'location' }), 'Azul intenso · tu ubicación GPS'),
@@ -513,8 +560,9 @@ export function initMap({ openDetail }) {
       points = index.points;
       mapElement.dataset.city = cityId;
       markerLayer.clearLayers();
-      bookedLayer.clearLayers();
+      looseLayer.clearLayers();
       visitButtons.clear();
+      pinButtons.clear();
       markerByKey = new Map(points.map((point) => [cityKey(cityId, point.id), buildMarker(point)]));
       filters = emptyFilters();
       searchHits = null;
@@ -531,6 +579,8 @@ export function initMap({ openDetail }) {
       refreshMapPoints();
       flyNext = false;
       paintAllMarkers();
+      paintHighlightSwitch();
+      paintPinNames();
       mapOffline.setPlan(planCityTiles({ center: config.center, points }), document.querySelector('[data-city-name]')?.textContent);
       document.dispatchEvent(new CustomEvent('map:city')); // the search field starts empty in every city
     },

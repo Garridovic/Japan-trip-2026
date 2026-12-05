@@ -46,6 +46,7 @@
   <link rel="modulepreload" href="js/modules/geo.js">
   <link rel="modulepreload" href="js/modules/guide-tabs.js">
   <link rel="modulepreload" href="js/modules/hero-ui.js">
+  <link rel="modulepreload" href="js/modules/highlights.js">
   <link rel="modulepreload" href="js/modules/hotel-card.js">
   <link rel="modulepreload" href="js/modules/ids.js">
   <link rel="modulepreload" href="js/modules/journey.js">
@@ -288,6 +289,7 @@
             <button class="filter map-only-filter" data-map-only="pendientes" aria-pressed="false">Solo pendientes de visitar</button>
             <button class="filter map-only-filter" data-map-only="sellos" aria-pressed="false">Solo con sello</button>
             <button class="filter map-only-filter" data-map-only="recomendados" aria-pressed="false">Solo recomendados</button>
+            <button class="filter map-only-filter" data-map-only="destacados" aria-pressed="false" hidden>Solo destacados</button>
           </div>
         </details>
         </details>
@@ -539,6 +541,7 @@
       <header class="poi-detail-header">
         <button type="button" class="poi-back" data-close-detail aria-label="Volver">← Volver</button>
         <span class="poi-kicker" id="poi-kicker">GUÍA</span>
+        <button type="button" class="highlight-toggle" id="poi-highlight" aria-pressed="false" aria-label="Destacar en el mapa" hidden></button>
       </header>
       <div class="poi-detail-content">
         <div class="poi-gallery" id="poi-gallery">

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createUserData, SYNCED_KEYS, CHECKLIST_KEY } from '../js/modules/user-data.js';
 import { VISITED_KEY } from '../js/modules/visited.js';
+import { HIGHLIGHT_KEY } from '../js/modules/highlights.js';
 import { FAVORITES_STORAGE_KEY } from '../js/modules/phrases.js';
 import { DISH_FAVORITES_KEY, DISH_TRIED_KEY } from '../js/modules/dishes.js';
 import { STAMPS_KEY } from '../js/modules/stamps.js';
@@ -10,7 +11,7 @@ const memory = (initial = {}) => { const map = new Map(Object.entries(initial));
 const fakeTimers = () => { const queue = []; return { setTimer: (fn) => { queue.push(fn); return queue.length; }, clearTimer: () => { queue.length = 0; }, run: async () => { while (queue.length) await queue.shift()(); } }; };
 
 test('the synced keys are exactly the keys the stores use', () => {
-  assert.deepEqual([...SYNCED_KEYS].sort(), [VISITED_KEY, FAVORITES_STORAGE_KEY, DISH_FAVORITES_KEY, DISH_TRIED_KEY, CHECKLIST_KEY, STAMPS_KEY].sort());
+  assert.deepEqual([...SYNCED_KEYS].sort(), [VISITED_KEY, FAVORITES_STORAGE_KEY, DISH_FAVORITES_KEY, DISH_TRIED_KEY, CHECKLIST_KEY, STAMPS_KEY, HIGHLIGHT_KEY].sort());
 });
 
 test('the facade reads and writes the underlying storage', () => {

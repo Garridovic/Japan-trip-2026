@@ -1,7 +1,7 @@
 {
-  "version": "e278c08199",
+  "version": "547ac4b902",
   "sizes": {
-    "required": 1620057,
+    "required": 1628699,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -108,6 +108,7 @@
     "js/modules/geo.js",
     "js/modules/guide-tabs.js",
     "js/modules/hero-ui.js",
+    "js/modules/highlights.js",
     "js/modules/hotel-card.js",
     "js/modules/ids.js",
     "js/modules/journey.js",

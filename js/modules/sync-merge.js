@@ -82,8 +82,11 @@ function mergeStamps(baseValue, localValue, remoteValue) {
   return JSON.stringify({ entries });
 }
 
+const mergePlaces = (b, l, r) => unflattenVisited(mergeSets(flattenVisited(b), flattenVisited(l), flattenVisited(r)));
+
 const CODECS = {
-  'visited-v1': { merge: (b, l, r) => unflattenVisited(mergeSets(flattenVisited(b), flattenVisited(l), flattenVisited(r))) },
+  'visited-v1': { merge: mergePlaces },
+  'highlights-v1': { merge: mergePlaces }, // same shape: places per city
   'japan-trip:phrase-favorites': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },
   'japan-trip:dish-favorites': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },
   'japan-trip:dish-tried': { merge: (b, l, r) => serializeFavourites(mergeSets(favouritesValue(b), favouritesValue(l), favouritesValue(r))) },

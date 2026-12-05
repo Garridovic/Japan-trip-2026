@@ -6,6 +6,7 @@ import { createAuth, isConfigured, isRedirectCallback, safeReturnTo, managementA
 import { greetingName, statusText, RESETS } from '../js/modules/account.js';
 import { SYNCED_KEYS } from '../js/modules/user-data.js';
 import { VISITED_KEY } from '../js/modules/visited.js';
+import { HIGHLIGHT_KEY } from '../js/modules/highlights.js';
 import { parseVisited } from '../js/modules/visited.js';
 import { FAVORITES_STORAGE_KEY } from '../js/modules/phrases.js';
 import { DISH_FAVORITES_KEY } from '../js/modules/dishes.js';
@@ -53,11 +54,12 @@ test('greeting and status texts', () => {
 });
 
 test('the individual resets target the real storage keys and store an empty value of the right shape', () => {
-  assert.deepEqual(RESETS.map((item) => item.key), [VISITED_KEY, FAVORITES_STORAGE_KEY, DISH_FAVORITES_KEY]);
+  assert.deepEqual(RESETS.map((item) => item.key), [VISITED_KEY, FAVORITES_STORAGE_KEY, DISH_FAVORITES_KEY, HIGHLIGHT_KEY]);
   for (const item of RESETS) assert.ok(SYNCED_KEYS.includes(item.key));
   assert.equal(parseVisited(RESETS[0].empty).size, 0);
   assert.deepEqual(JSON.parse(RESETS[1].empty), []);
   assert.deepEqual(JSON.parse(RESETS[2].empty), []);
+  assert.equal(parseVisited(RESETS[3].empty).size, 0);
 });
 
 test('the administrator role is read only from the roles claim in the ID token', () => {
