@@ -15,8 +15,9 @@ const openMap = async (page, city = 'osaka') => {
 };
 const add = async (page, text = SHORT) => {
   await page.locator('#map-add-button').click();
+  if (await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).isVisible()) await sheet(page).getByRole('button', { name: 'Pegarlo a mano' }).click();
   await sheet(page).locator('#own-link').fill(text);
-  await sheet(page).getByRole('button', { name: 'Leer enlace' }).click();
+  await sheet(page).locator('#own-link').press('Enter');
 };
 
 for (const size of [{ width: 440, height: 956 }, { width: 320, height: 640 }]) {
@@ -62,14 +63,15 @@ test('a place of another city opens that city; the same link again is not repeat
   await expect(page.locator('[data-map-only="mios"]')).toBeHidden();
   await page.locator('#map-sheet-close').click();
   await add(page);
-  await expect(sheet(page)).toContainText('Se guarda en Osaka');
+  await expect(sheet(page).locator('h2')).toHaveText('Añadir a Osaka');
   await sheet(page).getByRole('button', { name: 'Guardar' }).click();
   await expect(page.locator('#map-city-name')).toHaveText('Osaka');
   await expect(card(page)).toContainText('Cafe Matcha Prueba');
   await page.locator('#map-card-close').click();
   await add(page);
   await expect(sheet(page)).toContainText('Ya lo tienes');
-  await sheet(page).getByRole('button', { name: 'Cancelar' }).click();
+  await sheet(page).getByRole('button', { name: 'Cerrar' }).click();
+  await expect(sheet(page)).toBeHidden();
   await page.locator('#map-filters-button').click();
   await page.locator('[data-map-only="mios"]').click();
   await expect(page.locator('#map-shown-pill')).toContainText(/^1 de /);
@@ -81,18 +83,35 @@ test('says why when the text has no link or there is no connection', async ({ pa
   await add(page, 'hola');
   await expect(sheet(page).getByRole('status')).toContainText('no hay un enlace de Google Maps');
   await sheet(page).locator('#own-link').fill(SHORT);
-  await sheet(page).getByRole('button', { name: 'Leer enlace' }).click();
+  await sheet(page).locator('#own-link').press('Enter');
   await expect(sheet(page).getByRole('status')).toContainText('No se ha podido leer');
   expect(await stored(page)).toHaveLength(0);
 });
 
-test('«Pegar enlace» reads the clipboard in one tap', async ({ page, context }) => {
+test('one sheet, one button: «Pegar y añadir» reads the clipboard in one tap', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await mockLink(page);
   await openMap(page);
   await page.evaluate((text) => navigator.clipboard.writeText(text), SHORT);
   await page.locator('#map-add-button').click();
-  await sheet(page).getByRole('button', { name: 'Pegar enlace' }).click();
+  await expect(sheet(page).getByRole('button')).toHaveText(['Cerrar', 'Pegar y añadir', 'Pegarlo a mano'].map((t) => t === 'Cerrar' ? '' : t));
+  await expect(sheet(page).locator('#own-link')).toBeHidden();
+  await expect(sheet(page).getByRole('link', { name: 'Abrir Google Maps ↗' })).toHaveAttribute('href', 'https://maps.google.com/');
+  await sheet(page).getByRole('button', { name: 'Pegar y añadir' }).click();
+  await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
+  await expect(sheet(page).getByRole('button', { name: /Cancelar|Leer enlace/ })).toHaveCount(0);
+});
+
+test('when the clipboard cannot be read, the text field opens with a hint', async ({ page }) => {
+  await mockLink(page);
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { readText: () => Promise.reject(new Error('denied')) } }); });
+  await openMap(page);
+  await page.locator('#map-add-button').click();
+  await sheet(page).getByRole('button', { name: 'Pegar y añadir' }).click();
+  await expect(sheet(page).getByRole('status')).toContainText('No se ha podido pegar solo');
+  await expect(sheet(page).locator('#own-link')).toBeFocused();
+  await sheet(page).locator('#own-link').fill(SHORT);
+  await sheet(page).locator('#own-link').press('Enter');
   await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
 });
 
