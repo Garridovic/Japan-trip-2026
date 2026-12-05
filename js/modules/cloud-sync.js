@@ -5,7 +5,7 @@
 // Everything is injected (fetch, timers, storage) so it can be tested without a network.
 import { mergeData, sameData } from './sync-merge.js';
 import { SYNCED_KEYS, CHECKLIST_KEY } from './user-data.js';
-import { upgradeData } from './checklist.js';
+import { upgradeData, LEGACY_KEY } from './checklist.js';
 
 // 2: checklists-v2. Apps that only know 1 stop syncing on seeing it (they do not overwrite).
 export const SCHEMA_VERSION = 2;
@@ -73,7 +73,9 @@ export function createCloudSync({
       changedLocal = true;
     }
     if (!sameData(SYNCED_KEYS, merged, remoteData) || !remote) {
-      const payload = { v: SCHEMA_VERSION, updatedAt: now(), data: merged };
+      // Keys written by a newer version of the app are carried over untouched: this one must not delete them.
+      const unknown = Object.fromEntries(Object.entries(stored).filter(([key]) => !SYNCED_KEYS.includes(key) && key !== LEGACY_KEY));
+      const payload = { v: SCHEMA_VERSION, updatedAt: now(), data: { ...unknown, ...merged } };
       if (JSON.stringify(payload).length > SIZE_WARNING_BYTES) console.warn('[cloud-sync] user_metadata is getting large');
       await call('PATCH', { user_metadata: { [META_KEY]: payload } });
       userData.setSeenSchema(SCHEMA_VERSION);

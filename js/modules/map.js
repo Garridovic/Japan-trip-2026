@@ -8,6 +8,7 @@ import { initMapBase, MAX_ZOOM } from './map-base.js';
 import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
 import { ownStore, toPoint } from './own-places.js';
+import { userData } from './user-data.js';
 import { highlightStore, pinLabel, paintPinButton, LABEL_FROM_ZOOM } from './highlights.js';
 import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } from './geo.js';
 import { buildMapIndex, searchPoints, isSearchable } from './map-search.js';
@@ -728,7 +729,7 @@ export function initMap({ openDetail }) {
   window.addEventListener('pagehide', () => { if (watchId !== null) navigator.geolocation.clearWatch(watchId); });
 
   // A place of the user's own was added, renamed or deleted: its marker and the search follow, the map stays where it is.
-  own.subscribe(() => {
+  const repaintOwn = () => {
     if (!cityId) return;
     points.filter((point) => point.own).forEach((point) => {
       const key = cityKey(cityId, point.id);
@@ -744,6 +745,19 @@ export function initMap({ openDetail }) {
     points.filter((point) => point.own).forEach(paintMarker);
     paintHighlightSwitch();
     paintOwnSwitch();
+  };
+  own.subscribe(repaintOwn);
+  // The account brought something after the map was drawn (new device, slow connection): marks and own places follow.
+  userData().onIncoming(() => {
+    if (!cityId) return;
+    repaintOwn();
+    points.forEach((point) => {
+      paintMarker(point);
+      const visitButton = visitButtons.get(point.id);
+      if (visitButton) paintVisitButton(visitButton, point);
+      Object.values(pinButtons.get(point.id) ?? {}).forEach((button) => paintPinButton(button, isHighlighted(point)));
+    });
+    announce();
   });
 
   // "Guardar mapa": see map-offline.js (shared by every view that shows the control).

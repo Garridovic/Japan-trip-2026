@@ -71,17 +71,22 @@ export function createFavoritesStore(storage, key = FAVORITES_STORAGE_KEY) {
       return new Set(Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : []);
     } catch { return new Set(); }
   };
+  const stored = () => { try { return storage?.getItem(key) ?? null; } catch { return null; } };
   let ids = read();
-  const save = () => { try { storage?.setItem(key, JSON.stringify([...ids])); } catch { /* keep in memory */ } };
+  let raw = stored();
+  // The account sync writes the storage behind this store's back: every read and every change starts from what is stored now.
+  const refresh = () => { const next = stored(); if (next !== raw) { raw = next; ids = read(); } };
+  const save = () => { try { storage?.setItem(key, JSON.stringify([...ids])); raw = stored(); } catch { /* keep in memory */ } };
   return {
-    has: (id) => ids.has(id),
-    all: () => new Set(ids),
+    has(id) { refresh(); return ids.has(id); },
+    all() { refresh(); return new Set(ids); },
     toggle(id) {
+      refresh();
       if (ids.has(id)) ids.delete(id); else ids.add(id);
       save();
       return ids.has(id);
     },
     /** Drops saved ids that no longer exist in the data. */
-    prune(validIds) { ids = new Set([...ids].filter((id) => validIds.has(id))); save(); }
+    prune(validIds) { refresh(); ids = new Set([...ids].filter((id) => validIds.has(id))); save(); }
   };
 }

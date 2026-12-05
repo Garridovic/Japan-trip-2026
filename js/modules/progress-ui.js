@@ -123,6 +123,7 @@ export function initProgress({ cities, global, storage = userStorage(), load = f
 
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
   userData().subscribe(schedule);
+  userData().onIncoming(schedule);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') schedule(); });
   void totalsReady;
   return {
