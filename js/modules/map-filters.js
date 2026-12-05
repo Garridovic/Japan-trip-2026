@@ -41,6 +41,21 @@ export function matchesFilters(point, filters, isPending = () => true, isHighlig
   return matchesDay(point, filters.days) && matchesKind(point, filters.kinds) && matchesOnly(point, filters.only, isPending, isHighlighted);
 }
 
+/** Why the filters leave a point out, one short reason per filter group («No es del 9 dic», «Ya visitado»). Empty = it is shown. */
+export function exclusionReasons(point, filters, { dayLabel = (value) => value, isPending = () => true, isHighlighted = () => false } = {}) {
+  const reasons = [];
+  if (!matchesDay(point, filters.days)) {
+    const [day] = filters.days;
+    reasons.push(filters.days.length > 1 ? 'No es de tus días' : `No es ${day === 'extra' ? 'de' : 'del'} ${dayLabel(day)}`);
+  }
+  if (!matchesKind(point, filters.kinds)) reasons.push(point.type === 'restaurant' ? 'Es comida' : 'No es comida');
+  if (filters.only.includes('pendientes') && !isPending(point)) reasons.push(point.type === 'hotel' ? 'No es una visita' : 'Ya visitado');
+  if (filters.only.includes('sellos') && !point.stamp) reasons.push('Sin sello');
+  if (filters.only.includes('recomendados') && !point.recommended) reasons.push('No es recomendado');
+  if (filters.only.includes('destacados') && !isHighlighted(point)) reasons.push('Sin destacar');
+  return reasons;
+}
+
 export function countActive(filters) {
   return filters.days.length + filters.kinds.length + filters.only.length;
 }

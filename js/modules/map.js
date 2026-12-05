@@ -8,8 +8,8 @@ import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
 import { highlightStore, pinLabel, paintPinButton, LABEL_FROM_ZOOM } from './highlights.js';
 import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } from './geo.js';
-import { buildMapIndex, searchPoints } from './map-search.js';
-import { emptyFilters, toggleValue, matchesFilters, singleRouteDay, activeFilterList, describeFilters } from './map-filters.js';
+import { buildMapIndex, searchPoints, isSearchable } from './map-search.js';
+import { emptyFilters, toggleValue, matchesFilters, exclusionReasons, singleRouteDay, activeFilterList, describeFilters } from './map-filters.js';
 import { clusteringEnabled, clusterOptions, clusterLabel, clusterName, HIT_SIZE, LOOSE_FROM_ZOOM } from './map-cluster.js';
 import { visitOrder, mergeClose, groupInfo, stepAside, ORDER_KEY, SPLIT_ZOOM } from './visit-order.js';
 
@@ -77,8 +77,12 @@ export function initMap({ openDetail }) {
   let points = [];
   let markerByKey = new Map();
   // Map search: matches stay bright, the rest of the visible points fade (see map-search.js)
-  let searchHits = null; // Set of point ids, or null when no search is active
+  // The query is kept, so the matches are worked out again whenever the filters change what is shown.
+  let searchHits = null; // Set of point ids, or null when there is nothing to highlight
   let searchIndex = null;
+  let searchQuery = '';
+  let revealed = new Set(); // matches the filters leave out that are on the map as an exception, only while this search lasts
+  let searchSummary = null; // {count, outside} for the pill under the field
   let filters = emptyFilters(); // several days, kinds and "solo" switches at once (see map-filters.js)
 
   // GPS state (the user's position belongs to the device, not to a city)
@@ -170,6 +174,7 @@ export function initMap({ openDetail }) {
     }
     return h('div', { class: 'map-card-content' },
       h('div', { class: 'map-card-heading' }, title, buildPinButton(point, 'card')),
+      revealed.has(point.id) && h('p', { class: 'map-card-outside', dataset: { point: point.id } }, `Fuera de tus filtros (${reasonsFor(point).join(' · ')}). Solo se ve mientras buscas.`),
       bookedLine(point),
       // A booked place already says «Entradas compradas»; its price stays in the sheet.
       point.admission && !point.booked && h('div', { class: 'popup-admission', dataset: { kind: point.admission.kind } }, point.admission.label),
@@ -293,18 +298,30 @@ export function initMap({ openDetail }) {
   }
   const paintSearch = () => points.forEach(paintSearchMarker);
 
-  /** Results for a query among the points the filters show now (no side effects). hidden = matches the filters leave out. */
+  /** Results for a query (no side effects): the matches the filters show, and the ones they leave out with the reason. */
   function computeSearch(query) {
     const found = searchIndex ? searchPoints(searchIndex, query) : null;
-    if (!found) return { active: false, results: [], shown: filteredPoints().length, hidden: 0 };
-    const results = found.filter(isShown);
-    return { active: true, results, shown: filteredPoints().length, hidden: found.length - results.length };
+    if (!found) return { active: false, results: [], outside: [] };
+    return { active: true, results: found.filter(isShown), outside: found.filter((point) => !isShown(point)).map((point) => ({ point, reasons: reasonsFor(point) })) };
+  }
+  /** Works out what the current query highlights under the current filters. */
+  function matchSearch() {
+    const outcome = searchQuery ? computeSearch(searchQuery) : null;
+    const outsideIds = new Set(outcome?.outside.map((item) => item.point.id));
+    revealed = new Set([...revealed].filter((id) => outsideIds.has(id)));
+    const ids = outcome?.active ? [...outcome.results.map((point) => point.id), ...revealed] : [];
+    searchHits = ids.length ? new Set(ids) : null;
+    searchSummary = outcome?.active ? { count: ids.length, outside: outsideIds.size - revealed.size } : null;
+    document.querySelectorAll('.map-card-outside').forEach((note) => { if (!revealed.has(note.dataset.point)) note.remove(); });
   }
   const paintAllMarkers = () => points.forEach(paintMarker);
 
   const isPending = (point) => isVisitable(point) && !visited.has(cityId, point.id);
   const isShown = (point) => matchesFilters(point, filters, isPending, isHighlighted);
   const filteredPoints = () => points.filter(isShown);
+  /** Drawn on the map: what the filters show plus the search's exceptions. Counters, nearby and route only count the former. */
+  const isOnScreen = (point) => isShown(point) || revealed.has(point.id);
+  const reasonsFor = (point) => exclusionReasons(point, filters, { dayLabel, isPending, isHighlighted });
 
   /** The number a point shows now: { day, number }, or null (switch off, searching, or its day is filtered out). */
   function numberOf(point) {
@@ -406,8 +423,8 @@ export function initMap({ openDetail }) {
     const latlng = L.latLng(point.lat, point.lng);
     const size = map.getSize().y;
     let wanted = (size - covered) / 2; // where on screen the point should end up
-    let clear = null; // the band a pin must stay in, when it is a highlighted place
-    if (covered && inMapView() && isHighlighted(point)) clear = roomForPin(card);
+    let clear = null; // the band a pin must stay in: a highlighted place, or one the search brought back
+    if (covered && inMapView() && (isHighlighted(point) || revealed.has(point.id))) clear = roomForPin(card);
     if (clear) wanted = Math.min(Math.max(wanted, clear.from), clear.to);
     if (onlyIfCovered) {
       const y = map.latLngToContainerPoint(latlng).y;
@@ -433,17 +450,15 @@ export function initMap({ openDetail }) {
   function refreshMapPoints({ fit = true } = {}) {
     merged = new Set();
     const visiblePoints = filteredPoints();
+    matchSearch();
+    const onScreen = points.filter(isOnScreen);
     markerLayer.clearLayers();
     looseLayer.clearLayers();
-    visiblePoints.forEach((point) => layerFor(point).addLayer(markerByKey.get(cityKey(cityId, point.id))));
+    onScreen.forEach((point) => layerFor(point).addLayer(markerByKey.get(cityKey(cityId, point.id))));
     mapFilterStatus.textContent = describeFilters(filters, visiblePoints.length, points.length, dayLabel);
-    if (searchHits) {
-      const hit = visiblePoints.filter((point) => searchHits.has(point.id));
-      if (!hit.length) searchHits = null; // the filters left no match: back to the normal look
-    }
-    const fitPoints = searchHits ? visiblePoints.filter((point) => searchHits.has(point.id)) : visiblePoints;
+    const fitPoints = searchHits ? onScreen.filter((point) => searchHits.has(point.id)) : visiblePoints;
     paintSearch();
-    if (fit && visiblePoints.length) {
+    if (fit && fitPoints.length) {
       const bounds = L.latLngBounds(fitPoints.map((point) => [point.lat, point.lng]));
       if (userLatLng) {
         const nearest = Math.min(...fitPoints.map((point) => distanceKm(userLatLng, point)));
@@ -472,7 +487,7 @@ export function initMap({ openDetail }) {
       filters: activeFilterList(filters, dayLabel),
       shown: filteredPoints().length,
       total: points.length,
-      search: searchHits ? filteredPoints().filter((point) => searchHits.has(point.id)).length : null
+      search: searchSummary
     } }));
   }
   visited.subscribe(({ id }) => {
@@ -687,6 +702,8 @@ export function initMap({ openDetail }) {
       markerByKey = new Map(points.map((point) => [cityKey(cityId, point.id), buildMarker(point)]));
       filters = emptyFilters();
       searchHits = null;
+      searchQuery = '';
+      revealed = new Set();
       searchIndex = buildMapIndex(points);
       routeLayer.clearLayers();
       renderDayFilters();
@@ -723,14 +740,21 @@ export function initMap({ openDetail }) {
       applyFilters({ ...filters, [group]: value === undefined ? [] : filters[group].filter((item) => item !== value) });
     },
     clearFilters() { applyFilters(emptyFilters()); },
-    /** Results of a query among the points shown (for the list under the search field). Changes nothing on the map. */
+    /** Results of a query, shown and left out by the filters (for the list under the search field). Changes nothing on the map. */
     previewSearch(query) { return computeSearch(query); },
     /** Highlights the matches and fades the rest; an empty or too short query clears it. Returns the same as previewSearch. */
     setSearch(query) {
-      const outcome = computeSearch(query);
-      searchHits = outcome.active && outcome.results.length ? new Set(outcome.results.map((point) => point.id)) : null;
+      const next = isSearchable(query) ? query.trim() : '';
+      if (next !== searchQuery) revealed = new Set();
+      searchQuery = next;
       refreshMapPoints();
-      return outcome;
+      return computeSearch(query);
+    },
+    /** Puts matches the filters leave out on the map while this search lasts; filters and counters stay as they are. */
+    reveal(ids) {
+      if (!searchQuery) return;
+      ids.forEach((id) => revealed.add(id));
+      refreshMapPoints();
     },
     searchActive: () => Boolean(searchHits),
     /** Replaces every filter at once, e.g. { only: ['sellos'] } from the stamp book. */

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  emptyFilters, toggleValue, matchesFilters, countActive, singleRouteDay, activeFilterList, shownLabel, describeFilters
+  emptyFilters, toggleValue, matchesFilters, countActive, singleRouteDay, activeFilterList, shownLabel, describeFilters, exclusionReasons
 } from '../js/modules/map-filters.js';
 import { filtersButtonLabel, OFFLINE_LABELS } from '../js/modules/map-view.js';
 
@@ -83,4 +83,23 @@ test('«Solo recomendados» keeps only the food recommended by friends and combi
   assert.deepEqual(pick({ ...emptyFilters(), only: ['recomendados'] }), ['torikizoku']);
   assert.deepEqual(pick({ ...emptyFilters(), kinds: ['visitas'], only: ['recomendados'] }), []);
   assert.deepEqual(activeFilterList({ ...emptyFilters(), only: ['recomendados'] }).map((item) => item.label), ['Recomendados']);
+});
+
+test('every point the filters leave out says why, and a shown one has no reason', () => {
+  const dayLabel = (value) => (value === 'extra' ? 'Alternativas' : `${value} dic`);
+  const hotel = { id: 'hotel', day: 'base', type: 'hotel' };
+  const why = (point, filters, more) => exclusionReasons(point, { ...emptyFilters(), ...filters }, { dayLabel, ...more });
+  assert.deepEqual(why(hotel, {}), []);
+  assert.deepEqual(why(hotel, { days: ['9'] }), ['No es del 9 dic']);
+  assert.deepEqual(why(hotel, { days: ['extra'] }), ['No es de Alternativas']);
+  assert.deepEqual(why(hotel, { days: ['9', '10'] }), ['No es de tus días']);
+  assert.deepEqual(why(hotel, { kinds: ['restaurantes'] }), ['No es comida']);
+  assert.deepEqual(why({ type: 'restaurant' }, { kinds: ['visitas'] }), ['Es comida']);
+  assert.deepEqual(why(hotel, { only: ['pendientes', 'sellos', 'recomendados', 'destacados'] }, { isPending: () => false, isHighlighted: () => false }),
+    ['No es una visita', 'Sin sello', 'No es recomendado', 'Sin destacar']);
+  assert.deepEqual(why({ type: 'visit' }, { only: ['pendientes'] }, { isPending: () => false }), ['Ya visitado']);
+  for (const point of points) {
+    const filters = { ...emptyFilters(), days: ['9'], kinds: ['visitas'] };
+    assert.equal(exclusionReasons(point, filters).length === 0, matchesFilters(point, filters), point.id);
+  }
 });

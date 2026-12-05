@@ -10,6 +10,12 @@ const openMap = async (page) => {
   await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
 };
 const total = () => kyoto.places.length + kyoto.restaurants.length; // every point of the map without filters
+const pill = (page) => page.locator('#map-search-count');
+const restaurantsOnly = async (page) => {
+  await page.getByRole('button', { name: 'Filtros', exact: true }).click();
+  await page.locator('#map-sheet [data-map-kind="restaurantes"]').click();
+  await page.locator('#map-sheet-close').click();
+};
 
 test.describe('map search', () => {
   test('typing a category lists the best matches, highlights them on the map and fades the rest', async ({ page }) => {
@@ -18,12 +24,10 @@ test.describe('map search', () => {
     await expect(page.locator('#map-search-drop')).toBeVisible();
     expect(await rows(page).count()).toBeLessThanOrEqual(4);
     await expect(page.locator('#map-search-drop .map-search-foot')).toContainText('en el mapa');
-    await expect(page.locator('#map-search-count')).toContainText(/\d+ de \d+ lugares/);
+    await expect(pill(page)).toHaveText(/^\d+ resultados · Ver lista$/);
     await expect(page.locator(DIM).first()).toBeAttached();
-    const dimmed = await page.locator(DIM).count();
-    const [hits, shown] = (await page.locator('#map-search-count').innerText()).match(/(\d+) de (\d+)/).slice(1).map(Number);
-    expect(shown).toBe(total());
-    expect(dimmed).toBe(shown - hits); // every shown point that does not match is faded, none is removed
+    const hits = Number((await pill(page).innerText()).match(/\d+/)[0]);
+    await expect(page.locator(DIM)).toHaveCount(total() - hits); // every shown point that does not match is faded, none is removed
     await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length);
   });
 
@@ -35,20 +39,23 @@ test.describe('map search', () => {
     await expect(page.locator('#map-card')).toBeVisible();
     await expect(page.locator('#map-card-body')).toContainText('Ryoan-ji');
     await expect(page.locator('#map-search-drop')).toBeHidden();
-    await expect(page.locator('#map-search-count')).toContainText('1 de');
+    await expect(pill(page)).toHaveText('1 resultado · Ver lista');
   });
 
-  test('a row of the list opens its place; the ✕, the pill and Escape clear the search', async ({ page }) => {
+  test('a row opens its place, the pill reopens the list and only the ✕ (or Escape twice) clears', async ({ page }) => {
     await openMap(page);
     await input(page).fill('kinkakugi');
     await rows(page).first().click();
     await expect(page.locator('#map-card-body')).toContainText('Kinkaku-ji');
-    await page.locator('#map-search-count').click();
-    await expect(page.locator('#map-search-count')).toBeHidden();
+    await pill(page).click();
+    await expect(rows(page).first()).toContainText('Kinkaku-ji');
+    await expect(input(page)).toHaveValue('kinkakugi');
+    await page.locator('#map-search-clear').click();
+    await expect(pill(page)).toBeHidden();
     await expect(input(page)).toHaveValue('');
+    await expect(input(page)).toBeFocused();
     await expect(page.locator(DIM)).toHaveCount(0);
     await input(page).fill('templo');
-    await expect(page.locator('#map-search-clear')).toBeVisible();
     await input(page).press('Escape'); // first closes the list…
     await expect(page.locator('#map-search-drop')).toBeHidden();
     await expect(input(page)).toHaveValue('templo');
@@ -57,27 +64,89 @@ test.describe('map search', () => {
     await expect(page.locator(DIM)).toHaveCount(0);
   });
 
-  test('no results: the map keeps its normal look and a message offers to clear', async ({ page }) => {
+  test('no results anywhere: says so, offers searches that work and never a button to undo the search', async ({ page }) => {
     await openMap(page);
     await input(page).fill('xqzjkwv');
-    await expect(page.locator('#map-search-drop')).toContainText('Nada para «xqzjkwv»');
+    const drop = page.locator('#map-search-drop');
+    await expect(drop).toContainText('Sin resultados para «xqzjkwv» en Kioto');
+    await expect(drop.getByRole('button', { name: /Quitar|Incluir/ })).toHaveCount(0);
     await expect(page.locator(DIM)).toHaveCount(0);
-    await expect(page.locator('#map-search-count')).toBeHidden();
-    await page.getByRole('button', { name: 'Quitar búsqueda' }).first().click();
-    await expect(input(page)).toHaveValue('');
-    await expect(page.locator('#map-search-drop')).toBeHidden();
+    await input(page).press('Enter'); // «Buscar» on the phone keyboard: the state stays visible
+    await expect(drop).toBeHidden();
+    await expect(pill(page)).toHaveText('Sin resultados');
+    await pill(page).click();
+    await drop.getByRole('button', { name: 'templo', exact: true }).click();
+    await expect(input(page)).toHaveValue('templo');
+    await expect(rows(page).first()).toBeVisible();
   });
 
-  test('the search only covers the points the filters show and says what the filters hide', async ({ page }) => {
+  test('matches the filters hide are listed with the reason and shown without touching the filters', async ({ page }) => {
+    await openMap(page);
+    await restaurantsOnly(page);
+    const count = await page.locator('#map-shown-pill').innerText();
+    await input(page).fill('kinkakuji');
+    const drop = page.locator('#map-search-drop');
+    await expect(drop).toContainText('Nada para «kinkakuji» con tus filtros.');
+    await expect(drop).toContainText('Fuera de tus filtros');
+    await expect(rows(page).first()).toContainText('Kinkaku-ji');
+    await expect(rows(page).first()).toContainText('No es comida');
+    await input(page).press('Enter');
+    await expect(pill(page)).toHaveText('1 fuera de tus filtros');
+    await pill(page).click();
+    await rows(page).first().click();
+    await expect(page.locator('#map-card-body .map-card-outside')).toContainText('Fuera de tus filtros (No es comida)');
+    await expect(page.locator('#city-map .is-search-hit')).toHaveCount(1);
+    await expect(page.locator('#map-shown-pill')).toHaveText(count); // filters and their counter stay as they were
+    await expect(pill(page)).toHaveText('1 resultado · Ver lista');
+    await page.locator('#map-search-clear').click();
+    await expect(page.locator('#city-map .is-search-hit')).toHaveCount(0);
+    await expect(page.locator(SVG_MARKERS)).toHaveCount(0); // the exception leaves with the search
+    await expect(page.locator('.map-card-outside')).toHaveCount(0);
+  });
+
+  test('at 320×640 a place brought back by the search is not left under the pills or the card', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await openMap(page);
+    await restaurantsOnly(page);
+    await input(page).fill('kinkakuji');
+    await rows(page).first().click();
+    await expect(page.locator('.map-card-outside')).toBeVisible();
+    const hit = page.locator('#city-map .is-search-hit');
+    await expect.poll(async () => {
+      const [pin, card] = await Promise.all([hit.boundingBox(), page.locator('#map-card').boundingBox()]);
+      const pills = await Promise.all(['#map-search-count', '#map-shown-pill'].map((id) => page.locator(id).boundingBox()));
+      const centre = pin.y + pin.height / 2;
+      return centre > Math.max(...pills.map((box) => box.y + box.height)) && centre < card.y;
+    }).toBe(true);
+  });
+
+  test('with results inside the filters, the hidden ones stay folded until asked', async ({ page }) => {
     await openMap(page);
     await page.getByRole('button', { name: 'Filtros', exact: true }).click();
-    await page.locator('#map-sheet [data-map-kind="restaurantes"]').click();
+    await page.locator('#map-day-filters [data-map-filter="12"]').click();
     await page.locator('#map-sheet-close').click();
+    await input(page).fill('templo');
+    const outside = page.locator('#map-search-drop .map-search-row-item.is-outside');
+    await expect(outside).toHaveCount(0);
+    await page.getByRole('button', { name: /más fuera de tus filtros/ }).click();
+    await expect(outside.first()).toContainText('No es del 12 dic');
+    await page.getByRole('button', { name: /^Ver también/ }).click();
+    await expect(page.locator('#map-search-drop')).toBeHidden();
+    const hits = Number((await pill(page).innerText()).match(/\d+/)[0]);
+    await expect(page.locator('#city-map .is-search-hit')).toHaveCount(hits);
+  });
+
+  test('changing the filters works the search out again', async ({ page }) => {
+    await openMap(page);
+    await restaurantsOnly(page);
     await input(page).fill('kinkakuji');
-    await expect(page.locator('#map-search-drop')).toContainText('Nada para');
-    await expect(page.locator('#map-search-drop')).toContainText('ocultos por tus filtros');
-    await page.getByRole('button', { name: 'Incluirlos' }).click();
-    await expect(rows(page).first()).toContainText('Kinkaku-ji');
+    await expect(pill(page)).toHaveText('1 fuera de tus filtros');
+    await page.getByRole('button', { name: /^Filtros/ }).click();
+    await page.locator('#map-sheet [data-map-kind="todos"]').click();
+    await page.locator('#map-sheet-close').click();
+    await expect(pill(page)).toHaveText('1 resultado · Ver lista');
+    await expect(page.locator('#city-map .is-search-hit')).toHaveCount(1);
+    await expect(page.locator(DIM).first()).toBeAttached();
   });
 
   test('leaving the map clears the search so the guide map is never left faded', async ({ page }) => {
@@ -94,11 +163,13 @@ test.describe('map search', () => {
     await page.setViewportSize({ width: 320, height: 640 });
     await openMap(page);
     await input(page).fill('templo');
-    await expect(page.locator('#map-search-count')).toBeVisible();
-    for (const selector of ['#map-search-field', '#map-filters-button', '#map-search-clear', '#map-search-drop .map-search-row-item', '#map-search-drop .map-search-foot', '#map-search-count']) {
+    await expect(pill(page)).toBeVisible();
+    for (const selector of ['#map-search-field', '#map-filters-button', '#map-search-clear', '#map-search-drop .map-search-row-item', '#map-search-drop .map-search-foot']) {
       const box = await page.locator(selector).first().boundingBox();
       expect(box.height, selector).toBeGreaterThanOrEqual(43.5);
     }
+    await input(page).press('Enter');
+    expect((await pill(page).boundingBox()).height).toBeGreaterThanOrEqual(43.5);
     const field = await page.locator('#map-search-field').boundingBox();
     expect(field.x).toBeGreaterThanOrEqual(9.5);
     expect(field.width).toBeGreaterThan(180);

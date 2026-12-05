@@ -242,6 +242,13 @@ body[data-view="mapa"] { overflow: hidden; }
 .map-search-empty strong { display: block; font-size: .95rem; }
 .map-search-empty p { margin: 4px 0 10px; color: var(--muted); font-size: .875rem; }
 .map-search-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.map-search-empty strong:only-child { margin-bottom: 0; }
+.map-search-note { margin: 0; padding: 12px 14px 0; color: var(--muted); font-size: .875rem; }
+.map-search-section { margin: 0; padding: 10px 14px 4px; color: var(--muted); font-size: .72rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+.map-search-row-item.is-outside .map-search-pt { box-shadow: 0 0 0 3px var(--muted); }
+.map-search-text small b { font-weight: 800; color: var(--ink); }
+.map-search-foot.is-more { color: var(--muted); border-top: 1px solid var(--line); }
+.map-card .map-card-content .map-card-outside { align-self: stretch; margin: 0; padding: 6px 10px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-size: .8rem; font-weight: 700; }
 .map-search-action { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: .875rem; font-weight: 800; cursor: pointer; }
 .map-search-action.is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .map-search-row-item:focus-visible, .map-search-foot:focus-visible, .map-search-action:focus-visible, .map-search-clear:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
