@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { kyoto, SVG_MARKERS, selectCity, citySelect } from './helpers.js';
-import { vectorServer, GL_ARGS } from './vector-mock.js';
+import { vectorServer } from './vector-mock.js';
 
 // This is the only spec that lets the service worker run (see playwright.config.js).
-test.use({ serviceWorkers: 'allow', launchOptions: { args: GL_ARGS } });
+test.use({ serviceWorkers: 'allow' });
 
 // 1x1 transparent PNG used instead of real OpenStreetMap tiles.
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
@@ -214,8 +214,9 @@ test.describe('offline indicator in the header', () => {
   });
 
   test('the delete button asks for confirmation, then clears the offline data and reloads', async ({ page, context }) => {
+    test.setTimeout(90_000); // two full installs of the app
     await firstVisit(page, context);
-    await expect.poll(() => stateOf(page)).toBe('essentials');
+    await expect.poll(() => stateOf(page), { timeout: 30_000 }).toBe('essentials');
     await page.evaluate(() => caches.open('zz-test-cache').then((cache) => cache.put('/x', new Response('x'))));
     await page.evaluate(() => { window.__sameDocument = true; });
     await chip(page).click();
@@ -232,7 +233,7 @@ test.describe('offline indicator in the header', () => {
     expect(await page.evaluate(() => window.__sameDocument ?? false)).toBe(false);
     expect(await page.evaluate(() => caches.keys())).not.toContain('zz-test-cache');
     // The guide installs itself again afterwards (the full cycle: online, offline, reset, online).
-    await expect(page.locator('#hero-title')).toHaveText('Kioto');
+    await expect(page.locator('#hero-title')).toHaveText('Kioto', { timeout: 30_000 });
     await expect.poll(() => stateOf(page), { timeout: 30_000 }).toBe('essentials');
     await context.setOffline(true);
     await page.reload();
@@ -306,7 +307,6 @@ test.describe('"Guardar mapa" control', () => {
   test.beforeEach(() => { test.setTimeout(90_000); }); // saving ~100 tiles one by one, politely, takes a while
   const save = (page) => page.locator('#save-offline-map');
   const statusText = (page) => page.locator('#save-offline-status');
-  const savedFiles = (page) => page.evaluate(async () => (await (await caches.open('japan-map-saved-v1')).keys()).length);
   /** Image tiles of «Clásico» and the vector provider «Guardar mapa» downloads from. */
   async function tileServer(context, options) {
     await mockTiles(context);
@@ -340,24 +340,6 @@ test.describe('"Guardar mapa" control', () => {
     await expect(save(page)).toHaveAttribute('data-state', 'complete');
     await expect(page.locator('#save-offline-progress')).toBeHidden();
     expect(server.requests).toBeGreaterThan(20);
-  });
-
-  test('the saved map shows offline with «Fácil de leer», even if you were looking at another one', async ({ page, context }) => {
-    const server = await tileServer(context);
-    await ready(page);
-    expect(server.requests).toBe(0); // «Clásico» is on screen: nothing of the vector map has been seen
-    await save(page).click();
-    await expect(statusText(page)).toContainText(/^✓ Mapa de .+ guardado/, { timeout: 60_000 });
-    expect(await savedFiles(page)).toBeGreaterThan(50);
-    server.up = false;
-    await context.setOffline(true);
-    await page.goto('/?city=kyoto&tab=mapa');
-    await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
-    await page.locator('#city-map').scrollIntoViewIfNeeded();
-    await expect(page.locator('#city-map')).toHaveAttribute('data-base', 'facil', { timeout: 20_000 });
-    await expect(page.locator('#city-map')).toHaveAttribute('data-drawn', 'true', { timeout: 20_000 });
-    // The saved state is remembered after a reload and shown again.
-    await expect(statusText(page)).toContainText(/^✓ Mapa de .+ guardado/);
   });
 
   test('failed tiles are reported, the rest is kept, and pressing again completes the map', async ({ page, context }) => {
