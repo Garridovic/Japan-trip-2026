@@ -13,7 +13,7 @@ const openPlace = async (page, query, name) => {
 };
 const openMap = async (page) => {
   await page.goto('/?view=mapa');
-  await expect(page.locator('.poi-marker, .poi-cluster').first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.poi-marker:not(.is-merged), .poi-cluster').first()).toBeVisible({ timeout: 20_000 });
 };
 const openFilters = (page) => page.getByRole('button', { name: /^Filtros/ }).click();
 
