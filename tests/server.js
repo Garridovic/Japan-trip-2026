@@ -28,6 +28,9 @@ createServer(async (request, response) => {
     if (pathname === '/sw.js' && fakeVersion) body = Buffer.from(body.toString().replace(/const VERSION = '[^']*';/, `const VERSION = '${fakeVersion}';`));
     // Test-only: a context with the cookie `fake-deploy=<version>~<image delay ms>[~broken]` sees "the next deployment" (new version.json,
     // new worker stamp, slow photos) while every other test keeps seeing the files as they are (see update-cycle.spec.js).
+    // Test-only: the cookie `fake-pages=1` serves like GitHub Pages (the browser may keep files for ten minutes) and makes one
+    // module say which deployment it was served by, to tell the code that really runs (see update-webkit.spec.js).
+    const pages = /(?:^|;\s*)fake-pages=1/.test(request.headers.cookie ?? '');
     const deploy = /(?:^|;\s*)fake-deploy=([^;]+)/.exec(request.headers.cookie ?? '')?.[1];
     if (deploy) {
       const [deployVersion, delay, flag] = decodeURIComponent(deploy).split('~');
@@ -36,7 +39,8 @@ createServer(async (request, response) => {
       else if (pathname === '/sw.js') body = Buffer.from(body.toString().replace(/const VERSION = '[^']*';/, `const VERSION = 'deploy-${deployVersion}';`));
       if (Number(delay) && pathname.startsWith('/assets/images/')) await new Promise((resolve) => setTimeout(resolve, Number(delay)));
     }
-    response.writeHead(200, { 'Content-Type': mimeTypes[extname(requestedPath)] ?? 'application/octet-stream' });
+    if (pages && pathname === '/js/modules/own-places-ui.js') body = Buffer.from(`${body}\n;window.__running = '${deploy ? decodeURIComponent(deploy).split('~')[0] : 'first'}';\n`);
+    response.writeHead(200, { 'Content-Type': mimeTypes[extname(requestedPath)] ?? 'application/octet-stream', ...(pages ? { 'Cache-Control': 'max-age=600' } : {}) });
     response.end(body);
   } catch {
     response.writeHead(404).end('Not found');

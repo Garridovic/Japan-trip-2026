@@ -96,6 +96,30 @@ test('once the new version is downloaded, a refresh shows it directly: the old o
   expect(await hasWaitingWorker(page)).toBe(false);
 });
 
+test('a screen left with old code says so on «Buscar actualización», even though the number matches', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await installed(page, context);
+  const other = await context.newPage();
+  await other.goto('/');
+  await expect(other.locator('#update-version')).toHaveText(version.version);
+  await deploy(context, 0);
+  await page.bringToFront();
+  await checkNow(page);
+  await waitingReady(page);
+  await page.locator('#update-reload').click();
+  await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
+  // The updated page asks for every file by the new version's address.
+  expect(await page.evaluate(() => document.querySelector('script[type="module"]').getAttribute('src'))).toBe(`js/main.js?v=deploy-${NEW_VERSION}`);
+  // The other one still runs the old code over the new files.
+  await other.bringToFront();
+  // What the «Buscar actualización» button of «Cuenta y ajustes» sends.
+  await other.evaluate(() => document.dispatchEvent(new CustomEvent('updates:request', { detail: { action: 'check' } })));
+  await expect(other.locator('#update-status')).toContainText('archivos de otra versión', { timeout: 15_000 });
+  await expect(other.locator('#update-banner-text')).toHaveText('La pantalla no está al día');
+  await other.locator('#update-reload').click();
+  await expect(other.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
+});
+
 test('a refresh with two tabs open keeps the version in use and offers the new one', async ({ page, context }) => {
   test.setTimeout(90_000);
   await installed(page, context);

@@ -1,6 +1,6 @@
 // Service worker: makes the guide work without a connection after the first visit.
 // VERSION is stamped by scripts/build-offline.js; a new version installs a fresh cache and removes the old one.
-const VERSION = 'b32ac70dd7';
+const VERSION = 'fc9a926135';
 const APP_CACHE = `japan-guide-${VERSION}`;
 const TILE_CACHE = 'japan-tiles-v1';
 const MAX_TILES = 700;
@@ -93,18 +93,41 @@ async function switchToWaiting() {
   return true;
 }
 
+/**
+ * Gives every script and stylesheet of the page an address that carries this version. Safari (WebKit) keeps scripts in
+ * memory and reuses them on a reload without asking the worker, so the new version's number was shown while the old code
+ * ran. A new address cannot be answered from that memory. The import map does the same for the imports inside modules
+ * (the worker finds the file ignoring `?v=`).
+ */
+function stampPage(html, files) {
+  const stamp = (path) => `${path}?v=${VERSION}`;
+  const imports = Object.fromEntries(files.filter((file) => file.endsWith('.js')).map((file) => [`./${file}`, `./${stamp(file)}`]));
+  return html
+    .replace(/(<script\b[^>]*?\ssrc="|<link\b[^>]*?\srel="(?:stylesheet|modulepreload)"[^>]*?\shref=")([^":?]+)"/g, (_all, start, path) => `${start}${stamp(path)}"`)
+    .replace(/<meta charset="utf-8">/i, (meta) => `${meta}\n  <script type="importmap">${JSON.stringify({ imports })}</script>`);
+}
+
+async function appPage(cache) {
+  const saved = await cache.match(abs('index.html'));
+  if (!saved) return null;
+  const { required } = await cachedManifest(cache);
+  return new Response(stampPage(await saved.text(), required), { headers: { 'content-type': 'text/html; charset=utf-8' } });
+}
+
 async function navigationResponse(request) {
   if (await switchToWaiting().catch(() => false)) {
     return new Response(SWITCH_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   }
   const cache = await caches.open(APP_CACHE);
-  return (await cache.match(abs('index.html'))) ?? fetch(request);
+  return (await appPage(cache).catch(() => cache.match(abs('index.html')))) ?? fetch(request);
 }
 
 async function assetResponse(request) {
   const cache = await caches.open(APP_CACHE);
   const cached = await cache.match(request, { ignoreSearch: true });
-  if (cached) return cached;
+  // A response saved from the plain address keeps that address, and a module would take it as its own. A fresh Response has
+  // none, so the module keeps the stamped one it asked for (updates.js reads its build from it).
+  if (cached) return new URL(request.url).searchParams.has('v') ? new Response(cached.body, cached) : cached;
   try {
     const response = await fetch(request);
     if (response.ok && /\/(assets|data)\//.test(request.url)) cache.put(request, response.clone());
@@ -226,6 +249,7 @@ async function reply(source) {
 self.addEventListener('message', (event) => {
   const type = event.data?.type;
   if (type === 'skip-waiting') self.skipWaiting();
+  else if (type === 'build') event.ports?.[0]?.postMessage(VERSION); // which files this worker serves (updates.js compares)
   else if (type === 'warm') event.waitUntil(fetchMissing(['required', 'optional', 'warm']).then(() => reply(null)));
   else if (type === 'fill') event.waitUntil(fillInBackground().then(() => reply(null)));
   else if (type === 'repair') event.waitUntil(fetchMissing(['required', 'optional']).then(() => reply(null)));
