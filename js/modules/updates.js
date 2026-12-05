@@ -104,6 +104,27 @@ export function waitForTakeover({ win = window, registration, timeoutMs = TAKEOV
   });
 }
 
+/** The build a module's own address was stamped with by the worker (sw.js, `stampPage`); null for an unstamped page. */
+export const buildOf = (url) => new URL(url).searchParams.get('v');
+
+/** Asks the worker in charge which build it serves; null if there is none or it does not answer (an older worker). */
+export function workerBuild(win = window, ms = 5000) {
+  const worker = win.navigator.serviceWorker?.controller;
+  if (!worker) return Promise.resolve(null);
+  return settle(new Promise((resolve) => {
+    const channel = new win.MessageChannel();
+    channel.port1.onmessage = (event) => resolve(event.data);
+    worker.postMessage({ type: 'build' }, [channel.port2]);
+  }), ms, null, win);
+}
+
+/** True when the code running on this screen is not the code of the files the app now has saved. */
+export async function isStale(win = window, codeBuild = buildOf(import.meta.url)) {
+  if (!codeBuild) return false;
+  const served = await workerBuild(win);
+  return Boolean(served) && served !== codeBuild;
+}
+
 /** Result of comparing the version on screen with the newest deployed one. */
 export function compareVersions(running, latest) {
   if (!latest) return 'unknown';
@@ -119,6 +140,7 @@ export function describeCheck(result) {
     case 'current': return 'Tienes la última versión.';
     case 'offline': return 'Sin conexión: no se puede comprobar ahora. La guía guardada sigue funcionando.';
     case 'checking': return 'Comprobando…';
+    case 'stale': return 'Esta pantalla usa archivos de otra versión. Pulsa «Actualizar» en el aviso.';
     case 'installing': return 'La versión nueva aún se está descargando. Prueba en un momento.';
     default: return 'No se ha podido comprobar la versión. Inténtalo de nuevo con conexión.';
   }
@@ -166,7 +188,21 @@ export function initUpdates({ win = window, doc = document, fetchFn = (...args) 
     if (statusLabel) statusLabel.textContent = describeCheck(result);
   }
 
+  /** The number on screen can match the published one while the code does not: offer a reload (no network needed). */
+  async function checkStale({ manual = false } = {}) {
+    if (!(await isStale(win))) return false;
+    workerChanged = true; // «Actualizar» only has to reload
+    lastResult = 'stale';
+    checkedAt = now();
+    showBanner(latest);
+    if (!dismissed && bannerText) bannerText.textContent = 'La pantalla no está al día';
+    if (manual) setStatus('stale');
+    emit();
+    return true;
+  }
+
   async function checkNow({ manual = false } = {}) {
+    if (await checkStale({ manual })) return 'stale';
     if (win.navigator.onLine === false) { if (manual) setStatus('offline'); return 'offline'; }
     if (manual) { setStatus('checking'); lastResult = 'checking'; emit(); }
     lastCheck = now();
