@@ -6,7 +6,7 @@ import { cityKey } from './ids.js';
 import { TILE_URL, planCityTiles } from './tiles.js';
 import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
-import { highlightStore, isHighlightable, pinLabel, paintPinButton, LABEL_FROM_ZOOM } from './highlights.js';
+import { highlightStore, pinLabel, paintPinButton, LABEL_FROM_ZOOM } from './highlights.js';
 import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } from './geo.js';
 import { buildMapIndex, searchPoints } from './map-search.js';
 import { emptyFilters, toggleValue, matchesFilters, singleRouteDay, activeFilterList, describeFilters } from './map-filters.js';
@@ -36,7 +36,7 @@ export function initMap({ openDetail }) {
   // Booked appointments (tickets already bought) and highlighted places never hide inside a group: they live in a plain layer of their own.
   const looseLayer = L.featureGroup().addTo(map);
   const highlights = highlightStore();
-  const isHighlighted = (point) => isHighlightable(point) && highlights.has(cityId, point.id);
+  const isHighlighted = (point) => highlights.has(cityId, point.id);
   const layerFor = (point) => (point.booked || isHighlighted(point) ? looseLayer : markerLayer);
   const paintPinNames = () => mapElement.classList.toggle('show-pin-names', map.getZoom() >= LABEL_FROM_ZOOM);
   map.on('zoomend', paintPinNames);
@@ -162,7 +162,7 @@ export function initMap({ openDetail }) {
       middle.querySelector('.map-card-icon').innerHTML = `<svg viewBox="0 0 24 24">${ICONS.taxi}</svg>`;
     }
     return h('div', { class: 'map-card-content' },
-      h('div', { class: 'map-card-heading' }, title, isHighlightable(point) && buildPinButton(point, 'card')),
+      h('div', { class: 'map-card-heading' }, title, buildPinButton(point, 'card')),
       bookedLine(point),
       // A booked place already says «Entradas compradas»; its price stays in the sheet.
       point.admission && !point.booked && h('div', { class: 'popup-admission', dataset: { kind: point.admission.kind } }, point.admission.label),
@@ -187,7 +187,7 @@ export function initMap({ openDetail }) {
       h('div', { class: 'popup-meta' }, point.desc),
       isRestaurant && h('div', { class: 'popup-meta' }, 'Marcador orientativo. Abre Google Maps para confirmar la entrada exacta y navegar.'),
       isVisitable(point) && buildVisitButton(point),
-      isHighlightable(point) && buildPinButton(point, 'popup'),
+      buildPinButton(point, 'popup'),
       point.type === 'hotel' && taxiButton({ name: point.name, city: config.queryContext?.split(',')[0], className: 'popup-visit-button taxi-button' }),
       h('div', { class: 'popup-links' },
         !isRestaurant && h('button', { type: 'button', class: 'popup-detail-button', onclick: () => openDetail(point.id) }, 'Ver ficha del lugar'),

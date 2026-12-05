@@ -84,3 +84,18 @@ test('the place sheet has the same pin button and both stay in step', async ({ p
   await page.locator('.poi-back').click();
   await expect(card(page).locator('.highlight-toggle')).toHaveAttribute('aria-pressed', 'true');
 });
+
+for (const width of [390, 320]) {
+  test(`a hotel can be highlighted too and keeps its taxi action, at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 640 : 844 });
+    await page.addInitScript(() => localStorage.setItem('map-cluster-enabled', '1'));
+    await openMap(page);
+    await openPlace(page, 'agora kyoto', 'Agora Kyoto');
+    await expect(card(page).locator('.taxi-button')).toBeVisible();
+    await card(page).locator('.highlight-toggle').click();
+    await expect(pins(page)).toHaveCount(1);
+    await expect(pins(page)).toHaveClass(/is-hotel/);
+    await page.reload();
+    await expect(pins(page)).toHaveCount(1, { timeout: 20_000 }); // loose at city zoom
+  });
+}

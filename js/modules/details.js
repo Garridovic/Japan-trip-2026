@@ -5,7 +5,7 @@ import { openOverlay, releaseOverlay } from './overlay-history.js';
 import { visitedStore, isVisitable } from './visited.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { admissionBlock } from './admission.js';
-import { highlightStore, isHighlightable, paintPinButton } from './highlights.js';
+import { highlightStore, paintPinButton } from './highlights.js';
 
 export function initDetails() {
   const modal = byId('poi-modal');
@@ -31,7 +31,7 @@ export function initDetails() {
   const pinButton = byId('poi-highlight');
   function paintHighlight() {
     const point = openId && cityIndex ? findPoint(cityIndex, openId) : null;
-    pinButton.hidden = !point || !isHighlightable(point);
+    pinButton.hidden = !point;
     if (!pinButton.hidden) paintPinButton(pinButton, highlights.has(cityIndex.cityId, openId));
   }
   pinButton.addEventListener('click', () => { if (openId && cityIndex) highlights.toggle(cityIndex.cityId, openId); });

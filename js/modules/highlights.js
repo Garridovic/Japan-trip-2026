@@ -6,9 +6,6 @@ import { userStorage } from './user-data.js';
 export const HIGHLIGHT_KEY = 'highlights-v1';
 export const LABEL_FROM_ZOOM = 14; // further out the names would pile on top of each other
 
-/** Hotels already have a marker of their own. */
-export const isHighlightable = (point) => point.type !== 'hotel';
-
 /** The name on the map, without what follows « · », «:», « (» or « «» (CSS cuts what is still too long). */
 export const pinLabel = (name) => String(name ?? '').split(/ · |: | \(| «/)[0].trim();
 
