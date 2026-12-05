@@ -1,7 +1,10 @@
 // Service worker: makes the guide work without a connection after the first visit.
 // VERSION is stamped by scripts/build-offline.js; a new version installs a fresh cache and removes the old one.
-const VERSION = '04b04b35bf';
+const VERSION = 'a02de6251e';
 const APP_CACHE = `japan-guide-${VERSION}`;
+// Photos live apart from the versioned app: a new version keeps what the phone already has and only asks for what changed.
+const PHOTO_CACHE = 'japan-photos-v1';
+const SLOW_PHOTO_MS = 3000; // after this long without an answer, a smaller saved copy is shown instead
 const TILE_CACHE = 'japan-tiles-v1';
 const MAX_TILES = 700;
 const TILE_HOST = 'tile.openstreetmap.org';
@@ -12,12 +15,63 @@ const loadManifest = async () => (await fetch(abs('offline-manifest.json'), { ca
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const isPhoto = (url) => new URL(url).pathname.includes('/assets/images/');
+const photoPath = (url) => decodeURIComponent(new URL(url).pathname.slice(new URL(self.registration.scope).pathname.length));
+
+/** The same short content hash offline-manifest.json lists for every photo (`photos`). */
+async function hashOf(blob) {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-1', await blob.arrayBuffer()));
+  return [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('').slice(0, 12);
+}
+
+/** Saves a photo with the hash of its content, so a later version can tell whether it is still the right one. */
+async function putPhoto(cache, url, response) {
+  const blob = await response.blob();
+  const headers = new Headers(response.headers);
+  headers.set('x-photo-hash', await hashOf(blob));
+  await cache.put(url, new Response(blob, { headers }));
+}
+
+/** The saved photo, only if it is the one this version publishes. */
+async function savedPhoto(cache, url, wanted) {
+  const response = await cache.match(url);
+  const expected = wanted[photoPath(url)];
+  return response && (!expected || response.headers.get('x-photo-hash') === expected) ? response : null;
+}
+
+/**
+ * Moves the photos of the previous versions' caches to the photo cache, without any download. It runs while installing
+ * (nobody waits for it) and again while activating, for what the old version saved in the meantime.
+ */
+async function adoptPhotos(manifest) {
+  const wanted = manifest.photos ?? {};
+  const photos = await caches.open(PHOTO_CACHE);
+  for (const name of await caches.keys()) {
+    if (!name.startsWith('japan-guide-')) continue;
+    const old = await caches.open(name);
+    for (const request of await old.keys()) {
+      if (!isPhoto(request.url) || !(photoPath(request.url) in wanted)) continue;
+      if (await savedPhoto(photos, request.url, wanted)) continue;
+      const response = await old.match(request);
+      if (response) await putPhoto(photos, request.url, response).catch(() => {});
+    }
+  }
+}
+
+/** Drops saved photos that this version no longer publishes. */
+async function prunePhotos(manifest) {
+  if (!manifest.photos) return;
+  const photos = await caches.open(PHOTO_CACHE);
+  for (const request of await photos.keys()) if (!(photoPath(request.url) in manifest.photos)) await photos.delete(request);
+}
+
 /** Downloads one file into the cache; a flaky connection gets three tries before the file counts as missing. */
 async function fetchInto(cache, path, { tries = 3 } = {}) {
   try {
     const response = await fetch(abs(path), { cache: 'reload' });
     if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-    await cache.put(abs(path), response);
+    if (isPhoto(abs(path))) await putPhoto(cache, abs(path), response);
+    else await cache.put(abs(path), response);
   } catch (error) {
     if (tries <= 1) throw error;
     await wait(400);
@@ -39,6 +93,7 @@ self.addEventListener('install', (event) => {
     if (missing.length) throw new Error(`Offline install incomplete: ${missing.join(', ')}`);
     await cache.put(abs(INSTALLED_KEY), new Response(JSON.stringify({ at: Date.now(), version: VERSION }), { headers: { 'content-type': 'application/json' } }));
     await cache.put(abs('offline-manifest.json'), new Response(JSON.stringify(manifest), { headers: { 'content-type': 'application/json' } }));
+    await adoptPhotos(manifest).catch(() => {});
     // No skipWaiting here: a new version waits until the person presses «Actualizar» (the page sends 'skip-waiting'),
     // loads the page again (`switchToWaiting`) or closes the app, so a page is never reloaded, nor its files replaced, while it is being used. A first install has
     // nothing to wait for and activates by itself. The small photos (optional) are NOT downloaded here: the install only
@@ -48,9 +103,12 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    const manifest = await cachedManifest(await caches.open(APP_CACHE)).catch(() => null);
+    if (manifest) await adoptPhotos(manifest).catch(() => {}); // before the old caches go
     for (const name of await caches.keys()) {
       if (name.startsWith('japan-guide-') && name !== APP_CACHE) await caches.delete(name);
     }
+    if (manifest) await prunePhotos(manifest).catch(() => {});
     await self.clients.claim();
     // Not awaited on purpose (activation must finish quickly); the page also asks for it ('fill') if the worker is stopped first.
     fillInBackground();
@@ -78,8 +136,8 @@ const SWITCH_AGAIN_MS = 10 * 1000;
 /**
  * A plain refresh does not activate a waiting version by itself: the browser keeps the old worker while a page is open.
  * So when the person loads the page and a downloaded version is waiting, it takes over before anything is painted.
- * Not with two or more pages open (the others are in use) nor offline (activating drops the old copy, photos included,
- * and the new ones could not be downloaded). Tried once in a while only, so it can never loop.
+ * Not with two or more pages open (the others are in use) nor offline (activating drops the old copy, and what the new
+ * version still lacks could not be downloaded). Tried once in a while only, so it can never loop.
  */
 async function switchToWaiting() {
   const next = self.registration.waiting;
@@ -110,17 +168,57 @@ async function assetResponse(request) {
     if (response.ok && /\/(assets|data)\//.test(request.url)) cache.put(request, response.clone());
     return response;
   } catch (error) {
-    // A photo that was never stored: show the next smaller copy instead of nothing (1600 -> 960 -> 480).
-    const smaller = [['-1600.webp', '-960.webp'], ['-960.webp', '-480.webp']].find(([from]) => request.url.endsWith(from));
-    if (smaller) {
-      const fallback = await cache.match(request.url.replace(smaller[0], smaller[1])) ?? await cache.match(request.url.replace(smaller[0], '-480.webp'));
-      if (fallback) return fallback;
-    }
     // A data file that was never saved does not exist (every real dataset is in the precache): answer 404 like the
     // server would, so optional datasets (for example a city without events.json) are simply skipped offline.
     if (/\/data\//.test(request.url)) return new Response('Not found', { status: 404 });
     throw error;
   }
+}
+
+let hashes = null;
+/** `photos` of the saved manifest ({path: hash}), read once per life of the worker. */
+async function photoHashes() {
+  if (!hashes) {
+    const stored = await (await caches.open(APP_CACHE)).match(abs('offline-manifest.json'));
+    if (!stored) return {};
+    hashes = (await stored.json()).photos ?? {};
+  }
+  return hashes;
+}
+
+/** The next smaller saved copy of a photo (1600 -> 960 -> 480), or null. */
+async function smallerCopy(cache, url) {
+  const suffixes = url.endsWith('-1600.webp') ? ['-960.webp', '-480.webp'] : url.endsWith('-960.webp') ? ['-480.webp'] : [];
+  for (const suffix of suffixes) {
+    const copy = await cache.match(url.replace(/-(1600|960)\.webp$/, suffix));
+    if (copy) return copy;
+  }
+  return null;
+}
+
+/**
+ * Photos: the saved copy first. A saved 960 px copy also answers for the 1600 px one, without asking the network
+ * (it is enough on a phone, and a hanging connection would leave the photo blank). Otherwise the network, but a smaller
+ * or older saved copy is shown when it fails or takes too long.
+ */
+async function photoResponse(request) {
+  const url = request.url.split('?')[0];
+  const cache = await caches.open(PHOTO_CACHE);
+  const wanted = await photoHashes();
+  const saved = await savedPhoto(cache, url, wanted);
+  if (saved) return saved;
+  if (url.endsWith('-1600.webp')) {
+    const medium = await savedPhoto(cache, url.replace('-1600.webp', '-960.webp'), wanted);
+    if (medium) return medium;
+  }
+  const spare = (await cache.match(url)) ?? await smallerCopy(cache, url);
+  const network = fetch(request).then((response) => {
+    if (response.ok) putPhoto(cache, url, response.clone()).catch(() => {});
+    return response;
+  });
+  if (!spare) return network;
+  const answer = await Promise.race([network.catch(() => null), wait(SLOW_PHOTO_MS).then(() => null)]);
+  return answer?.ok ? answer : spare;
 }
 
 async function trimTiles(cache) {
@@ -160,7 +258,7 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.hostname === TILE_HOST) event.respondWith(tileResponse(request));
   else if (url.origin === self.location.origin && url.href.startsWith(self.registration.scope)) {
-    event.respondWith(request.mode === 'navigate' ? navigationResponse(request) : assetResponse(request));
+    event.respondWith(request.mode === 'navigate' ? navigationResponse(request) : isPhoto(request.url) ? photoResponse(request) : assetResponse(request));
   }
 });
 
@@ -179,6 +277,8 @@ async function buildReport() {
   const manifest = await cachedManifest(cache);
   const have = new Set((await cache.keys()).map((request) => request.url));
   const missing = (list) => list.filter((path) => !have.has(abs(path)));
+  const photos = await caches.open(PHOTO_CACHE);
+  const missingPhotos = async (list) => (await Promise.all(list.map((path) => savedPhoto(photos, abs(path), manifest.photos ?? {})))).filter((copy) => !copy).length;
   // A copy that is complete but has no «saved on» stamp (an interrupted install, an older version) gets one now, so the date is never «—».
   if (!have.has(abs(INSTALLED_KEY)) && missing(manifest.required).length === 0) {
     await cache.put(abs(INSTALLED_KEY), new Response(JSON.stringify({ at: Date.now(), version: VERSION }), { headers: { 'content-type': 'application/json' } }));
@@ -190,7 +290,7 @@ async function buildReport() {
     type: 'offline-report',
     version: VERSION,
     installedAt: installed ? (await installed.json()).at : null,
-    missing: { required: missing(manifest.required).length, optional: missing(manifest.optional).length, warm: missing(manifest.warm).length },
+    missing: { required: missing(manifest.required).length, optional: await missingPhotos(manifest.optional), warm: await missingPhotos(manifest.warm) },
     totals: { required: manifest.required.length, optional: manifest.optional.length, warm: manifest.warm.length },
     sizes: manifest.sizes,
     tiles
@@ -200,11 +300,18 @@ async function buildReport() {
 async function fetchMissing(lists) {
   const cache = await caches.open(APP_CACHE);
   const manifest = await cachedManifest(cache);
+  const photos = await caches.open(PHOTO_CACHE);
+  const target = (path) => (isPhoto(abs(path)) ? photos : cache);
   const pending = [];
-  for (const name of lists) for (const path of manifest[name]) if (!(await cache.match(abs(path)))) pending.push(path);
+  for (const name of lists) {
+    for (const path of manifest[name]) {
+      const saved = isPhoto(abs(path)) ? await savedPhoto(photos, abs(path), manifest.photos ?? {}) : await cache.match(abs(path));
+      if (!saved) pending.push(path);
+    }
+  }
   let done = 0;
   await inBatches(pending, 4, async (path) => {
-    await fetchInto(cache, path).catch(() => {});
+    await fetchInto(target(path), path).catch(() => {});
     done += 1;
     if (done % 8 === 0 || done === pending.length) await broadcast({ type: 'offline-progress', done, total: pending.length });
   });

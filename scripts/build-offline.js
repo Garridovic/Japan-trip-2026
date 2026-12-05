@@ -4,7 +4,8 @@
 //   optional : small place and dish photos (480 px). Downloaded during install; a failed photo does not abort it.
 //   warm     : larger photos (960 px): "download everything" (automatic on wifi, otherwise a button).
 // `sizes` (bytes) lets the interface say how much each step downloads.
-// 1600 px photos are not stored in advance (22 MB): they are cached when viewed, and offline the 960 px copy is used instead.
+// 1600 px photos are not stored in advance (22 MB): they are cached when viewed, and a saved 960 px copy is used instead.
+// `photos` ({path: content hash}) lets the worker keep photos from one version to the next (its own cache).
 import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -49,14 +50,18 @@ export async function buildOffline(root = process.cwd()) {
   for (const directory of ['assets', 'js', 'data']) files.push(...await walk(root, directory));
   const lists = classify(files);
   const hash = createHash('sha1');
-  for (const file of [...lists.required, ...lists.optional, ...lists.warm]) {
+  const photos = {}; // content hash of every published photo (1600 px too): the worker only re-downloads the ones that change
+  const large = files.filter((file) => isImage(file) && /-1600\.webp$/.test(file)).sort();
+  for (const file of [...lists.required, ...lists.optional, ...lists.warm, ...large]) {
+    const content = await readFile(path.join(root, file));
     hash.update(file);
-    hash.update(await readFile(path.join(root, file)));
+    hash.update(content);
+    if (isImage(file)) photos[file] = createHash('sha1').update(content).digest('hex').slice(0, 12);
   }
   const version = hash.digest('hex').slice(0, 10);
   const sizeOf = async (list) => (await Promise.all(list.map(async (file) => (await stat(path.join(root, file))).size))).reduce((sum, bytes) => sum + bytes, 0);
   const sizes = { required: await sizeOf(lists.required), optional: await sizeOf(lists.optional), warm: await sizeOf(lists.warm) };
-  const manifest = { version, sizes, ...lists };
+  const manifest = { version, sizes, ...lists, photos };
   await writeFile(path.join(root, 'offline-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   const worker = await readFile(path.join(root, 'sw.js'), 'utf8');
   await writeFile(path.join(root, 'sw.js'), worker.replace(/const VERSION = '[^']*';/, `const VERSION = '${version}';`));

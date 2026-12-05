@@ -19,7 +19,8 @@ async function firstVisit(page, context) {
   await page.goto('/');
   await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await expect.poll(() => cacheSize(page, 'japan-guide-'), { timeout: 30_000 }).toBeGreaterThan(250); // the app (138 files) plus the small photos, which are saved right after the install
+  await expect.poll(() => cacheSize(page, 'japan-guide-'), { timeout: 30_000 }).toBeGreaterThan(150); // the app
+  await expect.poll(() => cacheSize(page, 'japan-photos-'), { timeout: 30_000 }).toBeGreaterThan(100); // the small photos, saved right after the install
   // The worker takes control of the page after the first load.
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
@@ -98,6 +99,30 @@ test('the service worker is versioned: a new version installs a fresh cache and 
   await expect(page.locator('#hero-title')).toHaveText('Kioto');
 });
 
+test('the big photos downloaded by hand are still there after a new version, even activating it offline', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await firstVisit(page, context);
+  const state = () => page.locator('#offline-chip').getAttribute('data-state');
+  await expect.poll(state, { timeout: 30_000 }).toBe('essentials');
+  await page.locator('#offline-chip').click();
+  await page.locator('#offline-download-all').click();
+  await expect.poll(state, { timeout: 60_000 }).toBe('ready');
+  const photos = await cacheSize(page, 'japan-photos-');
+  await page.evaluate(() => navigator.serviceWorker.register('sw.js?v=testv2'));
+  await expect.poll(() => page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration()).waiting)), { timeout: 30_000 }).toBe(true);
+  await context.setOffline(true);
+  await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting.postMessage({ type: 'skip-waiting' }));
+  await expect.poll(() => page.evaluate(() => caches.keys().then((keys) => keys.filter((key) => key.startsWith('japan-guide-')))), { timeout: 30_000 }).toEqual(['japan-guide-testv2']);
+  // Offline, so nothing could have been downloaded again: the new worker itself finds every photo.
+  const missing = () => page.evaluate(() => new Promise((resolve) => {
+    navigator.serviceWorker.addEventListener('message', ({ data }) => { if (data?.type === 'offline-report' && data.version === 'testv2') resolve(data.missing); });
+    navigator.serviceWorker.startMessages();
+    navigator.serviceWorker.controller.postMessage({ type: 'verify' });
+  }));
+  await expect.poll(missing, { timeout: 30_000 }).toEqual({ required: 0, optional: 0, warm: 0 });
+  expect(await cacheSize(page, 'japan-photos-')).toBe(photos);
+});
+
 test('?reset-offline unregisters the worker and clears the caches (recovery switch)', async ({ page, context }) => {
   await firstVisit(page, context);
   await page.goto('/?reset-offline');
@@ -152,7 +177,8 @@ test.describe('offline indicator in the header', () => {
     await page.evaluate(async () => {
       const name = (await caches.keys()).find((key) => key.startsWith('japan-guide-'));
       const cache = await caches.open(name);
-      for (const path of ['js/modules/phrases.js', 'assets/images/dishes/ramen-480.webp', '__installed']) await cache.delete(new URL(path, location.href).href);
+      for (const path of ['js/modules/phrases.js', '__installed']) await cache.delete(new URL(path, location.href).href);
+      await (await caches.open('japan-photos-v1')).delete(new URL('assets/images/dishes/ramen-480.webp', location.href).href);
     });
     await chip(page).click(); // opening the popover re-checks the cache
     await expect.poll(() => stateOf(page)).toBe('incomplete');
