@@ -1333,7 +1333,9 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 
 /* ====== «Destacar»: a red pin with its name that never hides in a group ====== */
 .poi-marker.is-highlighted > div { position: relative; width: 44px; height: 44px; }
-.poi-marker.is-highlighted > div > span { position: absolute; left: 9px; top: -9px; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #b3312c; box-shadow: 0 2px 6px rgba(0,0,0,.4); }
+.poi-marker.is-highlighted > div > span { position: absolute; left: 9px; top: -9px; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #b3312c; box-shadow: 0 2px 6px rgba(0,0,0,.4); clip-path: none; filter: none; }
+/* The pin is one shape for every kind of point: the star of a recommended place and the search looks of the others must not reach it. */
+.poi-marker.is-highlighted.is-search-dim.is-search-dim > div > span { opacity: 1; transform: rotate(-45deg); }
 /* The centre keeps the day's colour. */
 .poi-marker.is-highlighted > div > span::after { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; background: var(--marker-color); }
 .poi-pin-name { display: none; position: absolute; top: 25px; left: 50%; transform: translateX(-50%); max-width: 132px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 7px; border: 1.5px solid #fff; border-radius: 7px; background: #b3312c; color: #fff; font-size: .75rem; font-weight: 750; line-height: 1.1; box-shadow: 0 1px 4px rgba(0,0,0,.35); pointer-events: none; }

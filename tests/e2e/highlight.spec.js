@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { kyoto } from './helpers.js';
 
 // «Destacar»: a red pin with its name, never inside a group, kept after a reload, with its own filter.
 const stored = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('highlights-v1') ?? '{}'));
@@ -97,5 +98,44 @@ for (const width of [390, 320]) {
     await expect(pins(page)).toHaveClass(/is-hotel/);
     await page.reload();
     await expect(pins(page)).toHaveCount(1, { timeout: 20_000 }); // loose at city zoom
+  });
+}
+
+const seed = (page, value) => page.addInitScript((data) => localStorage.setItem('highlights-v1', data), JSON.stringify(value));
+const shape = (locator) => locator.locator('div > span').evaluate((node) => {
+  const style = getComputedStyle(node);
+  return { clip: style.clipPath, filter: style.filter, width: node.offsetWidth, opacity: style.opacity, turned: style.transform.startsWith('matrix(0.707107, -0.707107') };
+});
+
+test('a highlighted recommended place or restaurant keeps the pin shape, also while a search dims it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seed(page, { kyoto: ['fushimi', ...kyoto.restaurants.map((item) => item.id)] });
+  await openMap(page);
+  const recommended = page.locator('.poi-marker.is-highlighted.is-recommended');
+  await expect(recommended.first()).toBeVisible();
+  for (const pin of await recommended.all()) expect(await shape(pin)).toEqual({ clip: 'none', filter: 'none', width: 26, opacity: '1', turned: true });
+  await page.locator('#map-search-input').fill('ryouanji');
+  await page.locator('#map-search-input').press('Enter');
+  for (const kind of ['is-recommended', 'is-restaurant']) {
+    const dimmed = page.locator(`.poi-marker.is-highlighted.is-search-dim.${kind}`).first();
+    await expect(dimmed).toBeAttached();
+    await expect.poll(() => shape(dimmed)).toEqual({ clip: 'none', filter: 'none', width: 26, opacity: '1', turned: true });
+  }
+});
+
+for (const font of ['', 'Verdana']) {
+  test(`at 320 px a selected highlighted place shows its whole pin below the chips${font ? ' with a wider font' : ''}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await seed(page, { kyoto: ['ryoanji'] });
+    await openMap(page);
+    if (font) await page.addStyleTag({ content: `* { font-family: ${font} !important; }` });
+    await openPlace(page, 'ryouanji', 'Ryoan-ji');
+    const head = page.locator('.poi-marker.is-highlighted.is-search-hit div > span');
+    await expect.poll(async () => {
+      const pin = await head.boundingBox();
+      const card = await page.locator('#map-card').boundingBox();
+      const chips = await Promise.all(['#map-city-button', '#map-shown-pill'].map((id) => page.locator(id).boundingBox()));
+      return pin.y >= Math.max(...chips.filter(Boolean).map((box) => box.y + box.height)) && pin.y + pin.height <= card.y;
+    }).toBe(true);
   });
 }

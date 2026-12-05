@@ -294,6 +294,15 @@ export function initMap({ openDetail }) {
       icon: L.divIcon({ className: 'route-number', html: `<span style="--marker-color:${color}">${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] })
     })));
   }
+  const PIN_HEAD = 36; // px from the point to the top of its pin, with a little air
+  /** Lowest edge of what floats over the top of the full-screen map, in map pixels. */
+  const topControlsBottom = () => {
+    const top = mapElement.getBoundingClientRect().top;
+    return Math.max(0, ...['map-search-field', 'map-city-button', 'map-shown-pill']
+      .map((id) => document.getElementById(id)?.getBoundingClientRect())
+      .filter((box) => box?.height)
+      .map((box) => box.bottom - top));
+  };
   /**
    * Moves the map so the chosen point sits in the free space above the bottom card (it used to end up under it).
    * zoom: the zoom to show it at (default: the current one). onlyIfCovered: leave the map alone when the point is already clear.
@@ -301,12 +310,17 @@ export function initMap({ openDetail }) {
   function revealAboveCard(point, { zoom = map.getZoom(), onlyIfCovered = false } = {}) {
     const card = document.getElementById('map-card');
     const covered = card && !card.hidden ? card.offsetHeight + 16 : 0;
+    // A pin stands taller than a dot: its head must also clear the search field and the chips above the map.
+    const pinned = inMapView() && isHighlighted(point);
+    const lowest = pinned ? topControlsBottom() + PIN_HEAD : 0;
     const latlng = L.latLng(point.lat, point.lng);
     if (onlyIfCovered) {
       const y = map.latLngToContainerPoint(latlng).y;
-      if (y < map.getSize().y - covered - 24 && y > 120) return;
+      if (y < map.getSize().y - covered - 24 && y > Math.max(120, lowest)) return;
     }
-    const centre = map.unproject(map.project(latlng, zoom).add([0, covered / 2]), zoom);
+    const size = map.getSize().y;
+    const wanted = Math.max((size - covered) / 2, lowest); // where on screen the point should end up
+    const centre = map.unproject(map.project(latlng, zoom).add([0, size / 2 - wanted]), zoom);
     map.setView(centre, zoom, { animate: !reducedMotionNow() });
   }
 
