@@ -492,7 +492,10 @@ export function initMap({ openDetail }) {
         if (nearest < 15) bounds.extend([userLatLng.lat, userLatLng.lng]);
       }
       if (flyNext) map.flyToBounds(bounds.pad(0.12), { duration: 0.7 });
-      else map.fitBounds(bounds.pad(0.12), searchHits ? { maxZoom: 16 } : {});
+      else if (inMapView() && orderOn && !searchHits && singleRouteDay(filters)) {
+        // A day with numbers: frame it inside the free part of the map, clear of the chips above and the button column.
+        map.fitBounds(bounds, { paddingTopLeft: [30, topControlsBottom() + 30], paddingBottomRight: [90, 40] });
+      } else map.fitBounds(bounds.pad(0.12), searchHits ? { maxZoom: 16 } : {});
     }
     if (userLatLng) renderNearby();
     mapElement.classList.toggle('has-visit-order', points.some((point) => numberOf(point) && isShown(point)));
