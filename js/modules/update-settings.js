@@ -42,5 +42,5 @@ export function updateSection({ doc = document } = {}) {
         h('dt', {}, 'Última comprobación'), checked),
       message,
       h('div', { class: 'account-actions' }, check, force),
-      h('p', { class: 'settings-hint' }, 'Las versiones nuevas se aplican al pulsar «Actualizar» en el aviso o al cerrar y volver a abrir la app. Si no funciona, «Forzar actualización» borra la copia guardada y la vuelve a descargar entera. Necesita conexión; tus favoritos y datos privados no se borran.')));
+      h('p', { class: 'settings-hint' }, 'Las versiones nuevas se aplican al pulsar «Actualizar» en el aviso, al recargar la página o al cerrar y volver a abrir la app. Si no funciona, «Forzar actualización» borra la copia guardada y la vuelve a descargar entera. Necesita conexión; tus favoritos y datos privados no se borran.')));
 }

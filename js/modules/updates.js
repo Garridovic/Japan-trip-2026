@@ -2,8 +2,8 @@
 // The service worker keeps the guide working offline, which also means an old copy can stay in use for days (an iPhone
 // home-screen app is rarely closed). So: ask for the newest version.json (the worker never answers `?fresh` from the
 // saved copy), nudge the worker to look for a new build, and offer a reload. Never blocks anything and never needs internet to work.
-// The page never reloads by itself: the new worker waits, and the person decides («Actualizar», one reload). Closing the app
-// and opening it again also brings the new version.
+// The page never reloads by itself: the new worker waits, and the person decides («Actualizar», one reload). Refreshing the
+// page, or closing the app and opening it again, also brings the new version (sw.js, `switchToWaiting`).
 export const FRESH_PARAM = 'fresh';
 export const CHECK_EVERY_MS = 5 * 60 * 1000; // coming back to the app does not re-check more often than this
 export const TAKEOVER_TIMEOUT_MS = 40 * 1000; // the new worker only has to save the app itself (a few hundred KB of files), so this is generous

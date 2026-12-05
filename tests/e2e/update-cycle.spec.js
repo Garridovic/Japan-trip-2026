@@ -56,7 +56,7 @@ test('a new version only shows the banner; "Actualizar" reloads exactly once, ev
   await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
 });
 
-test('reloading the page after a deployment loads it once: no second reload by itself', async ({ page, context }) => {
+test('a refresh before the new version is downloaded shows the banner: nothing reloads by itself', async ({ page, context }) => {
   test.setTimeout(90_000);
   await installed(page, context);
   await deploy(context, 0);
@@ -66,6 +66,50 @@ test('reloading the page after a deployment loads it once: no second reload by i
   await waitingReady(page);
   await page.waitForTimeout(4000);
   expect(counter.loads).toBe(1); // the person's own reload
+});
+
+/** Records every version label each document of this page ever shows. */
+const recordLabels = async (page) => {
+  const seen = [];
+  await page.exposeFunction('seenVersion', (text) => seen.push(text));
+  await page.addInitScript(() => addEventListener('DOMContentLoaded', () => {
+    const label = document.getElementById('update-version');
+    if (!label) return;
+    new MutationObserver(() => window.seenVersion(label.textContent)).observe(label, { childList: true, characterData: true, subtree: true });
+  }));
+  return seen;
+};
+
+test('once the new version is downloaded, a refresh shows it directly: the old one is never painted again', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await installed(page, context);
+  await deploy(context, 0);
+  await checkNow(page);
+  await waitingReady(page);
+  const seen = await recordLabels(page);
+  await page.reload();
+  await expect(page.locator('#update-version')).toHaveText(NEW_VERSION, { timeout: 20_000 });
+  await page.waitForTimeout(4000);
+  expect([...new Set(seen)]).toEqual([NEW_VERSION]);
+  await expect(page.locator('#update-banner')).toBeHidden();
+  await expect.poll(() => guideCaches(page)).toBe(1);
+  expect(await hasWaitingWorker(page)).toBe(false);
+});
+
+test('a refresh with two tabs open keeps the version in use and offers the new one', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await installed(page, context);
+  const other = await context.newPage();
+  await other.goto('/');
+  await expect(other.locator('#update-version')).toHaveText(version.version);
+  await deploy(context, 0);
+  await page.bringToFront();
+  await checkNow(page);
+  await waitingReady(page);
+  await page.reload();
+  await expect(page.locator('#update-banner')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('#update-version')).toHaveText(version.version);
+  expect(await hasWaitingWorker(page)).toBe(true);
 });
 
 test('what is being typed stays until "Actualizar" is pressed', async ({ page, context }) => {

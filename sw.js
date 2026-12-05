@@ -1,6 +1,6 @@
 // Service worker: makes the guide work without a connection after the first visit.
 // VERSION is stamped by scripts/build-offline.js; a new version installs a fresh cache and removes the old one.
-const VERSION = '6474c16d84';
+const VERSION = 'e5a6c62935';
 const APP_CACHE = `japan-guide-${VERSION}`;
 const TILE_CACHE = 'japan-tiles-v1';
 const MAX_TILES = 700;
@@ -39,8 +39,8 @@ self.addEventListener('install', (event) => {
     if (missing.length) throw new Error(`Offline install incomplete: ${missing.join(', ')}`);
     await cache.put(abs(INSTALLED_KEY), new Response(JSON.stringify({ at: Date.now(), version: VERSION }), { headers: { 'content-type': 'application/json' } }));
     await cache.put(abs('offline-manifest.json'), new Response(JSON.stringify(manifest), { headers: { 'content-type': 'application/json' } }));
-    // No skipWaiting here: a new version waits until the person presses «Actualizar» (the page sends 'skip-waiting') or
-    // closes the app, so a page is never reloaded, nor its files replaced, while it is being used. A first install has
+    // No skipWaiting here: a new version waits until the person presses «Actualizar» (the page sends 'skip-waiting'),
+    // loads the page again (`switchToWaiting`) or closes the app, so a page is never reloaded, nor its files replaced, while it is being used. A first install has
     // nothing to wait for and activates by itself. The small photos (optional) are NOT downloaded here: the install only
     // saves the app so the new version is ready in seconds; they are fetched once the worker is active (`fillInBackground`).
   })());
@@ -60,7 +60,43 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+// An empty page that waits until the new version is in charge and then loads the same address again: the person's own
+// refresh, finished by the new version. It must wait: asking again at once reaches the old worker (or hangs the browser).
+const SWITCH_PAGE = `<!doctype html><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title></title>
+<script>(async () => {
+  const until = Date.now() + 5000;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    while (Date.now() < until && (registration.waiting || registration.active?.state !== 'activated')) await new Promise((done) => setTimeout(done, 50));
+  } finally {
+    location.reload();
+  }
+})();</script>`;
+const SWITCH_CACHE = 'japan-switch'; // remembers the last attempt even if the browser restarts the worker in between
+const SWITCH_AGAIN_MS = 10 * 1000;
+
+/**
+ * A plain refresh does not activate a waiting version by itself: the browser keeps the old worker while a page is open.
+ * So when the person loads the page and a downloaded version is waiting, it takes over before anything is painted.
+ * Not with two or more pages open (the others are in use) nor offline (activating drops the old copy, photos included,
+ * and the new ones could not be downloaded). Tried once in a while only, so it can never loop.
+ */
+async function switchToWaiting() {
+  const next = self.registration.waiting;
+  if (!next || self.navigator.onLine === false) return false;
+  if ((await self.clients.matchAll({ type: 'window' })).length > 1) return false;
+  const memory = await caches.open(SWITCH_CACHE);
+  const last = await memory.match(abs('__last-switch'));
+  if (last && Date.now() - Number(await last.text()) < SWITCH_AGAIN_MS) return false;
+  await memory.put(abs('__last-switch'), new Response(String(Date.now())));
+  next.postMessage({ type: 'skip-waiting' });
+  return true;
+}
+
 async function navigationResponse(request) {
+  if (await switchToWaiting().catch(() => false)) {
+    return new Response(SWITCH_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  }
   const cache = await caches.open(APP_CACHE);
   return (await cache.match(abs('index.html'))) ?? fetch(request);
 }
