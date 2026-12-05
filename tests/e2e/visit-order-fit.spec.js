@@ -29,3 +29,33 @@ for (const width of [390, 320]) {
     }
   });
 }
+
+// Without a day filter every «día N» label must be readable (QA of V14.42.0: groups covered some in Tokio).
+const hiddenTags = (page) => page.evaluate(() => [...document.querySelectorAll('#city-map .poi-marker.is-numbered:not(.is-merged) .poi-day-tag, #city-map .order-group em')]
+  .filter((tag) => {
+    const own = tag.closest('.leaflet-marker-icon');
+    const box = tag.getBoundingClientRect();
+    tag.style.pointerEvents = 'auto'; // labels ignore the pointer, so hit testing needs it for a moment
+    // The middle and both ends of the label.
+    const covered = [0.15, 0.5, 0.85].some((at) => {
+      const top = document.elementFromPoint(box.x + box.width * at, box.y + box.height / 2);
+      return top?.closest('.leaflet-marker-icon') && top.closest('.leaflet-marker-icon') !== own;
+    });
+    tag.style.pointerEvents = '';
+    return covered;
+  })
+  .map((tag) => `${tag.textContent} de ${tag.closest('.leaflet-marker-icon').title}`));
+
+for (const width of [390, 320]) {
+  test.describe(`visit order labels at ${width} px`, () => {
+    test.use({ viewport: { width, height: width === 320 ? 640 : 844 }, reducedMotion: 'reduce' });
+    for (const city of ['tokyo', 'hakone', 'kyoto', 'osaka', 'nara']) {
+      test(`${city}: no «día» label is covered`, async ({ page }) => {
+        await page.addInitScript(() => localStorage.setItem('map-cluster-enabled', '1')); // as people see it, with place groups
+        await page.goto(`/?city=${city}&view=mapa`);
+        await expect(page.locator('#city-map .poi-marker.is-numbered').first()).toBeAttached({ timeout: 20_000 });
+        await expect.poll(() => hiddenTags(page)).toEqual([]);
+      });
+    }
+  });
+}

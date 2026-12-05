@@ -12,7 +12,7 @@ import { distanceKm, formatDistance, formatFarDistance, distanceIfFarFromCity } 
 import { buildMapIndex, searchPoints, isSearchable } from './map-search.js';
 import { emptyFilters, toggleValue, matchesFilters, exclusionReasons, singleRouteDay, activeFilterList, describeFilters } from './map-filters.js';
 import { clusteringEnabled, clusterOptions, clusterLabel, clusterName, HIT_SIZE, LOOSE_FROM_ZOOM } from './map-cluster.js';
-import { visitOrder, mergeClose, groupInfo, stepAside, ORDER_KEY, SPLIT_ZOOM } from './visit-order.js';
+import { visitOrder, mergeClose, groupInfo, groupTag, stepAside, markerBox, mergeBoxes, clearOf, ORDER_KEY, SPLIT_ZOOM } from './visit-order.js';
 
 const HOTEL_COLOR = '#273d70';
 const OWN_COLOR = '#6a3fa0';
@@ -391,7 +391,18 @@ export function initMap({ openDetail }) {
       .map((point) => ({ point, ...numberOf(point) }))
       .sort((a, b) => Number(a.day) - Number(b.day) || a.number - b.number)
       .map((item) => { const { x, y } = map.project([item.point.lat, item.point.lng], zoom); return { ...item, x, y }; });
-    const groups = mergeClose(items).filter((group) => group.length > 1);
+    const singleDay = Boolean(singleRouteDay(filters));
+    const groupBox = (group, spot = group[0]) => {
+      if (group.length === 1) return markerBox(spot, group[0].number, `día ${group[0].day}`);
+      const info = groupInfo(group);
+      return markerBox(spot, info.label, groupTag(info, false));
+    };
+    // With «día N» labels (no single day filtered) the whole marker counts, so no label ends up hidden.
+    const groups = (singleDay ? mergeClose(items) : mergeBoxes(items, groupBox)).filter((group) => group.length > 1);
+    const fixed = points.filter((point) => isShown(point) && (point.type === 'hotel' || (numberOf(point) && alone(point)))).map((point) => {
+      const { x, y } = map.project([point.lat, point.lng], zoom);
+      return markerBox({ x, y }, numberOf(point)?.number ?? '', numberOf(point) ? `día ${numberOf(point).day}` : '');
+    });
     const next = new Set(groups.flat().map((item) => item.point.id));
     const changed = [...new Set([...merged, ...next])].filter((id) => merged.has(id) !== next.has(id));
     merged = next;
@@ -399,8 +410,8 @@ export function initMap({ openDetail }) {
     for (const group of groups) {
       const info = groupInfo(group);
       const color = info.day ? markerColorForPoint(group[0].point) : '#22303c';
-      const tag = !info.day ? 'días' : singleRouteDay(filters) ? '' : `día ${info.day}`;
-      const spot = stepAside(group[0], obstacles, HIT_SIZE);
+      const tag = groupTag(info, singleDay);
+      const spot = singleDay ? stepAside(group[0], obstacles, HIT_SIZE) : clearOf(group[0], (at) => groupBox(group, at), fixed);
       const marker = L.marker(map.unproject([spot.x, spot.y], zoom), {
         zIndexOffset: 650,
         title: info.name,

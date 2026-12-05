@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { visitOrder, mergeClose, groupInfo, stepAside } from '../js/modules/visit-order.js';
+import { visitOrder, mergeClose, groupInfo, stepAside, markerBox, mergeBoxes, clearOf, overlaps, groupTag } from '../js/modules/visit-order.js';
 
 const CITIES = ['tokyo', 'hakone', 'kyoto', 'osaka', 'nara'];
 const read = async (city, file) => JSON.parse(await readFile(new URL(`../data/cities/${city}/${file}.json`, import.meta.url), 'utf8'));
@@ -50,4 +50,21 @@ test('a merged marker steps off a booked or highlighted one', () => {
   assert.deepEqual(stepAside({ x: 0, y: 0 }, [{ x: 0, y: 0 }], 44), { x: 0, y: 44 });
   assert.deepEqual(stepAside({ x: 10, y: 0 }, [{ x: 0, y: 0 }], 44), { x: 44, y: 0 });
   assert.deepEqual(stepAside({ x: 100, y: 0 }, [{ x: 0, y: 0 }], 44), { x: 100, y: 0 });
+});
+
+test('with day labels, markers merge by the room they take', () => {
+  const box = (group) => markerBox(group[0], group.length, 'día 9');
+  // 36 px apart vertically: the numbers do not touch, but the label of the first would be hidden.
+  assert.equal(mergeBoxes([{ x: 0, y: 0 }, { x: 0, y: 36 }], box).length, 1);
+  assert.equal(mergeBoxes([{ x: 0, y: 0 }, { x: 0, y: 50 }], box).length, 2);
+});
+
+test('a labelled group moves clear of a booked marker, and many days are summed up', () => {
+  const fixed = [markerBox({ x: 0, y: 0 }, '1', 'día 21')];
+  const boxAt = (spot) => markerBox(spot, '18·21', 'días');
+  assert.ok(!overlaps(boxAt(clearOf({ x: 0, y: 10 }, boxAt, fixed)), fixed[0]));
+  const info = groupInfo(['9', '18', '19', '22'].map((day) => ({ day, number: 1 })));
+  assert.equal(info.label, '4 días');
+  assert.equal(groupTag(info, false), '');
+  assert.match(info.name, /9, 18, 19, 22/);
 });
