@@ -1,7 +1,7 @@
 {
-  "version": "9087616710",
+  "version": "75684a06bc",
   "sizes": {
-    "required": 2821351,
+    "required": 2826556,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -126,6 +126,7 @@
     "js/modules/lodging.js",
     "js/modules/map-base.js",
     "js/modules/map-cluster.js",
+    "js/modules/map-credits.js",
     "js/modules/map-filters.js",
     "js/modules/map-offline.js",
     "js/modules/map-search-ui.js",
