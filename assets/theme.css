@@ -352,11 +352,8 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .map-filter-group { border-top: 1px solid var(--line); }
 /* Punto de color del día (el mismo que en el mapa) y forma del tipo de lugar, dentro de los chips de filtro. */
 .map-filter-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--day-color); box-shadow: 0 0 0 2px var(--surface); vertical-align: -1px; }
-.map-kind-shape { display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: currentColor; vertical-align: -1px; }
-.map-kind-shape.is-visit { border-radius: 50%; }
-.map-kind-shape.is-food { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); }
 .map-only-toolbar { margin-top: 8px; }
-.map-only-toolbar .map-only-filter[hidden] { display: none; }
+.map-toolbar .filter[hidden] { display: none; }
 .route-toggle { border: 0; font: inherit; font-size: 1rem; font-weight: 800; min-height: 48px; padding: 8px 18px; align-items: center; cursor: pointer; }
 .route-legs { list-style: none; margin: 0; padding: 0; width: 100%; }
 .route-legs[hidden] { display: none; }

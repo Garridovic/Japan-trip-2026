@@ -33,11 +33,15 @@ test('kinds: visits and food can be chosen together; visits are everything that 
   assert.equal(ids({ ...emptyFilters(), kinds: ['visitas', 'restaurantes'] }).length, points.length);
 });
 
-test('"solo" switches narrow the result and combine with days', () => {
+test('«Tipo» chips add up (union); «Estado» narrows and combines with days', () => {
   const pending = (point) => point.type === 'visit' && point.id !== 'ueno';
-  assert.deepEqual(ids({ ...emptyFilters(), only: ['sellos'] }), ['sensoji', 'meiji']);
+  assert.deepEqual(ids({ ...emptyFilters(), kinds: ['sellos'] }), ['sensoji', 'meiji']);
+  assert.deepEqual(ids({ ...emptyFilters(), kinds: ['sellos', 'restaurantes'] }), ['sensoji', 'kappabashi', 'meiji']);
   assert.deepEqual(ids({ days: ['9'], kinds: [], only: ['pendientes'] }, pending), ['shared']);
-  assert.deepEqual(ids({ days: ['8', '19'], kinds: ['visitas'], only: ['pendientes', 'sellos'] }, pending), ['sensoji', 'meiji']);
+  assert.deepEqual(ids({ days: ['8', '19'], kinds: ['sellos'], only: ['pendientes'] }, pending), ['sensoji', 'meiji']);
+  const visited = (point) => point.id === 'ueno';
+  const shown = (filters) => points.filter((point) => matchesFilters(point, filters, pending, () => false, visited)).map((point) => point.id);
+  assert.deepEqual(shown({ ...emptyFilters(), only: ['visitados'] }), ['ueno']);
 });
 
 test('toggleValue adds and removes without touching the original list', () => {
@@ -55,10 +59,10 @@ test('the day route needs exactly one real day', () => {
 });
 
 test('active filters are listed with their labels, and counted one by one', () => {
-  const filters = { days: ['19', 'extra'], kinds: ['restaurantes'], only: ['sellos'] };
+  const filters = { days: ['19', 'extra'], kinds: ['restaurantes', 'sellos'], only: ['visitados'] };
   const label = (value) => (value === 'extra' ? 'Alternativas' : `${value} dic`);
-  assert.deepEqual(activeFilterList(filters, label).map((item) => item.label), ['19 dic', 'Alternativas', 'Comida', 'Con sello']);
-  assert.equal(countActive(filters), 4);
+  assert.deepEqual(activeFilterList(filters, label).map((item) => item.label), ['19 dic', 'Alternativas', 'Comida', 'Con sello', 'Visitados']);
+  assert.equal(countActive(filters), 5);
 });
 
 test('the map pill and the status line say how many places are shown', () => {
@@ -77,12 +81,12 @@ test('the round Filtros button and the cloud have spoken names', () => {
   assert.equal(OFFLINE_LABELS.none, 'Mapa sin guardar');
 });
 
-test('«Solo recomendados» keeps only the food recommended by friends and combines with the kind', () => {
+test('«Recomendados» (a «Tipo» chip) is the food recommended by friends and adds to the other kinds', () => {
   const withRecommended = [...points, { id: 'torikizoku', day: 'extra', type: 'restaurant', recommended: true }];
   const pick = (filters) => withRecommended.filter((point) => matchesFilters(point, filters)).map((point) => point.id);
-  assert.deepEqual(pick({ ...emptyFilters(), only: ['recomendados'] }), ['torikizoku']);
-  assert.deepEqual(pick({ ...emptyFilters(), kinds: ['visitas'], only: ['recomendados'] }), []);
-  assert.deepEqual(activeFilterList({ ...emptyFilters(), only: ['recomendados'] }).map((item) => item.label), ['Recomendados']);
+  assert.deepEqual(pick({ ...emptyFilters(), kinds: ['recomendados'] }), ['torikizoku']);
+  assert.ok(pick({ ...emptyFilters(), kinds: ['visitas', 'recomendados'] }).includes('torikizoku'));
+  assert.deepEqual(activeFilterList({ ...emptyFilters(), kinds: ['recomendados'] }).map((item) => item.label), ['Recomendados']);
 });
 
 test('every point the filters leave out says why, and a shown one has no reason', () => {
@@ -95,8 +99,9 @@ test('every point the filters leave out says why, and a shown one has no reason'
   assert.deepEqual(why(hotel, { days: ['9', '10'] }), ['No es de tus días']);
   assert.deepEqual(why(hotel, { kinds: ['restaurantes'] }), ['No es comida']);
   assert.deepEqual(why({ type: 'restaurant' }, { kinds: ['visitas'] }), ['Es comida']);
-  assert.deepEqual(why(hotel, { only: ['pendientes', 'sellos', 'recomendados', 'favoritos'] }, { isPending: () => false, isHighlighted: () => false }),
-    ['No es una visita', 'Sin sello', 'No es recomendado', 'No es favorito']);
+  assert.deepEqual(why(hotel, { kinds: ['sellos', 'favoritos'], only: ['pendientes'] }, { isPending: () => false, isHighlighted: () => false }),
+    ['No es de los tipos elegidos', 'No es una visita']);
+  assert.deepEqual(why({ type: 'visit' }, { only: ['visitados'] }, { isVisited: () => false }), ['Sin visitar']);
   assert.deepEqual(why({ type: 'visit' }, { only: ['pendientes'] }, { isPending: () => false }), ['Ya visitado']);
   for (const point of points) {
     const filters = { ...emptyFilters(), days: ['9'], kinds: ['visitas'] };

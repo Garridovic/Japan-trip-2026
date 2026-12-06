@@ -32,10 +32,10 @@ test('«Solo recomendados» is not offered in Hakone, which has nothing recommen
   await page.goto('/?city=hakone&view=mapa');
   await page.getByRole('button', { name: 'Filtros', exact: true }).click();
   await expect(page.locator('#map-sheet [data-map-only="pendientes"]')).toBeVisible();
-  await expect(page.locator('#map-sheet [data-map-only="recomendados"]')).toBeHidden();
+  await expect(page.locator('#map-sheet [data-map-kind="recomendados"]')).toBeHidden();
   await page.goto('/?city=kyoto&view=mapa');
   await page.getByRole('button', { name: 'Filtros', exact: true }).click();
-  await expect(page.locator('#map-sheet [data-map-only="recomendados"]')).toBeVisible();
+  await expect(page.locator('#map-sheet [data-map-kind="recomendados"]')).toBeVisible();
 });
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {

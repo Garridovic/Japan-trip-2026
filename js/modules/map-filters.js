@@ -1,12 +1,15 @@
-// Map filters with multiple choice: several days, several kinds of place and the «Mostrar solo» chips.
-// The traveller's own places («mis puntos») are never filtered: they are always on the map.
-// Pure functions (no DOM, no Leaflet) so the rules can be tested on their own.
+// Map filters, three groups:
 //   days:  day values ('8', '9', 'extra'…). Empty = every day.
-//   kinds: 'visitas' (everything that is not a restaurant) and/or 'restaurantes'. Empty = both.
-//   only:  'pendientes' (visitable places not yet visited), 'sellos' (places with a stamp), 'recomendados' (food recommended by friends, not in the plan) and/or 'favoritos' (favourites of the traveller). Each one narrows the result.
+//   kinds: «Tipo», what to see; the chosen ones add up (union): 'visitas' (everything that is not a restaurant), 'restaurantes',
+//          'favoritos' (stars of the traveller), 'mios' (only the places added by the traveller, chosen alone), 'sellos' (places with a stamp) and 'recomendados'
+//          (food recommended by friends, not in the plan). Empty = everything.
+//   only:  «Estado», narrows the result: 'pendientes' (visitable places not yet visited) or 'visitados' (one at a time).
+// The traveller's own places are always on the map: no day, type or state hides them. «Mis puntos» is the other way round: it shows
+// only them (and is chosen alone, not together with other types).
+// Pure functions (no DOM, no Leaflet) so the rules can be tested on their own.
 
-export const KIND_LABELS = { visitas: 'Visitas', restaurantes: 'Comida' };
-export const ONLY_LABELS = { pendientes: 'Pendientes', sellos: 'Con sello', recomendados: 'Recomendados', favoritos: 'Favoritos' };
+export const KIND_LABELS = { visitas: 'Visitas', restaurantes: 'Comida', favoritos: 'Favoritos', mios: 'Mis puntos', sellos: 'Con sello', recomendados: 'Recomendados' };
+export const ONLY_LABELS = { pendientes: 'Pendientes', visitados: 'Visitados' };
 
 export function emptyFilters() {
   return { days: [], kinds: [], only: [] };
@@ -23,39 +26,48 @@ export function matchesDay(point, days) {
   return days.some((day) => pointDays.includes(day));
 }
 
-export function matchesKind(point, kinds) {
+export function matchesKind(point, kinds, isHighlighted = () => false) {
   if (!kinds.length) return true;
+  if (point.own) return true;
+  if (kinds.includes('mios')) return false;
   const isRestaurant = point.type === 'restaurant';
-  return (kinds.includes('restaurantes') && isRestaurant) || (kinds.includes('visitas') && !isRestaurant);
+  return kinds.some((kind) => {
+    if (kind === 'visitas') return !isRestaurant;
+    if (kind === 'restaurantes') return isRestaurant;
+    if (kind === 'favoritos') return isHighlighted(point);
+    if (kind === 'sellos') return Boolean(point.stamp);
+    if (kind === 'recomendados') return Boolean(point.recommended);
+    return false;
+  });
 }
 
-/** isPending(point) says whether a visitable place is still to be visited. */
-export function matchesOnly(point, only, isPending, isHighlighted = () => false) {
+/** isPending(point): a visitable place still to visit. isVisited(point): a visitable place already visited. */
+export function matchesOnly(point, only, isPending, isVisited = () => false) {
   if (only.includes('pendientes') && !isPending(point)) return false;
-  if (only.includes('sellos') && !point.stamp) return false;
-  if (only.includes('recomendados') && !point.recommended) return false;
-  if (only.includes('favoritos') && !isHighlighted(point)) return false;
+  if (only.includes('visitados') && !isVisited(point)) return false;
   return true;
 }
 
-export function matchesFilters(point, filters, isPending = () => true, isHighlighted = () => false) {
-  if (point.own) return true; // own places have no day nor kind: no filter hides them
-  return matchesDay(point, filters.days) && matchesKind(point, filters.kinds) && matchesOnly(point, filters.only, isPending, isHighlighted);
+export function matchesFilters(point, filters, isPending = () => true, isHighlighted = () => false, isVisited = () => false) {
+  if (point.own) return true; // own places have no day, kind or state: no filter hides them
+  return matchesDay(point, filters.days) && matchesKind(point, filters.kinds, isHighlighted) && matchesOnly(point, filters.only, isPending, isVisited);
 }
 
 /** Why the filters leave a point out, one short reason per filter group («No es del 9 dic», «Ya visitado»). Empty = it is shown. */
-export function exclusionReasons(point, filters, { dayLabel = (value) => value, isPending = () => true, isHighlighted = () => false } = {}) {
+export function exclusionReasons(point, filters, { dayLabel = (value) => value, isPending = () => true, isHighlighted = () => false, isVisited = () => false } = {}) {
   const reasons = [];
   if (point.own) return reasons;
   if (!matchesDay(point, filters.days)) {
     const [day] = filters.days;
     reasons.push(filters.days.length > 1 ? 'No es de tus días' : `No es ${day === 'extra' ? 'de' : 'del'} ${dayLabel(day)}`);
   }
-  if (!matchesKind(point, filters.kinds)) reasons.push(point.type === 'restaurant' ? 'Es comida' : 'No es comida');
+  if (!matchesKind(point, filters.kinds, isHighlighted)) {
+    if (filters.kinds.includes('mios')) { reasons.push('No es un punto tuyo'); return reasons; }
+    const basic = filters.kinds.every((kind) => kind === 'visitas' || kind === 'restaurantes');
+    reasons.push(basic ? (point.type === 'restaurant' ? 'Es comida' : 'No es comida') : 'No es de los tipos elegidos');
+  }
   if (filters.only.includes('pendientes') && !isPending(point)) reasons.push(point.type === 'hotel' ? 'No es una visita' : 'Ya visitado');
-  if (filters.only.includes('sellos') && !point.stamp) reasons.push('Sin sello');
-  if (filters.only.includes('recomendados') && !point.recommended) reasons.push('No es recomendado');
-  if (filters.only.includes('favoritos') && !isHighlighted(point)) reasons.push('No es favorito');
+  if (filters.only.includes('visitados') && !isVisited(point)) reasons.push(point.type === 'hotel' ? 'No es una visita' : 'Sin visitar');
   return reasons;
 }
 
@@ -72,7 +84,7 @@ export function singleRouteDay(filters) {
 export function activeFilterList(filters, dayLabel = (value) => value) {
   return [
     ...filters.days.map((value) => ({ key: 'day', value, label: dayLabel(value) })),
-    ...filters.kinds.map((value) => ({ key: 'kind', value, label: KIND_LABELS[value] ?? value })),
+    ...filters.kinds.filter((value) => value in KIND_LABELS).map((value) => ({ key: 'kind', value, label: KIND_LABELS[value] })),
     ...filters.only.filter((value) => value in ONLY_LABELS).map((value) => ({ key: 'only', value, label: ONLY_LABELS[value] ?? value }))
   ];
 }

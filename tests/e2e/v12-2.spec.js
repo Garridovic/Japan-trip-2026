@@ -84,7 +84,7 @@ test.describe('grouped filters on the full-screen map', () => {
     await expect(days.first()).toHaveAttribute('aria-pressed', 'false');
     await page.locator('[data-map-kind="visitas"]').click();
     await page.locator('[data-map-kind="restaurantes"]').click();
-    await page.locator('[data-map-only="sellos"]').click();
+    await page.locator('[data-map-kind="sellos"]').click();
     await expect(button).toHaveAccessibleName('Filtros, 5 activos');
     await expect(badge).toHaveText('5');
     await expect(button).toHaveClass(/is-filtered/);

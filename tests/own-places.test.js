@@ -74,7 +74,7 @@ test('two phones keep both places, and a deletion stays deleted', () => {
   assert.deepEqual(JSON.parse(after[OWN_KEY]).entries.map((e) => e.id), ['mio-b']);
 });
 
-test('own places: searchable by their Google name and never hidden by any filter (day 9 + chips included)', () => {
+test('own places: searchable by their Google name and never hidden by any filter; «Mis puntos» shows only them', () => {
   const mine = toPoint({ id: 'mio-a', city: 'osaka', name: 'Okonomiyaki Mizuno', lat: 34.66, lng: 135.5 });
   const guide = { id: 'castle', name: 'Castillo', day: '16', type: 'itinerary' };
   assert.deepEqual(searchPoints(buildMapIndex([guide, mine]), 'mizuno'), [mine]);
@@ -82,11 +82,13 @@ test('own places: searchable by their Google name and never hidden by any filter
   assert.deepEqual(shown({}), ['castle', 'mio-a']);
   assert.deepEqual(shown({ days: ['9'] }), ['mio-a']); // the guide's castle is day 16; the own place stays
   assert.deepEqual(shown({ days: ['16'] }), ['castle', 'mio-a']);
-  assert.deepEqual(shown({ kinds: ['restaurantes'] }), ['mio-a']);
-  assert.deepEqual(shown({ days: ['9'], only: ['pendientes', 'sellos', 'recomendados', 'favoritos'] }), ['mio-a']);
-  assert.deepEqual(exclusionReasons(mine, { ...emptyFilters(), days: ['9'], kinds: ['restaurantes'], only: ['sellos', 'favoritos'] }, {}), []);
+  assert.deepEqual(shown({ days: ['9'], only: ['pendientes'] }), ['mio-a']); // day and state never hide an own place
+  assert.deepEqual(shown({ kinds: ['restaurantes'] }), ['mio-a']); // nor does a type
+  assert.deepEqual(shown({ kinds: ['mios'] }), ['mio-a']); // «Mis puntos» is the opposite: only them
+  assert.deepEqual(exclusionReasons(mine, { ...emptyFilters(), days: ['9'], kinds: ['restaurantes'], only: ['pendientes'] }, {}), []);
+  assert.deepEqual(exclusionReasons(guide, { ...emptyFilters(), kinds: ['mios'] }, {}), ['No es un punto tuyo']);
   assert.deepEqual(exclusionReasons(guide, { ...emptyFilters(), days: ['9'] }, { isPending: () => true, dayLabel: () => '9 dic' }), ['No es del 9 dic']);
-  // an old «mios» left in saved or shared filters does nothing and shows no chip
+  // an unknown value left in shared filters does nothing and shows no chip
   assert.deepEqual(shown({ only: ['mios'] }), ['castle', 'mio-a']);
   assert.deepEqual(activeFilterList({ ...emptyFilters(), only: ['mios'] }), []);
 });

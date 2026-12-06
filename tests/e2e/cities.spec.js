@@ -78,7 +78,7 @@ test('switching city resets the map filters', async ({ page }) => {
   await expect(page.locator(SVG_MARKERS)).toHaveCount(0);
   await selectCity(page, 'Testville');
   await expect(page.locator(SVG_MARKERS)).toHaveCount(2);
-  await expect(page.getByRole('button', { name: 'Todos los puntos' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Todo', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('browser back and forward follow the selected city', async ({ page }) => {

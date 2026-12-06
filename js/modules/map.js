@@ -358,11 +358,12 @@ export function initMap({ openDetail }) {
   const paintAllMarkers = () => points.forEach(paintMarker);
 
   const isPending = (point) => isVisitable(point) && !visited.has(cityId, point.id);
-  const isShown = (point) => matchesFilters(point, filters, isPending, isHighlighted);
+  const isVisited = (point) => isVisitable(point) && visited.has(cityId, point.id);
+  const isShown = (point) => matchesFilters(point, filters, isPending, isHighlighted, isVisited);
   const filteredPoints = () => points.filter(isShown);
   /** Drawn on the map: what the filters show plus the search's exceptions. Counters, nearby and route only count the former. */
   const isOnScreen = (point) => isShown(point) || revealed.has(point.id);
-  const reasonsFor = (point) => exclusionReasons(point, filters, { dayLabel, isPending, isHighlighted });
+  const reasonsFor = (point) => exclusionReasons(point, filters, { dayLabel, isPending, isHighlighted, isVisited });
 
   /** The number a point shows now: { day, number }, or null (switch off, searching, or its day is filtered out). */
   function numberOf(point) {
@@ -551,12 +552,16 @@ export function initMap({ openDetail }) {
     paintMarker(point);
     const button = visitButtons.get(id);
     if (button) paintVisitButton(button, point);
-    if (filters.only.includes('pendientes')) refreshMapPoints(); else announce();
+    if (filters.only.length) refreshMapPoints(); else announce();
   });
 
-  /** The «Favoritos» chip is only offered when the city has some (or while it is on). */
+  /** A «Tipo» chip with nothing behind it in this city (no favourites yet, no own places, no stamps…) is not offered, unless it is on. */
+  const hasKind = { favoritos: isHighlighted, mios: (point) => point.own, sellos: (point) => point.stamp, recomendados: (point) => point.recommended };
   const paintHighlightSwitch = () => {
-    onlyButtons.find((button) => button.dataset.mapOnly === 'favoritos').hidden = !filters.only.includes('favoritos') && !points.some(isHighlighted);
+    kindButtons.forEach((button) => {
+      const has = hasKind[button.dataset.mapKind];
+      if (has) button.hidden = !filters.kinds.includes(button.dataset.mapKind) && !points.some(has);
+    });
   };
   highlights.subscribe(({ id }) => {
     const point = points.find((item) => item.id === id);
@@ -568,7 +573,7 @@ export function initMap({ openDetail }) {
     looseLayer.removeLayer(marker);
     if (shown) layerFor(point).addLayer(marker);
     paintMarker(point);
-    if (filters.only.includes('favoritos')) refreshMapPoints(); else announce();
+    if (filters.kinds.includes('favoritos')) refreshMapPoints(); else announce();
     paintHighlightSwitch();
   });
 
@@ -587,9 +592,12 @@ export function initMap({ openDetail }) {
   const toggleDay = (value) => applyFilters({ ...filters, days: value === 'todos' ? [] : toggleValue(filters.days, value) });
   kindButtons.forEach((button) => button.addEventListener('click', () => {
     const kind = button.dataset.mapKind;
-    applyFilters({ ...filters, kinds: kind === 'todos' ? [] : toggleValue(filters.kinds, kind) });
+    // «Mis puntos» is a view on its own: choosing it drops the other types, choosing another type drops it.
+    const kinds = kind === 'todos' ? [] : kind === 'mios' ? toggleValue(filters.kinds.filter((item) => item === 'mios'), kind) : toggleValue(filters.kinds.filter((item) => item !== 'mios'), kind);
+    applyFilters({ ...filters, kinds });
   }));
-  onlyButtons.forEach((button) => button.addEventListener('click', () => applyFilters({ ...filters, only: toggleValue(filters.only, button.dataset.mapOnly) })));
+  // «Estado» is one or the other: «Pendientes» and «Visitados» together would show nothing.
+  onlyButtons.forEach((button) => button.addEventListener('click', () => applyFilters({ ...filters, only: filters.only.includes(button.dataset.mapOnly) ? [] : [button.dataset.mapOnly] })));
 
   const paintOrderToggle = () => orderToggle.setAttribute('aria-checked', String(orderOn));
   paintOrderToggle();
@@ -796,8 +804,7 @@ export function initMap({ openDetail }) {
       searchIndex = buildMapIndex(points);
       routeLayer.clearLayers();
       renderDayFilters();
-      // A city with nothing recommended (Hakone) does not offer the switch: it could only answer «Ver 0 lugares».
-      onlyButtons.find((button) => button.dataset.mapOnly === 'recomendados').hidden = !points.some((point) => point.recommended);
+      // A city with nothing recommended (Hakone) does not offer the chip: it could only answer «Ver 0 lugares» (see paintHighlightSwitch).
       paintFilterButtons();
       renderLegend();
       if (!flyNext) map.setView(config.center, config.zoom); // flying: the view stays where it is and refreshMapPoints() flies to the new city

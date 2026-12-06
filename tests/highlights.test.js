@@ -17,9 +17,9 @@ test('highlighted places are stored apart from the visited ones', () => {
 });
 
 
-test('«Favoritos» keeps only the highlighted places', () => {
+test('«Favoritos» (a «Tipo» chip) keeps only the highlighted places', () => {
   const points = [{ id: 'a' }, { id: 'b' }];
-  const filters = { ...emptyFilters(), only: ['favoritos'] };
+  const filters = { ...emptyFilters(), kinds: ['favoritos'] };
   assert.deepEqual(points.filter((p) => matchesFilters(p, filters, () => true, (x) => x.id === 'b')), [{ id: 'b' }]);
   assert.deepEqual(activeFilterList(filters).map((item) => item.label), ['Favoritos']);
 });
