@@ -5,6 +5,7 @@ import { byId, h, externalLink, setPressed } from './dom.js';
 import { cityKey } from './ids.js';
 import { planCityTiles, CITY_MEGABYTES } from './tiles.js';
 import { initMapBase, MAX_ZOOM } from './map-base.js';
+import { initMapCredits } from './map-credits.js';
 import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
 import { ownStore, toPoint } from './own-places.js';
@@ -27,6 +28,7 @@ export function initMap({ openDetail }) {
   // maxZoom is set on the map itself: the vector background has no tile layer to give it, and the groups need one.
   const map = L.map(mapElement, { scrollWheelZoom: false, maxZoom: MAX_ZOOM });
   const base = initMapBase({ map, element: mapElement });
+  const credits = initMapCredits({ map, element: mapElement, base });
   const reducedMotionNow = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Nearby points join into a numbered group that splits as the map zooms in (Leaflet.markercluster, vendored for offline use).
   const clustered = clusteringEnabled() && typeof L.markerClusterGroup === 'function';
@@ -859,6 +861,8 @@ export function initMap({ openDetail }) {
     placeControls(fullScreen) {
       map.zoomControl.setPosition(fullScreen ? 'bottomright' : 'topleft');
       map.attributionControl.setPosition(fullScreen ? 'bottomleft' : 'bottomright');
+      if (fullScreen) credits.start();
+      else credits.stop();
     },
     announce
   };

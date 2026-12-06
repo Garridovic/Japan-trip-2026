@@ -154,8 +154,19 @@ a:hover { color: var(--accent); }
 /* Only the «Clásico» tiles are colour-inverted in the dark theme: a photo stays a photo, and the vector map has its own dark colours. */
 #city-map[data-base="foto"] .leaflet-tile-pane { filter: none; }
 .leaflet-relief-pane { mix-blend-mode: multiply; opacity: .55; }
-/* Full-screen map: the credits wrap before reaching the round «Mapa» button of the bottom bar. */
-.map-view .leaflet-control-attribution { max-width: calc(50vw - 48px); line-height: 1.3; }
+/* Full-screen map: the credits fold into an «i» button (map-credits.js) and open beside it, short of the zoom buttons. */
+.map-view .leaflet-bottom.leaflet-left { display: flex; align-items: flex-end; }
+.map-view .map-credits { order: -1; margin: 0 0 6px 6px; } /* room for the focus ring */
+.map-credits-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.map-credits-button span { box-sizing: border-box; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font: italic 700 14px/22px Georgia, serif; text-align: center; }
+.map-view .leaflet-bottom .leaflet-control-attribution { visibility: hidden; width: max-content; max-width: calc(100vw - 124px); box-sizing: border-box; margin: 0 0 16px !important; padding: 4px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface) !important; box-shadow: var(--shadow); font-size: 11px; line-height: 16px; }
+.map-view.credits-open .leaflet-bottom .leaflet-control-attribution { visibility: visible; }
+.map-view.has-sheet .leaflet-bottom .leaflet-control-attribution { visibility: hidden; }
+/* The «Sin conexión» banner sits over the bottom of the map: its controls move above it (a floating pill on wide screens). */
+@media (max-width: 899px) {
+  .map-view .leaflet-bottom { bottom: var(--offline-lift, 0px); }
+  .map-view .map-view-tools { bottom: calc(110px + var(--offline-lift, 0px)); }
+}
 /* What MapLibre needs from its stylesheet when it only draws a background (no controls). */
 .leaflet-gl-layer.maplibregl-map { position: absolute; overflow: hidden; }
 .leaflet-gl-layer .maplibregl-canvas { position: absolute; top: 0; left: 0; }
