@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { AUTH_CONFIG } from '../assets/auth-config.js';
-import { createAuth, isConfigured, isRedirectCallback, safeReturnTo, managementAudience, isAdmin, ROLES_CLAIM, ADMIN_ROLE } from '../js/modules/auth.js';
+import { classifyAuthError, createAuth, isConfigured, isRedirectCallback, safeReturnTo, managementAudience, isAdmin, ROLES_CLAIM, ADMIN_ROLE } from '../js/modules/auth.js';
 import { greetingName, statusText, RESETS } from '../js/modules/account.js';
 import { SYNCED_KEYS } from '../js/modules/user-data.js';
 import { VISITED_KEY } from '../js/modules/visited.js';
@@ -87,4 +87,54 @@ test('«Entrar con Google» sends the Google connection; «Entrar» sends none, 
   assert.deepEqual(calls[0].authorizationParams, { connection: 'google-oauth2' });
   assert.equal(calls[1].authorizationParams, undefined);
   assert.deepEqual(calls[1].appState, { returnTo: '/Japan-trip-2026/?view=mapa' });
+});
+
+const exp = (seconds) => Math.floor(Date.now() / 1000) + seconds;
+async function authWith(client) {
+  class Auth0Client { constructor() { Object.assign(this, client); } }
+  const win = { document: { baseURI: 'https://garridovic.github.io/Japan-trip-2026/' }, location: { pathname: '/Japan-trip-2026/', search: '' } };
+  return createAuth({ enabled: true, domain: 't.eu.auth0.com', clientId: 'x' }, { loadSdk: async () => ({ Auth0Client }), win });
+}
+
+test('the SDK is set up with refresh tokens in localStorage and offline_access', async () => {
+  let options;
+  class Auth0Client { constructor(o) { options = o; } }
+  const win = { document: { baseURI: 'https://garridovic.github.io/Japan-trip-2026/' }, location: { pathname: '/', search: '' } };
+  await createAuth({ enabled: true, domain: 't.eu.auth0.com', clientId: 'x' }, { loadSdk: async () => ({ Auth0Client }), win });
+  assert.equal(options.useRefreshTokens, true);
+  assert.equal(options.cacheLocation, 'localstorage');
+  assert.match(options.authorizationParams.scope, /offline_access/);
+});
+
+test('getIdToken reuses a cached ID token with time left and does not touch the network', async () => {
+  let renewals = 0;
+  const auth = await authWith({ getIdTokenClaims: async () => ({ __raw: 'cached', exp: exp(3600) }), getTokenSilently: async () => { renewals += 1; } });
+  assert.equal(await auth.getIdToken(), 'cached');
+  assert.equal(renewals, 0);
+});
+
+test('an expired (or nearly expired) cached ID token is renewed with the refresh token before use; concurrent calls share one renewal', async () => {
+  let renewals = 0, current = { __raw: 'old', exp: exp(-5) };
+  const options = [];
+  const auth = await authWith({
+    getIdTokenClaims: async () => current,
+    getTokenSilently: async (o) => { renewals += 1; options.push(o); await new Promise((r) => setTimeout(r, 5)); current = { __raw: 'new', exp: exp(3600) }; }
+  });
+  const [a, b] = await Promise.all([auth.getIdToken(), auth.getIdToken({ fresh: true })]);
+  assert.deepEqual([a, b], ['new', 'new']);
+  assert.equal(renewals, 1);
+  assert.equal(options[0].cacheMode, 'off');
+  current = { __raw: 'soon', exp: exp(30) };
+  assert.equal(await auth.getIdToken(), 'new');
+  assert.equal(renewals, 2);
+});
+
+test('renewal failures say whether the session is gone or there is just no connection', async () => {
+  const gone = await authWith({ getIdTokenClaims: async () => null, getTokenSilently: async () => { throw Object.assign(new Error('Missing Refresh Token'), { error: 'missing_refresh_token' }); } });
+  await assert.rejects(gone.getIdToken(), { reason: 'session', code: 'missing_refresh_token' });
+  const revoked = await authWith({ getIdTokenClaims: async () => null, getTokenSilently: async () => { throw Object.assign(new Error('Unknown or invalid refresh token.'), { error: 'invalid_grant' }); } });
+  await assert.rejects(revoked.getIdToken({ fresh: true }), { reason: 'session', code: 'invalid_grant' });
+  const offline = await authWith({ getIdTokenClaims: async () => null, getTokenSilently: async () => { throw new TypeError('Load failed'); } });
+  await assert.rejects(offline.getIdToken(), { reason: 'offline' });
+  assert.equal(classifyAuthError(new Error('boom')).reason, 'unknown');
 });

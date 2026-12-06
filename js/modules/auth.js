@@ -17,6 +17,16 @@ export function isAdmin(user) {
   return Array.isArray(roles) && roles.some((role) => ADMIN_ROLE_NAMES.has(normalizeRole(role)));
 }
 
+/** Why a renewal failed: the session really is gone (no refresh token, revoked or expired) or there is just no connection. */
+const SESSION_ERRORS = new Set(['missing_refresh_token', 'invalid_grant', 'login_required', 'consent_required', 'interaction_required']);
+export function classifyAuthError(error) {
+  const code = String(error?.error ?? error?.message ?? error ?? '');
+  if (SESSION_ERRORS.has(error?.error) || [...SESSION_ERRORS].some((name) => code.includes(name))) return { reason: 'session', code: error?.error ?? code };
+  if (error instanceof TypeError || /failed to fetch|network|load failed|timeout/i.test(code) || error?.error === 'request_error' || error?.error === 'timeout') return { reason: 'offline', code };
+  return { reason: 'unknown', code };
+}
+const EXPIRY_MARGIN_S = 60;
+
 export const isConfigured = (config) => Boolean(config?.enabled && config.domain && config.clientId);
 export const managementAudience = (domain) => `https://${domain}/api/v2/`;
 
@@ -51,6 +61,7 @@ export async function createAuth(config, { loadSdk = () => import(SDK_URL), win 
   });
   let user = null;
   let callbackError = null;
+  let renewal = null;
 
   async function init() {
     if (isRedirectCallback(win.location.search)) {
@@ -78,7 +89,18 @@ export async function createAuth(config, { loadSdk = () => import(SDK_URL), win 
     /** A Management API access token for the signed-in user. Rejects when offline or when the session is gone. */
     getToken: () => client.getTokenSilently({ authorizationParams: { audience, scope: SCOPE } }),
     /** The ID token (a signed JWT with the roles claim). The notices Worker verifies it; the Management API token is for another audience. */
-    getIdToken: async ({ fresh = false } = {}) => { await client.getTokenSilently({ authorizationParams: { audience, scope: SCOPE }, ...(fresh ? { cacheMode: 'off' } : {}) }); return (await client.getIdTokenClaims())?.__raw ?? null; },
+    /** The cached ID token is reused only while it has more than a minute left (it is not renewed by getTokenSilently while the access token is still valid); otherwise one shared refresh-token exchange renews it. Failures carry `reason` ('session' or 'offline') and `code`. */
+    getIdToken: async ({ fresh = false } = {}) => {
+      try {
+        if (!fresh) {
+          const cached = await client.getIdTokenClaims();
+          if (cached?.__raw && cached.exp * 1000 > Date.now() + EXPIRY_MARGIN_S * 1000) return cached.__raw;
+        }
+        renewal ??= client.getTokenSilently({ authorizationParams: { audience, scope: SCOPE }, cacheMode: 'off' }).finally(() => { renewal = null; });
+        await renewal;
+        return (await client.getIdTokenClaims())?.__raw ?? null;
+      } catch (error) { throw Object.assign(new Error(error?.message ?? 'auth'), classifyAuthError(error)); }
+    },
     audience
   };
 }

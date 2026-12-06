@@ -67,7 +67,7 @@ async function call(url, options, fetchFn) {
 async function signed(url, options, { getIdToken, fetchFn }) {
   for (const fresh of [false, true]) {
     let token;
-    try { token = await getIdToken({ fresh }); } catch { return { ok: false, reason: 'login' }; }
+    try { token = await getIdToken({ fresh }); } catch (error) { return { ok: false, reason: error?.reason === 'offline' ? 'offline' : 'login', detail: error?.code ?? null }; }
     if (!token) return { ok: false, reason: 'login' };
     let response;
     try { response = await call(url, { ...options, headers: { ...options.headers, authorization: `Bearer ${token}` } }, fetchFn); } catch { return { ok: false, reason: 'offline' }; }

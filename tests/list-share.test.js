@@ -54,6 +54,9 @@ test('failures have a reason; withdrawing something already gone is fine', async
   const offline = async () => { throw new TypeError('offline'); };
   assert.equal((await createShare({ name: 'L', items: ['a'] }, { getIdToken, fetchFn: async () => json({}, 429) })).reason, 'limit');
   assert.equal((await createShare({ name: 'L', items: ['a'] }, { getIdToken: async () => { throw new Error('login_required'); }, fetchFn: offline })).reason, 'login');
+  const lost = await createShare({ name: 'L', items: ['a'] }, { getIdToken: async () => { throw Object.assign(new Error('x'), { reason: 'session', code: 'invalid_grant' }); }, fetchFn: offline });
+  assert.deepEqual([lost.reason, lost.detail], ['login', 'invalid_grant']);
+  assert.equal((await createShare({ name: 'L', items: ['a'] }, { getIdToken: async () => { throw Object.assign(new Error('x'), { reason: 'offline' }); }, fetchFn: offline })).reason, 'offline');
   assert.equal((await fetchShare(CODE, { fetchFn: offline })).reason, 'offline');
   assert.equal((await fetchShare(CODE, { fetchFn: async () => json({}, 404) })).reason, 'missing');
   assert.equal((await deleteShare(CODE, { getIdToken, fetchFn: async () => json({}, 404) })).ok, true);
