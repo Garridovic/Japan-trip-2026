@@ -312,11 +312,6 @@ body[data-view="mapa"] { overflow: hidden; }
 .map-sheet #map-filters > summary { display: none; }
 .map-sheet .map-filter-group:first-of-type { border-top: 0; }
 .map-sheet .map-toolbar .filter { min-height: 44px; padding: 0 14px; font-size: .86rem; }
-.map-sheet .map-only-toolbar { flex-direction: column; align-items: stretch; gap: 0; margin-top: 6px; }
-.map-sheet .map-only-filter { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font-size: .92rem; font-weight: 650; text-align: left; }
-.map-sheet .map-only-filter::after { content: ""; flex: none; width: 46px; height: 28px; border-radius: 14px; background: var(--surface-2) radial-gradient(circle at 14px 50%, #fff 10px, transparent 11px); box-shadow: inset 0 0 0 1px var(--line); transition: background-position .15s; }
-.map-sheet .map-only-filter[aria-pressed="true"] { background: transparent; color: var(--ink); }
-.map-sheet .map-only-filter[aria-pressed="true"]::after { background: var(--accent) radial-gradient(circle at 32px 50%, #fff 10px, transparent 11px); box-shadow: none; }
 .map-sheet .map-filter-status { margin: 12px 0 4px; }
 .map-sheet-body { overflow: auto; overscroll-behavior: contain; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
 .map-sheet .nearby-panel { border: 0; box-shadow: none; background: transparent; padding: 0; }
@@ -357,11 +352,8 @@ body[data-view="mapa"] .poi-detail { inset: auto 0 0 0; max-width: 760px; max-he
 .map-filter-group { border-top: 1px solid var(--line); }
 /* Punto de color del día (el mismo que en el mapa) y forma del tipo de lugar, dentro de los chips de filtro. */
 .map-filter-dot { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--day-color); box-shadow: 0 0 0 2px var(--surface); vertical-align: -1px; }
-.map-kind-shape { display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: currentColor; vertical-align: -1px; }
-.map-kind-shape.is-visit { border-radius: 50%; }
-.map-kind-shape.is-food { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); }
 .map-only-toolbar { margin-top: 8px; }
-.map-only-toolbar .map-only-filter[hidden] { display: none; }
+.map-toolbar .filter[hidden] { display: none; }
 .route-toggle { border: 0; font: inherit; font-size: 1rem; font-weight: 800; min-height: 48px; padding: 8px 18px; align-items: center; cursor: pointer; }
 .route-legs { list-style: none; margin: 0; padding: 0; width: 100%; }
 .route-legs[hidden] { display: none; }

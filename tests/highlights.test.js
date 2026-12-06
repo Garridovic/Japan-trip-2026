@@ -17,11 +17,11 @@ test('highlighted places are stored apart from the visited ones', () => {
 });
 
 
-test('«Solo destacados» keeps only the highlighted places', () => {
+test('«Favoritos» (a «Tipo» chip) keeps only the highlighted places', () => {
   const points = [{ id: 'a' }, { id: 'b' }];
-  const filters = { ...emptyFilters(), only: ['destacados'] };
+  const filters = { ...emptyFilters(), kinds: ['favoritos'] };
   assert.deepEqual(points.filter((p) => matchesFilters(p, filters, () => true, (x) => x.id === 'b')), [{ id: 'b' }]);
-  assert.deepEqual(activeFilterList(filters).map((item) => item.label), ['Destacados']);
+  assert.deepEqual(activeFilterList(filters).map((item) => item.label), ['Favoritos']);
 });
 
 test('highlights from two devices are merged, and removing one removes it', () => {

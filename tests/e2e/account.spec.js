@@ -336,7 +336,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
     await expect(page.locator('.poi-marker:not(.is-merged), .poi-cluster').first()).toBeVisible({ timeout: 20_000 });
     await expect(pins).toHaveCount(0); // the guide did not wait for the account
     await expect(pins).toHaveCount(1, { timeout: 20_000 }); // no reload
-    await expect(pins).toHaveAttribute('title', /Ryoan-ji.*, destacado/);
+    await expect(pins).toHaveAttribute('title', /Ryoan-ji.*, favorito/);
     await expect(page.locator('.toast')).toContainText('Se han traído cambios de tu cuenta');
 
     await page.locator('#map-search-input').fill('kinkaku');

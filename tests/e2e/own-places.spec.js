@@ -55,11 +55,10 @@ for (const size of [{ width: 440, height: 956 }, { width: 320, height: 640 }]) {
   });
 }
 
-test('a place of another city opens that city; the same link again is not repeated; «Solo mis puntos»', async ({ page }) => {
+test('a place of another city opens that city; the same link again is not repeated; own points ignore every filter', async ({ page }) => {
   await mockLink(page);
   await openMap(page, 'kyoto');
   await page.locator('#map-filters-button').click();
-  await expect(page.locator('[data-map-only="mios"]')).toBeHidden();
   await page.locator('#map-sheet-close').click();
   await add(page);
   await expect(sheet(page).locator('h2')).toHaveText('Añadir a Osaka');
@@ -72,8 +71,12 @@ test('a place of another city opens that city; the same link again is not repeat
   await sheet(page).getByRole('button', { name: 'Cerrar' }).click();
   await expect(sheet(page)).toBeHidden();
   await page.locator('#map-filters-button').click();
-  await page.locator('[data-map-only="mios"]').click();
-  await expect(page.locator('#map-shown-pill')).toContainText(/^1 de /);
+  await expect(page.locator('[data-map-kind="mios"]')).toBeVisible(); // «Mis puntos» chip, offered because there is one
+  await page.locator('#map-sheet #map-day-filters .map-filter:not([data-map-filter="todos"])').first().click(); // one day of the guide: the own place has none and stays
+  await page.locator('[data-map-only="pendientes"]').click();
+  await page.locator('#map-sheet-apply').click();
+  await expect(page.locator('#map-shown-pill')).toContainText(/^\d+ de /);
+  await expect(marker(page)).toHaveCount(1); // day and state do not hide it
 });
 
 test('says why when the text has no link or there is no connection', async ({ page }) => {
@@ -164,4 +167,21 @@ test('the user\'s place is a Google-style red pin with no text, its tip on the s
   expect(tip).toEqual({ top: 0, height: 43, anchor: 43 });
   await card(page).locator('.highlight-toggle').click();
   await expect(marker(page).locator('.poi-star')).toBeVisible();
+});
+
+test('«Mis puntos» shows only your places, is chosen alone, and your places stay when another type is chosen', async ({ page }) => {
+  await mockLink(page);
+  await openMap(page);
+  await add(page);
+  await sheet(page).getByRole('button', { name: 'Guardar' }).click();
+  await page.locator('#map-card-close').click();
+  await page.locator('#map-filters-button').click();
+  const mine = page.locator('#map-sheet [data-map-kind="mios"]');
+  await page.locator('#map-sheet [data-map-kind="restaurantes"]').click();
+  await expect(marker(page)).toHaveCount(1); // food chosen: the own place is still there
+  await mine.click();
+  await expect(page.locator('#map-sheet [data-map-kind="restaurantes"]')).toHaveAttribute('aria-pressed', 'false'); // alone
+  await expect(page.locator('#map-sheet-apply')).toHaveText('Ver 1 lugar');
+  await page.locator('#map-sheet [data-map-kind="visitas"]').click();
+  await expect(mine).toHaveAttribute('aria-pressed', 'false');
 });

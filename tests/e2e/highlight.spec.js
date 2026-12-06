@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { kyoto } from './helpers.js';
 
-// «Destacar»: a yellow star on the marker, never inside a group, kept after a reload, with its own filter.
+// «Favorito»: a yellow star on the marker, never inside a group, kept after a reload, with its own filter.
 const stored = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('highlights-v1') ?? '{}'));
 const card = (page) => page.locator('#map-card-body');
 const pins = (page) => page.locator('.poi-marker.is-highlighted');
@@ -23,11 +23,11 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
     await page.addInitScript(() => localStorage.setItem('map-cluster-enabled', '1'));
     await openMap(page);
     await openFilters(page);
-    await expect(page.locator('#map-sheet [data-map-only="destacados"]')).toBeHidden(); // nothing highlighted yet
+    await expect(page.locator('#map-sheet [data-map-kind="favoritos"]')).toBeHidden(); // nothing highlighted yet
     await page.keyboard.press('Escape');
     await openPlace(page, 'ryouanji', 'Ryoan-ji');
     const toggle = card(page).locator('.highlight-toggle');
-    await expect(toggle).toHaveAccessibleName('Destacar en el mapa');
+    await expect(toggle).toHaveAccessibleName('Añadir a favoritos');
     const box = await toggle.boundingBox();
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
     const close = await page.locator('#map-card-close').boundingBox();
@@ -41,7 +41,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(pins(page)).toHaveCount(1);
-    await expect(pins(page)).toHaveAttribute('title', /Ryoan-ji.*, destacado/);
+    await expect(pins(page)).toHaveAttribute('title', /Ryoan-ji.*, favorito/);
     await expect(pins(page).locator('.poi-star')).toBeVisible();
     await expect(pins(page)).not.toContainText('Ryoan'); // no text on the map
     expect((await stored(page)).kyoto).toHaveLength(1);
@@ -49,7 +49,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 320, height: 640 }
     await page.reload();
     await expect(pins(page)).toHaveCount(1, { timeout: 20_000 }); // city zoom: loose, not inside a group
     await openFilters(page);
-    await page.locator('#map-sheet [data-map-only="destacados"]').click();
+    await page.locator('#map-sheet [data-map-kind="favoritos"]').click();
     await page.locator('#map-sheet-apply').click();
     await expect(page.locator('.poi-marker')).toHaveCount(1);
     await expect(page.locator('.poi-cluster')).toHaveCount(0);
@@ -67,7 +67,7 @@ test('removing the highlight removes the star and the filter', async ({ page }) 
   await expect(pins(page)).toHaveCount(0);
   await expect(page.locator('.poi-star')).toHaveCount(0);
   await openFilters(page);
-  await expect(page.locator('#map-sheet [data-map-only="destacados"]')).toBeHidden();
+  await expect(page.locator('#map-sheet [data-map-kind="favoritos"]')).toBeHidden();
 });
 
 test('the place sheet has the same star button and both stay in step', async ({ page }) => {

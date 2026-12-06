@@ -84,7 +84,7 @@ test.describe('grouped filters on the full-screen map', () => {
     await expect(days.first()).toHaveAttribute('aria-pressed', 'false');
     await page.locator('[data-map-kind="visitas"]').click();
     await page.locator('[data-map-kind="restaurantes"]').click();
-    await page.locator('[data-map-only="sellos"]').click();
+    await page.locator('[data-map-kind="sellos"]').click();
     await expect(button).toHaveAccessibleName('Filtros, 5 activos');
     await expect(badge).toHaveText('5');
     await expect(button).toHaveClass(/is-filtered/);
@@ -106,7 +106,7 @@ test.describe('grouped filters on the full-screen map', () => {
     await page.goto('/?view=mapa');
     await page.locator('#map-filters-button').click();
     const groups = page.locator('#map-sheet .map-filter-group');
-    await expect(groups).toHaveCount(2);
+    await expect(groups).toHaveCount(3); // Días, Qué ver, Mostrar solo
     await groups.first().locator('summary').click();
     await expect(page.locator('#map-day-filters')).toBeHidden();
     await expect(page.locator('[data-map-kind="restaurantes"]')).toBeVisible();

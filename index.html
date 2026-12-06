@@ -285,22 +285,26 @@
           <span><strong>Orden de visita</strong><small>Números y recorrido de cada día</small></span><i aria-hidden="true"></i>
         </button>
         <details class="map-filter-group" open>
-          <summary class="map-filter-label">Días · puedes elegir varios</summary>
+          <summary class="map-filter-label">Días</summary>
           <div class="map-toolbar" id="map-day-filters" role="group" aria-label="Filtrar puntos del mapa por jornada"></div>
         </details>
         <details class="map-filter-group" open>
-          <summary class="map-filter-label">Qué ver</summary>
+          <summary class="map-filter-label">Tipo</summary>
           <div class="map-toolbar" role="group" aria-label="Filtrar puntos del mapa por tipo">
-            <button class="filter map-kind-filter" data-map-kind="todos" aria-pressed="true">Todos los puntos</button>
-            <button class="filter map-kind-filter" data-map-kind="visitas" aria-pressed="false"><span class="map-kind-shape is-visit" aria-hidden="true"></span>Visitas</button>
-            <button class="filter map-kind-filter" data-map-kind="restaurantes" aria-pressed="false"><span class="map-kind-shape is-food" aria-hidden="true"></span>Comida</button>
+            <button class="filter map-kind-filter" data-map-kind="todos" aria-pressed="true">Todo</button>
+            <button class="filter map-kind-filter" data-map-kind="visitas" aria-pressed="false">Visitas</button>
+            <button class="filter map-kind-filter" data-map-kind="restaurantes" aria-pressed="false">Comida</button>
+            <button class="filter map-kind-filter" data-map-kind="favoritos" aria-pressed="false" hidden>Favoritos</button>
+            <button class="filter map-kind-filter" data-map-kind="mios" aria-pressed="false" hidden>Mis puntos</button>
+            <button class="filter map-kind-filter" data-map-kind="sellos" aria-pressed="false" hidden>Con sello</button>
+            <button class="filter map-kind-filter" data-map-kind="recomendados" aria-pressed="false" hidden>Recomendados</button>
           </div>
-          <div class="map-toolbar map-only-toolbar" role="group" aria-label="Mostrar solo">
-            <button class="filter map-only-filter" data-map-only="pendientes" aria-pressed="false">Solo pendientes de visitar</button>
-            <button class="filter map-only-filter" data-map-only="sellos" aria-pressed="false">Solo con sello</button>
-            <button class="filter map-only-filter" data-map-only="recomendados" aria-pressed="false">Solo recomendados</button>
-            <button class="filter map-only-filter" data-map-only="destacados" aria-pressed="false" hidden>Solo destacados</button>
-            <button class="filter map-only-filter" data-map-only="mios" aria-pressed="false" hidden>Solo mis puntos</button>
+        </details>
+        <details class="map-filter-group" open>
+          <summary class="map-filter-label">Estado</summary>
+          <div class="map-toolbar map-only-toolbar" role="group" aria-label="Filtrar puntos del mapa por estado">
+            <button class="filter map-only-filter" data-map-only="pendientes" aria-pressed="false">Pendientes de visitar</button>
+            <button class="filter map-only-filter" data-map-only="visitados" aria-pressed="false">Visitados</button>
           </div>
         </details>
         </details>
@@ -558,7 +562,7 @@
       <header class="poi-detail-header">
         <button type="button" class="poi-back" data-close-detail aria-label="Volver">← Volver</button>
         <span class="poi-kicker" id="poi-kicker">GUÍA</span>
-        <button type="button" class="highlight-toggle" id="poi-highlight" aria-pressed="false" aria-label="Destacar en el mapa" hidden></button>
+        <button type="button" class="highlight-toggle" id="poi-highlight" aria-pressed="false" aria-label="Añadir a favoritos" hidden></button>
       </header>
       <div class="poi-detail-content">
         <div class="poi-gallery" id="poi-gallery">
