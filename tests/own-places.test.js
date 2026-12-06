@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { findMapsLink, parseMapsUrl, blockNumbers, addressPosition, expandLink, readSharedPlace, nearestCity, samePlace, createOwnStore, toPoint, isOwnId, OWN_KEY, MAX_PLACES, LINK_API } from '../js/modules/own-places.js';
 import { mergeData } from '../js/modules/sync-merge.js';
 import { SYNCED_KEYS } from '../js/modules/user-data.js';
-import { matchesFilters, emptyFilters, exclusionReasons } from '../js/modules/map-filters.js';
+import { matchesFilters, emptyFilters, exclusionReasons, activeFilterList } from '../js/modules/map-filters.js';
 import { buildMapIndex, searchPoints } from '../js/modules/map-search.js';
 import { computeProgress } from '../js/modules/progress.js';
 import worker, { isShort, longAddress } from '../worker-mapa/src/index.js';
@@ -74,17 +74,21 @@ test('two phones keep both places, and a deletion stays deleted', () => {
   assert.deepEqual(JSON.parse(after[OWN_KEY]).entries.map((e) => e.id), ['mio-b']);
 });
 
-test('own places: searchable by their Google name, outside day and kind filters, with their own switch', () => {
+test('own places: searchable by their Google name and never hidden by any filter (day 9 + chips included)', () => {
   const mine = toPoint({ id: 'mio-a', city: 'osaka', name: 'Okonomiyaki Mizuno', lat: 34.66, lng: 135.5 });
   const guide = { id: 'castle', name: 'Castillo', day: '16', type: 'itinerary' };
   assert.deepEqual(searchPoints(buildMapIndex([guide, mine]), 'mizuno'), [mine]);
   const shown = (extra) => [guide, mine].filter((p) => matchesFilters(p, { ...emptyFilters(), ...extra })).map((p) => p.id);
   assert.deepEqual(shown({}), ['castle', 'mio-a']);
-  assert.deepEqual(shown({ days: ['16'] }), ['castle']);
-  assert.deepEqual(shown({ kinds: ['visitas'] }), ['castle']);
-  assert.deepEqual(shown({ only: ['mios'] }), ['mio-a']);
-  assert.deepEqual(exclusionReasons(mine, { ...emptyFilters(), kinds: ['restaurantes'] }, {}), ['Es un punto tuyo']);
-  assert.deepEqual(exclusionReasons(guide, { ...emptyFilters(), only: ['mios'] }, { isPending: () => true }), ['No es tuyo']);
+  assert.deepEqual(shown({ days: ['9'] }), ['mio-a']); // the guide's castle is day 16; the own place stays
+  assert.deepEqual(shown({ days: ['16'] }), ['castle', 'mio-a']);
+  assert.deepEqual(shown({ kinds: ['restaurantes'] }), ['mio-a']);
+  assert.deepEqual(shown({ days: ['9'], only: ['pendientes', 'sellos', 'recomendados', 'favoritos'] }), ['mio-a']);
+  assert.deepEqual(exclusionReasons(mine, { ...emptyFilters(), days: ['9'], kinds: ['restaurantes'], only: ['sellos', 'favoritos'] }, {}), []);
+  assert.deepEqual(exclusionReasons(guide, { ...emptyFilters(), days: ['9'] }, { isPending: () => true, dayLabel: () => '9 dic' }), ['No es del 9 dic']);
+  // an old «mios» left in saved or shared filters does nothing and shows no chip
+  assert.deepEqual(shown({ only: ['mios'] }), ['castle', 'mio-a']);
+  assert.deepEqual(activeFilterList({ ...emptyFilters(), only: ['mios'] }), []);
 });
 
 test('visiting a place of your own does not move the trip counters', () => {

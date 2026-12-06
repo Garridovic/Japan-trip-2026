@@ -295,12 +295,14 @@
             <button class="filter map-kind-filter" data-map-kind="visitas" aria-pressed="false"><span class="map-kind-shape is-visit" aria-hidden="true"></span>Visitas</button>
             <button class="filter map-kind-filter" data-map-kind="restaurantes" aria-pressed="false"><span class="map-kind-shape is-food" aria-hidden="true"></span>Comida</button>
           </div>
+        </details>
+        <details class="map-filter-group" open>
+          <summary class="map-filter-label">Mostrar solo · puedes combinar</summary>
           <div class="map-toolbar map-only-toolbar" role="group" aria-label="Mostrar solo">
-            <button class="filter map-only-filter" data-map-only="pendientes" aria-pressed="false">Solo pendientes de visitar</button>
-            <button class="filter map-only-filter" data-map-only="sellos" aria-pressed="false">Solo con sello</button>
-            <button class="filter map-only-filter" data-map-only="recomendados" aria-pressed="false">Solo recomendados</button>
-            <button class="filter map-only-filter" data-map-only="destacados" aria-pressed="false" hidden>Solo destacados</button>
-            <button class="filter map-only-filter" data-map-only="mios" aria-pressed="false" hidden>Solo mis puntos</button>
+            <button class="filter map-only-filter" data-map-only="pendientes" aria-pressed="false">Pendientes de visitar</button>
+            <button class="filter map-only-filter" data-map-only="sellos" aria-pressed="false">Con sello</button>
+            <button class="filter map-only-filter" data-map-only="recomendados" aria-pressed="false">Recomendados</button>
+            <button class="filter map-only-filter" data-map-only="favoritos" aria-pressed="false" hidden>Favoritos</button>
           </div>
         </details>
         </details>
@@ -558,7 +560,7 @@
       <header class="poi-detail-header">
         <button type="button" class="poi-back" data-close-detail aria-label="Volver">← Volver</button>
         <span class="poi-kicker" id="poi-kicker">GUÍA</span>
-        <button type="button" class="highlight-toggle" id="poi-highlight" aria-pressed="false" aria-label="Destacar en el mapa" hidden></button>
+        <button type="button" class="highlight-toggle" id="poi-highlight" aria-pressed="false" aria-label="Añadir a favoritos" hidden></button>
       </header>
       <div class="poi-detail-content">
         <div class="poi-gallery" id="poi-gallery">

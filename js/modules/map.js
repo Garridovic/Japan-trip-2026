@@ -74,7 +74,7 @@ export function initMap({ openDetail }) {
   let order = visitOrder();
   let merged = new Set(); // ids of the numbered stops drawn inside a merged marker
   const visitButtons = new Map(); // point id -> popup button, repainted when the mark changes
-  const pinButtons = new Map(); // point id -> {popup, card} «Destacar» buttons
+  const pinButtons = new Map(); // point id -> {popup, card} «Favorito» buttons
 
   // Active city state
   let cityId = null;
@@ -268,7 +268,7 @@ export function initMap({ openDetail }) {
       iconAnchor: [HIT_SIZE / 2, point.own ? OWN_PIN.height : HIT_SIZE / 2]
     });
   }
-  /** «Destacar»: a yellow star on the corner of the marker (static markup). */
+  /** «Favorito»: a yellow star on the corner of the marker (static markup). */
   const starBadge = () => {
     const badge = h('i', { class: 'poi-star' });
     badge.innerHTML = `<svg viewBox="0 0 24 24"><path d="${STAR_PATH}"/></svg>`;
@@ -295,7 +295,7 @@ export function initMap({ openDetail }) {
 
   const markerTitle = (point) => {
     const stop = numberOf(point);
-    return [point.name, stop && `día ${stop.day}, parada ${stop.number}`, isHighlighted(point) && 'destacado'].filter(Boolean).join(', ');
+    return [point.name, stop && `día ${stop.day}, parada ${stop.number}`, isHighlighted(point) && 'favorito'].filter(Boolean).join(', ');
   };
 
   function buildMarker(point) {
@@ -554,12 +554,9 @@ export function initMap({ openDetail }) {
     if (filters.only.includes('pendientes')) refreshMapPoints(); else announce();
   });
 
-  /** «Solo destacados» is only offered when the city has some (or while it is on). */
-  const paintOwnSwitch = () => {
-    onlyButtons.find((button) => button.dataset.mapOnly === 'mios').hidden = !filters.only.includes('mios') && !points.some((point) => point.own);
-  };
+  /** The «Favoritos» chip is only offered when the city has some (or while it is on). */
   const paintHighlightSwitch = () => {
-    onlyButtons.find((button) => button.dataset.mapOnly === 'destacados').hidden = !filters.only.includes('destacados') && !points.some(isHighlighted);
+    onlyButtons.find((button) => button.dataset.mapOnly === 'favoritos').hidden = !filters.only.includes('favoritos') && !points.some(isHighlighted);
   };
   highlights.subscribe(({ id }) => {
     const point = points.find((item) => item.id === id);
@@ -571,7 +568,7 @@ export function initMap({ openDetail }) {
     looseLayer.removeLayer(marker);
     if (shown) layerFor(point).addLayer(marker);
     paintMarker(point);
-    if (filters.only.includes('destacados')) refreshMapPoints(); else announce();
+    if (filters.only.includes('favoritos')) refreshMapPoints(); else announce();
     paintHighlightSwitch();
   });
 
@@ -586,7 +583,6 @@ export function initMap({ openDetail }) {
     paintFilterButtons();
     refreshMapPoints();
     paintHighlightSwitch();
-    paintOwnSwitch();
   }
   const toggleDay = (value) => applyFilters({ ...filters, days: value === 'todos' ? [] : toggleValue(filters.days, value) });
   kindButtons.forEach((button) => button.addEventListener('click', () => {
@@ -632,7 +628,7 @@ export function initMap({ openDetail }) {
       item(swatch({ class: 'hotel-shape', style: `background:${HOTEL_COLOR}` }), 'Hotel · alojamiento del grupo'),
       ...(hasAlternatives() ? config.alternativeCategories.map((category) => item(swatch({ style: `background:${category.color}` }), category.legend)) : []),
       item(swatch({ class: 'own-shape' }), 'Alfiler rojo · puntos que has añadido tú'),
-      item(swatch({ class: 'highlight-shape' }), 'Estrella amarilla · lugar que has destacado'),
+      item(swatch({ class: 'highlight-shape' }), 'Estrella amarilla · lugar favorito'),
       item(swatch({ class: 'visited-shape' }), '✓ Atenuado · ya visitado'),
       item(swatch({ class: 'route-shape' }), 'Número · orden de visita de las paradas fijas (con un solo día, unidas por una línea)'),
       item(swatch({ class: 'location' }), 'Azul intenso · tu ubicación GPS'),
@@ -757,7 +753,6 @@ export function initMap({ openDetail }) {
     refreshMapPoints({ fit: false });
     points.filter((point) => point.own).forEach(paintMarker);
     paintHighlightSwitch();
-    paintOwnSwitch();
   };
   own.subscribe(repaintOwn);
   // The account brought something after the map was drawn (new device, slow connection): marks and own places follow.
@@ -811,7 +806,6 @@ export function initMap({ openDetail }) {
       flyNext = false;
       paintAllMarkers();
       paintHighlightSwitch();
-      paintOwnSwitch();
       mapOffline.setPlan(planCityTiles({ center: config.center, points: basePoints }), document.querySelector('[data-city-name]')?.textContent, CITY_MEGABYTES[cityId]);
       document.dispatchEvent(new CustomEvent('map:city')); // the search field starts empty in every city
     },

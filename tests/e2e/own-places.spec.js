@@ -55,11 +55,10 @@ for (const size of [{ width: 440, height: 956 }, { width: 320, height: 640 }]) {
   });
 }
 
-test('a place of another city opens that city; the same link again is not repeated; «Solo mis puntos»', async ({ page }) => {
+test('a place of another city opens that city; the same link again is not repeated; own points ignore every filter', async ({ page }) => {
   await mockLink(page);
   await openMap(page, 'kyoto');
   await page.locator('#map-filters-button').click();
-  await expect(page.locator('[data-map-only="mios"]')).toBeHidden();
   await page.locator('#map-sheet-close').click();
   await add(page);
   await expect(sheet(page).locator('h2')).toHaveText('Añadir a Osaka');
@@ -72,8 +71,12 @@ test('a place of another city opens that city; the same link again is not repeat
   await sheet(page).getByRole('button', { name: 'Cerrar' }).click();
   await expect(sheet(page)).toBeHidden();
   await page.locator('#map-filters-button').click();
-  await page.locator('[data-map-only="mios"]').click();
-  await expect(page.locator('#map-shown-pill')).toContainText(/^1 de /);
+  await expect(page.locator('[data-map-only="mios"]')).toHaveCount(0); // no «Solo mis puntos» switch any more
+  await page.locator('#map-sheet #map-day-filters .map-filter:not([data-map-filter="todos"])').first().click(); // one day of the guide: the own place has none and stays
+  await page.locator('[data-map-only="sellos"]').click();
+  await page.locator('#map-sheet-apply').click();
+  await expect(page.locator('#map-shown-pill')).toContainText(/^\d+ de /);
+  await expect(marker(page)).toHaveCount(1);
 });
 
 test('says why when the text has no link or there is no connection', async ({ page }) => {

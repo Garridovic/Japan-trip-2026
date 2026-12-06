@@ -106,7 +106,7 @@ test.describe('grouped filters on the full-screen map', () => {
     await page.goto('/?view=mapa');
     await page.locator('#map-filters-button').click();
     const groups = page.locator('#map-sheet .map-filter-group');
-    await expect(groups).toHaveCount(2);
+    await expect(groups).toHaveCount(3); // Días, Qué ver, Mostrar solo
     await groups.first().locator('summary').click();
     await expect(page.locator('#map-day-filters')).toBeHidden();
     await expect(page.locator('[data-map-kind="restaurantes"]')).toBeVisible();

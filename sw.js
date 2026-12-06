@@ -1,6 +1,6 @@
 // Service worker: makes the guide work without a connection after the first visit.
 // VERSION is stamped by scripts/build-offline.js; a new version installs a fresh cache and removes the old one.
-const VERSION = '75684a06bc';
+const VERSION = 'a4865cf9ae';
 const APP_CACHE = `japan-guide-${VERSION}`;
 // Photos live apart from the versioned app: a new version keeps what the phone already has and only asks for what changed.
 const PHOTO_CACHE = 'japan-photos-v1';

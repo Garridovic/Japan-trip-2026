@@ -16,7 +16,7 @@ export const RESETS = Object.freeze([
   { id: 'visited', key: 'visited-v1', empty: '{}', button: 'Restablecer lugares visitados', title: '¿Restablecer los lugares visitados?', done: 'Lugares visitados restablecidos.' },
   { id: 'phrases', key: 'japan-trip:phrase-favorites', empty: '[]', button: 'Restablecer frases favoritas', title: '¿Restablecer las frases favoritas?', done: 'Frases favoritas restablecidas.' },
   { id: 'dishes', key: 'japan-trip:dish-favorites', empty: '[]', button: 'Restablecer platos favoritos', title: '¿Restablecer los platos favoritos?', done: 'Platos favoritos restablecidos.' },
-  { id: 'highlights', key: 'highlights-v1', empty: '{}', button: 'Quitar todos los destacados', title: '¿Quitar todos los lugares destacados?', done: 'Destacados quitados.' }
+  { id: 'highlights', key: 'highlights-v1', empty: '{}', button: 'Quitar todos los favoritos', title: '¿Quitar todos los lugares favoritos?', done: 'Favoritos quitados.' }
 ]);
 const RESET_DONE_KEY = 'account-reset-done';
 

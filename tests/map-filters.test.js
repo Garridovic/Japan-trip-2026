@@ -95,8 +95,8 @@ test('every point the filters leave out says why, and a shown one has no reason'
   assert.deepEqual(why(hotel, { days: ['9', '10'] }), ['No es de tus días']);
   assert.deepEqual(why(hotel, { kinds: ['restaurantes'] }), ['No es comida']);
   assert.deepEqual(why({ type: 'restaurant' }, { kinds: ['visitas'] }), ['Es comida']);
-  assert.deepEqual(why(hotel, { only: ['pendientes', 'sellos', 'recomendados', 'destacados'] }, { isPending: () => false, isHighlighted: () => false }),
-    ['No es una visita', 'Sin sello', 'No es recomendado', 'Sin destacar']);
+  assert.deepEqual(why(hotel, { only: ['pendientes', 'sellos', 'recomendados', 'favoritos'] }, { isPending: () => false, isHighlighted: () => false }),
+    ['No es una visita', 'Sin sello', 'No es recomendado', 'No es favorito']);
   assert.deepEqual(why({ type: 'visit' }, { only: ['pendientes'] }, { isPending: () => false }), ['Ya visitado']);
   for (const point of points) {
     const filters = { ...emptyFilters(), days: ['9'], kinds: ['visitas'] };
