@@ -65,6 +65,7 @@
   <link rel="modulepreload" href="js/modules/map-style.js">
   <link rel="modulepreload" href="js/modules/map-view.js">
   <link rel="modulepreload" href="js/modules/map.js">
+  <link rel="modulepreload" href="js/modules/maps-offline-ui.js">
   <link rel="modulepreload" href="js/modules/offline-texts.js">
   <link rel="modulepreload" href="js/modules/offline.js">
   <link rel="modulepreload" href="js/modules/overlay-history.js">
@@ -169,6 +170,14 @@
     <h2 class="offline-popover-title" id="offline-summary">Sin conexión</h2>
     <p class="offline-popover-text" id="offline-detail"></p>
     <dl class="offline-facts" id="offline-facts"></dl>
+    <section class="offline-maps" id="offline-maps" aria-labelledby="offline-maps-title" hidden>
+      <h3 class="offline-maps-title" id="offline-maps-title">Mapas sin conexión</h3>
+      <p class="offline-popover-text" id="offline-maps-note"></p>
+      <ul class="offline-maps-list" id="offline-maps-list"></ul>
+      <progress id="offline-maps-progress" max="1" value="0" hidden aria-label="Progreso de la descarga de los mapas"></progress>
+      <button type="button" class="filter" id="offline-maps-download" disabled>⬇ Descargar los mapas</button>
+      <p class="offline-popover-text" id="offline-maps-storage" hidden></p>
+    </section>
     <div class="offline-actions">
       <button type="button" class="filter" id="offline-download-all" hidden>Descargar fotos grandes</button>
       <button type="button" class="filter" id="offline-retry" hidden>Reintentar</button>
@@ -319,8 +328,8 @@
             <div id="city-map" role="application" aria-label="Mapa interactivo con hoteles, visitas y lugares de interés"></div>
             <div class="map-panel-foot">Datos del mapa © OpenStreetMap</div>
             <div class="map-offline">
-              <button type="button" class="filter" id="save-offline-map">⬇ Guardar mapa</button>
-              <progress id="save-offline-progress" max="1" value="0" hidden aria-label="Progreso del guardado del mapa"></progress>
+              <button type="button" class="filter" id="save-offline-map" data-state="unknown" aria-haspopup="dialog" aria-controls="offline-popover">Mapas sin conexión · abrir «Todo guardado»</button>
+              <progress id="save-offline-progress" max="1" value="0" hidden aria-label="Progreso de la descarga de los mapas"></progress>
               <p class="muted small" id="save-offline-status" aria-live="polite"></p>
             </div>
           </div>

@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { planCityTiles, describeSaveState, estimateMegabytes, tileX, tileY, tileUrl, MAX_SAVED_TILES, TILEJSON_URL, STYLE_URL } from '../js/modules/tiles.js';
-import { initMapOffline, pauseScale, styleAssets } from '../js/modules/map-offline.js';
+import { planCityTiles, describeMapsState, describeCity, missingMegabytes, estimateMegabytes, tileX, tileY, tileUrl, MAX_SAVED_TILES, TILEJSON_URL, STYLE_URL } from '../js/modules/tiles.js';
+import { createMapSaver, loadCityTiles, pauseScale, styleAssets } from '../js/modules/map-offline.js';
+import { describe as describeOffline } from '../js/modules/offline.js';
+import { storageLine } from '../js/modules/maps-offline-ui.js';
 import { SAVED_CACHE } from '../js/modules/vector-store.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -46,33 +48,40 @@ test('the style files saved with the tiles: both icon files for the screen, the 
   assert.ok(sharp.every((url) => url.startsWith('https://tiles.openfreemap.org/')));
 });
 
-test('texts say what is saved, how big it is and what to do next', () => {
-  const opts = { city: 'Osaka', megabytes: 2 };
-  assert.match(describeSaveState({ kind: 'none', total: 100 }, opts).text, /Mapa sin guardar\. Guárdalo \(≈ 2 MB\) para ver Osaka sin conexión/);
-  assert.equal(describeSaveState({ kind: 'none', total: 100 }, opts).button, '⬇ Guardar mapa (≈ 2 MB)');
-  assert.equal(describeSaveState({ kind: 'saving', done: 5, total: 100 }, opts).text, 'Guardando el mapa… 5/100');
-  assert.equal(describeSaveState({ kind: 'saving', done: 5, total: 100 }, opts).disabled, true);
-  const done = describeSaveState({ kind: 'complete', total: 100 }, opts);
-  assert.match(done.text, /^✓ Mapa de Osaka guardado \(≈ 2 MB\): sin conexión se ve con «Fácil de leer»/);
+const cityState = (id, saved, total) => ({ id, name: id, saved, total, complete: saved === total });
+
+test('texts say what is saved, how big the rest is and where to download it', () => {
+  const cities = [cityState('kyoto', 85, 85), cityState('tokyo', 0, 74), cityState('osaka', 0, 40)];
+  const none = describeMapsState({ kind: 'none', cities: cities.map((c) => cityState(c.id, 0, c.total)), assetsSaved: false });
+  assert.match(none.status, /Mapas sin guardar\. Descárgalos \(≈ \d+ MB\) en «Todo guardado»/);
+  assert.match(none.button, /^⬇ Descargar los mapas \(≈ \d+ MB\)$/);
+  assert.equal(none.link, 'Mapas sin guardar · abrir «Todo guardado»');
+  const partial = describeMapsState({ kind: 'partial', cities, assetsSaved: true });
+  assert.match(partial.status, /Faltan los mapas de tokyo y osaka\. Descárgalos en «Todo guardado» \(≈ 36 MB\)/);
+  assert.equal(partial.button, '↻ Descargar los mapas que faltan (≈ 36 MB)');
+  assert.match(describeMapsState({ kind: 'partial', cities: [cityState('kyoto', 1, 1), ...['a', 'b', 'c', 'd'].map((id) => cityState(id, 0, 10))], assetsSaved: true }).status, /Faltan los mapas de a, b y 2 más/);
+  assert.equal(describeMapsState({ kind: 'saving', done: 5, total: 100, cities, assetsSaved: false }).status, 'Descargando los mapas… 5/100');
+  assert.equal(describeMapsState({ kind: 'saving', done: 5, total: 100, cities, assetsSaved: false }).disabled, true);
+  const done = describeMapsState({ kind: 'complete', cities: [cityState('kyoto', 1, 1)], assetsSaved: true });
+  assert.match(done.status, /^✓ Mapas de todas las ciudades guardados/);
   assert.equal(done.tone, 'ok');
-  assert.match(describeSaveState({ kind: 'partial', saved: 40, total: 100 }, opts).text, /guardado al 40 %.*Completar mapa/);
-  const failed = describeSaveState({ kind: 'error', saved: 90, failed: 10, total: 100 }, opts);
-  assert.match(failed.text, /No se pudo guardar todo el mapa \(90 % guardado\)/);
-  assert.equal(failed.button, '↻ Completar mapa');
-  const offline = describeSaveState({ kind: 'none', total: 100 }, { ...opts, online: false });
-  assert.match(offline.text, /Sin conexión: el mapa se podrá guardar/);
+  assert.match(describeMapsState({ kind: 'error', cities, assetsSaved: true }).status, /No se pudieron guardar todos los mapas \(faltan tokyo y osaka\)/);
+  const offline = describeMapsState({ kind: 'none', cities, assetsSaved: false }, { online: false });
+  assert.match(offline.status, /Sin conexión: los mapas se podrán guardar/);
   assert.equal(offline.disabled, true);
   assert.equal(estimateMegabytes(1), 1);
+  assert.equal(missingMegabytes({ cities: [cityState('kyoto', 0, 1)], assetsSaved: false }), 22, 'a whole city plus the shared style files');
+  assert.deepEqual(describeCity(cityState('kyoto', 85, 85)), { name: 'kyoto', mb: '20 MB', tag: '✓ guardado', tone: 'ok' });
+  assert.equal(describeCity(cityState('kyoto', 17, 85)).tag, '20 %');
+  assert.equal(describeCity(cityState('kyoto', 0, 85)).tag, 'falta');
 });
 
-// A fake browser for the saver: Cache API, fetch and a button/status/progress trio.
-function harness({ failing = new Set(), online = true } = {}) {
+// A fake browser for the saver: Cache API, fetch and the storage API.
+function harness({ failing = new Set(), online = true, persist = true, plans } = {}) {
   const store = new Map();
   const cache = { match: async (url) => store.get(url) ?? undefined, put: async (url, response) => { store.set(url, response); } };
-  const fakeWindow = { navigator: { onLine: online }, _listeners: {}, addEventListener(type, fn) { this._listeners[type] = fn; }, fetch: null };
-  const button = { hidden: false, disabled: false, textContent: '', dataset: {}, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; } };
-  const status = { textContent: '' };
-  const progress = { hidden: true, max: 1, value: 0 };
+  const storage = { persistCalls: 0, persist: async () => { storage.persistCalls += 1; return persist; }, persisted: async () => storage.persistCalls > 0 && persist };
+  const fakeWindow = { navigator: { onLine: online, storage }, devicePixelRatio: 1 };
   const calls = [];
   const fetchFn = async (url) => {
     if (url === TILEJSON_URL) return { ok: true, status: 200, json: async () => ({ tiles: [`${TILEJSON_URL}/build/{z}/{x}/{y}.pbf`] }) };
@@ -80,74 +89,90 @@ function harness({ failing = new Set(), online = true } = {}) {
     const key = url.replace('/planet/build/', '/planet/');
     return failing.has(key) ? { ok: false, status: 500 } : { ok: true, status: 200, body: url };
   };
-  const saver = initMapOffline({ button, status, progress, win: fakeWindow, assets: [], cacheStorage: { open: async (name) => { assert.equal(name, SAVED_CACHE); return cache; } }, fetchFn, pause: async () => {} });
-  return { saver, store, button, status, progress, calls, fakeWindow };
+  const cities = [{ id: 'kyoto', name: 'Kioto' }, { id: 'tokyo', name: 'Tokio' }];
+  const loadTiles = async (id) => (plans ?? { kyoto: [{ z: 11, x: 1, y: 1 }, { z: 12, x: 2, y: 2 }], tokyo: [{ z: 11, x: 5, y: 5 }, { z: 12, x: 6, y: 6 }, { z: 12, x: 2, y: 2 }] })[id];
+  const saver = createMapSaver({ cities, loadTiles, win: fakeWindow, assets: ['https://tiles.openfreemap.org/styles/bright'], cacheStorage: { open: async (name) => { assert.equal(name, SAVED_CACHE); return cache; } }, fetchFn, pause: async () => {} });
+  return { saver, store, calls, storage, fakeWindow };
 }
-const smallPlan = [{ z: 11, x: 1, y: 1 }, { z: 12, x: 2, y: 2 }, { z: 13, x: 3, y: 3 }, { z: 14, x: 4, y: 4 }];
 
-test('saving the map stores every tile, reports progress and finishes with a clear result', async () => {
-  const { saver, store, button, status, progress } = harness();
-  await saver.setPlan(smallPlan, 'Kioto');
-  assert.match(status.textContent, /Mapa sin guardar/);
-  assert.equal(button.dataset.state, 'none');
-  await button.listeners.click();
-  assert.equal(store.size, 4);
-  assert.equal(button.dataset.state, 'complete');
-  assert.match(status.textContent, /^✓ Mapa de .* guardado/);
-  assert.equal(progress.hidden, true);
-});
-
-test('tiles are asked at the current address and stored without the build date', async () => {
-  const { saver, store, calls } = harness();
-  await saver.setPlan(smallPlan, 'Kioto');
+test('one press saves the style and the maps of every city, reports progress per file and ends complete', async () => {
+  const { saver, store, calls, storage } = harness();
+  const seen = [];
+  saver.subscribe((state) => seen.push(state.kind === 'saving' ? `${state.done}/${state.total}` : state.kind));
+  assert.equal((await saver.refresh()).kind, 'none');
   await saver.save();
-  assert.ok(calls.every((url) => url.includes('/planet/build/')), calls[0]);
-  assert.ok(store.has(tileUrl(14, 4, 4)));
+  assert.equal(saver.getState().kind, 'complete');
+  assert.equal(store.size, 1 + 2 + 3 - 1, 'a tile shared by two cities is stored once');
+  assert.equal(calls.length, 5);
+  assert.ok(seen.includes('0/5') && seen.includes('5/5'), seen.join());
+  assert.deepEqual(saver.getState().cities.map((city) => city.complete), [true, true]);
+  assert.equal(storage.persistCalls, 1, 'the browser is asked not to clear the saved data, in the same press');
+  assert.equal(saver.getState().persisted, true);
 });
 
-test('a later visit recognises what is already saved (complete, or partial) without downloading again', async () => {
-  const first = harness();
-  await first.saver.setPlan(smallPlan, 'Kioto');
-  await first.button.listeners.click();
-  const again = harness();
-  for (const [url, value] of first.store) again.store.set(url, value);
-  await again.saver.setPlan(smallPlan, 'Kioto');
-  assert.equal(again.button.dataset.state, 'complete');
-  const half = harness();
-  half.store.set(tileUrl(11, 1, 1), {});
-  half.store.set(tileUrl(12, 2, 2), {});
-  await half.saver.setPlan(smallPlan, 'Kioto');
-  assert.equal(half.button.dataset.state, 'partial');
-  assert.match(half.status.textContent, /guardado al 50 %/);
-  await half.button.listeners.click();
-  assert.equal(half.calls.length, 2, 'only the missing tiles are requested');
-  assert.equal(half.button.dataset.state, 'complete');
+test('what is missing is listed per city, and pressing again downloads only that', async () => {
+  const { saver, store, calls } = harness();
+  store.set('https://tiles.openfreemap.org/styles/bright', {});
+  store.set(tileUrl(11, 1, 1), {});
+  store.set(tileUrl(12, 2, 2), {}); // Kioto complete (and one tile of Tokio)
+  const state = await saver.refresh();
+  assert.equal(state.kind, 'partial');
+  assert.deepEqual(state.cities.map(({ complete, saved, total }) => [complete, saved, total]), [[true, 2, 2], [false, 1, 3]]);
+  assert.equal(state.assetsSaved, true);
+  await saver.save();
+  assert.equal(calls.length, 2, 'only Tokio\'s two missing tiles');
+  assert.equal(saver.getState().kind, 'complete');
 });
 
 test('failed tiles are retried once, then reported honestly and can be completed later', async () => {
-  const bad = tileUrl(13, 3, 3);
-  const { saver, button, status, calls } = harness({ failing: new Set([bad]) });
-  await saver.setPlan(smallPlan, 'Kioto');
-  await button.listeners.click();
-  assert.equal(calls.filter((url) => url.endsWith('/13/3/3.pbf')).length, 2, 'one retry');
-  assert.equal(button.dataset.state, 'error');
-  assert.match(status.textContent, /No se pudo guardar todo el mapa \(75 % guardado\)/);
-  assert.equal(button.textContent, '↻ Completar mapa');
-});
-
-test('offline, the button is disabled with an explanation, and nothing is requested', async () => {
-  const { saver, button, status, calls } = harness({ online: false });
-  await saver.setPlan(smallPlan, 'Kioto');
-  assert.equal(button.disabled, true);
-  assert.match(status.textContent, /Sin conexión/);
+  const bad = tileUrl(12, 6, 6);
+  const { saver, calls } = harness({ failing: new Set([bad]) });
   await saver.save();
-  assert.equal(calls.length, 0);
+  assert.equal(calls.filter((url) => url.endsWith('/12/6/6.pbf')).length, 2, 'one retry');
+  const state = saver.getState();
+  assert.equal(state.kind, 'error');
+  assert.deepEqual(state.cities.map((city) => city.complete), [true, false]);
+  assert.match(describeMapsState(state).status, /faltan Tokio/);
 });
 
-test('the control is hidden where the Cache API does not exist', () => {
-  const button = { hidden: false, textContent: '', dataset: {}, addEventListener() {} };
-  initMapOffline({ button, status: { textContent: '' }, win: { navigator: { onLine: true }, addEventListener() {} }, cacheStorage: undefined, fetchFn: async () => ({}) });
-  assert.equal(button.hidden, true);
+test('offline, nothing is requested; a city whose data cannot be read keeps the state «unknown»', async () => {
+  const offline = harness({ online: false });
+  await offline.saver.save();
+  assert.equal(offline.calls.length, 0);
+  assert.equal(offline.storage.persistCalls, 0);
+  const broken = harness({ plans: { kyoto: [{ z: 11, x: 1, y: 1 }] } });
+  assert.equal((await broken.saver.refresh()).kind, 'unknown');
+  await broken.saver.save();
+  assert.equal(broken.calls.length, 0, 'nothing is half-downloaded when a plan is missing');
+});
+
+test('no Cache API: nothing to refresh or save', async () => {
+  const saver = createMapSaver({ cities: [{ id: 'kyoto', name: 'Kioto' }], loadTiles: async () => [], win: { navigator: { onLine: true } }, cacheStorage: undefined, fetchFn: async () => ({}) });
+  assert.equal((await saver.refresh()).kind, 'unknown');
+  assert.equal((await saver.save()).kind, 'unknown');
+});
+
+test('the tile plan of a city comes from its own data files (places and restaurants)', async () => {
+  const json = { 'data/cities/x/city.json': { map: { center: [35, 135] } }, 'data/cities/x/places.json': [{ lat: 35, lng: 135 }], 'data/cities/x/restaurants.json': [{ lat: 35.01, lng: 135.01 }, { id: 'no-coordinates' }] };
+  const plan = await loadCityTiles('x', async (path) => json[path]);
+  assert.ok(plan.length > 10 && plan.every((tile) => Number.isInteger(tile.x)));
+  const without = await loadCityTiles('x', async (path) => { if (path.endsWith('restaurants.json')) throw new Error('404'); return json[path]; });
+  assert.ok(without.length > 10, 'a city without restaurants still has a plan');
+});
+
+test('«Todo guardado» does not claim everything is saved while a map is missing', () => {
+  assert.equal(describeOffline({ kind: 'ready' }, null, { mapsMissing: 0 }).summary, 'Todo guardado para usar sin internet ✓');
+  const missing = describeOffline({ kind: 'ready' }, null, { mapsMissing: 2 });
+  assert.equal(missing.summary, 'Guía guardada · faltan mapas');
+  assert.match(missing.detail, /descárgalos abajo/);
+  assert.equal(describeOffline({ kind: 'essentials' }, null, { mapsMissing: 2 }).download, true);
+});
+
+test('the storage line says whether the browser promised to keep the data', () => {
+  assert.match(storageLine(true), /^✓ El navegador no borrará/);
+  assert.match(storageLine(false), /Añade la guía a la pantalla de inicio/);
+  assert.doesNotMatch(storageLine(false, { standalone: true }), /Añade la guía/);
+  assert.equal(storageLine(null), null);
 });
 
 test('the test-only pause scale defaults to 1 and only accepts non-negative numbers', () => {

@@ -23,7 +23,7 @@ export const FLOWS = Object.freeze([
   // Shown when a day with «Tarde a elegir» is opened (`on: 'day'`), not when the guide opens: its button is inside the day.
   { id: 'ai-ideas', view: 'guia', on: 'day', label: 'Pedir ideas a una IA', title: 'Ideas para tu tarde', text: 'Elige una temática y toca aquí: copia el plan del día para pegarlo en Gemini o ChatGPT. Comprueba los horarios en las webs oficiales.', target: '.day-detail[open] .ai-button', action: { label: 'Probarlo', click: true },
     when: (c) => c.sessions >= 2 },
-  { id: 'offline-map', view: 'mapa', label: 'Mapa sin conexión', title: 'Úsala sin conexión', text: 'La guía funciona sin internet. Guarda también el mapa antes de salir (mejor con wifi).', target: '#map-offline-button', action: { label: 'Guardar mapa', click: true },
+  { id: 'offline-map', view: 'mapa', label: 'Mapa sin conexión', title: 'Úsala sin conexión', text: 'La guía funciona sin internet. Descarga también los mapas de todas las ciudades antes de salir, con wifi: se hace en «Todo guardado».', target: '#offline-chip', action: { label: 'Descargar mapas', click: true },
     when: (c) => c.sessions >= 2 && c.mapOfflineState !== 'complete' },
   { id: 'checklists', view: 'viaje', label: 'Checklists', title: 'Prepara el viaje', text: 'Marca lo que ya tienes: el progreso se guarda en tu móvil.', target: '#checklist-count',
     when: (c) => c.sessions >= 2 },

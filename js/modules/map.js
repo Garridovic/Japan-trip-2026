@@ -3,10 +3,8 @@
 import { taxiButton } from './taxi-ui.js';
 import { byId, h, externalLink, setPressed } from './dom.js';
 import { cityKey } from './ids.js';
-import { planCityTiles, CITY_MEGABYTES } from './tiles.js';
 import { initMapBase, MAX_ZOOM } from './map-base.js';
 import { initMapCredits } from './map-credits.js';
-import { initMapOffline } from './map-offline.js';
 import { visitedStore, isVisitable, countVisited } from './visited.js';
 import { ownStore, toPoint } from './own-places.js';
 import { userData } from './user-data.js';
@@ -776,8 +774,6 @@ export function initMap({ openDetail }) {
     announce();
   });
 
-  // "Guardar mapa": see map-offline.js (shared by every view that shows the control).
-  const mapOffline = initMapOffline({ button: byId('save-offline-map'), status: byId('save-offline-status'), progress: byId('save-offline-progress') });
 
   return {
     base,
@@ -813,7 +809,6 @@ export function initMap({ openDetail }) {
       flyNext = false;
       paintAllMarkers();
       paintHighlightSwitch();
-      mapOffline.setPlan(planCityTiles({ center: config.center, points: basePoints }), document.querySelector('[data-city-name]')?.textContent, CITY_MEGABYTES[cityId]);
       document.dispatchEvent(new CustomEvent('map:city')); // the search field starts empty in every city
     },
     /** Call when the guide view becomes visible again: Leaflet cannot measure a hidden container. */

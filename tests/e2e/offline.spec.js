@@ -163,7 +163,8 @@ test.describe('offline indicator in the header', () => {
     await expect.poll(() => stateOf(page), { timeout: 60_000 }).toBe('ready');
     await expect(chip(page)).toHaveAttribute('data-tone', 'ok');
     await expect(chip(page)).toContainText('Funciona sin internet');
-    await expect(popover(page)).toContainText('Todo guardado para usar sin internet');
+    // the guide and its photos are complete, but the maps are not saved yet: «Todo guardado» is not claimed
+    await expect(popover(page)).toContainText('Guía guardada · faltan mapas');
     await expect(popover(page).locator('#offline-download-all')).toBeHidden();
     const files = await popover(page).locator('#offline-facts').textContent();
     const [, have, total] = files.match(/Archivos(\d+) de (\d+)/);
@@ -329,17 +330,19 @@ test('optional datasets that do not exist (a city without events.json) are skipp
   await expect(page.locator('.quick-card')).toHaveCount(3);
 });
 
-test.describe('"Guardar mapa" control', () => {
-  test.beforeEach(() => { test.setTimeout(90_000); }); // saving ~100 tiles one by one, politely, takes a while
-  const save = (page) => page.locator('#save-offline-map');
+test.describe('«Descargar los mapas» in «Todo guardado»', () => {
+  test.beforeEach(() => { test.setTimeout(120_000); }); // ~280 files of five cities, one by one, politely
+  const link = (page) => page.locator('#save-offline-map'); // under the map: says what is saved and opens «Todo guardado»
   const statusText = (page) => page.locator('#save-offline-status');
-  /** Image tiles of «Clásico» and the vector provider «Guardar mapa» downloads from. */
+  const download = (page) => page.locator('#offline-maps-download');
+  const rows = (page) => page.locator('#offline-maps-list li');
+  /** Image tiles of «Clásico» and the vector provider the maps are downloaded from. */
   async function tileServer(context, options) {
     await mockTiles(context);
     return vectorServer(context, options);
   }
   async function ready(page) {
-    // Tests-only hook (see pauseScale in map-offline.js): no polite 120 ms pause between tiles, the tile server stand-in has its own delay.
+    // Tests-only hook (see pauseScale in map-offline.js): no polite pause between tiles, the tile server stand-in has its own delay.
     await page.addInitScript(() => { window.__tilePauseScale = 0; });
     await page.goto('/?city=kyoto&tab=mapa');
     await expect(page.locator(SVG_MARKERS)).toHaveCount(kyoto.places.length, { timeout: 20_000 });
@@ -347,68 +350,85 @@ test.describe('"Guardar mapa" control', () => {
     await expect.poll(() => cacheSize(page, 'japan-guide-'), { timeout: 30_000 }).toBeGreaterThan(100);
     await page.reload();
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
-    await expect(save(page)).toBeVisible();
+    await expect(link(page)).toBeVisible();
   }
+  const openSaved = async (page) => { await link(page).click(); await expect(page.locator('#offline-popover')).toBeVisible(); };
 
-  test('before saving it says how big the map is; saving shows progress and ends with what was stored', async ({ page, context }) => {
-    const server = await tileServer(context, { up: true, delay: 40 });
+  test('under the map there is no download button, only what is saved and a way into «Todo guardado», where every city is listed', async ({ page, context }) => {
+    await tileServer(context, { up: true });
     await ready(page);
-    await expect(statusText(page)).toContainText('Mapa sin guardar');
-    await expect(statusText(page)).toContainText(/Guárdalo \(≈ \d+ MB\) para ver Kioto sin conexión/);
-    await expect(save(page)).toHaveText(/⬇ Guardar mapa \(≈ \d+ MB\)/);
-    await save(page).click();
-    await expect(save(page)).toBeDisabled();
-    await expect(page.locator('#save-offline-progress')).toBeVisible();
-    await expect(statusText(page)).toContainText(/Guardando el mapa… \d+\/\d+/);
-    await expect(statusText(page)).toContainText(/^✓ Mapa de .+ guardado/, { timeout: 60_000 });
-    await expect(statusText(page)).toContainText(/\(≈ \d+ MB\)/);
-    await expect(statusText(page)).toContainText('Mapa de Kioto');
-    await expect(save(page)).toHaveAttribute('data-state', 'complete');
-    await expect(page.locator('#save-offline-progress')).toBeHidden();
-    expect(server.requests).toBeGreaterThan(20);
+    await link(page).scrollIntoViewIfNeeded(); // what is saved is read when the control is on screen
+    await expect(statusText(page)).toContainText(/Mapas sin guardar\. Descárgalos \(≈ \d+ MB\) en «Todo guardado»/);
+    await expect(link(page)).toHaveText('Mapas sin guardar · abrir «Todo guardado»');
+    await openSaved(page);
+    await expect(rows(page)).toHaveCount(5);
+    await expect(rows(page).first()).toContainText('falta');
+    await expect(download(page)).toHaveText(/^⬇ Descargar los mapas \(≈ \d+ MB\)$/);
+    await expect(page.locator('#offline-maps-note')).toContainText('verás en blanco');
   });
 
-  test('failed tiles are reported, the rest is kept, and pressing again completes the map', async ({ page, context }) => {
+  test('one press downloads the maps of every city, shows progress, and ends with every city saved', async ({ page, context }) => {
+    const server = await tileServer(context, { up: true, delay: 5 });
+    await ready(page);
+    await openSaved(page);
+    await download(page).click();
+    await expect(download(page)).toBeDisabled();
+    await expect(page.locator('#offline-maps-progress')).toBeVisible();
+    await expect(page.locator('#offline-maps-note')).toContainText(/Descargando los mapas… \d+\/\d+/);
+    await expect(download(page)).toHaveText('✓ Mapas guardados · comprobar', { timeout: 100_000 });
+    await expect(rows(page).locator('.offline-city-tag')).toHaveText(['✓ guardado', '✓ guardado', '✓ guardado', '✓ guardado', '✓ guardado']);
+    await expect(link(page)).toHaveAttribute('data-state', 'complete');
+    await expect(statusText(page)).toContainText(/^✓ Mapas de todas las ciudades guardados/);
+    await expect(page.locator('#offline-maps-progress')).toBeHidden();
+    expect(server.requests).toBeGreaterThan(200);
+    expect(await cacheSize(page, 'japan-map-saved')).toBeGreaterThan(200);
+    await expect(page.locator('#offline-summary')).not.toContainText('faltan mapas');
+  });
+
+  test('failed tiles are reported by city, the rest is kept, and pressing again completes the maps', async ({ page, context }) => {
     const server = await tileServer(context, { up: true, failing: (url) => /\/13\/\d+\/\d+\.pbf$/.test(url) });
     await ready(page);
-    await save(page).click();
-    await expect(statusText(page)).toContainText(/No se pudo guardar todo el mapa \(\d+ % guardado\)/, { timeout: 60_000 });
-    await expect(statusText(page)).toContainText(/\d+ % guardado/);
-    await expect(save(page)).toHaveText('↻ Completar mapa');
-    await expect(save(page)).toHaveAttribute('data-state', 'error');
+    await openSaved(page);
+    await download(page).click();
+    await expect(page.locator('#offline-maps-note')).toContainText(/No se pudieron guardar todos los mapas \(faltan /, { timeout: 100_000 });
+    await expect(download(page)).toHaveText(/^↻ Descargar los mapas que faltan \(≈ \d+ MB\)$/);
+    await expect(link(page)).toHaveAttribute('data-state', 'error');
     server.failing = () => false;
-    await save(page).click();
-    await expect(statusText(page)).toContainText(/^✓ Mapa de .+ guardado/, { timeout: 60_000 });
+    await download(page).click();
+    await expect(download(page)).toHaveText('✓ Mapas guardados · comprobar', { timeout: 100_000 });
   });
 
-  test('offline the button explains it needs a connection and does nothing', async ({ page, context }) => {
+  test('offline the download button is disabled and nothing is requested', async ({ page, context }) => {
     const server = await tileServer(context, { up: true });
     await ready(page);
+    await openSaved(page);
     await context.setOffline(true);
-    await expect(save(page)).toBeDisabled();
-    await expect(statusText(page)).toContainText(/Sin conexión: el mapa se podrá guardar|Con conexión podrás completarlo/);
+    await expect(download(page)).toBeDisabled();
+    await expect(statusText(page)).toContainText('Sin conexión: los mapas se podrán guardar');
     const before = server.requests;
-    await save(page).click({ force: true }).catch(() => {});
+    await download(page).click({ force: true }).catch(() => {});
     expect(server.requests).toBe(before);
     await context.setOffline(false);
-    await expect(save(page)).toBeEnabled();
+    await expect(download(page)).toBeEnabled();
   });
 
-  test('each city saves its own area (Osaka too), and on a 320 px phone the control, progress and result fit', async ({ page, context }) => {
+  test('on a 320 px phone the list, the progress and the button fit and the button is easy to tap', async ({ page, context }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await tileServer(context, { up: true });
     await ready(page);
-    const box = await save(page).boundingBox();
+    await openSaved(page);
+    await expect(download(page)).toBeVisible();
+    await expect.poll(async () => { const window = await page.locator('#offline-popover').boundingBox(); return window.y + window.height; }).toBeLessThanOrEqual(640); // taller content scrolls inside the window instead of leaving the screen (it slides in first)
+    await download(page).scrollIntoViewIfNeeded();
+    const box = await download(page).boundingBox();
     expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(320);
-    await selectCity(page, 'Osaka');
-    await expect(page.locator('#city-map')).toHaveAttribute('data-city', 'osaka');
-    // the tiles seen while browsing are kept, but the city is not saved until you ask
-    await expect(save(page)).not.toHaveAttribute('data-state', 'complete');
-    await save(page).click();
-    await expect(statusText(page)).toContainText(/^✓ Mapa de .+ guardado/, { timeout: 60_000 });
+    await download(page).click();
+    await expect(download(page)).toHaveText('✓ Mapas guardados · comprobar', { timeout: 100_000 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-    await selectCity(page, 'Kioto');
-    await expect(save(page)).not.toHaveAttribute('data-state', 'complete'); // Kioto was not saved: the control does not claim it was
+    await page.locator('#offline-close').click();
+    await selectCity(page, 'Osaka');
+    await expect(link(page)).toHaveAttribute('data-state', 'complete'); // one download covers every city
   });
 });

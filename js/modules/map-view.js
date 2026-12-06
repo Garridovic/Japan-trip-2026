@@ -1,7 +1,7 @@
 // Full-screen map view ("Mapa" in the bottom bar, ?view=mapa).
 // There is only one Leaflet map. Entering the view MOVES the map element and its panels (filters, nearby places,
 // offline button) into this view; leaving puts every node back exactly where it was in the guide, so the map in the
-// guide section keeps working as before. Filters (with the legend), "Cerca de mí" and "Guardar mapa" live in one bottom sheet.
+// guide section keeps working as before. Filters (with the legend), "Cerca de mí" and the way into «Todo guardado» live in one bottom sheet.
 // City: a red chip under the search field opens the «Ciudad» sheet.
 // Layout: one round Filtros button (top left) with the number of active filters and, beside it, a single fixed-size
 // "N de M lugares" pill; the saved-map cloud, «Cerca de mí» and the zoom stack bottom right.
@@ -31,8 +31,9 @@ export function cityCardInfo(entry) {
 /** Accessible name of the city chip. */
 export const cityChipLabel = (name) => `Ciudad: ${name}. Cambiar`;
 
-/** Accessible name of the cloud button for each state of the saved map (map-offline.js sets data-state on «Guardar mapa»). */
+/** Accessible name of the cloud button for each state of the saved map (map-offline.js sets data-state on the control under the map). */
 export const OFFLINE_LABELS = {
+  unknown: 'Mapas sin guardar',
   none: 'Mapa sin guardar',
   saving: 'Guardando el mapa',
   partial: 'Mapa guardado a medias',
@@ -155,7 +156,7 @@ export function initMapView({ map, doc = document, cities = [], onCity = () => {
   resetButton.addEventListener('click', () => map.clearFilters());
   applyButton.addEventListener('click', () => closeSheet());
 
-  // The cloud mirrors the state of «Guardar mapa» (none, saving, partial, error, complete).
+  // The cloud mirrors the state of the maps of every city (none, saving, partial, error, complete).
   const offlineButton = byId('map-offline-button');
   const saveButton = byId('save-offline-map');
   const paintOffline = () => {

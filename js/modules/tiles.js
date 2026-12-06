@@ -1,4 +1,4 @@
-// Map addresses and the plan of «Guardar mapa». Only «Fácil de leer» (OpenFreeMap) is saved: its terms allow offline
+// Map addresses and the plan of «Descargar los mapas». Only «Fácil de leer» (OpenFreeMap) is saved: its terms allow offline
 // downloads of up to 3,000 tiles and 50 MB each, started by the person (https://openfreemap.org/tos/). OpenStreetMap's
 // own tile servers («Clásico») forbid saving them in advance, so they are only cached as you look at them.
 export const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -65,30 +65,49 @@ export function planCityTiles({ center, points }) {
 export const CITY_MEGABYTES = { kyoto: 20, tokyo: 24, osaka: 12, nara: 3, hakone: 1 };
 export const estimateMegabytes = (count) => Math.max(1, Math.round((count * AVERAGE_TILE_BYTES) / 1024 / 1024));
 
+export const ASSETS_MEGABYTES = 2; // style, icons and letters, saved once for every city
+
+/** Megabytes still to download for a state of the saver (see map-offline.js): whole cities that are not complete, plus the shared style files. */
+export function missingMegabytes(state) {
+  const cities = (state.cities ?? []).filter((city) => !city.complete).reduce((sum, city) => sum + (CITY_MEGABYTES[city.id] ?? estimateMegabytes(city.total)), 0);
+  return cities + (state.assetsSaved ? 0 : ASSETS_MEGABYTES);
+}
+
+/** The row of one city in «Todo guardado». */
+export function describeCity(city) {
+  const mb = CITY_MEGABYTES[city.id] ?? estimateMegabytes(city.total);
+  if (city.complete) return { name: city.name, mb: `${mb} MB`, tag: '✓ guardado', tone: 'ok' };
+  if (city.saved > 0) return { name: city.name, mb: `${mb} MB`, tag: `${Math.floor((100 * city.saved) / Math.max(1, city.total))} %`, tone: 'partial' };
+  return { name: city.name, mb: `${mb} MB`, tag: 'falta', tone: 'missing' };
+}
+
 /**
- * Text and button for the "Guardar mapa" control.
- * state: { kind: 'none' | 'saving' | 'partial' | 'complete' | 'error', total, saved?, done?, failed? }
+ * Texts for the maps of every city.
+ * state: { kind: 'unknown' | 'none' | 'saving' | 'partial' | 'complete' | 'error', cities, assetsSaved, done?, total? }
+ * `status` goes under the map, `button` is the download button of «Todo guardado», `link` is the button under the map.
  */
-export function describeSaveState(state, { online = true, city = 'la ciudad', megabytes } = {}) {
-  const mb = megabytes ?? estimateMegabytes(state.total);
-  const percent = (saved) => Math.floor((100 * saved) / Math.max(1, state.total)); // people understand «80 %», not «teselas»
+export function describeMapsState(state, { online = true } = {}) {
+  const mb = missingMegabytes(state);
+  const missing = (state.cities ?? []).filter((city) => !city.complete).map((city) => city.name);
+  const list = missing.length > 2 ? `${missing.slice(0, 2).join(', ')} y ${missing.length - 2} más` : missing.join(' y ');
   switch (state.kind) {
-    case 'saving': return { text: `Guardando el mapa… ${state.done}/${state.total}`, button: 'Guardando…', disabled: true, tone: 'busy' };
+    case 'saving': return { status: `Descargando los mapas… ${state.done}/${state.total}`, link: 'Descargando mapas…', button: 'Descargando…', disabled: true, tone: 'busy' };
     case 'complete': return {
-      text: `✓ Mapa de ${city} guardado (≈ ${mb} MB): sin conexión se ve con «Fácil de leer». Fuera de las zonas del viaje, con menos detalle o en blanco.`,
-      button: '✓ Mapa guardado · comprobar', disabled: !online, tone: 'ok'
+      status: '✓ Mapas de todas las ciudades guardados: sin conexión se ven con «Fácil de leer». Fuera de las zonas del viaje, con menos detalle o en blanco.',
+      link: '✓ Mapas guardados', button: '✓ Mapas guardados · comprobar', disabled: !online, tone: 'ok'
     };
     case 'partial': return {
-      text: online ? `Mapa guardado al ${percent(state.saved)} %. Pulsa «Completar mapa» para terminar.` : `Mapa guardado al ${percent(state.saved)} %. Con conexión podrás completarlo.`,
-      button: '↻ Completar mapa', disabled: !online, tone: 'partial'
+      status: `Faltan los mapas de ${list}. Descárgalos en «Todo guardado» (≈ ${mb} MB).`,
+      link: 'Faltan mapas · abrir «Todo guardado»', button: `↻ Descargar los mapas que faltan (≈ ${mb} MB)`, disabled: !online, tone: 'partial'
     };
     case 'error': return {
-      text: `No se pudo guardar todo el mapa (${percent(state.saved)} % guardado). Comprueba la conexión y vuelve a pulsar.`,
-      button: '↻ Completar mapa', disabled: !online, tone: 'error'
+      status: `No se pudieron guardar todos los mapas (faltan ${list}). Comprueba la conexión y vuelve a pulsar en «Todo guardado».`,
+      link: 'Mapas incompletos · abrir «Todo guardado»', button: `↻ Descargar los mapas que faltan (≈ ${mb} MB)`, disabled: !online, tone: 'error'
     };
+    case 'unknown': return { status: '', link: 'Mapas sin conexión · abrir «Todo guardado»', button: '⬇ Descargar los mapas', disabled: true, tone: 'none' };
     default: return {
-      text: online ? `Mapa sin guardar. Guárdalo (≈ ${mb} MB) para ver ${city} sin conexión.` : 'Sin conexión: el mapa se podrá guardar cuando vuelvas a tener internet.',
-      button: `⬇ Guardar mapa (≈ ${mb} MB)`, disabled: !online, tone: 'none'
+      status: online ? `Mapas sin guardar. Descárgalos (≈ ${mb} MB) en «Todo guardado» para ver las ciudades sin conexión.` : 'Sin conexión: los mapas se podrán guardar cuando vuelvas a tener internet.',
+      link: 'Mapas sin guardar · abrir «Todo guardado»', button: `⬇ Descargar los mapas (≈ ${mb} MB)`, disabled: !online, tone: 'none'
     };
   }
 }

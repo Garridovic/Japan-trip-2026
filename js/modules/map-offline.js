@@ -1,6 +1,7 @@
-// "Guardar mapa para usar sin conexión": saves the «Fácil de leer» map of the city (style, icons, letters and a plan of
-// tiles, see tiles.js) and always says what is saved. Reused by any view that shows the same control.
-import { tileUrl, describeSaveState, estimateMegabytes, VECTOR_HOST, STYLE_URL, TILEJSON_URL } from './tiles.js';
+// «Descargar los mapas»: saves the «Fácil de leer» map of EVERY city at once (style, icons, letters and a plan of
+// tiles per city, see tiles.js), only when the person presses the button (OpenFreeMap's terms: each download is started
+// by the user), and always says what is saved per city. The button lives in «Todo guardado» (offline.js, maps-offline-ui.js).
+import { tileUrl, planCityTiles, VECTOR_HOST, STYLE_URL, TILEJSON_URL } from './tiles.js';
 import { SAVED_CACHE } from './vector-store.js';
 
 const PAUSE_MS = 60; // one file at a time, politely
@@ -21,53 +22,83 @@ export function styleAssets(pixelRatio = 1) {
  */
 export const pauseScale = (win) => (typeof win.__tilePauseScale === 'number' && win.__tilePauseScale >= 0 ? win.__tilePauseScale : 1);
 
-export function initMapOffline({ button, status, progress, assets, win = window, cacheStorage = win.caches, fetchFn = (...args) => win.fetch(...args), pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms * pauseScale(win))) }) {
-  let plan = []; // {key, url?, tile?}: url is missing for tiles until the tile index says where they live today
-  let city = 'la ciudad';
-  let megabytes;
-  let state = { kind: 'none', total: 0 };
+
+/** The tiles to save for a city: the same plan the map used to make when it was opened, from the city's own data files. */
+export async function loadCityTiles(cityId, getJson) {
+  const [city, places, restaurants] = await Promise.all([
+    getJson(`data/cities/${cityId}/city.json`), getJson(`data/cities/${cityId}/places.json`), getJson(`data/cities/${cityId}/restaurants.json`).catch(() => [])
+  ]);
+  const points = [...places, ...restaurants].filter((point) => Number.isFinite(point.lat) && Number.isFinite(point.lng));
+  return planCityTiles({ center: city.map.center, points });
+}
+
+const readJson = (win) => async (path) => {
+  const response = await win.fetch(path);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+};
+
+/**
+ * cities: [{id, name}]. loadTiles(id) gives the tile plan of a city. The state:
+ *   { kind: 'unknown' | 'none' | 'saving' | 'partial' | 'complete' | 'error', cities: [{id, name, saved, total, complete}], assetsSaved, done?, total?, persisted }
+ * `persisted` is true/false once the browser answered «keep my data» (navigator.storage.persist), null before or when unsupported.
+ */
+export function createMapSaver({ cities, loadTiles, assets, win = window, cacheStorage = win.caches, fetchFn = (...args) => win.fetch(...args), pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms * pauseScale(win))) }) {
+  const files = () => (assets ?? styleAssets(win.devicePixelRatio)).map((url) => ({ key: url, url }));
+  const plans = new Map(); // city id -> [{key, tile}], loaded once
+  let state = { kind: 'unknown', cities: cities.map(({ id, name }) => ({ id, name, saved: 0, total: 0, complete: false })), assetsSaved: false, persisted: null };
   let running = false;
-
+  const listeners = new Set();
   const online = () => win.navigator.onLine !== false;
-  const render = () => {
-    const view = describeSaveState(state, { online: online(), city, megabytes });
-    status.textContent = plan.length ? view.text : '';
-    button.textContent = view.button;
-    button.disabled = view.disabled || !plan.length;
-    button.dataset.state = state.kind;
-    if (progress) {
-      progress.hidden = state.kind !== 'saving';
-      progress.max = Math.max(1, state.total ?? 1);
-      progress.value = state.done ?? 0;
-    }
-  };
+  const publish = (next) => { state = { ...state, ...next }; listeners.forEach((listener) => listener(state)); };
 
-  async function coverage() {
-    if (!cacheStorage || !plan.length) return 0;
-    const cache = await cacheStorage.open(SAVED_CACHE);
-    let saved = 0;
-    for (const { key } of plan) if (await cache.match(key)) saved += 1;
-    return saved;
+  async function loadPlans() {
+    await Promise.all(cities.map(async ({ id }) => {
+      if (plans.has(id)) return;
+      try { plans.set(id, (await loadTiles(id)).map((tile) => ({ key: tileUrl(tile.z, tile.x, tile.y), tile }))); } catch { /* the city stays «unknown» until the next refresh */ }
+    }));
+  }
+
+  async function readPersisted() {
+    try { return (await win.navigator.storage?.persisted?.()) ?? null; } catch { return null; }
   }
 
   async function refresh() {
-    if (running) return;
-    const saved = await coverage();
-    state = saved === 0 ? { kind: 'none', total: plan.length }
-      : saved === plan.length ? { kind: 'complete', total: plan.length }
-        : { kind: 'partial', saved, total: plan.length };
-    render();
+    if (running || !cacheStorage) return state;
+    await loadPlans();
+    const cache = await cacheStorage.open(SAVED_CACHE);
+    const have = async (key) => Boolean(await cache.match(key));
+    let assetsSaved = true;
+    for (const { key } of files()) if (!(await have(key))) { assetsSaved = false; break; }
+    const rows = [];
+    for (const { id, name } of cities) {
+      const plan = plans.get(id);
+      if (!plan) { rows.push({ id, name, saved: 0, total: 0, complete: false }); continue; }
+      let saved = 0;
+      for (const { key } of plan) if (await have(key)) saved += 1;
+      rows.push({ id, name, saved, total: plan.length, complete: saved === plan.length });
+    }
+    const known = rows.every((row) => row.total > 0);
+    const anything = rows.some((row) => row.saved > 0);
+    const kind = !known ? 'unknown' : rows.every((row) => row.complete) && assetsSaved ? 'complete' : anything || assetsSaved ? 'partial' : 'none';
+    publish({ kind, cities: rows, assetsSaved, persisted: await readPersisted(), done: undefined, total: undefined });
+    return state;
   }
 
   async function save() {
-    if (running || !plan.length || !online()) return;
+    if (running || !cacheStorage || !online()) return state;
+    await loadPlans();
+    if (!cities.every(({ id }) => plans.has(id))) return refresh();
     running = true;
+    // Asking the browser not to clear this site's data happens in the same tap that starts the download (it may refuse).
+    let persisted = null;
+    try { persisted = (await win.navigator.storage?.persist?.()) ?? null; } catch { persisted = null; }
     const cache = await cacheStorage.open(SAVED_CACHE);
-    let done = 0;
-    let failed = 0;
+    const wanted = new Map(); // assets first (the map cannot be drawn without them), then city by city; a tile shared by two cities is saved once
+    for (const item of files()) wanted.set(item.key, item);
+    for (const { id } of cities) for (const item of plans.get(id)) if (!wanted.has(item.key)) wanted.set(item.key, item);
     const missing = [];
-    for (const item of plan) if (!(await cache.match(item.key))) missing.push(item);
-    const alreadySaved = plan.length - missing.length;
+    for (const item of wanted.values()) if (!(await cache.match(item.key))) missing.push(item);
     let template = null; // today's address of the tiles
     const tileTemplate = async () => {
       if (!template) {
@@ -86,44 +117,27 @@ export function initMapOffline({ button, status, progress, assets, win = window,
         return true;
       } catch { return false; }
     };
-    state = { kind: 'saving', done: alreadySaved, total: plan.length };
-    render();
+    const total = missing.length;
+    let done = 0;
+    publish({ kind: 'saving', done, total, persisted });
     const retry = [];
-    for (const tile of missing) {
-      if (!(await attempt(tile))) retry.push(tile);
+    for (const item of missing) { // one file at a time, politely (OpenFreeMap allows up to 4 at once)
+      if (!(await attempt(item))) retry.push(item);
       done += 1;
-      state = { kind: 'saving', done: alreadySaved + done, total: plan.length };
-      render();
+      publish({ kind: 'saving', done, total });
       await pause(PAUSE_MS);
     }
-    for (const tile of retry) { // one more try for the tiles that failed, after a longer pause
+    for (const item of retry) { // one more try for the files that failed, after a longer pause
       await pause(PAUSE_MS * 4);
-      if (!(await attempt(tile))) failed += 1;
+      await attempt(item);
     }
     running = false;
-    const saved = await coverage();
-    state = failed === 0 && saved === plan.length ? { kind: 'complete', total: plan.length }
-      : { kind: 'error', total: plan.length, saved, failed: plan.length - saved };
-    render();
+    const after = await refresh();
+    if (after.kind !== 'complete') publish({ kind: 'error' });
+    return state;
   }
 
-  button.addEventListener('click', save);
-  win.addEventListener('online', refresh);
-  win.addEventListener('offline', render);
-  button.hidden = !cacheStorage;
-  render();
-
-  return {
-    /** Called when the active city (and so its tile plan) changes. */
-    async setPlan(tiles, cityName, size) {
-      const files = (assets ?? styleAssets(win.devicePixelRatio)).map((url) => ({ key: url, url }));
-      plan = tiles.length ? [...files, ...tiles.map((tile) => ({ key: tileUrl(tile.z, tile.x, tile.y), tile }))] : [];
-      city = cityName ?? city;
-      megabytes = size ?? (tiles.length ? estimateMegabytes(tiles.length) : undefined);
-      await refresh();
-    },
-    refresh,
-    save,
-    getState: () => state
-  };
+  return { refresh, save, getState: () => state, subscribe: (listener) => { listeners.add(listener); return () => listeners.delete(listener); } };
 }
+
+export const createDefaultMapSaver = (cities, win = window) => createMapSaver({ cities: cities.map(({ id, name }) => ({ id, name })), loadTiles: (id) => loadCityTiles(id, readJson(win)), win });

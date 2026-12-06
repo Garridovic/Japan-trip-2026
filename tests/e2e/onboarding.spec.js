@@ -43,11 +43,11 @@ test.describe('feature onboarding', () => {
     await expect(page.locator('.onb-tip')).toHaveCount(0);
   });
 
-  test('second session: the offline-map tip in Mapa offers «Guardar mapa»', async ({ page }) => {
+  test('second session: the offline-map tip in Mapa offers «Descargar mapas»', async ({ page }) => {
     await setup(page, { sessions: 1, seen: { welcome: 1, 'map-filters': 1 } });
     await page.goto('/?view=mapa');
     await expect(tip(page, 'offline-map')).toBeVisible({ timeout: 10_000 });
-    await expect(tip(page, 'offline-map').getByRole('button', { name: 'Guardar mapa' })).toBeVisible();
+    await expect(tip(page, 'offline-map').getByRole('button', { name: 'Descargar mapas' })).toBeVisible();
   });
 
   test('second session: the checklist tip shows in Viaje', async ({ page }) => {

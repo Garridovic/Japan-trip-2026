@@ -54,7 +54,7 @@ export function chipView(state, { online = true } = {}) {
 }
 
 /** Popover: the first sentence says in plain words what is saved; then the details and which buttons make sense. */
-export function describe(state, report = null) {
+export function describe(state, report = null, { mapsMissing = 0 } = {}) {
   const sizes = report?.sizes;
   const photos = sizes ? ` (≈ ${formatMegabytes(sizes.warm)})` : '';
   switch (state.kind) {
@@ -64,7 +64,8 @@ export function describe(state, report = null) {
       detail: 'La guía, el mapa, las frases y los platos ya funcionan sin conexión. Sin las fotos grandes verás versiones pequeñas.', download: true, retry: false
     };
     case 'saving': return { summary: `Descargando fotos grandes… ${state.done}/${state.total}`, detail: 'Puedes seguir usando la guía mientras se descarga.', download: false, retry: false };
-    case 'ready': return { summary: 'Todo guardado para usar sin internet ✓', detail: 'La guía, las frases, los platos y todas las fotos están guardadas en este dispositivo.', download: false, retry: false };
+    case 'ready': if (mapsMissing > 0) return { summary: 'Guía guardada · faltan mapas', detail: 'La guía, las frases, los platos y las fotos ya funcionan sin conexión. Los mapas no están guardados del todo: descárgalos abajo.', download: false, retry: false };
+      return { summary: 'Todo guardado para usar sin internet ✓', detail: 'La guía, las frases, los platos y todas las fotos están guardadas en este dispositivo.', download: false, retry: false };
     case 'incomplete': return { summary: 'La copia guardada está incompleta', detail: `Faltan ${state.missing} archivos. Con conexión, pulsa «Reintentar» para completarla.`, download: false, retry: true };
     case 'none': return { summary: 'Todavía no hay copia para usar sin internet', detail: 'Abre la guía con conexión para guardarla.', download: false, retry: false };
     default: return { summary: 'Este navegador no puede guardar la guía sin conexión', detail: '', download: false, retry: false };
@@ -79,7 +80,6 @@ export function facts(state, report, appVersion) {
     const saved = (report.sizes.required + report.sizes.optional) + (report.missing.warm === 0 ? report.sizes.warm : 0);
     rows.push(['Espacio usado', `≈ ${formatMegabytes(saved)}`]);
     rows.push(['Archivos', `${report.totals.required + report.totals.optional + report.totals.warm - report.missing.required - report.missing.optional - report.missing.warm} de ${report.totals.required + report.totals.optional + report.totals.warm}`]);
-    rows.push(['Mapa guardado', report.tiles ? 'Sí' : 'solo lo que veas con conexión']);
   }
   return rows;
 }
@@ -89,6 +89,15 @@ export async function resetOfflineData(win = window) {
   if ('serviceWorker' in nav) for (const registration of await nav.serviceWorker.getRegistrations()) await registration.unregister();
   if (win.caches) for (const name of await win.caches.keys()) await win.caches.delete(name);
 }
+
+let mapSaver = null;
+let repaint = null;
+/** The saver of the maps of every city (map-offline.js) takes part in the summary: «Todo guardado» is not true while a map is missing. */
+export function attachMaps(saver) {
+  mapSaver = saver;
+  saver.subscribe(() => repaint?.());
+}
+const mapsMissing = () => (mapSaver && mapSaver.getState().kind !== 'unknown' ? mapSaver.getState().cities.filter((city) => !city.complete).length + (mapSaver.getState().assetsSaved ? 0 : 1) : 0);
 
 export async function initOffline({ win = window, doc = document } = {}) {
   const nav = win.navigator;
@@ -123,7 +132,7 @@ export async function initOffline({ win = window, doc = document } = {}) {
       $('offline-chip-short').textContent = view.short;
       chip.setAttribute('aria-label', view.aria);
     }
-    const text = describe(state, report);
+    const text = describe(state, report, { mapsMissing: mapsMissing() });
     $('offline-summary').textContent = text.summary;
     $('offline-detail').textContent = text.detail;
     $('offline-download-all').hidden = !text.download || nav.onLine === false;
@@ -140,6 +149,7 @@ export async function initOffline({ win = window, doc = document } = {}) {
     doc.body.classList.toggle('is-offline', offline);
   }
 
+  repaint = render;
   const setOpen = (open) => {
     popover.hidden = !open;
     chip.setAttribute('aria-expanded', String(open));

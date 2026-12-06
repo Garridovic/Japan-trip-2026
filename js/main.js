@@ -13,7 +13,9 @@ import { initPhrases } from './modules/phrases-ui.js';
 import { VIEW_QUERY_PARAM, viewFromSearch, withView, initViews } from './modules/views.js';
 import { initOverlayHistory, popstateWasOverlay, whenOverlaySettled } from './modules/overlay-history.js';
 import { initCollapsibles, initFilterSheets } from './modules/collapsible.js';
-import { initOffline } from './modules/offline.js';
+import { initOffline, attachMaps } from './modules/offline.js';
+import { createDefaultMapSaver } from './modules/map-offline.js';
+import { initMapsUi } from './modules/maps-offline-ui.js';
 import { initLodging } from './modules/lodging-ui.js';
 import { initTips } from './modules/tips-ui.js';
 import { initTaxi } from './modules/taxi-ui.js';
@@ -77,6 +79,10 @@ async function startAccount(proximity) {
 async function start() {
   const [journey, global] = await Promise.all([loadJourney(), loadGlobalContent()]);
   const cities = enabledCities(journey);
+  // The maps of every city are saved together from «Todo guardado». Nothing of the other cities is read until the map or that window is shown.
+  const mapSaver = createDefaultMapSaver(cities);
+  attachMaps(mapSaver);
+  initMapsUi({ saver: mapSaver });
   // Start downloading the first city now: the account step below (SDK, stored data) used to run first, so the city files only began after it.
   // loadCity caches the request, so showCity() below reuses it; a failure here is retried there.
   const firstCityId = resolveActiveCity(journey, requestedCityFromSearch(window.location.search)).cityId;

@@ -6,7 +6,7 @@ import { vectorServer, mockImageTiles, GL_ARGS } from './vector-mock.js';
 test.use({ serviceWorkers: 'allow', launchOptions: { args: GL_ARGS } });
 
 test('the saved map shows offline with «Fácil de leer», even if you were looking at another one', async ({ page, context }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   const save = page.locator('#save-offline-map');
   const status = page.locator('#save-offline-status');
   const cacheSize = (name) => page.evaluate(async (prefix) => {
@@ -24,9 +24,11 @@ test('the saved map shows offline with «Fácil de leer», even if you were look
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   expect(server.requests).toBe(0); // «Clásico» is on screen: nothing of the vector map has been seen
 
-  await save.click();
-  await expect(status).toContainText(/^✓ Mapa de .+ guardado/, { timeout: 60_000 });
-  expect(await cacheSize('japan-map-saved')).toBeGreaterThan(50);
+  await save.click(); // opens «Todo guardado», where the one download button is
+  await page.locator('#offline-maps-download').click();
+  await expect(status).toContainText(/^✓ Mapas de todas las ciudades guardados/, { timeout: 90_000 });
+  expect(await cacheSize('japan-map-saved')).toBeGreaterThan(200);
+  await page.keyboard.press('Escape');
   server.up = false;
   await context.setOffline(true);
   await page.goto('/?city=kyoto&tab=mapa');
@@ -35,5 +37,5 @@ test('the saved map shows offline with «Fácil de leer», even if you were look
   await expect(page.locator('#city-map')).toHaveAttribute('data-base', 'facil', { timeout: 20_000 });
   await expect(page.locator('#city-map')).toHaveAttribute('data-drawn', 'true', { timeout: 20_000 });
   // The saved state is remembered after a reload and shown again.
-  await expect(status).toContainText(/^✓ Mapa de .+ guardado/);
+  await expect(status).toContainText(/^✓ Mapas de todas las ciudades guardados/);
 });

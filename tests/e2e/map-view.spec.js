@@ -76,7 +76,7 @@ test.describe('full-screen map view', () => {
     await expect(sheet).toBeHidden();
   });
 
-  test('the offline chip, converter button and "Guardar mapa" are reachable from the full-screen map', async ({ page }) => {
+  test('the offline chip, converter button and the way into «Todo guardado» are reachable from the full-screen map', async ({ page }) => {
     await openMap(page);
     await expect(page.locator('#currency-button')).toBeVisible();
     await expect(page.locator('#map-offline-button')).toHaveAccessibleName('Mapa sin guardar');
@@ -190,7 +190,7 @@ for (const width of [390, 320]) {
   }
 }
 
-test('"Guardar mapa" works from the full-screen map and keeps working after leaving it', async ({ page, context }) => {
+test('«Todo guardado» opens from the full-screen map and the control keeps working after leaving it', async ({ page, context }) => {
   test.setTimeout(90_000);
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
   await context.route('**/tile.openstreetmap.org/**', (route) => route.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } }));
@@ -201,6 +201,10 @@ test('"Guardar mapa" works from the full-screen map and keeps working after leav
   await expect(save).toBeVisible();
   await expect(save).toBeEnabled();
   await expect(page.locator('#map-sheet #save-offline-status')).not.toBeEmpty();
+  await save.click();
+  await expect(page.locator('#offline-popover')).toBeVisible();
+  await expect(page.locator('#offline-maps-download')).toBeVisible();
+  await page.locator('#offline-close').click();
   await page.keyboard.press('Escape');
   await page.locator('[data-view-target="guia"]').click();
   await expect(page.locator('#mapa #save-offline-map')).toBeVisible(); // the control is back in the guide

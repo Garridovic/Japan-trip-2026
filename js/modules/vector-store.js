@@ -1,5 +1,5 @@
 // Where the pieces of the «Fácil de leer» map come from: the phone first, the network second. Two caches:
-// the SAVED one («Guardar mapa», never trimmed) and the SEEN one (what has been looked at, trimmed to MAX_SEEN).
+// the SAVED one («Descargar los mapas», never trimmed) and the SEEN one (what has been looked at, trimmed to MAX_SEEN).
 // The page itself does this (not the service worker), so it behaves the same in every browser.
 import { VECTOR_HOST, TILEJSON_URL } from './tiles.js';
 
@@ -53,7 +53,7 @@ export function createVectorStore({ cacheStorage, fetchFn, wait = NETWORK_WAIT_M
       const timer = setTimeout(() => limit.abort(), wait);
       try { return await fromNetwork(url, key, limit.signal); } catch { return copy; } finally { clearTimeout(timer); }
     },
-    /** Whether «Guardar mapa» has stored anything: then the map works without a connection. */
+    /** Whether «Descargar los mapas» has stored anything: then the map works without a connection. */
     async hasSaved() {
       const saved = await open(SAVED_CACHE);
       return Boolean((await saved?.keys?.())?.length);
