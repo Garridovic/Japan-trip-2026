@@ -36,7 +36,8 @@ export function createCloudSync({
   const lastSync = () => { try { return Number(storage?.getItem(LAST_SYNC_KEY)) || 0; } catch { return 0; } };
 
   async function call(method, body) {
-    const token = await getToken();
+    let token;
+    try { token = await getToken(); } catch (error) { throw error?.reason === 'session' ? new SyncError('unauthorized', { retry: false, status: 401 }) : error; }
     let response;
     try {
       response = await fetchFn(method === 'GET' ? `${endpoint}?fields=user_metadata&include_fields=true` : endpoint, {

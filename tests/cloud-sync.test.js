@@ -164,3 +164,17 @@ test('sending this phone\'s own changes is never announced as changes from the a
   await t.sync.reconcile();
   assert.equal(t.changed(), 1);
 });
+
+test('a dead refresh token means «signed-out» at once, with no retry timer', async () => {
+  const storage = memory({}); const userData = createUserData(storage, { now: () => 100 });
+  const timers = []; let asked = 0;
+  const sync = createCloudSync({
+    domain: 't.eu.auth0.com', userId: 'u', userData, storage, fetchFn: fakeApi(null).fetch, now: () => 100,
+    getToken: async () => { asked += 1; throw Object.assign(new Error('x'), { reason: 'session', code: 'invalid_grant' }); },
+    setTimer: (fn, ms) => { timers.push(ms); return timers.length; }, clearTimer: () => {}
+  });
+  await sync.reconcile();
+  assert.equal(sync.state, 'signed-out');
+  assert.equal(timers.length, 0);
+  assert.equal(asked, 1);
+});

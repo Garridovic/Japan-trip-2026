@@ -138,3 +138,22 @@ test('renewal failures say whether the session is gone or there is just no conne
   await assert.rejects(offline.getIdToken(), { reason: 'offline' });
   assert.equal(classifyAuthError(new Error('boom')).reason, 'unknown');
 });
+
+test('once Auth0 says the refresh token is dead, no further request is made until the user signs in again', async () => {
+  let calls = 0;
+  const auth = await authWith({ getIdTokenClaims: async () => null, getTokenSilently: async () => { calls += 1; throw Object.assign(new Error('Token could not be decoded or is missing in DB'), { error: 'invalid_grant' }); } });
+  await assert.rejects(auth.getToken(), { reason: 'session' });
+  for (let i = 0; i < 5; i += 1) {
+    await assert.rejects(auth.getIdToken({ fresh: true }), { reason: 'session', code: 'invalid_grant' });
+    await assert.rejects(auth.getToken(), { reason: 'session' });
+  }
+  assert.equal(calls, 1);
+});
+
+test('a network failure is not remembered: the next try asks Auth0 again', async () => {
+  let calls = 0;
+  const auth = await authWith({ getIdTokenClaims: async () => null, getTokenSilently: async () => { calls += 1; if (calls === 1) throw new TypeError('Load failed'); } });
+  await assert.rejects(auth.getToken(), { reason: 'offline' });
+  await auth.getToken();
+  assert.equal(calls, 2);
+});

@@ -62,6 +62,15 @@ export async function createAuth(config, { loadSdk = () => import(SDK_URL), win 
   let user = null;
   let callbackError = null;
   let renewal = null;
+  let lost = null; // set when Auth0 says the stored refresh token is dead: asking again only repeats the failure (and Auth0's log fills up)
+  const guard = async (work) => {
+    if (lost) throw Object.assign(new Error('session lost'), lost);
+    try { return await work(); } catch (error) {
+      const info = classifyAuthError(error);
+      if (info.reason === 'session') lost = info;
+      throw Object.assign(new Error(error?.message ?? 'auth'), info);
+    }
+  };
 
   async function init() {
     if (isRedirectCallback(win.location.search)) {
@@ -87,20 +96,18 @@ export async function createAuth(config, { loadSdk = () => import(SDK_URL), win 
     loginWithPrompt: (returnTo = `${win.location.pathname}${win.location.search}`) => client.loginWithRedirect({ appState: { returnTo } }),
     logout: () => client.logout({ logoutParams: { returnTo: redirectUri } }),
     /** A Management API access token for the signed-in user. Rejects when offline or when the session is gone. */
-    getToken: () => client.getTokenSilently({ authorizationParams: { audience, scope: SCOPE } }),
+    getToken: () => guard(() => client.getTokenSilently({ authorizationParams: { audience, scope: SCOPE } })),
     /** The ID token (a signed JWT with the roles claim). The notices Worker verifies it; the Management API token is for another audience. */
     /** The cached ID token is reused only while it has more than a minute left (it is not renewed by getTokenSilently while the access token is still valid); otherwise one shared refresh-token exchange renews it. Failures carry `reason` ('session' or 'offline') and `code`. */
-    getIdToken: async ({ fresh = false } = {}) => {
-      try {
-        if (!fresh) {
-          const cached = await client.getIdTokenClaims();
-          if (cached?.__raw && cached.exp * 1000 > Date.now() + EXPIRY_MARGIN_S * 1000) return cached.__raw;
-        }
-        renewal ??= client.getTokenSilently({ authorizationParams: { audience, scope: SCOPE }, cacheMode: 'off' }).finally(() => { renewal = null; });
-        await renewal;
-        return (await client.getIdTokenClaims())?.__raw ?? null;
-      } catch (error) { throw Object.assign(new Error(error?.message ?? 'auth'), classifyAuthError(error)); }
-    },
+    getIdToken: ({ fresh = false } = {}) => guard(async () => {
+      if (!fresh) {
+        const cached = await client.getIdTokenClaims();
+        if (cached?.__raw && cached.exp * 1000 > Date.now() + EXPIRY_MARGIN_S * 1000) return cached.__raw;
+      }
+      renewal ??= client.getTokenSilently({ authorizationParams: { audience, scope: SCOPE }, cacheMode: 'off' }).finally(() => { renewal = null; });
+      await renewal;
+      return (await client.getIdTokenClaims())?.__raw ?? null;
+    }),
     audience
   };
 }
