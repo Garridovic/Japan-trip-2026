@@ -1421,9 +1421,6 @@ body:has(#consent-banner):has(#offline-banner:not([hidden])) .app-view:not(.map-
 .own-steps li { counter-increment: own-step; display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; row-gap: 4px; align-items: start; }
 .own-steps li::before { content: counter(own-step); grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-weight: 850; }
 .own-steps li > * { grid-column: 2; }
-.own-choose-file { justify-self: center; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--accent-text); font: inherit; font-weight: 800; cursor: pointer; }
-.own-choose-file:disabled { opacity: .5; cursor: default; }
-.own-choose-file:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
 .own-list, .own-unplaced ul { margin: 0; padding: 0; list-style: none; }
 .own-list input { flex: none; width: 22px; height: 22px; accent-color: var(--accent); }
 .own-list label > span { display: grid; min-width: 0; overflow-wrap: anywhere; }

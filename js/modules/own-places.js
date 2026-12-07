@@ -9,6 +9,7 @@ export const OWN_PREFIX = 'mio-'; // never collides with a guide id, and lets th
 export const MAX_PLACES = 100; // the account profile is small: see cloud-sync.js
 export const MAX_NAME = 80;
 export const LINK_API = 'https://japon-mapa.garridovic.workers.dev/enlace';
+export const LIST_API = 'https://japon-mapa.garridovic.workers.dev/lista';
 export const TIMEOUT_MS = 12000;
 export const POSTCODE_API = 'https://zipcloud.ibsnet.co.jp/api/search'; // Japan Post data: postcode → prefecture, city, town
 export const ADDRESS_API = 'https://msearch.gsi.go.jp/address-search/AddressSearch'; // GSI (Japan's mapping agency): address → building
@@ -28,26 +29,20 @@ export const isShortLink = (url) => (url.hostname === 'maps.app.goo.gl' && /^\/[
   || (url.hostname === 'goo.gl' && /^\/maps\/[A-Za-z0-9_-]{4,40}\/?$/.test(url.pathname));
 const isLongLink = (url) => GOOGLE_HOST.test(url.hostname) && (url.hostname.startsWith('maps.') || url.pathname.startsWith('/maps'));
 
-/**
- * Every Google Maps link inside whatever was pasted (whole messages are fine): [{ url, short }], without repeats.
- * A one-line field drops the line breaks of a pasted list, so a new «http» also starts a new link.
- */
-export function findMapsLinks(text) {
-  const links = new Map();
-  for (const [candidate] of String(text ?? '').slice(0, 20000).matchAll(/https?:\/\/(?:(?!https?:\/\/)[^\s<>"«»])+/g)) {
+/** The Google Maps link inside whatever was pasted (a whole message is fine): { url, short } or null. */
+export function findMapsLink(text) {
+  for (const [candidate] of String(text ?? '').slice(0, 4000).matchAll(/https?:\/\/[^\s<>"«»]+/g)) {
     let url;
     try { url = new URL(candidate); } catch { continue; }
     url.protocol = 'https:';
-    const short = isShortLink(url);
-    if (short || isLongLink(url)) links.set(url.href.split('?g_st=')[0], { url: url.href, short });
+    if (isShortLink(url)) return { url: url.href, short: true };
+    if (isLongLink(url)) return { url: url.href, short: false };
   }
-  return [...links.values()];
+  return null;
 }
-/** The first one, or null. */
-export const findMapsLink = (text) => findMapsLinks(text)[0] ?? null;
 
-/** The address of a shared list (several places), which cannot be read: only a place's own page can. */
-export const isListLink = (href) => /\/maps\/placelists\/|!11m\d+!2s[A-Za-z0-9_-]{10,}/.test(String(href));
+/** The id of a shared list (several places) carried by a long Google Maps address, or null. */
+export const listId = (href) => String(href).match(/(?:\/maps\/placelists\/list\/|!11m\d+!2s)([A-Za-z0-9_-]{10,64})/)?.[1] ?? null;
 
 const decode = (text) => { const spaced = text.replace(/\+/g, ' '); try { return decodeURIComponent(spaced); } catch { return spaced; } };
 const PAIR = /^\s*(-?\d{1,2}\.\d+)\s*,\s*\+?(-?\d{1,3}\.\d+)\s*$/;
@@ -89,13 +84,40 @@ export async function expandLink(shortUrl, { fetchFn = (...args) => fetch(...arg
   } catch { return { ok: false, reason: online() ? 'unavailable' : 'offline' }; } finally { clearTimeout(timer); }
 }
 
+/**
+ * The places of a shared list, through our Worker. Google has no public way to do it (the Worker asks the same internal
+ * address its own page uses), so it can stop working without notice. → { ok, list: { name, places, unplaced, total } }
+ */
+export async function readList(id, { fetchFn = (...args) => fetch(...args), online = () => navigator.onLine !== false, timeoutMs = TIMEOUT_MS } = {}) {
+  if (!online()) return { ok: false, reason: 'offline' };
+  try {
+    const response = await fetchFn(`${LIST_API}?id=${encodeURIComponent(id)}`, { signal: AbortSignal.timeout(timeoutMs) });
+    if (!response.ok) return { ok: false, reason: response.status === 404 ? 'listnotfound' : 'listunavailable' };
+    const body = await response.json();
+    if (!Array.isArray(body?.places)) return { ok: false, reason: 'listunavailable' };
+    const places = [];
+    const unplaced = [];
+    for (const item of body.places) {
+      const name = cleanName(item?.name);
+      const at = Number.isFinite(item?.lat) && Number.isFinite(item?.lng) ? position(item.lat, item.lng) : { lat: null };
+      const url = /^\d{1,20}$/.test(item?.cid ?? '') ? `https://maps.google.com/?cid=${item.cid}` : null;
+      if (at.lat !== null) places.push({ name: name || 'Punto sin nombre', ...at, url });
+      else if (name) unplaced.push({ name, url });
+    }
+    if (!places.length) return { ok: false, reason: 'listempty' };
+    return { ok: true, list: { name: cleanName(body.name), places, unplaced, total: Math.max(Number(body.total) || 0, body.places.length) } };
+  } catch { return { ok: false, reason: online() ? 'listunavailable' : 'offline' }; }
+}
+
 export const LINK_ERRORS = {
   nolink: 'Ahí no hay un enlace de Google Maps. En Google Maps toca «Compartir» y «Copiar».',
   offline: 'Sin conexión. Los enlaces de Google Maps necesitan internet para leerse.',
   notfound: 'Google Maps no reconoce ese enlace. Vuelve a copiarlo.',
   unavailable: 'No se ha podido leer el enlace. Inténtalo dentro de un momento.',
   noposition: 'No se ha podido situar ese sitio. Comparte la ficha del lugar, no una búsqueda.',
-  sharedlist: 'Ese enlace es de una lista compartida y todavía no se puede leer. Sube un archivo o pega los enlaces de cada sitio.'
+  listnotfound: 'No se encuentra esa lista. Compártela de nuevo con «Compartir lista» y vuelve a copiar el enlace.',
+  listunavailable: 'No se ha podido leer la lista. Google Maps no la ha entregado; inténtalo más tarde.',
+  listempty: 'Esa lista no tiene sitios.'
 };
 
 const WIDE = (text) => String(text).replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0)).replace(/[−‐－ー]/g, '-');
@@ -161,7 +183,7 @@ export async function approximatePosition({ name, address }, { fetchFn = (...arg
   return named.length === 1 ? named[0] : null;
 }
 
-/** Pasted text → { ok, name, lat, lng, url, approx?, address? } with the place, or { ok: false, reason }. */
+/** Pasted text → one place { ok, name, lat, lng, url, approx?, address? }, a list { ok, list } or { ok: false, reason }. */
 export async function readSharedPlace(text, options = {}) {
   const link = findMapsLink(text);
   if (!link) return { ok: false, reason: 'nolink' };
@@ -171,7 +193,8 @@ export async function readSharedPlace(text, options = {}) {
     if (!expanded.ok) return expanded;
     long = expanded.url;
   }
-  if (isListLink(long)) return { ok: false, reason: 'sharedlist' };
+  const shared = listId(long);
+  if (shared) return readList(shared, options);
   const place = parseMapsUrl(long);
   const online = options.online?.() ?? navigator.onLine !== false;
   if (place.lat === null && place.address && online) {
@@ -200,7 +223,8 @@ export function nearestCity(place, cities) {
 /** A point of `points` that is the same spot as `place`, or null. */
 export const samePlace = (place, points) => points.find((point) => distanceKm(place, point) <= SAME_PLACE_KM) ?? null;
 
-const bare = (url) => String(url ?? '').split('?')[0];
+// A link's query is noise («?g_st=ic»), except in «?cid=…», where it is the place itself.
+const bare = (url) => (String(url ?? '').includes('?cid=') ? String(url) : String(url ?? '').split('?')[0]);
 /** The place already kept: the same link, or the same name at the same spot (approximate pins of two places can coincide). */
 export const findRepeated = (place, entries) => entries.find((entry) => (place.url && bare(entry.url) === bare(place.url))
   || (cleanName(entry.name).toLowerCase() === cleanName(place.name).toLowerCase() && distanceKm(entry, place) <= SAME_PLACE_KM)) ?? null;

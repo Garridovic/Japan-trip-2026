@@ -1,13 +1,13 @@
-// The «+» of the full-screen map: a bottom sheet to add places from Google Maps (one link, several, or a file), and to
-// rename one. The same sheet serves both: what was pasted or chosen decides between one place and a list.
+// The «+» of the full-screen map: a bottom sheet to add a place (or a shared list) from one Google Maps link, and to
+// rename one. What the link turns out to be decides between the single place and the list.
 // Deleting is immediate with «Deshacer». The map itself paints the places (map.js); this only edits the store.
 import { byId, h } from './dom.js';
 import { toast } from './feedback.js';
 import { openOverlay, releaseOverlay, whenOverlaySettled } from './overlay-history.js';
 import { enableSheetDrag } from './sheet-drag.js';
 import { keepAboveKeyboard } from './keyboard-sheet.js';
-import { ownStore, readSharedPlace, findMapsLinks, nearestCity, samePlace, findRepeated, cleanName, LINK_ERRORS, MAX_NAME, MAX_PLACES } from './own-places.js';
-import { readImportFile, readSharedPlaces, planImport, countByCity, IMPORT_ERRORS, MAX_FILE_BYTES } from './own-import.js';
+import { ownStore, readSharedPlace, findMapsLink, nearestCity, samePlace, findRepeated, cleanName, LINK_ERRORS, MAX_NAME, MAX_PLACES } from './own-places.js';
+import { planImport, countByCity } from './own-import.js';
 
 const FAR_KM = 40; // further than this from the city's centre, say so
 const UNDO_MS = 7000;
@@ -61,87 +61,58 @@ export function initOwnPlaces({ map, mapView, loadCities, goToCity, guidePoints,
     map.select(entry.id);
   }
 
-  /** Two steps: copy in Google Maps, paste in the field and tap «Añadir» (or choose a file). Nothing is read until then. */
+  /** Two steps: copy in Google Maps, paste in the field and tap «Añadir». Nothing is read until that tap. */
   function showAdd() {
     const status = h('p', { class: 'own-status', role: 'status' });
-    const field = h('input', { type: 'text', inputmode: 'url', id: 'own-link', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'go', placeholder: 'Pega aquí el enlace', 'aria-label': 'Enlaces de Google Maps' });
+    const field = h('input', { type: 'text', inputmode: 'url', id: 'own-link', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'go', placeholder: 'Pega aquí el enlace', 'aria-label': 'Enlace de Google Maps' });
     const submit = h('button', { type: 'submit', class: 'filter list-sheet-button is-confirm' }, 'Añadir');
-    // No «accept»: iPhone greys out KML and KMZ files when it filters by extension.
-    const file = h('input', { type: 'file', id: 'own-file', hidden: true });
-    const choose = h('button', { type: 'button', class: 'own-choose-file', onclick: () => file.click() }, 'o sube un archivo (KML, CSV…)');
     let busy = false;
     const fail = (text) => { status.textContent = text; status.classList.add('is-error'); };
-    /** Runs one reading at a time and drops its answer if the sheet has moved on. */
-    async function run(message, work) {
+    async function read(text) {
       if (busy) return;
+      if (!findMapsLink(text)) { fail(LINK_ERRORS.nolink); return; }
       busy = true;
-      submit.disabled = true; choose.disabled = true;
+      submit.disabled = true;
       const mine = turn;
-      const gone = () => mine !== turn || sheet.hidden;
       status.classList.remove('is-error');
-      status.textContent = message;
-      const outcome = await work({ gone, progress: (text) => { if (!gone()) status.textContent = text; } });
+      status.textContent = 'Leyendo el enlace…';
+      const outcome = await readSharedPlace(text, { online: () => nav.onLine !== false });
       const cities = outcome.ok ? await loadCities().catch(() => null) : null;
       busy = false;
-      submit.disabled = false; choose.disabled = false;
-      if (gone()) return;
-      if (!outcome.ok) fail(outcome.message);
-      else if (!cities?.length) fail(LINK_ERRORS.unavailable);
-      else await decide(outcome, cities);
+      submit.disabled = false;
+      if (mine !== turn || sheet.hidden) return;
+      if (!outcome.ok || !cities?.length) { fail(LINK_ERRORS[outcome.ok ? 'unavailable' : outcome.reason]); return; }
+      if (!outcome.list) await showConfirm(outcome, nearestCity(outcome, cities));
+      else await showShared(outcome.list, cities);
     }
-    const online = () => nav.onLine !== false;
-    function readText(text) {
-      const links = findMapsLinks(text);
-      if (!links.length) { fail(LINK_ERRORS.nolink); return; }
-      if (links.length === 1) {
-        run('Leyendo el enlace…', async () => {
-          const place = await readSharedPlace(text, { online });
-          return place.ok ? { ok: true, places: [place], unplaced: [] } : { ok: false, message: LINK_ERRORS[place.reason] };
-        });
-        return;
-      }
-      run(`Leyendo ${links.length} enlaces…`, async ({ gone, progress }) => {
-        const found = await readSharedPlaces(links, { online, stopped: gone, onProgress: (n, total) => progress(`Leyendo el enlace ${n} de ${total}…`) });
-        return found.ok ? found : { ok: false, message: LINK_ERRORS[found.reason] };
-      });
-    }
-    function readFile(chosen) {
-      run('Leyendo el archivo…', async () => {
-        if (chosen.size > MAX_FILE_BYTES) return { ok: false, message: IMPORT_ERRORS.toobig };
-        const found = await chosen.arrayBuffer().then((buffer) => readImportFile(new Uint8Array(buffer))).catch(() => ({ ok: false, reason: 'badfile' }));
-        if (found.ok) return found;
-        return { ok: false, message: found.reason === 'noneplaced' ? IMPORT_ERRORS.noneplaced(found.count) : IMPORT_ERRORS[found.reason] };
-      });
-    }
-    file.addEventListener('change', () => {
-      const [chosen] = file.files;
-      file.value = ''; // the same file can be chosen again
-      if (chosen) readFile(chosen);
-    });
     field.addEventListener('input', () => { if (status.classList.contains('is-error')) { status.textContent = ''; status.classList.remove('is-error'); } });
-    view('Añadir puntos', [
+    view('Añadir un punto', [
       h('ol', { class: 'own-steps' },
-        h('li', {}, h('span', {}, 'En Google Maps abre el sitio y toca ', h('b', {}, 'Compartir → Copiar'), '.'),
+        h('li', {}, h('span', {}, 'En Google Maps abre el sitio o la lista y toca ', h('b', {}, 'Compartir → Copiar'), '.'),
           h('a', { class: 'own-open-maps', href: 'https://maps.google.com/', target: '_blank', rel: 'noopener' }, 'Abrir Google Maps ↗')),
-        h('li', {}, h('span', {}, 'Pega aquí uno o varios enlaces y toca ', h('b', {}, 'Añadir'), '.'))),
-      h('form', { class: 'list-sheet-body own-form', onsubmit: (event) => { event.preventDefault(); field.blur(); readText(field.value); } }, field, submit),
-      choose, file,
+        h('li', {}, h('span', {}, 'Pega el enlace aquí y toca ', h('b', {}, 'Añadir'), '.'))),
+      h('form', { class: 'list-sheet-body own-form', onsubmit: (event) => { event.preventDefault(); field.blur(); read(field.value); } }, field, submit),
       status
     ]);
   }
 
-  /** One place goes to its own confirmation (name editable); more than that, to the list. */
-  async function decide({ places, unplaced, left = 0 }, cities) {
-    if (places.length === 1 && !unplaced.length) await showConfirm(places[0], nearestCity(places[0], cities));
-    else showList(planImport(places, store.all(), cities), unplaced, left);
+  /** A shared list: with a single place it is treated as that place; else, one list to tick. */
+  async function showShared({ name, places, unplaced, total }, cities) {
+    if (places.length === 1 && total === 1) { await showConfirm(places[0], nearestCity(places[0], cities)); return; }
+    const missing = total - places.length - unplaced.length;
+    showList(planImport(places, store.all(), cities), unplaced, [
+      name ? `Lista «${name}»` : null,
+      missing > 0 ? `Solo se han podido leer ${places.length + unplaced.length} de ${total} sitios.` : null
+    ].filter(Boolean));
   }
 
-  function showList(rows, unplaced, left) {
+  function showList(rows, unplaced, notes) {
     const room = MAX_PLACES - store.all().length;
     const note = (row) => (row.status === 'repeated' ? 'Ya lo tienes'
       : row.status === 'far' ? `Fuera del viaje: a ${Math.round(row.city.km)} km de ${row.city.name}`
         : `${row.city.name}${row.place.approx ? ' · posición aproximada' : ''}`);
-    const checks = rows.map((row) => h('input', { type: 'checkbox', checked: row.status === 'new', disabled: row.status === 'repeated' }));
+    let free = room; // new places start ticked while they fit
+    const checks = rows.map((row) => h('input', { type: 'checkbox', checked: row.status === 'new' && free-- > 0, disabled: row.status === 'repeated' }));
     const items = rows.map((row, index) => h('li', {}, h('label', { class: 'share-check' }, checks[index],
       h('span', {}, h('span', { class: 'own-item-name' }, row.place.name), h('small', {}, note(row))))));
     const status = h('p', { class: 'own-status is-error', role: 'status' });
@@ -151,7 +122,8 @@ export function initOwnPlaces({ map, mapView, loadCities, goToCity, guidePoints,
       const count = chosen().length;
       save.textContent = count === 1 ? 'Guardar 1 punto' : `Guardar ${count} puntos`;
       save.disabled = !count || count > room;
-      status.textContent = count > room ? `Solo caben ${room} puntos más (máximo ${MAX_PLACES}). Desmarca alguno.` : '';
+      const over = count > room || rows.filter((row) => row.status === 'new').length > room;
+      status.textContent = over ? `Solo caben ${Math.max(room, 0)} puntos más (máximo ${MAX_PLACES}).${count > room ? ' Desmarca alguno.' : ''}` : '';
     };
     checks.forEach((check) => check.addEventListener('change', paint));
     save.addEventListener('click', () => {
@@ -171,7 +143,7 @@ export function initOwnPlaces({ map, mapView, loadCities, goToCity, guidePoints,
       unplaced.length ? h('details', { class: 'own-unplaced' },
         h('summary', {}, unplaced.length === 1 ? '1 sitio sin posición no se añade' : `${unplaced.length} sitios sin posición no se añaden`),
         h('ul', {}, ...unplaced.map(({ name, url }) => h('li', {}, url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, `${name} ↗`) : name)))) : null,
-      left ? h('p', {}, `Se han leído los primeros ${rows.length + unplaced.length} enlaces; quedan ${left}.`) : null,
+      ...notes.map((text) => h('p', {}, text)),
       save,
       status
     ]);

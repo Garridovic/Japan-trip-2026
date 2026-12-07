@@ -139,12 +139,12 @@ test('the sheet is two steps, a field and «Añadir»: nothing is read until the
   await openMap(page);
   await page.locator('#map-add-button').click();
   await expect(sheet(page).locator('#own-link')).toBeVisible();
-  await expect(sheet(page).getByRole('button')).toHaveText(['', 'Añadir', 'o sube un archivo (KML, CSV…)']);
+  await expect(sheet(page).getByRole('button')).toHaveText(['', 'Añadir']);
   await expect(sheet(page).locator('.own-status')).toBeEmpty();
   await expect(sheet(page).getByRole('link', { name: 'Abrir Google Maps ↗' })).toHaveAttribute('href', 'https://maps.google.com/');
   expect(await sheet(page).locator('#own-link').evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
   await sheet(page).locator('#own-link').fill(`Mira esto ${SHORT}`);
-  await expect(sheet(page).locator('h2')).toHaveText('Añadir puntos');
+  await expect(sheet(page).locator('h2')).toHaveText('Añadir un punto');
   await sheet(page).getByRole('button', { name: 'Añadir', exact: true }).click();
   await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
 });
@@ -186,18 +186,21 @@ test('«Mis puntos» shows only your places, is chosen alone, and your places st
   await expect(mine).toHaveAttribute('aria-pressed', 'false');
 });
 
-const kml = (places) => ({ name: 'mapa.kml', mimeType: 'application/vnd.google-earth.kml+xml', buffer: Buffer.from(`<kml><Document>${places.map(([name, lat, lng]) => `<Placemark><name>${name}</name><Point><coordinates>${lng},${lat},0</coordinates></Point></Placemark>`).join('')}</Document></kml>`) });
-const upload = async (page, file) => {
-  await page.locator('#map-add-button').click();
-  await sheet(page).locator('#own-file').setInputFiles(file);
+const LIST_LINK = 'https://www.google.com/maps/@/data=!4m3!11m2!2sAbCdEfGhIjKlMnOpQrStUv!3e3';
+const mockList = async (page, body, status = 200) => {
+  await mockLink(page, LIST_LINK);
+  await page.route('https://japon-mapa.garridovic.workers.dev/lista**', (route) => route.fulfill({ status, json: body, headers: { 'access-control-allow-origin': '*' } }));
 };
+const item = (name, lat, lng) => ({ name, lat, lng, cid: String(Math.round(Math.abs(lat * lng) * 1000)) });
 
 for (const size of [{ width: 440, height: 956 }, { width: 320, height: 640 }]) {
-  test(`a file with several places: a list to tick, then all saved at once (${size.width}px)`, async ({ page }) => {
+  test(`one link of a shared list: same field, then a list to tick and save at once (${size.width}px)`, async ({ page }) => {
     await page.setViewportSize(size);
+    await mockList(page, { name: 'Comida', total: 4, places: [item('Uno de Osaka', 34.66, 135.49), item('Dos de Osaka', 34.67, 135.51), item('Uno de Tokio', 35.69, 139.7), item('Puerta del Sol', 40.4169, -3.7035)] });
     await openMap(page);
-    await upload(page, kml([['Uno de Osaka', 34.66, 135.49], ['Dos de Osaka', 34.67, 135.51], ['Uno de Tokio', 35.69, 139.7], ['Puerta del Sol', 40.4169, -3.7035]]));
+    await add(page);
     await expect(sheet(page).locator('h2')).toHaveText('Añadir 4 puntos');
+    await expect(sheet(page)).toContainText('Lista «Comida»');
     await expect(sheet(page)).toContainText('Fuera del viaje');
     await expect(sheet(page).getByRole('checkbox', { checked: true })).toHaveCount(3);
     await sheet(page).getByRole('checkbox', { name: /Dos de Osaka/ }).uncheck();
@@ -209,24 +212,14 @@ for (const size of [{ width: 440, height: 956 }, { width: 320, height: 640 }]) {
   });
 }
 
-test('a file with one place goes to the same confirmation as one link', async ({ page }) => {
+test('a list with a single place goes to the same confirmation as a place; a refused list says why', async ({ page }) => {
+  await mockList(page, { name: 'Una', total: 1, places: [item('Solo uno', 34.66, 135.49)] });
   await openMap(page);
-  await upload(page, kml([['Solo uno', 34.66, 135.49]]));
+  await add(page);
   await expect(sheet(page).locator('h2')).toHaveText('Añadir a Osaka');
   await expect(sheet(page).locator('#own-name')).toHaveValue('Solo uno');
-});
-
-test('several links pasted together become a list; a Takeout CSV without coordinates says why', async ({ page }) => {
-  await page.route('https://japon-mapa.garridovic.workers.dev/**', (route) => {
-    const second = new URL(route.request().url()).searchParams.get('u').includes('bbbb');
-    return route.fulfill({ json: { url: second ? long('Segundo', 34.67, 135.5) : MIZUNO }, headers: { 'access-control-allow-origin': '*' } });
-  });
-  await openMap(page);
-  await add(page, 'https://maps.app.goo.gl/aaaaaaaa\nhttps://maps.app.goo.gl/bbbbbbbb');
-  await expect(sheet(page).locator('h2')).toHaveText('Añadir 2 puntos');
-  await sheet(page).getByRole('button', { name: 'Guardar 2 puntos' }).click();
-  await expect(marker(page)).toHaveCount(2);
-  await page.locator('#map-card-close').click();
-  await upload(page, { name: 'Japón.csv', mimeType: 'text/csv', buffer: Buffer.from('Title,Note,URL\nMizuno,,https://www.google.com/maps/place/Mizuno/data=!4m2\n') });
-  await expect(sheet(page).getByRole('status')).toContainText('sin posición');
+  await sheet(page).getByRole('button', { name: 'Cerrar' }).click();
+  await mockList(page, { error: 'unavailable' }, 502);
+  await add(page);
+  await expect(sheet(page).getByRole('status')).toContainText('No se ha podido leer la lista');
 });
