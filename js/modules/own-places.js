@@ -28,17 +28,26 @@ export const isShortLink = (url) => (url.hostname === 'maps.app.goo.gl' && /^\/[
   || (url.hostname === 'goo.gl' && /^\/maps\/[A-Za-z0-9_-]{4,40}\/?$/.test(url.pathname));
 const isLongLink = (url) => GOOGLE_HOST.test(url.hostname) && (url.hostname.startsWith('maps.') || url.pathname.startsWith('/maps'));
 
-/** The Google Maps link inside whatever was pasted (a whole message is fine): { url, short } or null. */
-export function findMapsLink(text) {
-  for (const [candidate] of String(text ?? '').slice(0, 4000).matchAll(/https?:\/\/[^\s<>"«»]+/g)) {
+/**
+ * Every Google Maps link inside whatever was pasted (whole messages are fine): [{ url, short }], without repeats.
+ * A one-line field drops the line breaks of a pasted list, so a new «http» also starts a new link.
+ */
+export function findMapsLinks(text) {
+  const links = new Map();
+  for (const [candidate] of String(text ?? '').slice(0, 20000).matchAll(/https?:\/\/(?:(?!https?:\/\/)[^\s<>"«»])+/g)) {
     let url;
     try { url = new URL(candidate); } catch { continue; }
     url.protocol = 'https:';
-    if (isShortLink(url)) return { url: url.href, short: true };
-    if (isLongLink(url)) return { url: url.href, short: false };
+    const short = isShortLink(url);
+    if (short || isLongLink(url)) links.set(url.href.split('?g_st=')[0], { url: url.href, short });
   }
-  return null;
+  return [...links.values()];
 }
+/** The first one, or null. */
+export const findMapsLink = (text) => findMapsLinks(text)[0] ?? null;
+
+/** The address of a shared list (several places), which cannot be read: only a place's own page can. */
+export const isListLink = (href) => /\/maps\/placelists\/|!11m\d+!2s[A-Za-z0-9_-]{10,}/.test(String(href));
 
 const decode = (text) => { const spaced = text.replace(/\+/g, ' '); try { return decodeURIComponent(spaced); } catch { return spaced; } };
 const PAIR = /^\s*(-?\d{1,2}\.\d+)\s*,\s*\+?(-?\d{1,3}\.\d+)\s*$/;
@@ -85,7 +94,8 @@ export const LINK_ERRORS = {
   offline: 'Sin conexión. Los enlaces de Google Maps necesitan internet para leerse.',
   notfound: 'Google Maps no reconoce ese enlace. Vuelve a copiarlo.',
   unavailable: 'No se ha podido leer el enlace. Inténtalo dentro de un momento.',
-  noposition: 'No se ha podido situar ese sitio. Comparte la ficha del lugar, no una búsqueda ni una lista.'
+  noposition: 'No se ha podido situar ese sitio. Comparte la ficha del lugar, no una búsqueda.',
+  sharedlist: 'Ese enlace es de una lista compartida y todavía no se puede leer. Sube un archivo o pega los enlaces de cada sitio.'
 };
 
 const WIDE = (text) => String(text).replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0)).replace(/[−‐－ー]/g, '-');
@@ -161,6 +171,7 @@ export async function readSharedPlace(text, options = {}) {
     if (!expanded.ok) return expanded;
     long = expanded.url;
   }
+  if (isListLink(long)) return { ok: false, reason: 'sharedlist' };
   const place = parseMapsUrl(long);
   const online = options.online?.() ?? navigator.onLine !== false;
   if (place.lat === null && place.address && online) {
@@ -252,6 +263,23 @@ export function createOwnStore(storage, { key = OWN_KEY, now = () => Date.now(),
       const entries = all();
       if (!valid(entry) || entries.some((other) => other.id === entry.id)) return;
       save([...entries, { ...entry, updatedAt: now() }], { id: entry.id, type: 'add' });
+    },
+    /** Several at once, saved (and announced) a single time. Repeated ones and those over the limit are left out. */
+    addMany(places) {
+      const entries = all();
+      const added = [];
+      let full = 0;
+      const time = now();
+      places.forEach(({ city, name, lat, lng, url = null, approx = false, address = '' }, index) => {
+        if (findRepeated({ name, lat, lng, url }, entries)) return;
+        if (entries.length >= MAX_PLACES) { full += 1; return; }
+        const entry = { id: `${OWN_PREFIX}${time.toString(36)}-${index.toString(36)}-${Math.floor(random() * 36 ** 4).toString(36)}`, city, name: cleanName(name), lat, lng, ...(url ? { url } : {}), ...(approx ? { approx: true, address: String(address).slice(0, MAX_ADDRESS) } : {}), createdAt: time + index, updatedAt: time };
+        if (!entry.name || !valid(entry)) return;
+        entries.push(entry);
+        added.push(entry);
+      });
+      if (added.length) save(entries, { type: 'add' });
+      return { added, full };
     },
     subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); }
   };

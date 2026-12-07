@@ -139,12 +139,12 @@ test('the sheet is two steps, a field and «Añadir»: nothing is read until the
   await openMap(page);
   await page.locator('#map-add-button').click();
   await expect(sheet(page).locator('#own-link')).toBeVisible();
-  await expect(sheet(page).getByRole('button')).toHaveText(['', 'Añadir']);
+  await expect(sheet(page).getByRole('button')).toHaveText(['', 'Añadir', 'o sube un archivo (KML, CSV…)']);
   await expect(sheet(page).locator('.own-status')).toBeEmpty();
   await expect(sheet(page).getByRole('link', { name: 'Abrir Google Maps ↗' })).toHaveAttribute('href', 'https://maps.google.com/');
   expect(await sheet(page).locator('#own-link').evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(16);
   await sheet(page).locator('#own-link').fill(`Mira esto ${SHORT}`);
-  await expect(sheet(page).locator('h2')).toHaveText('Añadir un punto');
+  await expect(sheet(page).locator('h2')).toHaveText('Añadir puntos');
   await sheet(page).getByRole('button', { name: 'Añadir', exact: true }).click();
   await expect(sheet(page).locator('#own-name')).toHaveValue('Cafe Matcha Prueba');
 });
@@ -184,4 +184,49 @@ test('«Mis puntos» shows only your places, is chosen alone, and your places st
   await expect(page.locator('#map-sheet-apply')).toHaveText('Ver 1 lugar');
   await page.locator('#map-sheet [data-map-kind="visitas"]').click();
   await expect(mine).toHaveAttribute('aria-pressed', 'false');
+});
+
+const kml = (places) => ({ name: 'mapa.kml', mimeType: 'application/vnd.google-earth.kml+xml', buffer: Buffer.from(`<kml><Document>${places.map(([name, lat, lng]) => `<Placemark><name>${name}</name><Point><coordinates>${lng},${lat},0</coordinates></Point></Placemark>`).join('')}</Document></kml>`) });
+const upload = async (page, file) => {
+  await page.locator('#map-add-button').click();
+  await sheet(page).locator('#own-file').setInputFiles(file);
+};
+
+for (const size of [{ width: 440, height: 956 }, { width: 320, height: 640 }]) {
+  test(`a file with several places: a list to tick, then all saved at once (${size.width}px)`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await openMap(page);
+    await upload(page, kml([['Uno de Osaka', 34.66, 135.49], ['Dos de Osaka', 34.67, 135.51], ['Uno de Tokio', 35.69, 139.7], ['Puerta del Sol', 40.4169, -3.7035]]));
+    await expect(sheet(page).locator('h2')).toHaveText('Añadir 4 puntos');
+    await expect(sheet(page)).toContainText('Fuera del viaje');
+    await expect(sheet(page).getByRole('checkbox', { checked: true })).toHaveCount(3);
+    await sheet(page).getByRole('checkbox', { name: /Dos de Osaka/ }).uncheck();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
+    await sheet(page).getByRole('button', { name: 'Guardar 2 puntos' }).click();
+    await expect(sheet(page)).toBeHidden();
+    await expect(card(page)).toContainText('Uno de Osaka');
+    expect((await stored(page)).map((entry) => [entry.name, entry.city])).toEqual([['Uno de Osaka', 'osaka'], ['Uno de Tokio', 'tokyo']]);
+  });
+}
+
+test('a file with one place goes to the same confirmation as one link', async ({ page }) => {
+  await openMap(page);
+  await upload(page, kml([['Solo uno', 34.66, 135.49]]));
+  await expect(sheet(page).locator('h2')).toHaveText('Añadir a Osaka');
+  await expect(sheet(page).locator('#own-name')).toHaveValue('Solo uno');
+});
+
+test('several links pasted together become a list; a Takeout CSV without coordinates says why', async ({ page }) => {
+  await page.route('https://japon-mapa.garridovic.workers.dev/**', (route) => {
+    const second = new URL(route.request().url()).searchParams.get('u').includes('bbbb');
+    return route.fulfill({ json: { url: second ? long('Segundo', 34.67, 135.5) : MIZUNO }, headers: { 'access-control-allow-origin': '*' } });
+  });
+  await openMap(page);
+  await add(page, 'https://maps.app.goo.gl/aaaaaaaa\nhttps://maps.app.goo.gl/bbbbbbbb');
+  await expect(sheet(page).locator('h2')).toHaveText('Añadir 2 puntos');
+  await sheet(page).getByRole('button', { name: 'Guardar 2 puntos' }).click();
+  await expect(marker(page)).toHaveCount(2);
+  await page.locator('#map-card-close').click();
+  await upload(page, { name: 'Japón.csv', mimeType: 'text/csv', buffer: Buffer.from('Title,Note,URL\nMizuno,,https://www.google.com/maps/place/Mizuno/data=!4m2\n') });
+  await expect(sheet(page).getByRole('status')).toContainText('sin posición');
 });

@@ -1,7 +1,7 @@
 {
-  "version": "d3a152cda4",
+  "version": "219fa8fa32",
   "sizes": {
-    "required": 2839415,
+    "required": 2859511,
     "optional": 3612410,
     "warm": 12657692
   },
@@ -140,6 +140,7 @@
     "js/modules/offline.js",
     "js/modules/onboarding.js",
     "js/modules/overlay-history.js",
+    "js/modules/own-import.js",
     "js/modules/own-places-ui.js",
     "js/modules/own-places.js",
     "js/modules/phrases-ui.js",
